@@ -23,7 +23,7 @@ title: ""
     </figure>
     <div class="plate-marks">
       <img class="affiliation-logo affiliation-ntu" src="{{ '/assets/images/logos/ntu-crest.png' | relative_url }}" alt="Nanyang Technological University" width="119" height="152">
-      <a class="plate-marks__lab" href="https://declare-lab.github.io/" aria-label="DeCLaRe Lab">{% include brand/logo-icon.html class="affiliation-logo affiliation-dec" uid="profilemark" %}</a>
+      <a class="plate-marks__lab" href="https://declare-lab.github.io/" aria-label="DeCLaRe Lab">{% include brand/logo-robot-on-white.html class="affiliation-logo affiliation-dec" uid="profilemark" %}</a>
       <p class="plate-marks__place">{{ site.author.location }}</p>
     </div>
   </div>
