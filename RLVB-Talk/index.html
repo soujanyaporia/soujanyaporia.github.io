@@ -216,7 +216,7 @@ svg .an { transform-box: fill-box; transform-origin: 50% 50%; }
 .pairs .sep { grid-column: 1 / -1; height: 20px; }
 .pairs .ln { position: absolute; top: calc(50% - 3px); height: 6px; border-radius: 3px; background: var(--line2); }
 .pairs .pt { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--base2); }
-.pairs .pt.p.off { transform: translateY(-11px); }
+.pairs .pt.p.off { transform: translateY(-14px); }
 .pairs .pt.b { background: var(--acc); transition: left 1.3s var(--ease) calc(var(--d, 0) * 1ms); }
 .pairs .pt.p { background: none; border: 3.5px solid var(--ppo); box-sizing: border-box; width: 20px; height: 20px; margin: -10px 0 0 -10px; }
 .pairs .v { position: absolute; top: 50%; transform: translateY(-50%); font: 600 19px var(--mono); font-variant-numeric: tabular-nums; }
@@ -262,7 +262,7 @@ svg .an { transform-box: fill-box; transform-origin: 50% 50%; }
 .vrow.fix { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; min-height: 70px; }
 .formula .frac { font-size: .86em; vertical-align: -0.55em; }
 .sym { font-family: var(--sans); font-weight: 400; font-size: .7em; vertical-align: .1em; margin-right: .08em; }
-.pairs .pt.p { background: var(--ppo); border: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; box-shadow: 0 0 0 2.5px var(--bg); }
+.pairs .pt.p { background: var(--ppo); border: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; box-shadow: 0 0 0 2.5px var(--bg); }
 .pairs .ln { background: var(--base); opacity: .55; }
 .bars .cols { position: relative; }
 .grid-y { position: absolute; left: -34px; right: -34px; height: 1px; background: var(--line); }
@@ -381,19 +381,19 @@ svg text { font-family: var(--sans); }
 
 #bars37 .g .cols { gap: 14px; } #bars37 .bv { font-size: 19px; }
 .m37 .rn { font: 500 20px var(--sans); color: var(--ink2); }
-.m37 { display: grid; grid-template-columns: 178px 70px 70px 1fr 62px; column-gap: 8px; align-items: center; height: 64px; border-top: 1px solid var(--line2); }
-.m37.hd { height: auto; border-top: 0; padding-bottom: 10px; font: 500 16px/1.2 var(--mono); letter-spacing: .06em; color: var(--ink3); text-transform: uppercase; align-items: end; text-align: center; }
+.m37 { display: grid; grid-template-columns: 160px 70px 70px 1fr 62px; column-gap: 8px; align-items: center; height: 64px; border-top: 1px solid var(--line2); }
+.m37.hd { height: auto; border-top: 0; padding-bottom: 10px; font: 500 17px/1.2 var(--mono); letter-spacing: .02em; color: var(--ink3); text-transform: uppercase; align-items: end; text-align: center; }
 .m37 .mk { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line2); justify-self: center; }
 .m37 .mk.on { background: var(--ink); border-color: var(--ink); }
 .m37 .tk { position: relative; height: 26px; background: var(--bg); border-radius: 6px; }
 .m37 .tk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
 .m37 b { font: 600 22px var(--mono); text-align: right; }
 
-#bars19 .g .cols { gap: 4px; } #bars19 .bv { font-size: 16px; letter-spacing: -.03em; } #bars19 .gn { font-size: 18px; }
+#bars19 .g .cols { gap: 4px; } #bars19 .bv { font-size: 17px; letter-spacing: -.03em; } #bars19 .gn { font-size: 18px; }
 .g19 { padding: 20px 0 22px; border-bottom: 1px solid var(--line2); } .g19:first-child { border-top: 1px solid var(--line2); }
 .g19 .hd { display: flex; align-items: baseline; gap: 14px; } .g19 .hd b { font: 600 26px var(--sans); } .g19 .hd span { font: 400 19px var(--sans); color: var(--ink2); }
-.g19 .ch { display: flex; align-items: center; gap: 8px; margin-top: 16px; } .g19 .ch em { font: 500 16px var(--mono); font-style: normal; color: var(--ink3); margin-left: 10px; letter-spacing: .02em; }
-.g19 .ch i { width: 66px; height: 36px; border-radius: 6px; display: grid; place-items: center; font: 600 16px var(--mono); font-style: normal; }
+.g19 .ch { display: flex; align-items: center; gap: 8px; margin-top: 16px; } .g19 .ch em { font: 500 18px var(--mono); font-style: normal; color: var(--ink3); margin-left: 10px; letter-spacing: .02em; }
+.g19 .ch i { width: 70px; height: 38px; border-radius: 6px; display: grid; place-items: center; font: 600 18px var(--mono); font-style: normal; }
 .g19 .ch i.z { background: var(--soft); color: var(--ink3); border: 1px solid var(--line2); }
 .g19 .ch i.r0 { background: var(--acc); color: #fff; } .g19 .ch i.r1 { background: #8ea2ff; color: #fff; } .g19 .ch i.r2 { background: var(--acc-soft); color: var(--acc); border: 1px solid var(--acc); }
 .g19 .tr { display: grid; grid-template-columns: 1fr 104px; column-gap: 14px; align-items: center; margin-top: 18px; }
@@ -418,6 +418,20 @@ svg text { font-family: var(--sans); }
 #tt14[data-col="1"] .c.k2, #tt14[data-col="2"] .c.k3 { background: var(--acc-soft); }
 #tt14[data-col="0"] .c.k2, #tt14[data-col="0"] .c.k3, #tt14[data-col="1"] .c.k3 { background: repeating-linear-gradient(135deg, transparent 0 9px, var(--soft) 9px 18px); }
 #bars26 .bv { font-size: 18px; } #bars26 .gn { font-size: 19px; }
+#s13 .eqr .cl { margin-left: -58px; }
+.t25 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.t25 .tile { background: var(--soft); border-radius: 18px; padding: 34px 36px 30px; }
+.t25 h3 { font: 600 30px var(--sans); margin: 0; }
+.t25 .r { margin-top: 32px; }
+.t25 .nm { font: 500 21px var(--sans); color: var(--ink2); }
+.t25 .ln { display: grid; grid-template-columns: minmax(0, 1fr) 84px; column-gap: 16px; align-items: center; margin-top: 10px; }
+.t25 .tk { position: relative; height: 46px; background: var(--bg); border-radius: 8px; overflow: hidden; }
+.t25 .tk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; }
+.t25 .ln b { font: 600 30px var(--mono); text-align: right; }
+.t25 .ax { display: flex; justify-content: space-between; margin: 16px 100px 0 0; font: 500 17px var(--mono); color: var(--ink3); }
+.mini8 { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; white-space: nowrap; }
+.mini8 .chip { font-size: 17px; padding: 6px 11px; } .mini8 .bl { font-size: 18px; } .mini8 .ar { font: 500 17px var(--mono); color: var(--ink3); }
+.vrow.fix { bottom: 14px; } .vrow.fix .verdict { min-width: 390px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -579,7 +593,7 @@ svg text { font-family: var(--sans); }
   <div class="body">
     <div style="display:grid;grid-template-columns:1000px 1fr;gap:70px;height:100%">
       <div class="an">
-        <p class="cap" style="margin:30px 0 6px">Find the red cylinder under one of four cups.</p>
+        <p class="cap" style="margin:0 0 6px">Find the red cylinder under one of four cups.</p>
         <svg class="cupsvg" id="cups6" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="The agent lifts cup 1 and cup 3, writes that cups 2 and 4 are possible, then submits cup 4."></svg>
         <div class="agentline" style="margin-top:8px"><span class="lab">Its belief</span><span class="bl" id="c6-bl"></span></div>
         <div class="agentline" style="margin-top:6px"><span class="lab">Its action</span><span class="chip" id="c6-act" style="opacity:0"></span><span id="c6-x" class="c-bad" style="font:600 25px var(--sans);opacity:0;transition:opacity .4s">a guess, right half the time</span></div>
@@ -599,15 +613,15 @@ svg text { font-family: var(--sans); }
 </section>
 
 <section class="slide light" id="s8" data-hold="700,700" data-sec="The problem">
-  <div class="eb">The problem · What has been tried</div>
+  <div class="eb">The problem · What has been tried · standard budget</div>
   <h2 class="ttl">Three fixes that do not stop early answers</h2>
-  <div class="body" style="--top:330px;--z:1.15">
+  <div class="body" style="--top:262px;--z:1.15">
     <div class="cols3">
-      <div class="card an" style="--d:0"><p class="lab">Prompt</p><h3 style="margin-top:12px;min-height:68px">State a belief before each action</h3><div class="n">+<span>3.7</span></div><p>points of accuracy on average. The agent still answers with several answers on its belief.</p></div>
-      <div class="card an" data-s="1"><p class="lab">Harness</p><h3 style="margin-top:12px;min-height:68px">Reject the first answer and ask again</h3><div class="n"><span class="sym">≤</span><span>1.9</span></div><p>points on HiddenGames and <span style="white-space:nowrap">Pro-Worlds</span>, and 6–11 on RoboQuest. The harness cannot read the observations.</p></div>
-      <div class="card an" data-s="2"><p class="lab">Training</p><h3 style="margin-top:12px;min-height:68px">RL on the final outcome</h3><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.0<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 26px 0 10px;letter-spacing:.08em">GRPO</span>−5.1<span class="mono" style="font-size:21px;color:var(--ink3);margin-left:10px;letter-spacing:.08em">PPO</span></div><p>points against the base model on average, for GRPO and PPO with the outcome reward.</p></div>
+      <div class="card an" style="--d:0"><p class="lab">Prompt</p><h3 style="margin-top:12px;min-height:68px">State a belief before each action</h3><div class="mini8"><span class="bl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip bad">SUBMIT 4</span></div><div class="n">+<span>3.7</span></div><p>points of accuracy on average. It still answers while several answers remain.</p></div>
+      <div class="card an" data-s="1"><p class="lab">Harness</p><h3 style="margin-top:12px;min-height:68px">Reject the first answer and ask again</h3><div class="mini8"><span class="chip">SUBMIT 4</span><span class="ar">↺ check →</span><span class="chip">SUBMIT 4</span></div><div class="n"><span class="sym">≤</span><span>1.9</span></div><p>points on HiddenGames and <span style="white-space:nowrap">Pro-Worlds</span>, and 6–11 on RoboQuest. The harness cannot read the observations.</p></div>
+      <div class="card an" data-s="2"><p class="lab">Training</p><h3 style="margin-top:12px;min-height:68px">RL on the final outcome</h3><div class="mini8"><span class="chip ghost">LIFT 1</span><span class="chip ghost">LIFT 3</span><span class="chip ghost">SUBMIT 4</span><span class="ar">→ 1 or 0</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.0<span class="mono" style="font-size:21px;color:#2c8a85;margin:0 26px 0 10px;letter-spacing:.08em">GRPO</span>−5.1<span class="mono" style="font-size:21px;color:var(--ppo-ink);margin-left:10px;letter-spacing:.08em">PPO</span></div><p>points against the base model on average, for GRPO and PPO with the outcome reward.</p></div>
     </div>
-    <p class="cap an" data-s="2" style="margin-top:26px;font-size:24px">These three were tested at the standard budget only. With 150 moves, the base model stating its belief still gives 65–100% of its HiddenGames and Pro-Worlds answers too early.</p>
+    <p class="cap an" data-s="2" style="margin-top:26px;font-size:24px">With 150 moves, 65–100% of the base model’s answers on HiddenGames and Pro-Worlds still come too early.</p>
   </div>
 </section>
 
@@ -673,7 +687,7 @@ svg text { font-family: var(--sans); }
       <p class="formula eqr"><span><i>Q</i>(<i>b</i>, <i>y</i>) = log(</span>
         <span class="tm an" style="--d:500;"><span class="sy"><i>c</i>(<i>t</i>)</span><span class="br"></span><span class="wd">discount for the time used</span><span class="vl mute">a small cost per step</span></span>
         <span class="tm an" style="--d:800;--c:var(--open)"><span class="sy"><i>b</i>(<i>y</i>)</span><span class="br"></span><span class="wd">chance that cup 4 is right at this state</span><span class="vl">1/2</span></span>
-        <span>)</span></p>
+        <span class="cl">)</span></p>
       <div class="val an c-bad" style="--d:1500"><b>−0.69</b><span>the log of 1/2</span></div>
     </div>
     <div class="vrow an" data-s="1">
@@ -694,8 +708,8 @@ svg text { font-family: var(--sans); }
     <p class="cap" style="margin-bottom:22px">Cups 2 and 4 remain. The agent can lift a cup or submit one of them.</p>
     <div class="tt" id="tt14" data-col="0"></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:30px">
-      <p class="cap an" data-s="1" style="--d:700"><b>The teacher prefers the action with the higher value.</b> The 0.1% for answering is split over the two cups.</p>
-      <p class="cap an" data-s="2" style="--d:800"><b>The reward is the log of that probability.</b> A guess gets −7.42, right or wrong. Once only cup 4 remains, SUBMIT 4 gets the highest reward.</p>
+      <p class="cap an" data-s="1" style="--d:700"><b>The teacher prefers the action with the higher value.</b></p>
+      <p class="cap an" data-s="2" style="--d:800"><b>The reward is the log of that probability.</b> A guess gets −7.42, right or wrong.</p>
     </div>
   </div>
 </section>
@@ -716,7 +730,7 @@ svg text { font-family: var(--sans); }
     <div id="turns15" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px"></div>
     <div style="display:flex;gap:60px;margin-top:30px;align-items:flex-start">
       <p class="formula an" data-s="1" style="font-size:40px;white-space:nowrap"><i>w<sub>i</sub></i> <span class="op prop">∝</span> <i>R<sub>i</sub></i> − mean<sub><i>j</i>≠<i>i</i></sub> <i>R<sub>j</sub></i></p>
-      <p class="cap an" data-s="2" style="font-size:26px">The reward looks <b>only at the action</b>. Turns 1 and 2 get the same reward with different beliefs, and the reward does not see the wrong belief of turn 4. <span class="c-acc" style="font-weight:600">The update changes the likelihood of the whole turn, so the belief is trained together with the action.</span></p>
+      <p class="cap an" data-s="2" style="font-size:26px">The reward looks <b>only at the action</b>. <span class="c-acc" style="font-weight:600">The update raises or lowers the whole turn, so the belief is trained together with the action.</span></p>
     </div>
   </div>
 </section>
@@ -724,7 +738,7 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="s16" data-sec="The method">
   <div class="eb">The method · Train and test</div>
   <h2 class="ttl">The posterior is needed only in training</h2>
-  <div class="body" style="--top:320px;--z:1.15">
+  <div class="body" style="--top:300px;--z:1.28">
     <div class="cols2">
       <div class="card an" style="border-color:var(--line2)">
         <p class="lab">Training · in the simulator</p>
@@ -795,14 +809,14 @@ svg text { font-family: var(--sans); }
   <div class="eb">Results · From 35 to 150 moves</div>
   <h2 class="ttl">RLVB gains most from a larger budget</h2>
   <div class="body">
-    <div style="display:grid;grid-template-columns:1fr 430px;gap:60px">
+    <div style="display:grid;grid-template-columns:1fr 470px;gap:50px">
       <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="lab">Pro-Worlds accuracy (%)</p><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div><svg id="slope20" viewBox="0 40 1230 640" width="1230" height="640" role="img" aria-label="Pro-Worlds accuracy with 35 and with 150 moves for three models. RLVB rises by 16 to 23 points; the two baselines barely move, except PPO on Qwen3.5-4B."></svg></div>
       <div style="align-self:center">
         <div class="an" data-s="1"><div class="big c-acc" style="font-size:84px;white-space:nowrap">30.2 <span style="color:var(--ink3);font-size:.6em">→</span> 50.6</div><p class="cap" style="margin-top:14px">RLVB accuracy on Pro-Worlds, average of three models.</p></div>
         <div class="an" data-s="2" style="margin-top:50px"><p class="lab">Moves taken out of 150</p>
-          <div style="margin-top:18px;display:grid;grid-template-columns:120px 1fr 90px;gap:14px 12px;align-items:center;font:500 22px var(--sans);color:var(--ink2)">
-            <span style="font-size:20px">Base, PPO</span><div style="position:relative;height:24px;background:var(--soft);border-radius:5px"><i class="an hbar" data-s="2" style="position:absolute;left:2.5%;width:17.5%;top:0;bottom:0;background:var(--base2);border-radius:5px"></i></div><b class="mono">3.7–30</b>
-            <span class="c-acc" style="font-weight:600">RLVB</span><div style="position:relative;height:24px;background:var(--soft);border-radius:5px"><i class="an hbar" data-s="2" style="--d:250;position:absolute;left:46.7%;width:12%;top:0;bottom:0;background:var(--acc);border-radius:5px"></i></div><b class="mono c-acc">70–88</b>
+          <div style="margin-top:18px;display:grid;grid-template-columns:140px 1fr 96px;gap:18px 14px;align-items:center;font:500 22px var(--sans);color:var(--ink2)">
+            <span style="font-size:21px">Base and PPO</span><div style="position:relative;height:32px;background:var(--soft);border-radius:6px"><i class="an hbar" data-s="2" style="position:absolute;left:2.5%;width:17.5%;top:0;bottom:0;background:var(--ink3);border-radius:6px"></i></div><b class="mono">3.7–30</b>
+            <span class="c-acc" style="font-weight:600">RLVB</span><div style="position:relative;height:32px;background:var(--soft);border-radius:6px"><i class="an hbar" data-s="2" style="--d:250;position:absolute;left:46.7%;width:12%;top:0;bottom:0;background:var(--acc);border-radius:6px"></i></div><b class="mono c-acc">70–88</b>
           </div>
         </div>
       </div>
@@ -813,27 +827,26 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="s19" data-hold="3200,3000" data-sec="Results">
   <div class="eb">Results · Outcome reward, standard budget</div>
   <h2 class="ttl">The outcome reward leaves accuracy at the base level</h2>
-  <div class="key" style="position:absolute;right:96px;top:214px;white-space:nowrap"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:#3aa6a0"></i>GRPO, outcome reward</span><span><i style="--c:var(--acc)"></i>RLVB, posterior reward</span></div>
-  <div class="body" style="--top:280px">
+  <div class="body" style="--top:262px">
     <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:72px">
       <div>
-        <p class="lab">Accuracy (%) · standard budget</p>
-        <div class="bars" id="bars19" style="--h:410px;--w:22px;padding-left:44px;margin-top:22px;gap:40px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Accuracy (%) · standard budget</p><div class="key"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:#3aa6a0"></i>GRPO, outcome reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
+        <div class="bars" id="bars19" style="--h:400px;--w:32px;padding-left:44px;margin-top:26px;gap:22px"></div>
       </div>
       <div class="an" data-s="1">
         <p class="lab">Groups with no learning signal (%)</p>
         <div style="margin-top:22px">
           <div class="g19"><div class="hd"><b style="color:#2c8a85">GRPO</b><span>group = the episodes of one game</span></div>
-          <div class="ch"><i class="z an pop" data-s="1" style="--d:250">0</i><i class="z an pop" data-s="1" style="--d:320">0</i><i class="z an pop" data-s="1" style="--d:390">0</i><i class="z an pop" data-s="1" style="--d:460">0</i><i class="z an pop" data-s="1" style="--d:530">0</i><em>no episode wins</em></div>
+          <div class="ch"><i class="z an pop" data-s="1" style="--d:250">0</i><i class="z an pop" data-s="1" style="--d:320">0</i><i class="z an pop" data-s="1" style="--d:390">0</i><i class="z an pop" data-s="1" style="--d:460">0</i><em>no episode wins</em></div>
           <div class="tr"><div class="tk"><i class="an hbar" data-s="1" style="--d:700;left:18.8%;width:34.3%;background:#3aa6a0"></i></div><b style="color:#2c8a85">19–53%</b></div></div>
           <div class="g19"><div class="hd"><b style="color:var(--acc)">RLVB</b><span>group = the turns sampled at one state</span></div>
-          <div class="ch"><i class="r0 an pop" data-s="1" style="--d:250">0.00</i><i class="r1 an pop" data-s="1" style="--d:320">−0.69</i><i class="r2 an pop" data-s="1" style="--d:390">−7.42</i><i class="r1 an pop" data-s="1" style="--d:460">−0.69</i><i class="r0 an pop" data-s="1" style="--d:530">0.00</i><em>rewards differ</em></div>
+          <div class="ch"><i class="r0 an pop" data-s="1" style="--d:250">0.00</i><i class="r1 an pop" data-s="1" style="--d:320">−0.69</i><i class="r2 an pop" data-s="1" style="--d:390">−7.42</i><i class="r0 an pop" data-s="1" style="--d:460">0.00</i><em>rewards differ</em></div>
           <div class="tr"><div class="tk"><i class="an hbar" data-s="1" style="--d:700;left:2%;width:12%;background:var(--acc)"></i></div><b style="color:var(--acc)">2–14%</b></div></div>
         </div>
         <p class="src" style="margin-top:20px">After 50 updates · range over the three models</p>
       </div>
     </div>
-    <p class="cap an" data-s="2" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--line2)">Mean of the nine settings: Base 25.6, GRPO 24.6, RLVB <b class="c-acc">42.7</b>.</p>
+    <div class="an" data-s="2" style="--d:400;display:flex;gap:70px;align-items:baseline;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);font:500 28px var(--serif);color:var(--ink2)"><span><span class="c-acc" style="font-size:54px">+17.1</span> points over the base model</span><span><span class="c-acc" style="font-size:54px">+18.1</span> points over GRPO, mean of nine settings</span></div>
   </div>
 </section>
 
@@ -841,15 +854,15 @@ svg text { font-family: var(--sans); }
   <div class="eb">Results · Ablations</div>
   <h2 class="ttl">A written belief helps most on unseen benchmarks</h2>
   <div class="body" style="--top:270px">
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) 590px;gap:50px">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:46px">
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Accuracy (%) · 150 moves</p><div class="key"><span><i style="--c:#8ea2ff"></i>RLVB, no written belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
         <div class="bars" id="bars37" style="--h:470px;--w:36px;padding-left:44px;margin-top:26px;gap:30px"></div>
       </div>
       <div class="card an" data-s="1" style="padding:28px 30px;align-self:start">
-        <div class="lab" style="line-height:1.4">A reward on the belief does not raise accuracy</div>
+        <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">A reward on the belief does not raise accuracy</h3>
         <div id="mini37" style="margin-top:22px"></div>
-        <div class="src" style="margin-top:16px;line-height:1.5">Accuracy (%) · standard budget · Qwen3-VL-4B, small sample set · mean of three benchmarks</div>
+        <div class="src" style="margin-top:16px;line-height:1.5">Accuracy (%) · standard budget · <span style="white-space:nowrap">Qwen3-VL-4B</span> · small sample set · mean of three benchmarks</div>
       </div>
     </div>
   </div>
@@ -905,8 +918,8 @@ svg text { font-family: var(--sans); }
   <div class="eb">Why it works</div>
   <h2 class="ttl">Do its steps bring more evidence?</h2>
   <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px"><p class="lab">Evidence added by the first step, from the same states (%) · 150 moves</p><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
-    <div class="bars" id="bars25" style="--h:470px;--w:72px;padding:0 0 0 50px;overflow:hidden"></div>
+    <p class="lab" style="margin-bottom:26px">Evidence added by the first step, from the same states (%) · 150 moves · each panel on its own scale</p>
+    <div class="t25" id="t25"></div>
     <div class="vrow fix"><span class="verdict c-bad an" data-s="1"><span class="dot"></span>No</span><p class="cap an" data-s="1" style="--d:200">RLVB takes <b>more</b> steps. Each step adds about as much evidence as a step of the base model stating its belief.</p></div>
   </div>
 </section>
@@ -915,8 +928,8 @@ svg text { font-family: var(--sans); }
   <div class="eb">Why it works</div>
   <h2 class="ttl">Does it act on its belief?</h2>
   <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><p class="lab">Turns with insufficient evidence and several answers on its belief, where it answers (%) · 150 moves</p><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
-    <div class="bars" id="bars26" style="--h:420px;--w:48px;gap:90px;margin-top:20px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns with insufficient evidence and several answers on its belief, where it answers (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
+    <div class="pairs an fade" id="act26"></div>
     <div class="vrow fix">
       <span class="verdict c-ok an" data-s="1"><span class="dot"></span>Yes</span>
       <p class="cap an" data-s="1" style="--d:200;max-width:1400px">When its belief lists several answers and the evidence is insufficient, RLVB answers on <b class="c-acc">at most 1.0%</b> of turns. The base model stating its belief answers on 3–79%.</p>
@@ -991,9 +1004,9 @@ svg text { font-family: var(--sans); }
     <div class="cols2" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px">
       <div class="card an">
         <p class="lab c-acc">Condition 1</p><h3 style="margin-top:12px;font-size:34px">The compared agent answers early</h3>
-        <p>Lead of RLVB over PPO with a judge · task by task · standard budget</p>
+        <p>Lead of RLVB over PPO with a judge,<br>task by task, standard budget</p>
         <div style="display:flex;gap:40px;align-items:flex-end;height:270px;margin-top:20px;border-bottom:1.5px solid var(--line2);padding:0 30px">
-          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b class="an fade" style="--d:900;font:500 44px var(--serif);color:var(--ink2)">+4.1</b><i class="an bar" style="--d:300;display:block;width:150px;height:42px;background:var(--base);border-radius:8px 8px 0 0;margin-top:8px"></i></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b class="an fade" style="--d:900;font:500 44px var(--serif);color:var(--ink2)">+4.1</b><i class="an bar" style="--d:300;display:block;width:150px;height:37px;background:var(--acc);opacity:.45;border-radius:8px 8px 0 0;margin-top:8px"></i></div>
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b class="an fade" style="--d:1100;font:500 44px var(--serif);color:var(--acc)">+22.3</b><i class="an bar" style="--d:500;display:block;width:150px;height:200px;background:var(--acc);border-radius:8px 8px 0 0;margin-top:8px"></i></div>
         </div>
         <div style="display:flex;gap:40px;padding:14px 30px 0;font:500 21px var(--sans);color:var(--ink2);text-align:center"><span style="flex:1">PPO gives &lt;40%<br>of its answers early</span><span style="flex:1">PPO gives ≥70%<br>of its answers early</span></div>
@@ -1001,7 +1014,7 @@ svg text { font-family: var(--sans); }
       <div class="card an" data-s="1">
         <p class="lab c-acc">Condition 2</p><h3 style="margin-top:12px;font-size:34px">More steps can reach sufficient evidence</h3>
         <p>Plays in which RLVB gets sufficient evidence (%) · 150 moves unless marked</p>
-        <div id="reach29" style="margin-top:26px;display:grid;grid-template-columns:270px 1fr 130px 150px;row-gap:30px;column-gap:18px;align-items:center;font:500 23px var(--sans)"></div>
+        <div id="reach29" style="margin-top:26px;display:grid;grid-template-columns:250px 1fr 110px 140px;row-gap:30px;column-gap:16px;align-items:center;font:500 23px var(--sans)"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line2)"><div><b class="serif c-ok" style="font:500 54px/1 var(--serif)">74–88%</b><p style="margin-top:10px">right on Pro-Worlds once the evidence is sufficient</p></div><div><b class="serif" style="font:500 54px/1 var(--serif);color:var(--ink2)">14–34%</b><p style="margin-top:10px">right without it</p></div></div>
       </div>
     </div>
@@ -1015,10 +1028,10 @@ svg text { font-family: var(--sans); }
     <div class="cols2" style="grid-template-columns:520px 1fr;gap:70px">
       <div class="an left"><img src="img/cups.jpg" alt="The cups task" style="width:520px;height:520px;border-radius:22px;object-fit:cover;object-position:50% 100%"></div>
       <div>
-        <p class="cap an" style="font-size:30px">After lifting a <b>look-alike</b> of the target, RLVB still submits that cup in 24–61% of cases.</p>
+        <p class="cap an" style="font-size:30px">After lifting a <b>look-alike</b> of the target, RLVB still submits that cup in <span style="white-space:nowrap">24–61%</span> of cases.</p>
         <div class="an" data-s="1" style="margin-top:34px;display:flex;justify-content:space-between;align-items:center;"><p class="lab" style="white-space:nowrap">Submits the look-alike (%) · standard budget</p><div class="key" style="white-space:nowrap;gap:22px"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
-        <div class="bars an fade" data-s="1" id="bars30" style="--h:240px;--w:60px;margin-top:14px;max-width:900px"></div>
-        <p class="cap an" data-s="2" style="margin-top:30px"><b>Because the agent acts on its belief, we expect better reading to turn into better answers.</b></p>
+        <div class="bars an fade" data-s="1" id="bars30" style="--h:240px;--w:64px;margin-top:14px"></div>
+        <p class="cap an" data-s="2" style="margin-top:30px">Because the agent acts on its belief, we expect better reading to turn into better answers.</p>
       </div>
     </div>
   </div>
@@ -1032,16 +1045,17 @@ svg text { font-family: var(--sans); }
     <p class="s1l an" style="font-size:64px">Lazy agents stop too soon, against their own beliefs.</p>
     <p class="s1l an" data-s="1" style="font-size:64px;margin-top:20px">RLVB rewards each action against the <span class="o">exact posterior</span>.</p>
     <p class="s1l an" data-s="2" style="font-size:64px;margin-top:20px">The agent learns to <em>act on what it believes</em>.</p>
-    <div class="an" data-s="3" style="display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:60px;margin-top:54px;padding-top:32px;border-top:1px solid var(--line2);font:500 27px/1.3 var(--serif);color:var(--ink2);align-items:start">
-      <span><b class="c-acc" style="font-size:56px;font-weight:500">9 / 9</b><br>settings where RLVB is best, with 150 moves</span>
-      <span><b class="c-acc" style="font-size:56px;font-weight:500">+21.4</b><br>points over the base model stating its belief</span>
-      <span><b class="c-acc" style="font-size:56px;font-weight:500"><span class="sym">≤</span>1.0%</b><br>how often it answers when the evidence is<br>insufficient and its belief lists several answers</span>
+    <div class="an" data-s="3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px;margin-top:54px;padding-top:32px;border-top:1px solid var(--line2);font:400 24px/1.35 var(--sans);color:var(--ink2);align-items:start">
+      <span><b class="c-acc" style="display:block;font:500 58px/1.1 var(--serif)">9 / 9</b>settings won with 150 moves</span>
+      <span><b class="c-acc" style="display:block;font:500 58px/1.1 var(--serif)">+21.4</b>points over the base model stating its belief</span>
+      <span><b class="c-acc" style="display:block;font:500 58px/1.1 var(--serif)"><span class="sym">≤</span>1.0%</b>answers while its belief is open and the evidence insufficient</span>
     </div>
-    <div class="an" data-s="4" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2);font:400 24px/1.4 var(--sans);color:var(--ink2)">
-      <p><span class="lab" style="display:block;margin-bottom:10px">A signal simulators already give</span>They hold the rules, so they can check the belief behind every step.</p>
-      <p><span class="lab" style="display:block;margin-bottom:10px">Open worlds</span>Trained on HiddenGames, it improves all three models on RoboQuest, where no posterior exists.</p>
-      <p><span class="lab" style="display:block;margin-bottom:10px">Next</span>Where the rules are unknown, as in coding and web tasks, the posterior must be estimated.</p>
+    <div class="an" data-s="4" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2);font:400 23px/1.4 var(--sans);color:var(--ink2)">
+      <p><span class="lab" style="display:block;margin-bottom:10px">A signal simulators already give</span>They hold the rules, so they can check every belief.</p>
+      <p><span class="lab" style="display:block;margin-bottom:10px">Open worlds</span>Trained on HiddenGames, it improves RoboQuest too.</p>
+      <p><span class="lab" style="display:block;margin-bottom:10px">Next</span>Where the rules are unknown, the posterior must be estimated.</p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1071,10 +1085,16 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   /* ---------------- chart builders ---------------- */
   function bars(el, panels, max, opt = {}) {
     let k = 0;
+    // Label placement in pixels: when two neighbouring value labels would overlap, the second moves up one line.
+    const cs = getComputedStyle(el), H = parseFloat(cs.getPropertyValue("--h")) || 460, W = parseFloat(cs.getPropertyValue("--w")) || 26, GAP = opt.gap ?? 5;
+    const lw = b => String(b.t ?? b.v).length * 11.6;
     const grid = (opt.ticks || []).map(t => `<i class="grid-y" style="bottom:${t / max * 100}%">${opt.tickLab ? `<span>${t}</span>` : ""}</i>`).join("");
-    el.innerHTML = panels.map((p, pi) => `<div class="panel">${p.name ? `<div class="pn">${p.name}</div>` : ""}<div class="gs">${p.groups.map((g, gi) => { const top = Math.max(...g.bars.map(b => b.v));
-      return `<div class="g"><div class="cols">${gi === 0 ? grid.replace(/<span>.*?<\/span>/g, m => pi === 0 ? m : "") : grid.replace(/<span>.*?<\/span>/g, "")}${g.bars.map(b => { const v = b.v / max * 100, d = (opt.stagger ?? 35) * (k++), lv = (opt.liftLab ? top : (b.lv ?? b.v)) / max * 100;
-        return `<div class="bw" style="--c:${b.c}${b.lc ? ";--lc:" + b.lc : b.c === P ? ";--lc:var(--ppo-ink)" : ""}"><div class="b an bar" data-s="${b.s || 0}" style="height:${v}%;--d:${d}"></div>${b.lab ? `<div class="bv an" data-s="${b.s || 0}" style="bottom:calc(${lv}% + 6px);${b.lx ? `left:calc(50% + ${b.lx}px);` : b.v < top && b.c === R && g.bars.length > 3 ? "left:calc(50% + 14px);" : ""}--d:${d + 700}">${b.t ?? b.v}</div>` : ""}</div>`; }).join("")}</div><div class="gn">${g.name}</div></div>`; }).join("")}</div></div>`).join("");
+    el.innerHTML = panels.map((p, pi) => `<div class="panel">${p.name ? `<div class="pn">${p.name}</div>` : ""}<div class="gs">${p.groups.map((g, gi) => { const top = Math.max(...g.bars.map(b => b.v)); let prev = null;
+      return `<div class="g"><div class="cols">${gi === 0 ? grid.replace(/<span>.*?<\/span>/g, m => pi === 0 ? m : "") : grid.replace(/<span>.*?<\/span>/g, "")}${g.bars.map(b => { const v = b.v / max * 100, d = (opt.stagger ?? 35) * (k++);
+        let px = (opt.liftLab ? top : (b.lv ?? b.v)) / max * H + 6;
+        if (b.lab && prev && !opt.liftLab && b.lv == null && b.lx == null && Math.abs(px - prev.px) < 24 && (lw(b) + prev.w) / 2 > W + GAP - 2) px = prev.px + 24;
+        if (b.lab) prev = { px, w: lw(b) };
+        return `<div class="bw" style="--c:${b.c}${b.lc ? ";--lc:" + b.lc : b.c === P ? ";--lc:var(--ppo-ink)" : ""}"><div class="b an bar" data-s="${b.s || 0}" style="height:${v}%;--d:${d}"></div>${b.lab ? `<div class="bv an" data-s="${b.s || 0}" style="bottom:${px.toFixed(1)}px;${b.lx ? `left:calc(50% + ${b.lx}px);` : b.v < top && b.c === R && g.bars.length > 3 ? "left:calc(50% + 14px);" : ""}--d:${d + 700}">${b.t ?? b.v}</div>` : ""}</div>`; }).join("")}</div><div class="gn">${g.name}</div></div>`; }).join("")}</div></div>`).join("");
   }
   function pairs(el, groups, opt = {}) {
     let k = 0, out = "";
@@ -1085,7 +1105,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         out += `<div class="ml">${r.m}</div><div class="pr" style="--d:${d}"><div class="in">
           <i class="ln" style="left:${lo}%;width:${hi - lo}%"></i>
           <i class="pt a" style="left:${r.a}%"></i><i class="pt b" style="--a:${r.a}%;--b:${r.b}%"></i>
-          ${r.p != null ? `<i class="pt p" style="left:${r.p}%"></i>` : ""}
+          ${r.p != null ? `<i class="pt p${Math.abs(r.p - r.a) < 2.5 ? " off" : ""}" style="left:${r.p}%"></i>` : ""}
           <span class="v a" style="${down ? `left:calc(${r.a}% + ${r.p != null && r.p >= r.a - 0.5 && r.p - r.a < 3 ? 30 : 20}px)` : `right:calc(${100 - r.a}% + 20px)`}">${r.a.toFixed(1)}</span>
           <span class="v b" style="${down ? `right:calc(${100 - r.b}% + 20px)` : `left:calc(${r.b}% + 20px)`}">${r.b.toFixed(1)}</span></div></div>`; });
     });
@@ -1132,14 +1152,14 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       svg("text", { x: 0, y: y - 6, style: `font:500 52px var(--serif);fill:${rl ? "var(--acc)" : "var(--ink)"}`, class: "an", "data-s": rl ? 1 : 0 }, g, nm);
       svg("text", { x: 0, y: y + 32, style: "font:500 22px var(--mono);fill:var(--ink3)", class: "an", "data-s": rl ? 1 : 0 }, g, sub);
       svg("path", { d: `M${X0} ${y} H${X0 + DX * (N - 1)}`, class: "edge an draw", "data-s": rl ? 1 : 0, style: "--len:1100" }, g);
-      if (rl) svg("text", { x: 0, y: y - 100, style: "font:500 19px var(--mono);fill:var(--open);letter-spacing:.08em", class: "an", "data-s": 1 }, g, "ANSWERS STILL POSSIBLE");
+      if (rl) svg("text", { x: 0, y: y - 150, style: "font:500 19px var(--mono);fill:var(--open);letter-spacing:.08em", class: "an", "data-s": 1 }, g, "ANSWERS STILL POSSIBLE");
       for (let i = 0; i < N; i++) { const x = X0 + DX * i, last = i === N - 1, s = rl ? 1 : 0, d = 250 + i * 170;
         const n = svg("g", { class: "an pop", "data-s": s, style: `--d:${d}` }, g);
         svg("circle", { cx: x, cy: y, r: last ? 22 : 14, style: `fill:${last ? "var(--ink)" : "var(--bg)"};stroke:var(--ink2);stroke-width:2.5` }, n);
         svg("text", { x, y: y + 62, "text-anchor": "middle", style: "font:500 21px var(--mono);fill:var(--ink3)" }, n, last ? "answer" : "step " + (i + 1));
-        if (rl || last) { const c = svg("g", { class: "an pop", "data-s": s, style: `--d:${rl ? d + 350 : 1500}` }, g), cy = rl ? y - 205 : y - 70;
+        if (rl || last) { const c = svg("g", { class: "an pop", "data-s": s, style: `--d:${rl ? d + 350 : 1500}` }, g), cy = y - 70;
           if (rl) for (let j = 0; j < 4; j++) { const on = j < cnt[i], hh = on ? 110 / cnt[i] + 16 : 126;
-            svg("rect", { x: x - 58 + j * 30, y: y - 40 - hh, width: 24, height: hh, rx: 4, style: on ? `fill:${cnt[i] === 1 ? "var(--ok)" : "var(--open)"}` : "fill:var(--soft);stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:4 4;opacity:.75" }, c); }
+            svg("rect", { x: x - 58 + j * 30, y: y - 106 - hh, width: 24, height: hh, rx: 4, style: on ? `fill:${cnt[i] === 1 ? "var(--ok)" : "var(--open)"}` : "fill:var(--soft);stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:4 4;opacity:.75" }, c); }
           svg("circle", { cx: x, cy, r: 19, style: `fill:${rl ? "var(--acc)" : "var(--ink)"}` }, c);
           svg("path", { d: `M${x - 9} ${cy + 1} l7 7 l12 -14`, style: "fill:none;stroke:var(--bg);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round" }, c); }
       }
@@ -1212,10 +1232,12 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         <b class="an fade" data-s="2" style="--d:${i * 150};position:absolute;right:0;top:52px;font:500 56px var(--serif);white-space:nowrap">+${r[3].toFixed(1)}</b>
       </div></div>`; }).join("");
 
-  // s25: evidence added by the first step, same states
-  bars($("#bars25"), [{ groups: [["HiddenGames", [17.7, 17.8, 17.6]], ["Pro-Worlds", [1.2, 1.4, 1.5]], ["RoboQuest", [18.0, 18.8, 18.8]]].map(([n, v]) => ({ name: n, bars: v.map((x, k) => ({ v: x, c: [B2, P, R][k], lab: true, t: x.toFixed(1) })) })) }], 22, { stagger: 110, ticks: [0, 5, 10, 15, 20], tickLab: true });
+  // s25: evidence added by the first step, same states; one panel per benchmark, each on its own scale
+  (() => { const D = [["HiddenGames", [17.7, 17.8, 17.6], 20], ["Pro-Worlds", [1.2, 1.4, 1.5], 2], ["RoboQuest", [18.0, 18.8, 18.8], 20]], NM = ["Base, stating its belief", "PPO, judged belief reward", "RLVB"], C = [B2, P, R], LC = ["var(--ink2)", "var(--ppo-ink)", R];
+    $("#t25").innerHTML = D.map(([bn, v, mx], jj) => `<div class="tile an" style="--d:${jj * 150}"><h3>${bn}</h3>${v.map((x, k) => `<div class="r"><span class="nm">${NM[k]}</span><div class="ln"><div class="tk"><i class="an hbar" style="--d:${300 + jj * 150 + k * 120};width:${x / mx * 100}%;background:${C[k]}"></i></div><b style="color:${LC[k]}">${x.toFixed(1)}</b></div></div>`).join("")}<div class="ax"><span>0</span><span>${mx}%</span></div></div>`).join("");
+  })();
   // s26: commit rate on turns with insufficient evidence whose belief line names several answers (tab:commit_full, 150 moves)
-  bars($("#bars26"), [["Tabletop", [[7.5, 0.9], [78.8, 1.0], [26.2, 0.1]]], ["MiniGrid, MineSweeper", [[15.4, 0.0], [28.5, 0.8], [22.7, 0.1]]], ["Pro-Worlds", [[2.9, 0.1], [9.1, 0.2], [8.0, 0.2]]]].map(([n, v]) => ({ name: n, groups: v.map((x, i) => ({ name: MODELS[i].replace("Qwen", "Q"), bars: [{ v: x[0], c: B2, lc: "var(--ink2)", lab: true, t: x[0].toFixed(1) }, { v: x[1], c: R, lab: true, t: x[1].toFixed(1) }] })) })), 85, { stagger: 60, ticks: [0, 20, 40, 60, 80], tickLab: true });
+  pairs($("#act26"), [["Tabletop", [[7.5, 0.9], [78.8, 1.0], [26.2, 0.1]]], ["MiniGrid, MineSweeper", [[15.4, 0.0], [28.5, 0.8], [22.7, 0.1]]], ["Pro-Worlds", [[2.9, 0.1], [9.1, 0.2], [8.0, 0.2]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m, a: v[i][0], b: v[i][1] })) })));
   // s30: submits the look-alike cup after lifting it
   bars($("#bars30"), [{ groups: [["Qwen3.5-4B", [50, 24]], ["Qwen3-VL-4B", [70, 33]], ["Qwen3-VL-8B", [74, 61]]].map(([n, v]) => ({ name: n, bars: [{ v: v[0], c: B2, lab: true }, { v: v[1], c: R, lab: true }] })) }], 90, { stagger: 90 });
 
@@ -1223,11 +1245,11 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   (() => { const ST = [["Qwen3.5-4B", [[43.6, 52.6, 3.1, 0.8, 1.8], [39.1, 56.4, 3.6, 0.9, 1.8], [5.4, 49.1, 23.1, 22.3, 3.0]]], ["Qwen3-VL-4B", [[95.0, 5.0, 0, 0, 0.2], [96.3, 3.7, 0, 0, 0.2], [10.4, 43.7, 18.2, 27.7, 3.0]]], ["Qwen3-VL-8B", [[79.7, 18.6, 1.4, 0.3, 0.6], [68.1, 30.4, 1.1, 0.3, 0.9], [23.0, 38.2, 13.7, 25.1, 2.7]]]];
     const col = ["var(--bad)", "var(--ok)", "#7cc8a9", "#c3c5ce"]; let k = 0, out = "";
     ST.forEach(([m, rows], gi) => { if (gi) out += `<div class="sep"></div>`; out += `<div class="gl">${m}</div>`;
-      rows.forEach((r, i) => { const d = 70 * (k++); out += `<div class="ml ${i === 2 ? "rl" : ""}">${["Base, belief", "PPO, judge", "RLVB"][i]}</div><div class="sb an hbar" data-s="${i === 2 ? 1 : 0}" style="--d:${i === 2 ? gi * 150 : d}">${r.slice(0, 4).map((v, j) => v ? `<i style="--c:${col[j]};flex:${v} 0 0;${j === 0 && v > 4 ? "display:flex;align-items:center;padding-left:10px;font:600 19px var(--mono);font-style:normal;color:#fff;box-sizing:border-box" : ""}">${j === 0 && v > 4 ? Math.round(v) + "%" : ""}</i>` : "").join("")}</div><div class="st an fade" data-s="${i === 2 ? 1 : 0}" style="--d:${i === 2 ? gi * 150 + 500 : d + 600}">${r[4].toFixed(1)}</div>`; }); });
+      rows.forEach((r, i) => { const d = 70 * (k++); out += `<div class="ml ${i === 2 ? "rl" : ""}" style="color:${["var(--base2)", "var(--ppo-ink)", "var(--acc)"][i]}">${["Base, belief", "PPO, judge", "RLVB"][i]}</div><div class="sb an hbar" data-s="${i === 2 ? 1 : 0}" style="--d:${i === 2 ? gi * 150 : d}">${r.slice(0, 4).map((v, j) => v ? `<i style="--c:${col[j]};flex:${v} 0 0;${j === 0 && v > 4 ? "display:flex;align-items:center;padding-left:10px;font:600 19px var(--mono);font-style:normal;color:#fff;box-sizing:border-box" : ""}">${j === 0 && v > 4 ? Math.round(v) + "%" : ""}</i>` : "").join("")}</div><div class="st an fade" data-s="${i === 2 ? 1 : 0}" style="--d:${i === 2 ? gi * 150 + 500 : d + 600}">${r[4].toFixed(1)}</div>`; }); });
     $("#stk28").innerHTML = `<div></div><div></div><div></div><div class="st" style="font:500 19px var(--mono);letter-spacing:.1em;color:var(--ink3)">STEPS</div>` + out; })();
 
   // s29: how often the evidence becomes sufficient for RLVB (lowest and highest of three models)
-  $("#reach29").innerHTML = [["Tabletop tasks", 77, 95, "77–95%", "large gain", R], ["Pro-Worlds, 150 moves", 43, 52, "43–52%", "large gain", R], ["Pro-Worlds, 35 moves", 10, 14, "10–14%", "smaller gain", B2], ["MiniGrid, MineSweeper", 0, 6.3, "≤6.3%", "no gain", "var(--bad)"]].map((r, i) =>
+  $("#reach29").innerHTML = [["Tabletop tasks", 77, 95, "77–95%", "large gain", R], ["Pro-Worlds, 150 moves", 43, 52, "43–52%", "large gain", R], ["Pro-Worlds, 35 moves", 10, 14, "10–14%", "smaller gain", B2], ["MiniGrid, MineSweeper", 0, 6.3, "≤6%", "no gain", "var(--bad)"]].map((r, i) =>
     `<span>${r[0]}</span><div style="position:relative;height:30px;background:var(--line);border-radius:6px"><i class="an hbar" data-s="1" style="--d:${200 + i * 160};position:absolute;left:${r[1]}%;top:0;bottom:0;width:${Math.max(r[2] - r[1], 4)}%;background:${r[5]};border-radius:6px"></i></div><b class="mono" style="font-size:22px;white-space:nowrap">${r[3]}</b><span style="color:${r[5]};font-weight:600;white-space:nowrap">${r[4]}</span>`).join("");
 
   /* ---------------- cups ---------------- */
@@ -1303,7 +1325,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     // ---- left: one sampled sequence
     svg("text", { x: 0, y: 34, class: "hd" }, g, "Outcome reward and judged reward");
     svg("text", { x: 0, y: 72, class: "sb" }, g, "ONE SAMPLED SEQUENCE");
-    const LX = [20, 190, 360, 530, 700], LY = 230, acts = ["LIFT 1", "LIFT 3", "LIFT 2", "SUBMIT 4"];
+    const LX = [20, 190, 360, 530, 700], LY = 262, acts = ["LIFT 1", "LIFT 3", "LIFT 2", "SUBMIT 4"];
     svg("path", { d: `M${LX[0]} ${LY} H${LX[4]}`, style: "stroke:var(--line2);stroke-width:2.5" }, g);
     LX.forEach((x, i) => svg("circle", { cx: x, cy: LY, r: i === 4 ? 0 : 13, class: "st" }, g));
     acts.forEach((a, i) => chip((LX[i] + LX[i + 1]) / 2, LY - 62, 150, a, i + 1));
@@ -1320,13 +1342,13 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     [34, 62, 22, 78].forEach((hh, i) => { const x = (LX[i] + LX[i + 1]) / 2; E("rect", { x: x - 30, y: LY + 170 - hh, width: 60, height: hh, rx: 6, style: "fill:var(--ppo)" }, 9, 99, null, "pop"); });
     E("path", { d: `M${LX[0] + 40} ${LY + 172} H${LX[4] - 40}`, style: "stroke:var(--line2);stroke-width:1.5" }, 9, 99);
     E("text", { x: 0, y: LY + 232, class: "capn" }, 9, 99, "PPO with a judge scores each belief; a critic spreads the outcome.");
-    svg("text", { x: 0, y: 640, style: "font:500 30px var(--serif);fill:var(--ink)" }, g, "The steps are credited along one sequence.");
-    svg("text", { x: 0, y: 680, class: "capn" }, g, "A step is never compared with another choice at the same state.");
+    svg("text", { x: 0, y: 622, style: "font:500 30px var(--serif);fill:var(--ink)" }, g, "The steps are credited along one sequence.");
+    svg("text", { x: 0, y: 662, class: "capn" }, g, "A step is never compared with another choice at the same state.");
     // ---- right: several turns at one state
     const RX = 928;
     svg("text", { x: RX, y: 34, class: "hd rl" }, g, "RLVB");
-    svg("text", { x: RX, y: 72, class: "sb" }, g, "SEVERAL TURNS AT ONE STATE · A TURN = THINKING, BELIEF, ACTION");
-    const SX = RX + 270, SY = 300, BY = [150, 250, 350, 450], CX = RX + 500;
+    svg("text", { x: RX, y: 72, class: "sb" }, g, "SEVERAL TURNS AT ONE STATE");
+    const SX = RX + 270, SY = 334, BY = [184, 284, 384, 484], CX = RX + 500;
     svg("path", { d: `M${RX + 20} ${SY} H${SX}`, style: "stroke:var(--line2);stroke-width:2.5" }, g);
     svg("circle", { cx: RX + 20, cy: SY, r: 11, class: "st" }, g); svg("circle", { cx: RX + 135, cy: SY, r: 11, class: "st" }, g);
     svg("circle", { cx: SX, cy: SY, r: 17, class: "st cur" }, g);
@@ -1343,10 +1365,10 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       svg("path", { d: good ? `M${CX + 250} ${y + 10} V${y - 9} m-8 8 l8 -9 l8 9` : `M${CX + 250} ${y - 10} V${y + 9} m-8 -8 l8 9 l8 -9`, style: `fill:none;stroke:${good ? "#fff" : "var(--ink3)"};stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round` }, m); });
     round([["LIFT 2", 1, "0.00"], ["LIFT 2", 1, "0.00"], ["SUBMIT 4", 0, "−7.42"], ["SUBMIT 4", 0, "−7.42"]], 1, 7);
     round([["SUBMIT 4", 1, "0.00"], ["SUBMIT 4", 1, "0.00"], ["LIFT 4", 0, "lower"], ["SUBMIT 2", 0, "lowest"]], 7, 99);
-    E("text", { x: CX + 104, y: 96, class: "sb" }, 3, 99, "REWARD");
-    E("text", { x: CX + 250, y: 96, class: "sb", "text-anchor": "middle" }, 4, 99, "WEIGHT");
-    svg("text", { x: RX, y: 640, style: "font:500 30px var(--serif);fill:var(--acc)" }, g, "Sample several turns, score each, compare, raise the better ones.");
-    svg("text", { x: RX, y: 680, class: "capn" }, g, "Every turn is compared with other turns at the same state.");
+    E("text", { x: CX + 104, y: 142, class: "sb" }, 3, 99, "REWARD");
+    E("text", { x: CX + 250, y: 142, class: "sb", "text-anchor": "middle" }, 4, 99, "WEIGHT");
+    svg("text", { x: RX, y: 622, style: "font:500 30px var(--serif);fill:var(--acc)" }, g, "Sample several turns, score each, compare, raise the better ones.");
+    svg("text", { x: RX, y: 662, class: "capn" }, g, "Every turn is compared with other turns at the same state.");
     const set = n => { els.forEach(([el, f, t]) => el.classList.toggle("v", n >= f && n < t)); tok.style.transform = `translateX(${LX[Math.min(n, 4)] - LX[0]}px)`; tok.style.opacity = n >= 5 ? 0 : 1; };
     set(0);
     SC.s33 = { enter() { if (STILL) { set(12); return; } let n = 0; set(0); (function tick() { n = n >= 15 ? 0 : n + 1; set(n); T(tick, n === 0 ? 700 : n === 6 || n === 12 ? 1900 : 950); })(); }, leave() { set(0); } };
@@ -1356,21 +1378,21 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   // widths are minutes on a 0-21 h axis: RLVB 47 + 74 min of sampling and 50 updates, 6.4 h in total;
   // on-policy variant 46 updates growing from about 20 to 39 min each, 20.8 h in total (4c_onpolicy.tex)
   (() => { const K = 100 / (21 * 60), el = $("#time34"), seg = (min, c, d) => `<i class="an hbar" style="--d:${d};width:${min * K}%;background:${c}"></i>`;
-    const SA = "var(--ink2)", UP = "#9fb0ff", up = (6.4 * 60 - 47 - 74) / 50;
+    const SA = "var(--ink)", UP = "#c4c6cf", up = (6.4 * 60 - 47 - 74) / 50;
     let a = ""; [[47, SA], ...Array(25).fill([up, UP]), [74, SA], ...Array(25).fill([up, UP])].forEach(([m, c], i) => { a += seg(m, c, 200 + i * 45); });
     let b = ""; const raw = Array.from({ length: 46 }, (_, i) => 20 + 19 * i / 45), sc = 20.8 * 60 / raw.reduce((x, y) => x + y, 0);
     raw.forEach((r, i) => { const m = r * sc; b += seg(m * 0.56, SA, 200 + i * 95) + seg(m * 0.44, UP, 240 + i * 95); });
     el.className = "t34";
-    el.innerHTML = `<div class="nm">RLVB, in phases<small>2 sampling phases · 50 updates</small></div><div class="trk34">${a}</div><div class="tot c-acc an fade" style="--d:2700">6.4 h</div>
+    el.innerHTML = `<div class="nm">RLVB, in phases<small>2 sampling phases<br>50 updates</small></div><div class="trk34">${a}</div><div class="tot c-acc an fade" style="--d:2700">6.4 h</div>
       <div class="nm">On-policy variant<small>new games before every update</small></div><div class="trk34">${b}</div><div class="tot an fade" style="--d:4700">20.8 h</div>
       <div></div><div style="display:flex;justify-content:space-between;font:500 19px var(--mono);color:var(--ink3);margin-top:-14px"><span>0 h</span><span>7 h</span><span>14 h</span><span>21 h</span></div><div></div>
-      <div></div><div class="key" style="margin-top:-8px"><span><i style="--c:var(--ink2)"></i>playing games to sample turns</span><span><i style="--c:#9fb0ff"></i>updating the model</span></div><div></div>`;
+      <div></div><div class="key" style="margin-top:-8px"><span><i style="--c:var(--ink)"></i>playing games to sample turns</span><span><i style="--c:#c4c6cf"></i>updating the model</span></div><div></div>`;
   })();
 
   // s35: evidence at the answer. Left: tab:process, column Post. (150 moves). Right: 4b_working.tex, pooled over models.
   (() => { const POST = { "HiddenGames": [[41.6, 47.8, 72.6], [21.0, 21.1, 40.6], [21.5, 27.3, 38.4]], "Pro-Worlds": [[27.3, 37.5, 55.0], [17.0, 14.3, 45.7], [18.2, 15.7, 52.3]] };
     bars($("#bars35"), Object.keys(POST).map(bn => ({ name: bn, groups: MODELS.map((m, i) => ({ name: m.replace("Qwen", "Q"), bars: POST[bn][i].map((v, k) => ({ v, c: [B2, P, R][k], lab: true, t: v.toFixed(1) })) })) })), 80, { stagger: 60, ticks: [0, 20, 40, 60, 80], tickLab: true });
-    const SUFF = [["HiddenGames", 16, 20, 53], ["Pro-Worlds", 1.8, 8, 49], ["RoboQuest", 45, 58, 79]], col = [B2, P, R], ink = ["var(--ink2)", "var(--ppo-ink)", R];
+    const SUFF = [["HiddenGames", 16, 20, 53], ["Pro-Worlds", 2, 8, 49], ["RoboQuest", 45, 58, 79]], col = [B2, P, R], ink = ["var(--ink2)", "var(--ppo-ink)", R];
     $("#suff35").innerHTML = SUFF.map((r, i) => `<div class="s35row"><span class="nm">${r[0]}</span><div>${[1, 2, 3].map(k =>
       `<div class="ln"><div class="tk"><i class="an hbar" data-s="1" style="--d:${i * 200 + k * 90};width:${r[k]}%;background:${col[k - 1]}"></i></div><b style="color:${ink[k - 1]}">${r[k]}%</b></div>`).join("")}</div></div>`).join("");
   })();
@@ -1398,7 +1420,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
 
   // s19: Base, GRPO (action-only) and RLVB at the standard budget, all nine settings (tab:main; models in the order of MODELS)
   (() => { const D = { "HiddenGames": [[26.5, 32.5, 48.5], [24.6, 24.9, 36.2], [22.9, 23.1, 31.1]], "Pro-Worlds": [[20.2, 15.1, 32.1], [17.2, 15.2, 28.7], [14.8, 14.9, 29.9]], "RoboQuest": [[39.6, 36.9, 54.0], [28.4, 24.3, 61.2], [36.2, 34.7, 62.7]] }, C = [B, G, R], LC = ["var(--ink2)", "#2c8a85", R];
-    bars($("#bars19"), Object.keys(D).map(bn => ({ name: bn, groups: MODELS.map((m, i) => ({ name: m.replace("Qwen", "Q"), bars: D[bn][i].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: k > 0, t: v.toFixed(1), ...(k === 1 ? { lv: Math.max(D[bn][i][0], v), lx: -13 } : {}) })) })) })), 70, { stagger: 45, ticks: [0, 20, 40, 60], tickLab: true });
+    bars($("#bars19"), Object.keys(D).map(bn => ({ name: bn, groups: MODELS.map((m, i) => ({ name: m.replace("Qwen", "Q"), bars: D[bn][i].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: k > 0, t: v.toFixed(1), ...(k === 1 && D[bn][i][0] > v ? { lv: D[bn][i][0] } : {}) })) })) })), 70, { stagger: 45, ticks: [0, 20, 40, 60], tickLab: true });
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
