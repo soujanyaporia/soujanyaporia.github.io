@@ -1063,8 +1063,8 @@ svg text { font-family: var(--sans); }
       <div class="card" style="padding:30px 34px;align-self:start">
         <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">Same teacher and states, no reward</h3>
         <div class="v41">
-          <span class="chip" style="background:#8ea2ff;color:#0d0e12">RLVB (SFT)</span><p>is fine-tuned on the teacher's best action</p>
-          <span class="chip" style="background:var(--acc);color:#fff">RLVB</span><p>is rewarded for the whole turn, belief line included</p>
+          <span class="chip" style="background:#8ea2ff;color:#0d0e12">RLVB (SFT)</span><p>copies the teacher's best action</p>
+          <span class="chip" style="background:var(--acc);color:#fff">RLVB</span><p>rewards its own turn by the teacher's score of its own action</p>
         </div>
         <p class="lab" style="margin-top:34px;line-height:1.4">Tabletop · answers its own line rules out (%)</p>
         <div id="mini41" style="margin-top:10px"></div>
@@ -1175,17 +1175,17 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="s42" data-sec="Why it works">
   <div class="eb">Why it works · A harness instead of training</div>
-  <h2 class="ttl">A belief gate at test time recovers part of the gain</h2>
+  <h2 class="ttl">A harness at test time recovers part of the gain</h2>
   <div class="body" style="--top:262px">
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 590px;gap:60px">
       <div>
         <p class="lab">Accuracy (%) · Qwen3-VL-4B · 150 moves · three seeds</p>
-        <div class="key" style="margin-top:16px"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:#7c5cd6"></i>Base + belief gate</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
+        <div class="key" style="margin-top:16px"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:#7c5cd6"></i>Base + harness</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
         <div class="bars" id="bars42" style="--h:450px;--w:72px;padding-left:44px;margin-top:40px"></div>
         <p class="src" style="margin-top:20px">On RoboQuest the agent checks its own free-text line. No gain on MiniGrid or MineSweeper.</p>
       </div>
       <div class="card" style="padding:30px 34px;align-self:start">
-        <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">The gate holds an answer while the agent's own line names several</h3>
+        <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">The harness holds an answer while the agent's own line names several</h3>
         <div class="g42">
           <span class="bl">Possible: cups 2, 4</span><span class="chip ghost">SUBMIT 2</span><b class="c-open">held</b>
           <span class="bl c-ok">Possible: cup 4</span><span class="chip">SUBMIT 4</span><b class="c-ok">accepted</b>
