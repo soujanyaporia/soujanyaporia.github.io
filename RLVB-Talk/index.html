@@ -547,6 +547,13 @@ svg text { font-family: var(--sans); }
 #prem21 .st21h { grid-column: 4; padding-left: 28px; margin-bottom: 4px; }
 #prem21 .st21 { grid-column: 4; height: 57px; display: flex; align-items: center; justify-content: space-between; padding-left: 28px; border-left: 1px solid var(--line2); }
 #prem21 .st21 b { width: 76px; text-align: right; font: 600 22px var(--mono); font-variant-numeric: tabular-nums; }
+#s24 .rq1 .pairs .ml, #s24 .rq1 .pairs .pr { height: 40px; } #s24 .rq1 .pairs .sep { height: 12px; }
+#s24 .vq { position: absolute; left: 0; right: 0; bottom: 4px; display: grid; grid-template-columns: 330px minmax(0, 1fr); column-gap: 44px; row-gap: 12px; align-items: center; }
+#s24 .vq .verdict { font-size: 36px; } #s24 .vq .cap { margin: 0; font-size: 23px; } #s24 .vq .cap b { font-weight: 600; color: var(--ink); }
+#act26 .ml, #act26 .pr { height: 50px; }
+.bk44 { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.bk44 li { display: flex; gap: 28px; align-items: baseline; font: 500 38px/1.2 var(--serif); color: var(--ink); }
+.bk44 b { width: 64px; font: 600 26px var(--mono); color: var(--acc); }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1113,21 +1120,6 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s34" data-hold="5200" data-sec="Results">
-  <div class="eb">Results · Training time</div>
-  <h2 class="ttl">Two sampling phases were enough</h2>
-  <p class="sub">RLVB plays games once per phase and reuses them. On-policy methods play new games before every update.</p>
-  <div class="body" style="--top:330px">
-    <div id="time34"></div>
-    <div class="an" data-s="1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line2)">
-      <div><b class="serif c-acc" style="font:500 60px/1 var(--serif)">⅓</b><p class="cap" style="margin-top:12px">of the training time of the on-policy variant, with higher accuracy on all three benchmarks.</p></div>
-      <div><b class="serif" style="font:500 60px/1 var(--serif)"><span class="c-acc">18%</span> <span style="color:var(--ink3);font-size:.55em">vs</span> 50%</b><p class="cap" style="margin-top:12px">of HiddenGames episodes end without an answer, for <span class="c-acc" style="font-weight:600">RLVB</span> and for the on-policy variant.</p></div>
-      <div><b class="serif c-acc" style="font:500 60px/1 var(--serif)">0</b><p class="cap" style="margin-top:12px">judge calls and no critic. PPO with a judge needs a critic and about 12,600 judge calls per training run.</p></div>
-    </div>
-    <p class="src" style="margin-top:30px">Qwen3-VL-4B · standard budget · two phases of 25 updates · the on-policy variant was stopped after 46 updates</p>
-  </div>
-</section>
-
 <section class="slide dark" id="s22" data-hold="1000,1000,1000" data-sec="Why it works">
   <div class="eb">Why it works</div>
   <h2 class="ttl">Three possible explanations</h2>
@@ -1151,24 +1143,17 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="s24" data-sec="Why it works">
   <div class="eb">Why it works</div>
-  <h2 class="ttl">Does RLVB read its evidence better?</h2>
+  <h2 class="ttl">Does RLVB read better, or take better steps?</h2>
   <div class="body">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><p class="lab">At the same states · several answers still possible · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
     <div class="rq1">
       <div><p class="hl">Belief is exact <span>(%, higher is better)</span></p><div class="pairs an fade" id="exact24"></div></div>
       <div><p class="hl">Names one answer too early <span>(%, lower is better)</span></p><div class="pairs an fade" id="early24"></div></div>
     </div>
-    <div class="vrow fix"><span class="verdict c-open an" data-s="1"><span class="dot"></span>Not consistently</span><p class="cap an" data-s="1" style="--d:200;font-size:24px">At the same states, its belief is exact more often in 7 of 9 settings and too early less often in all 9.</p></div>
-  </div>
-</section>
-
-<section class="slide light" id="s25" data-sec="Why it works">
-  <div class="eb">Why it works</div>
-  <h2 class="ttl">Do its steps bring more evidence?</h2>
-  <div class="body">
-    <p class="lab" style="margin-bottom:26px">Evidence added by the first step, from the same states (%) · 150 moves · each panel on its own scale</p>
-    <div class="t25" id="t25"></div>
-    <div class="vrow fix"><span class="verdict c-bad an" data-s="1"><span class="dot"></span>No</span><p class="cap an" data-s="1" style="--d:200">RLVB takes <b>more</b> steps. Each step adds about as much evidence as a step of the base model stating its belief.</p></div>
+    <div class="vq">
+      <span class="verdict c-open"><span class="dot"></span>Not consistently</span><p class="cap"><b>RQ1 · Reading.</b> At the same states, its belief is exact more often in 7 of 9 settings and too early less often in all 9.</p>
+      <span class="verdict c-bad"><span class="dot"></span>No</span><p class="cap"><b>RQ2 · Steps.</b> From the same states, its first step adds about as much evidence as the base model's (17.6% against 17.7% on HiddenGames). It takes more steps.</p>
+    </div>
   </div>
 </section>
 
@@ -1180,18 +1165,8 @@ svg text { font-family: var(--sans); }
     <div class="pairs an fade" id="act26"></div>
     <div class="vrow fix">
       <span class="verdict c-ok an" data-s="1"><span class="dot"></span>Yes</span>
-      <p class="cap an" data-s="1" style="--d:200;max-width:1400px">When its belief lists several answers and the evidence is insufficient, RLVB answers on <b class="c-acc">at most 1.0%</b> of turns. The base model stating its belief answers on 3–79%.</p>
+      <p class="cap an" data-s="1" style="--d:200;max-width:1400px">When its belief lists several answers and the evidence is insufficient, RLVB answers on <b class="c-acc">at most 1.0%</b> of turns. The base model stating its belief answers on 3–79%.<br>PPO with a judge also answers on up to 82.5% of turns where its own belief leaves several answers open.</p>
     </div>
-  </div>
-</section>
-
-<section class="slide light" id="s27" data-sec="Why it works">
-  <div class="eb">Why it works · RQ3, against PPO with a judge</div>
-  <h2 class="ttl">PPO with a judge also answers against its own belief</h2>
-  <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns answered while the belief leaves several answers open (%) · any evidence · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
-    <div class="pairs an fade ppo" id="open27"></div>
-    <p class="cap an" data-s="1" style="margin-top:18px">The judge scores the belief. The action is rewarded only by the final outcome.</p>
   </div>
 </section>
 
@@ -1228,36 +1203,6 @@ svg text { font-family: var(--sans); }
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Answers given before the evidence is sufficient (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
     <div class="pairs an fade" id="prem21"></div>
     <p class="cap an" data-s="1" style="margin-top:18px">RLVB gives the fewest early answers (lower is better) and takes the most steps in all nine settings.</p>
-  </div>
-</section>
-
-<section class="slide light" id="s28" data-sec="Why it works">
-  <div class="eb">Why it works · Does it stop on time?</div>
-  <h2 class="ttl">It waits for the evidence, then commits soon after</h2>
-  <div class="body">
-    <div class="key" style="margin-bottom:16px"><span><i style="--c:var(--bad)"></i>early</span><span><i style="--c:var(--ok)"></i>on the first turn with sufficient evidence</span><span><i style="--c:#7cc8a9"></i>one turn later</span><span><i style="--c:#c3c5ce"></i>two or more turns later</span><span style="margin-left:auto" class="src">Tabletop · 150 moves · the teacher takes 2.5 steps</span></div>
-    <div class="stk" id="stk28"></div>
-    <p class="cap an" data-s="1" style="margin-top:22px">RLVB answers early in 5–23% of episodes. The two baselines answer early in 39–96%.</p>
-  </div>
-</section>
-
-<section class="slide light" id="s35" data-sec="Why it works">
-  <div class="eb">Why it works · Evidence at the answer</div>
-  <h2 class="ttl">RLVB answers with the most evidence</h2>
-  <div class="key" style="position:absolute;right:96px;top:214px;white-space:nowrap"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
-  <div class="body" style="--top:280px">
-    <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:70px">
-      <div>
-        <p class="lab">Mean posterior of the answer (%) · 150 moves</p>
-        <div class="bars" id="bars35" style="--h:410px;--w:27px;padding-left:44px;margin-top:22px;gap:36px"></div>
-      </div>
-      <div class="an" data-s="1">
-        <p class="lab">Answered with sufficient evidence (% of episodes)</p>
-        <div id="suff35" style="margin-top:26px"></div>
-        <p class="src" style="margin-top:20px">150 moves · three models pooled · RoboQuest has no posterior, so it is only in this chart</p>
-      </div>
-    </div>
-    <p class="cap an" data-s="2" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--line2)">With sufficient evidence, answers are right in <b>65–92%</b> of cases. At the lowest level of evidence, in 2–13%.</p>
   </div>
 </section>
 
@@ -1333,6 +1278,79 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide dark" id="s44" data-sec="Backup">
+  <div class="eb">Backup</div>
+  <h2 class="ttl">Backup slides</h2>
+  <div class="body">
+    <ol class="bk44"><li><b>B1</b>Two sampling phases were enough</li><li><b>B2</b>Do its steps bring more evidence?</li><li><b>B3</b>PPO with a judge also answers against its own belief</li><li><b>B4</b>It waits for the evidence, then commits soon after</li><li><b>B5</b>RLVB answers with the most evidence</li></ol>
+  </div>
+</section>
+
+<section class="slide light" id="s34" data-hold="5200" data-sec="Backup">
+  <div class="eb">Results · Training time</div>
+  <h2 class="ttl">Two sampling phases were enough</h2>
+  <p class="sub">RLVB plays games once per phase and reuses them. On-policy methods play new games before every update.</p>
+  <div class="body" style="--top:330px">
+    <div id="time34"></div>
+    <div class="an" data-s="1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line2)">
+      <div><b class="serif c-acc" style="font:500 60px/1 var(--serif)">⅓</b><p class="cap" style="margin-top:12px">of the training time of the on-policy variant, with higher accuracy on all three benchmarks.</p></div>
+      <div><b class="serif" style="font:500 60px/1 var(--serif)"><span class="c-acc">18%</span> <span style="color:var(--ink3);font-size:.55em">vs</span> 50%</b><p class="cap" style="margin-top:12px">of HiddenGames episodes end without an answer, for <span class="c-acc" style="font-weight:600">RLVB</span> and for the on-policy variant.</p></div>
+      <div><b class="serif c-acc" style="font:500 60px/1 var(--serif)">0</b><p class="cap" style="margin-top:12px">judge calls and no critic. PPO with a judge needs a critic and about 12,600 judge calls per training run.</p></div>
+    </div>
+    <p class="src" style="margin-top:30px">Qwen3-VL-4B · standard budget · two phases of 25 updates · the on-policy variant was stopped after 46 updates</p>
+  </div>
+</section>
+
+<section class="slide light" id="s25" data-sec="Backup">
+  <div class="eb">Why it works</div>
+  <h2 class="ttl">Do its steps bring more evidence?</h2>
+  <div class="body">
+    <p class="lab" style="margin-bottom:26px">Evidence added by the first step, from the same states (%) · 150 moves · each panel on its own scale</p>
+    <div class="t25" id="t25"></div>
+    <div class="vrow fix"><span class="verdict c-bad an" data-s="1"><span class="dot"></span>No</span><p class="cap an" data-s="1" style="--d:200">RLVB takes <b>more</b> steps. Each step adds about as much evidence as a step of the base model stating its belief.</p></div>
+  </div>
+</section>
+
+<section class="slide light" id="s27" data-sec="Backup">
+  <div class="eb">Why it works · RQ3, against PPO with a judge</div>
+  <h2 class="ttl">PPO with a judge also answers against its own belief</h2>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns answered while the belief leaves several answers open (%) · any evidence · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
+    <div class="pairs an fade ppo" id="open27"></div>
+    <p class="cap an" data-s="1" style="margin-top:18px">The judge scores the belief. The action is rewarded only by the final outcome.</p>
+  </div>
+</section>
+
+<section class="slide light" id="s28" data-sec="Backup">
+  <div class="eb">Why it works · Does it stop on time?</div>
+  <h2 class="ttl">It waits for the evidence, then commits soon after</h2>
+  <div class="body">
+    <div class="key" style="margin-bottom:16px"><span><i style="--c:var(--bad)"></i>early</span><span><i style="--c:var(--ok)"></i>on the first turn with sufficient evidence</span><span><i style="--c:#7cc8a9"></i>one turn later</span><span><i style="--c:#c3c5ce"></i>two or more turns later</span><span style="margin-left:auto" class="src">Tabletop · 150 moves · the teacher takes 2.5 steps</span></div>
+    <div class="stk" id="stk28"></div>
+    <p class="cap an" data-s="1" style="margin-top:22px">RLVB answers early in 5–23% of episodes. The two baselines answer early in 39–96%.</p>
+  </div>
+</section>
+
+<section class="slide light" id="s35" data-sec="Backup">
+  <div class="eb">Why it works · Evidence at the answer</div>
+  <h2 class="ttl">RLVB answers with the most evidence</h2>
+  <div class="key" style="position:absolute;right:96px;top:214px;white-space:nowrap"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
+  <div class="body" style="--top:280px">
+    <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:70px">
+      <div>
+        <p class="lab">Mean posterior of the answer (%) · 150 moves</p>
+        <div class="bars" id="bars35" style="--h:410px;--w:27px;padding-left:44px;margin-top:22px;gap:36px"></div>
+      </div>
+      <div class="an" data-s="1">
+        <p class="lab">Answered with sufficient evidence (% of episodes)</p>
+        <div id="suff35" style="margin-top:26px"></div>
+        <p class="src" style="margin-top:20px">150 moves · three models pooled · RoboQuest has no posterior, so it is only in this chart</p>
+      </div>
+    </div>
+    <p class="cap an" data-s="2" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--line2)">With sufficient evidence, answers are right in <b>65–92%</b> of cases. At the lowest level of evidence, in 2–13%.</p>
+  </div>
+</section>
+
 </div>
 </div>
 <nav class="ctl" aria-label="Slide controls"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><button id="auto" title="A">Auto build: on</button><button id="fs">Full screen</button></nav>
@@ -1351,6 +1369,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
   const SCENES = new Set(["s3", "s4", "s12", "s33", "s40"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
+  const NB = slides.findIndex(x => x.id === "s44"), MAIN = NB > 0 ? NB : slides.length;  // slides after s44 are backup
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -1789,7 +1808,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
   [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward", "update"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
-  [["s24", 0], ["s25", 1], ["s26", 2], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
+  [["s24", [0, 1]], ["s25", [1]], ["s26", [2]], ["s27", [2]]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${k.includes(n) ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
   const fullStep = s => Math.max(0, ...$$("[data-s]", s).map(e => +e.dataset.s));
@@ -1805,14 +1824,14 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         old._out = setTimeout(() => { if (slides[cur] !== old) { old.classList.remove("out"); $$(".an", old).forEach(e => e.classList.remove("shown")); const sc = SC[old.id]; sc && sc.leave && sc.leave(); } }, STILL ? 0 : 520); }
       cur = i; const s = slides[i]; clearTimeout(s._out); s.classList.remove("out"); s.classList.add("on"); step = st; entered = false; const g = ++gen; void s.offsetWidth;
       requestAnimationFrame(() => requestAnimationFrame(() => { if (g !== gen || slides[cur] !== s) return; apply(s, step); entered = true; const sc = SC[s.id]; if (sc) { sc.enter && sc.enter(pendDir === 2 ? 0 : pendDir); sc.step && sc.step(s.classList.contains("static") ? fullStep(s) : step, pendDir); } }));
-      $("#prog").style.width = (i / (slides.length - 1) * 100) + "%";
+      $("#prog").style.width = (Math.min(1, i / (MAIN - 1)) * 100) + "%";
       try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) { }
     } else { step = st; if (entered) { apply(slides[i], step); const sc = SC[slides[i].id]; sc && sc.step && sc.step(step, dir); } }
     dots(); arm();
   }
   const next = () => { const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
   const prev = () => { if (step > 0 && (!auto || focusN(slides[cur]))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
-  slides.forEach((s, i) => { if (i === 0) return; s.appendChild(h(`<div class="ft"><span class="br">RLVB</span><span>${(s.dataset.sec || "").toUpperCase()}</span><span class="sp"></span><span class="sd"></span><span class="pg">${i + 1} / ${slides.length}</span></div>`)); });
+  slides.forEach((s, i) => { if (i === 0) return; s.appendChild(h(`<div class="ft"><span class="br">RLVB</span><span>${(s.dataset.sec || "").toUpperCase()}</span><span class="sp"></span><span class="sd"></span><span class="pg">${i < MAIN ? `${i + 1} / ${MAIN}` : i === NB ? "" : "B" + (i - NB)}</span></div>`)); });
   function fit() { const w = app.clientWidth, hh = app.clientHeight, k = Math.min(w / 1920, hh / 1080); frame.style.width = 1920 * k + "px"; frame.style.height = 1080 * k + "px"; stage.style.transform = `scale(${k})`; }
   addEventListener("resize", fit); fit(); try { new ResizeObserver(fit).observe(app); } catch (e) { }
   if (STILL) document.documentElement.classList.add("still");
