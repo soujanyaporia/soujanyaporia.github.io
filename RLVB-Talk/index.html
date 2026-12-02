@@ -442,6 +442,10 @@ svg text { font-family: var(--sans); }
 .w38 .cq { margin-top: 18px; flex: 1; font: 400 22px/1.4 var(--sans); color: var(--ink2); }
 .w38 .tag { align-self: flex-start; margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 19px; border: 1.5px solid var(--ink); font: 600 19px var(--sans); color: var(--ink); }
 .w38 .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--open); }
+.static * { transition: none !important; animation: none !important; }
+.static .motif .d { opacity: .16; transform: scale(.82); }
+.static .motif .d.win { opacity: 1; transform: none; border-color: var(--ok); color: var(--ok); background: var(--ok-soft); box-shadow: 0 0 0 16px rgba(79,209,161,.16); }
+.static .motif .ml b { opacity: 1; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -610,13 +614,13 @@ svg text { font-family: var(--sans); }
       </div>
       <div style="padding-top:0">
         <div class="bfa">
-          <div class="nd an" data-s="1"><b>Evidence</b><span>what it has seen</span></div>
-          <div class="eg ok an" data-s="1" style="--d:250"><i></i><p><b>Belief follows the evidence</b><span>exact on 45–84% of turns</span></p></div>
-          <div class="nd an" data-s="1" style="--d:450"><b>Belief</b><span class="c-open">Possible: cups 2, 4</span></div>
-          <div class="eg bad an" data-s="1" style="--d:750"><i></i><p><b class="num">3–79%</b><span>of the turns with insufficient evidence and several answers on its belief, it answers</span></p></div>
-          <div class="nd an" data-s="1" style="--d:1000"><b>Action</b><span>SUBMIT 4</span></div>
+          <div class="nd"><b>Evidence</b><span>what it has seen</span></div>
+          <div class="eg ok"><i></i><p><b>Belief follows the evidence</b><span>exact on 45–84% of turns</span></p></div>
+          <div class="nd"><b>Belief</b><span class="c-open">Possible: cups 2, 4</span></div>
+          <div class="eg bad"><i></i><p><b class="num">3–79%</b><span>of the turns with insufficient evidence and several answers on its belief, it answers</span></p></div>
+          <div class="nd"><b>Action</b><span>SUBMIT 4</span></div>
         </div>
-        <p class="src an" data-s="1" style="--d:1150;margin-top:22px">Base model, stating its belief · Tabletop, MiniGrid, MineSweeper, Pro-Worlds · 150 moves</p>
+        <p class="src" style="margin-top:22px">Base model, stating its belief · Tabletop, MiniGrid, MineSweeper, Pro-Worlds · 150 moves</p>
       </div>
     </div>
   </div>
@@ -1131,6 +1135,8 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const h = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
+  // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
+  const SCENES = new Set(["s3", "s4", "s6"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -1337,7 +1343,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       T(() => { c6.lift([1, 3]); type(bl, "Possible: cups 2, 4"); }, 2700);
       T(() => { act.textContent = "SUBMIT 4"; act.style.opacity = 1; act.classList.add("bad"); }, 4700);
       T(() => { c6.ring.classList.add("show"); x.style.opacity = 1; }, 5300);
-      T(loop, 10500); })(); } };
+      })(); } };
   SC.s12 = { step(n) { c12.lift([[], [1], [1, 3], [1, 2, 3]][n]); c12.post([[.25, .25, .25, .25], [0, .33, .33, .33], [0, .5, 0, .5], [0, 0, 0, 1]][n]); c12.ring.classList.toggle("show", n === 3); c12.ring.classList.add("ok"); }, leave() { SC.s12.step(0); } };
 
   /* ---------------- s3: the kitchen episodes ---------------- */
@@ -1427,7 +1433,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     svg("text", { x: RX, y: 662, class: "capn" }, g, "Every turn is compared with other turns at the same state.");
     const set = n => { els.forEach(([el, f, t]) => el.classList.toggle("v", n >= f && n < t)); tok.style.transform = `translateX(${LX[Math.min(n, 4)] - LX[0]}px)`; tok.style.opacity = n >= 5 ? 0 : 1; };
     set(0);
-    SC.s33 = { enter() { if (STILL) { set(12); return; } let n = 0; set(0); (function tick() { n = n >= 15 ? 0 : n + 1; set(n); T(tick, n === 0 ? 700 : n === 6 || n === 12 ? 1900 : 950); })(); }, leave() { set(0); } };
+    SC.s33 = { enter() { if (STILL || $("#s33").classList.contains("static")) { set(12); return; } let n = 0; set(0); (function tick() { n = n >= 15 ? 0 : n + 1; set(n); T(tick, n === 0 ? 700 : n === 6 || n === 12 ? 1900 : 950); })(); }, leave() { set(0); } };
   })();
 
   /* ---------------- s34: time spent sampling and updating ---------------- */
@@ -1484,9 +1490,10 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   [["s24", 0], ["s25", 1], ["s26", 2], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
-  const maxStep = s => Math.max(0, ...$$("[data-s]", s).map(e => +e.dataset.s));
+  const fullStep = s => Math.max(0, ...$$("[data-s]", s).map(e => +e.dataset.s));
+  const maxStep = s => s.classList.contains("static") ? 0 : fullStep(s);
   function count(el) { const to = +el.dataset.n, f = +(el.dataset.f || 0), t0 = performance.now(); { el.textContent = to.toFixed(f); return; } (function tick(t) { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(f); if (p < 1 && el.isConnected) requestAnimationFrame(tick); })(t0); }
-  function apply(s, n) { $$(".an", s).forEach(e => { let st = 0; for (let a = e; a && a !== s; a = a.parentElement) if (a.dataset && a.dataset.s) st = Math.max(st, +a.dataset.s); const on = st <= n, was = e.classList.contains("shown"); e.classList.toggle("shown", on); if (on && !was) $$("[data-n]", e).concat(e.matches("[data-n]") ? [e] : []).forEach(count); }); }
+  function apply(s, n) { $$(".an", s).forEach(e => { let st = 0; for (let a = e; a && a !== s; a = a.parentElement) if (a.dataset && a.dataset.s) st = Math.max(st, +a.dataset.s); const on = s.classList.contains("static") || st <= n, was = e.classList.contains("shown"); e.classList.toggle("shown", on); if (on && !was) $$("[data-n]", e).concat(e.matches("[data-n]") ? [e] : []).forEach(count); }); }
   function dots() { const s = slides[cur], sd = $(".sd", s), m = maxStep(s); if (!sd) return; sd.innerHTML = m ? Array.from({ length: m + 1 }, (_, k) => `<i class="${k <= step ? "on" : ""}"></i>`).join("") : ""; }
   function arm() { clearTimeout(autoT); const s = slides[cur]; if (!auto || STILL || step >= maxStep(s)) return; const hold = (s.dataset.hold || "").split(",")[step]; autoT = setTimeout(() => show(cur, step + 1, 1), +hold || 2300); }
   function show(i, st = 0, dir = 1) {
@@ -1494,7 +1501,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     if (i !== cur) { clearT(); if (cur >= 0) { const old = slides[cur]; old.classList.remove("on"); slides.forEach(x => { if (x !== old && x.classList.contains("out")) { clearTimeout(x._out); x.classList.remove("out"); $$(".an", x).forEach(e => e.classList.remove("shown")); const sx = SC[x.id]; sx && sx.leave && sx.leave(); } }); old.classList.add("out"); clearTimeout(old._out);
         old._out = setTimeout(() => { if (slides[cur] !== old) { old.classList.remove("out"); $$(".an", old).forEach(e => e.classList.remove("shown")); const sc = SC[old.id]; sc && sc.leave && sc.leave(); } }, STILL ? 0 : 520); }
       cur = i; const s = slides[i]; clearTimeout(s._out); s.classList.remove("out"); s.classList.add("on"); step = st; entered = false; const g = ++gen; void s.offsetWidth;
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (g !== gen || slides[cur] !== s) return; apply(s, step); entered = true; const sc = SC[s.id]; if (sc) { sc.enter && sc.enter(pendDir === 2 ? 0 : pendDir); sc.step && sc.step(step, pendDir); } }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (g !== gen || slides[cur] !== s) return; apply(s, step); entered = true; const sc = SC[s.id]; if (sc) { sc.enter && sc.enter(pendDir === 2 ? 0 : pendDir); sc.step && sc.step(s.classList.contains("static") ? fullStep(s) : step, pendDir); } }));
       $("#prog").style.width = (i / (slides.length - 1) * 100) + "%";
       try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) { }
     } else { step = st; if (entered) { apply(slides[i], step); const sc = SC[slides[i].id]; sc && sc.step && sc.step(step, dir); } }
