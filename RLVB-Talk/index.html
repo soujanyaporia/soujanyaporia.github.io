@@ -153,6 +153,12 @@ svg .an { transform-box: fill-box; transform-origin: 50% 50%; }
 
 /* ---------- s4 board */
 .pw { display: grid; grid-template-columns: 640px 1fr; gap: 72px; height: 100%; }
+#s4 .board { width: 430px; height: 430px; margin-top: 12px; background: #15171d; } #s4 .board img { display: none; } #s4 .board .fog i { transition: none; }
+#s4 .board .win { transition: none; background: url(img/candle_board.jpg) 0 0 / 1000% 1000% no-repeat; }
+.hist4 { display: grid; grid-template-columns: repeat(9, 62px); gap: 8px; margin-top: 12px; min-height: 132px; align-content: start; }
+.hist4 i { position: relative; width: 62px; height: 62px; border-radius: 8px; background: url(img/candle_board.jpg) 0 0 / 1000% 1000% no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.hist4 i b { position: absolute; left: 3px; top: 2px; padding: 0 4px; border-radius: 4px; background: rgba(13,14,18,.72); font: 500 12px var(--mono); color: var(--ink2); }
+.hist4 i.now { box-shadow: 0 0 0 2px #fff; }
 .board { position: relative; width: 640px; height: 640px; border-radius: 18px; overflow: hidden; background: #ff69b4; }
 .board img { width: 100%; height: 100%; }
 .board .fog { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); }
@@ -513,9 +519,6 @@ svg text { font-family: var(--sans); }
 #s24 .pairs .gl { font-size: 21px; } #s24 .pairs .ml { font-size: 18px; height: 52px; } #s24 .pairs .pr { height: 52px; padding: 0 62px 0 50px; }
 #s24 .pairs .ax { padding-left: 50px; padding-right: 62px; font-size: 17px; } #s24 .pairs .v { font-size: 17px; }
 .slide [data-f], .static [data-f] { transition: none !important; }
-.slide [data-f].dimf { opacity: .28 !important; filter: saturate(.3); }
-.fshade { position: absolute; z-index: 5; background: var(--bg); pointer-events: none; opacity: 0 !important; }
-.slide .fshade.dimf { opacity: .74 !important; filter: none; }
 #s17 .thumbs img { height: 236px; } #s17 .cols3 .cap { min-height: 77px; }
 .b17 { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2); }
 .b17 .lab { font-size: 16px; } .b17 .bl { font-size: 20px; line-height: 1.4; }
@@ -605,17 +608,17 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">On long tasks, agents stop <span class="o">too soon</span></h2>
   <div class="body" style="--top:250px">
     <div class="posts">
-      <div class="post an" data-f="1" style="--d:100">
+      <div class="post an" style="--d:100">
         <div class="shot"><img src="img/tw_shipper.jpg" alt="Post by Dan Shipper on the launch of Astra 6.2 and Sol 6.2, 17 Nov 2026"></div>
         <p class="quote">“…in real coding tasks Astra 6.2 seemed to <mark>stop too early frequently</mark>”</p>
         <p class="src">Dan Shipper, X · Astra 6.2 · Nov 2026</p>
       </div>
-      <div class="post an" data-f="2" style="--d:350">
+      <div class="post an" style="--d:350">
         <div class="shot"><img src="img/gh_gemini.jpg" alt="GitHub issue 8408 in google-gemini/gemini-cli: Agent terminating early"></div>
         <p class="quote">The agent <mark>stops before the task is done</mark>, with no comment.</p>
         <p class="src">gemini-cli issue #8408 · Gemini 2.5 Pro</p>
       </div>
-      <div class="post an" data-f="3" style="--d:600">
+      <div class="post an" style="--d:600">
         <div class="shot"><img src="img/tw_theo.jpg" alt="Post by Theo on Gemini at agentic work, 26 Oct 2026"></div>
         <p class="quote">It reports <mark>results it never checked</mark>.</p>
         <p class="src">Theo, X · Gemini · Oct 2026</p>
@@ -659,8 +662,13 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">In Pro-Worlds the agent sees one cell of a picture at a time</h2>
   <div class="body">
     <div class="pw">
-      <div class="board an pop" id="pw-board"><img src="img/candle_board.jpg" alt="The hidden Candle board"><div class="fog"></div><div class="win"></div></div>
-      <div class="an" style="--d:250">
+      <div class="pwl">
+        <p class="lab">What it sees now: one site</p>
+        <div class="board" id="pw-board"><img src="img/candle_board.jpg" alt="The Candle world, hidden except the current site"><div class="fog"></div><div class="win"></div></div>
+        <p class="lab" style="margin-top:26px">Its history: the picture of each turn</p>
+        <div class="hist4" id="pw-hist"></div>
+      </div>
+      <div>
         <p class="q">Which of eight candles is hidden?</p>
         <p class="meta">The agent moves the window and decides when it has seen enough.</p>
         <div class="cands" id="pw-cands"></div>
@@ -689,7 +697,7 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s6" data-hold="6500" data-sec="The problem">
+<section class="slide light" id="s6" data-sec="The problem">
   <div class="eb">The problem · Belief and action</div>
   <h2 class="ttl">They list several possible answers, and <span class="o">answer anyway</span></h2>
   <div class="body">
@@ -698,7 +706,7 @@ svg text { font-family: var(--sans); }
         <p class="cap" style="margin:0 0 6px">Find the red cylinder under one of four cups.</p>
         <svg class="cupsvg" id="cups6" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="The agent lifts cup 1 and cup 3, writes that cups 2 and 4 are possible, then submits cup 4."></svg>
         <div class="agentline" style="margin-top:8px"><span class="lab">Its belief</span><span class="bl" id="c6-bl"></span></div>
-        <div class="agentline" style="margin-top:6px"><span class="lab">Its action</span><span class="chip" id="c6-act" style="opacity:0"></span><span id="c6-x" class="c-bad" style="font:600 25px var(--sans);opacity:0;transition:opacity .4s">a guess, right half the time</span></div>
+        <div class="agentline" style="margin-top:6px"><span class="lab">Its action</span><span class="chip" id="c6-act" style="opacity:0"></span><span id="c6-x" class="c-bad" style="font:600 25px var(--sans);opacity:0">a guess, right half the time</span></div>
       </div>
       <div style="padding-top:0">
         <div class="bfa">
@@ -719,7 +727,7 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">The same failure in real agentic work</h2>
   <div class="body" style="--top:262px;--z:1.15">
     <div class="g38">
-      <div class="card w38 an" data-f="1" style="--d:0">
+      <div class="card w38 an" style="--d:0">
         <div class="hd"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M14 12 L6 20 L14 28 M26 12 L34 20 L26 28 M22.5 9 L17.5 31"/></svg><span>Coding agent</span></div>
         <p class="lab">Its belief</p>
         <p class="bl">Possible: the fix may break two other tests</p>
@@ -728,7 +736,7 @@ svg text { font-family: var(--sans); }
         <p class="cq">Reports success it never checked.</p>
         <span class="tag an fade" data-s="1" style="--d:0">Reliability</span>
       </div>
-      <div class="card w38 an" data-f="2" style="--d:180">
+      <div class="card w38 an" style="--d:180">
         <div class="hd"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M16 6h8v10h10v8H24v10h-8V24H6v-8h10z"/></svg><span>Clinical assistant</span></div>
         <p class="lab">Its belief</p>
         <p class="bl">Possible: pneumonia or pulmonary embolism</p>
@@ -737,7 +745,7 @@ svg text { font-family: var(--sans); }
         <p class="cq">Skips the test that tells them apart.</p>
         <span class="tag an fade" data-s="1" style="--d:150">Safety</span>
       </div>
-      <div class="card w38 an" data-f="3" style="--d:360">
+      <div class="card w38 an" style="--d:360">
         <div class="hd"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><ellipse cx="20" cy="9" rx="13" ry="4.5"/><path d="M7 9v22c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V9M7 20c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5"/></svg><span>Operations agent</span></div>
         <p class="lab">Its belief</p>
         <p class="bl">Possible: the backup may be incomplete</p>
@@ -746,7 +754,7 @@ svg text { font-family: var(--sans); }
         <p class="cq">Cannot be undone. Its belief gave no sign of this action.</p>
         <span class="tag an fade" data-s="1" style="--d:300">Oversight</span>
       </div>
-      <div class="card w38 an" data-f="4" style="--d:540">
+      <div class="card w38 an" style="--d:540">
         <div class="hd"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="8" y="13" width="24" height="18" rx="5"/><circle cx="15" cy="22" r="2.2"/><circle cx="25" cy="22" r="2.2"/><path d="M20 13V7M17 6.5h6M4.5 19v6M35.5 19v6"/></svg><span>Home robot</span></div>
         <p class="lab">Its belief</p>
         <p class="bl">Possible: the medicine is in drawer 2 or the cabinet</p>
@@ -765,9 +773,9 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">Three fixes that do not stop early answers</h2>
   <div class="body" style="--top:262px;--z:1.15">
     <div class="cols3">
-      <div class="card an" data-f="1" style="--d:0"><p class="lab">Prompt</p><h3 style="margin-top:12px;min-height:68px">State a belief before each action</h3><div class="mini8"><span class="bl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip bad">SUBMIT 4</span></div><div class="n">+<span>3.7</span></div><p>points of accuracy on average. It still answers while several answers remain.</p></div>
-      <div class="card an" data-f="2" data-s="1"><p class="lab">Harness</p><h3 style="margin-top:12px;min-height:68px">Reject the first answer and ask again</h3><div class="mini8"><span class="chip">SUBMIT 4</span><span class="ar">↺ check →</span><span class="chip">SUBMIT 4</span></div><div class="n"><span class="sym">≤</span><span>1.9</span></div><p>points on HiddenGames and <span style="white-space:nowrap">Pro-Worlds</span>, and 6–11 on RoboQuest. The harness cannot read the observations.</p></div>
-      <div class="card an" data-f="3" data-s="2"><p class="lab">Training</p><h3 style="margin-top:12px;min-height:68px">RL on the final outcome</h3><div class="mini8"><span class="chip ghost">LIFT 1</span><span class="chip ghost">LIFT 3</span><span class="chip ghost">SUBMIT 4</span><span class="ar">→ 1 or 0</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.0<span class="mono" style="font-size:21px;color:#2c8a85;margin:0 26px 0 10px;letter-spacing:.08em">GRPO</span>−5.1<span class="mono" style="font-size:21px;color:var(--ppo-ink);margin-left:10px;letter-spacing:.08em">PPO</span></div><p>points against the base model on average, for GRPO and PPO with the outcome reward.</p></div>
+      <div class="card an" style="--d:0"><p class="lab">Prompt</p><h3 style="margin-top:12px;min-height:68px">State a belief before each action</h3><div class="mini8"><span class="bl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip bad">SUBMIT 4</span></div><div class="n">+<span>3.7</span></div><p>points of accuracy on average. It still answers while several answers remain.</p></div>
+      <div class="card an" data-s="1"><p class="lab">Harness</p><h3 style="margin-top:12px;min-height:68px">Reject the first answer and ask again</h3><div class="mini8"><span class="chip">SUBMIT 4</span><span class="ar">↺ check →</span><span class="chip">SUBMIT 4</span></div><div class="n"><span class="sym">≤</span><span>1.9</span></div><p>points on HiddenGames and <span style="white-space:nowrap">Pro-Worlds</span>, and 6–11 on RoboQuest. The harness cannot read the observations.</p></div>
+      <div class="card an" data-s="2"><p class="lab">Training</p><h3 style="margin-top:12px;min-height:68px">RL on the final outcome</h3><div class="mini8"><span class="chip ghost">LIFT 1</span><span class="chip ghost">LIFT 3</span><span class="chip ghost">SUBMIT 4</span><span class="ar">→ 1 or 0</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.0<span class="mono" style="font-size:21px;color:#2c8a85;margin:0 26px 0 10px;letter-spacing:.08em">GRPO</span>−5.1<span class="mono" style="font-size:21px;color:var(--ppo-ink);margin-left:10px;letter-spacing:.08em">PPO</span></div><p>points against the base model on average, for GRPO and PPO with the outcome reward.</p></div>
     </div>
     <p class="cap an" data-s="2" style="margin-top:26px;font-size:24px">With 150 moves, 65–100% of the base model’s answers on HiddenGames and Pro-Worlds still come too early.</p>
   </div>
@@ -963,19 +971,19 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">Trained on one benchmark, tested on three</h2>
   <div class="body">
     <div class="cols3">
-      <div class="an" data-f="1">
+      <div class="an">
         <div class="thumbs" style="grid-template-columns:repeat(3,1fr)"><img src="img/cups.jpg" alt="Cups"><img src="img/lamps.jpg" alt="Lamps"><img src="img/blocks.jpg" alt="Blocks"></div>
         <h3 style="font:600 34px var(--sans);margin-top:22px">HiddenGames</h3>
         <p class="cap" style="margin-top:8px">Seven <b>training tasks</b>, tested on unseen games: Tabletop, MiniGrid and more.</p>
         <div class="b17"><span class="lab">Belief</span><span class="bl">Possible: cups 2, 4</span></div>
       </div>
-      <div class="an" data-f="2" style="--d:250">
+      <div class="an" style="--d:250">
         <div class="thumbs" style="grid-template-columns:repeat(3,1fr)"><img src="img/candle_board.jpg" alt="Candle"><img src="img/bell_board.jpg" alt="Bell"><img src="img/barn_board.jpg" alt="Barn"></div>
         <h3 style="font:600 34px var(--sans);margin-top:22px">Pro-Worlds <span class="pill">NEW</span></h3>
         <p class="cap" style="margin-top:8px">Fifteen visual puzzles seen through a small window. <b>Never seen in training.</b></p>
         <div class="b17"><span class="lab">Belief</span><span class="bl">Possible: 2, 4, 6, 7</span></div>
       </div>
-      <div class="an" data-f="3" style="--d:500">
+      <div class="an" style="--d:500">
         <div class="thumbs" style="grid-template-columns:repeat(3,1fr)"><img src="img/kitchen.jpg" alt="Kitchen"><img src="img/puzzle_box.jpg" alt="Puzzle box"><img src="img/painted_cubes.jpg" alt="Painted cubes"></div>
         <h3 style="font:600 34px var(--sans);margin-top:22px">RoboQuest <span class="pill" style="background:var(--open)">OPEN BELIEF</span></h3>
         <p class="cap" style="margin-top:8px">Ten kitchen tasks. <b>Never seen in training.</b> No list of answers, as in real tasks.</p>
@@ -1329,7 +1337,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
-  const SCENES = new Set(["s3", "s4", "s6", "s12", "s33", "s40"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
+  const SCENES = new Set(["s3", "s4", "s12", "s33", "s40"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -1532,7 +1540,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
 
   const c6 = cups($("#cups6"), false), c12 = cups($("#cups12"), true);
   SC.s6 = { enter() { const bl = $("#c6-bl"), act = $("#c6-act"), x = $("#c6-x");
-    if (STILL) { c6.lift([1, 3]); bl.textContent = "Possible: cups 2, 4"; act.textContent = "SUBMIT 4"; act.className = "chip bad"; act.style.opacity = x.style.opacity = 1; c6.ring.classList.add("show"); return; }
+    if (STILL || $("#s6").classList.contains("static")) { c6.lift([1, 3]); bl.textContent = "Possible: cups 2, 4"; act.textContent = "SUBMIT 4"; act.className = "chip bad"; act.style.opacity = x.style.opacity = 1; c6.ring.classList.add("show"); return; }
     (function loop() { c6.lift([]); c6.ring.classList.remove("show"); bl.textContent = ""; act.style.opacity = 0; x.style.opacity = 0; act.className = "chip";
       T(() => { c6.lift([1]); type(bl, "Possible: cups 2, 3, 4"); }, 900);
       T(() => { c6.lift([1, 3]); type(bl, "Possible: cups 2, 4"); }, 2700);
@@ -1566,15 +1574,17 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   (() => { const run = D.candle.base_b, fog = $("#pw-board .fog"), win = $("#pw-board .win"), cands = $("#pw-cands");
     fog.innerHTML = "<i></i>".repeat(100); cands.innerHTML = D.candle.members.map((m, i) => `<span>${i + 1} · ${m}</span>`).join("");
     const cells = [...fog.children], cs = [...cands.children], truth = D.candle.members.indexOf(D.candle.rlvb_grpo.ans);
-    const at = i => { const [x, y] = run.sites[i]; win.style.left = x * 10 + "%"; win.style.top = y * 10 + "%"; cells[y * 10 + x].classList.add("seen"); };
+    const hist = $("#pw-hist");
+    const at = i => { const [x, y] = run.sites[i]; win.style.left = x * 10 + "%"; win.style.top = y * 10 + "%"; win.style.backgroundPosition = `${x / 9 * 100}% ${y / 9 * 100}%`; cells.forEach((c, k) => c.classList.toggle("seen", k === y * 10 + x));
+      [...hist.children].forEach(t => t.classList.remove("now")); const t = document.createElement("i"); t.className = "now"; t.style.backgroundPosition = `${x / 9 * 100}% ${y / 9 * 100}%`; t.innerHTML = `<b>${i + 1}</b>`; hist.appendChild(t); };
     const paint = (i, last) => { at(i); const b = run.b[i]; $("#pw-mv").textContent = "MOVE " + i; $("#pw-fill").style.width = i / 35 * 100 + "%"; $("#pw-bl").textContent = b;
       const keep = /all/.test(b) ? [1, 2, 3, 4, 5, 6, 7, 8] : (b.match(/\d+/g) || []).map(Number); cs.forEach((c, k) => c.classList.toggle("out", !keep.includes(k + 1)));
       const act = $("#pw-act"); act.textContent = run.a[i]; if (last) act.className = "chip bad"; };
     const verdict = () => { const pick = +run.a[run.a.length - 1].match(/\d+/)[0] - 1; cs[pick].classList.add("pick"); cs[truth].classList.add("truth"); $("#pw-end").classList.add("show"); };
-    const clear = () => { cells.forEach(c => c.classList.remove("seen")); cs.forEach(c => c.className = ""); $("#pw-end").classList.remove("show"); const act = $("#pw-act"); act.className = "chip ghost"; act.textContent = "…"; $("#pw-bl").textContent = ""; $("#pw-fill").style.width = 0; $("#pw-mv").textContent = "MOVE 0"; at(0); };
+    const clear = () => { cells.forEach(c => c.classList.remove("seen")); cs.forEach(c => c.className = ""); $("#pw-end").classList.remove("show"); const act = $("#pw-act"); act.className = "chip ghost"; act.textContent = "…"; $("#pw-bl").textContent = ""; $("#pw-fill").style.width = 0; $("#pw-mv").textContent = "MOVE 0"; at(0); hist.innerHTML = ""; };
     SC.s4 = { enter(dir) { clear(); const n = run.sites.length;
       if (dir !== 1) { for (let i = 0; i < n; i++) paint(i, i === n - 1); verdict(); return; }
-      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 600); }, 900 + i * 420)); }, leave() { clear(); } };
+      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 300); }, 400 + i * 170)); }, leave() { clear(); } };
   })();
 
   /* ---------------- s33: one sequence against several turns at one state ---------------- */
