@@ -537,6 +537,12 @@ svg text { font-family: var(--sans); }
 .m41 .tk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; } .m41 b { font: 600 22px var(--mono); text-align: right; }
 .g42 { display: grid; grid-template-columns: auto auto 1fr; gap: 16px 18px; align-items: center; margin-top: 24px; }
 .g42 .bl { font-size: 22px; } .g42 .chip { height: 40px; font-size: 18px; padding: 0 13px; } .g42 b { font: 600 20px var(--mono); }
+#s40 .c40 .st { aspect-ratio: 7 / 5; } #s40 .cnd40 { align-self: end; gap: 5px; }
+.cmp40 { display: flex; align-items: center; gap: 22px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.cmp40 .lab { width: 68px; flex: none; font-size: 15px; }
+.t40 { display: inline-flex; align-items: baseline; gap: 7px; } .t40 i { font: 400 17px var(--sans); font-style: normal; color: var(--ink2); }
+.t40 b { font: 600 24px var(--mono); color: var(--ink); } .t40 em { font: 600 18px var(--sans); font-style: normal; }
+.t40.r i { color: var(--acc); } .t40.r b { color: var(--ok); }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -935,7 +941,7 @@ svg text { font-family: var(--sans); }
 <section class="slide dark" id="s40" data-sec="The method">
   <div class="eb">The method · At test time, the agent alone</div>
   <h2 class="ttl">RLVB keeps working until its belief names one answer</h2>
-  <div class="body" style="--top:250px">
+  <div class="body" style="--top:236px">
     <div class="p40">
       <div class="c40 wait" id="c40-0">
         <div class="hd"><span class="bn">Pro-Worlds</span><span class="q">Which of the eight barns is it?</span></div>
@@ -944,6 +950,7 @@ svg text { font-family: var(--sans); }
         <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-0">&nbsp;</span></div>
         <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-0">…</span></div>
         <div class="endrow"><span class="end40" id="e40-0"></span></div>
+        <div class="cmp40"><span class="lab">Turns</span><span class="t40"><i>Base</i><b>7</b><em class="c-bad">✕</em></span><span class="t40"><i>GRPO</i><b>9</b><em class="c-bad">✕</em></span><span class="t40 r"><i>RLVB</i><b>19</b><em class="c-ok">✓</em></span></div>
       </div>
       <div class="c40 wait" id="c40-1">
         <div class="hd"><span class="bn">HiddenGames</span><span class="q">Which cup hides the <b class="pk">pink cylinder</b>?</span></div>
@@ -952,6 +959,7 @@ svg text { font-family: var(--sans); }
         <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-1">&nbsp;</span></div>
         <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-1">…</span></div>
         <div class="endrow"><span class="end40" id="e40-1"></span></div>
+        <div class="cmp40"><span class="lab">Turns</span><span class="t40"><i>Base</i><b>2</b><em class="c-bad">✕</em></span><span class="t40"><i>GRPO</i><b>2</b><em class="c-bad">✕</em></span><span class="t40 r"><i>RLVB</i><b>4</b><em class="c-ok">✓</em></span></div>
       </div>
       <div class="c40 wait" id="c40-2">
         <div class="hd"><span class="bn">RoboQuest</span><span class="q">Which colour is under each mug?</span></div>
@@ -960,9 +968,10 @@ svg text { font-family: var(--sans); }
         <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-2">&nbsp;</span></div>
         <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-2">…</span></div>
         <div class="endrow"><span class="end40" id="e40-2"></span></div>
+        <div class="cmp40"><span class="lab">Turns</span><span class="t40"><i>Base</i><b>3</b><em class="c-bad">✕</em></span><span class="t40"><i>GRPO</i><b>3</b><em class="c-bad">✕</em></span><span class="t40 r"><i>RLVB</i><b>5</b><em class="c-ok">✓</em></span></div>
       </div>
     </div>
-    <p class="src" style="margin-top:20px">Played by Qwen3-VL-8B trained with RLVB.</p>
+    <p class="src" style="margin-top:14px">Played by Qwen3-VL-8B. Base and GRPO (outcome reward) play the same games, action only.</p>
   </div>
 </section>
 
