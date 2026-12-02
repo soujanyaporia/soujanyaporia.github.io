@@ -528,7 +528,8 @@ svg text { font-family: var(--sans); }
 #bars42 .gn .sh { display: block; margin-top: 6px; font: 600 19px var(--mono); color: #7c5cd6; }
 .v41 { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; margin-top: 22px; }
 .v41 .chip { height: 40px; font-size: 18px; padding: 0 13px; justify-self: start; } .v41 p { font: 400 22px/1.3 var(--sans); color: var(--ink2); margin: 0; }
-.m41 { display: grid; grid-template-columns: 170px 1fr 66px; column-gap: 12px; align-items: center; height: 56px; border-top: 1px solid var(--line2); }
+.m41 { display: grid; grid-template-columns: 170px 1fr 66px; column-gap: 12px; align-items: center; height: 48px; border-top: 1px solid var(--line2); }
+.mg41 { font: 600 21px var(--sans); color: var(--ink); margin: 20px 0 6px; } .mg41:first-child { margin-top: 12px; }
 .m41 .rn { font: 500 20px var(--sans); color: var(--ink2); } .m41 .tk { position: relative; height: 24px; background: var(--bg); border-radius: 6px; }
 .m41 .tk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; } .m41 b { font: 600 22px var(--mono); text-align: right; }
 .g42 { display: grid; grid-template-columns: auto auto 1fr; gap: 16px 18px; align-items: center; margin-top: 24px; }
@@ -1066,8 +1067,8 @@ svg text { font-family: var(--sans); }
           <span class="chip" style="background:#8ea2ff;color:#0d0e12">RLVB (SFT)</span><p>copies the teacher's best action</p>
           <span class="chip" style="background:var(--acc);color:#fff">RLVB</span><p>rewards its own turn by the teacher's score of its own action</p>
         </div>
-        <p class="lab" style="margin-top:34px;line-height:1.4">Tabletop · answers its own line rules out (%)</p>
-        <div id="mini41" style="margin-top:10px"></div>
+        <p class="lab" style="margin-top:30px;line-height:1.4">Answers its own line rules out (%)</p>
+        <div id="mini41"></div>
       </div>
     </div>
   </div>
@@ -1678,14 +1679,15 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       `<div class="m37"><span class="rn">${r[0]}</span><span class="mk ${r[1] ? "on" : ""}"></span><span class="mk ${r[2] ? "on" : ""}"></span><div class="tk"><i class="an hbar" data-s="1" style="--d:${200 + i * 160};width:${r[3] / 42 * 100}%;${r[4]}"></i></div><b style="color:${r[5]}">${r[3].toFixed(1)}</b></div>`).join("");
   })();
 
-  // s41: RLVB (SFT) against RLVB, Qwen3-VL-4B, 150 moves, seeds 0-2 (analysis/dagger/dagger_seeds.txt); answers its line rules out (tab:dagger_play)
+  // s41: RLVB (SFT) against RLVB, Qwen3-VL-4B, 150 moves, seeds 0-2 (analysis/dagger/dagger_seeds.txt); answers its line rules out (tab:dagger_play, three seeds pooled, analysis/dagger/dagger_play3.txt)
   (() => { const D = { "Tabletop": [19.8, 21.9, 50.3, 48.2], "Other HiddenGames": [31.9, 30.8, 26.5, 34.4], "Pro-Worlds": [18.3, 14.0, 29.4, 44.6], "RoboQuest": [34.0, 39.0, 49.2, 63.9] }, C = [B2, P, "#8ea2ff", R], LC = [null, null, "var(--ink2)", null];
     bars($("#bars41"), [{ name: "", groups: Object.keys(D).map(bn => ({ name: bn, bars: D[bn].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: true, t: v.toFixed(1) })) })) }], 70, { ticks: [0, 20, 40, 60], tickLab: true });
-    $("#mini41").innerHTML = [["Base", 3.7, "var(--base2)", "var(--ink2)"], ["RLVB (SFT)", 16.0, "#8ea2ff", "var(--ink)"], ["RLVB", 0.0, "var(--acc)", "var(--acc)"]].map(r =>
-      `<div class="m41"><span class="rn">${r[0]}</span><div class="tk"><i style="width:${r[1] / 20 * 100}%;background:${r[2]}"></i></div><b style="color:${r[3]}">${r[1].toFixed(1)}</b></div>`).join("");
+    const M = [["Tabletop", [4.4, 16.6, 0.3]], ["MiniGrid, MineSweeper", [17.0, 30.5, 2.9]]], MR = [["Base", "var(--base2)", "var(--ink2)"], ["RLVB (SFT)", "#8ea2ff", "var(--ink)"], ["RLVB", "var(--acc)", "var(--acc)"]];
+    $("#mini41").innerHTML = M.map(([g, v]) => `<p class="mg41">${g}</p>` + v.map((x, k) =>
+      `<div class="m41"><span class="rn">${MR[k][0]}</span><div class="tk"><i style="width:${x / 40 * 100}%;background:${MR[k][1]}"></i></div><b style="color:${MR[k][2]}">${x.toFixed(1)}</b></div>`).join("")).join("");
   })();
 
-  // s42: belief gate on Base (w/ belief), Qwen3-VL-4B, 150 moves, seeds 0-2 (tab:gate; RoboQuest: self-check gate, belief_gate/gate_selfcheck.txt)
+  // s42: belief gate on Base (w/ belief), Qwen3-VL-4B, 150 moves, seeds 0-2 (tab:gate; RoboQuest, MiniGrid, MineSweeper: self-check gate, belief_gate/gate_rq_table.txt)
   (() => { const D = [["Tabletop", [19.8, 33.1, 48.2], "47% of the gain"], ["MiniGrid, MineSweeper", [17.7, 15.8, 21.7], "no gain"], ["Pro-Worlds", [18.3, 32.1, 44.6], "53% of the gain"], ["RoboQuest", [34.0, 57.9, 63.9], "80% of the gain"]], C = [B2, "#7c5cd6", R];
     bars($("#bars42"), [{ name: "", groups: D.map(([bn, v, sh]) => ({ name: `${bn}<span class="sh">${sh}</span>`, bars: v.map((x, k) => ({ v: x, c: C[k], lab: true, t: x.toFixed(1) })) })) }], 70, { ticks: [0, 20, 40, 60], tickLab: true });
   })();
