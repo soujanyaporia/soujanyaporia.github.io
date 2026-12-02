@@ -863,7 +863,7 @@ svg text { font-family: var(--sans); }
   <div class="eb">The method · Two ways to learn from a game</div>
   <h2 class="ttl">One sequence, or several turns at one state</h2>
   <div class="body" style="--top:250px">
-    <svg class="tl" id="tl33" viewBox="0 0 1728 720" width="1728" height="720" style="overflow:visible" role="img" aria-label="Left: RLVR and RL with a process reward follow one sampled sequence and credit its steps along that sequence. Right: RLVB samples several turns at one state, scores each against the posterior teacher, compares them and raises the better ones, then moves to the next state."></svg><div class="fshade" data-f="1" style="left:-8px;top:-6px;width:862px;height:716px"></div><div class="fshade" data-f="2" style="left:874px;top:-6px;width:862px;height:716px"></div>
+    <svg class="tl" id="tl33" viewBox="0 0 1728 720" width="1728" height="720" style="overflow:visible" role="img" aria-label="Left: RLVR and RL with a process reward follow one sampled sequence and credit its steps along that sequence. Right: RLVB samples several turns at one state, scores each against the posterior teacher, compares them and raises the better ones, then moves to the next state."></svg>
   </div>
 </section>
 
@@ -885,7 +885,7 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">The posterior is needed only in training</h2>
   <div class="body" style="--top:300px;--z:1.28">
     <div class="cols2">
-      <div class="card an" data-f="1" style="border-color:var(--line2)">
+      <div class="card an" style="border-color:var(--line2)">
         <p class="lab">Training · in the simulator</p>
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
           <div class="an left" style="--d:200;display:flex;gap:16px;align-items:center"><span class="chip">simulator</span><span class="cap">hidden target, rules</span></div>
@@ -894,7 +894,7 @@ svg text { font-family: var(--sans); }
         </div>
         <p style="margin-top:30px">The reward needs no judge, critic or reward model.</p>
       </div>
-      <div class="card an" data-f="2" data-s="1" style="border-color:var(--acc)">
+      <div class="card an" data-s="1" style="border-color:var(--acc)">
         <p class="lab c-acc">Test · the agent alone</p>
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
           <div style="display:flex;gap:16px;align-items:center"><span class="chip ghost">history</span><span class="cap">→</span><span class="bl">Possible: …</span><span class="cap">→</span><span class="chip">action</span></div>
@@ -1007,11 +1007,11 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">The outcome reward leaves accuracy at the base level</h2>
   <div class="body" style="--top:262px">
     <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:72px">
-      <div data-f="1">
+      <div>
         <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Accuracy (%) · standard budget</p><div class="key"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:#3aa6a0"></i>GRPO, outcome reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
         <div class="bars" id="bars19" style="--h:400px;--w:32px;padding-left:44px;margin-top:26px;gap:22px"></div>
       </div>
-      <div class="an" data-f="2" data-s="1">
+      <div class="an" data-s="1">
         <p class="lab">Groups with no learning signal (%)</p>
         <div style="margin-top:22px">
           <div class="g19"><div class="hd"><b style="color:#2c8a85">GRPO</b><span>group = the episodes of one game</span></div>
@@ -1024,7 +1024,7 @@ svg text { font-family: var(--sans); }
         <p class="src" style="margin-top:20px">After 50 updates · range over the three models</p>
       </div>
     </div>
-    <div class="an" data-f="1" data-s="2" style="--d:400;display:flex;gap:70px;align-items:baseline;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);font:500 28px var(--serif);color:var(--ink2)"><span><span class="c-acc" style="font-size:54px">+17.1</span> points over the base model</span><span><span class="c-acc" style="font-size:54px">+18.1</span> points over GRPO, mean of nine settings</span></div>
+    <div class="an" data-s="2" style="--d:400;display:flex;gap:70px;align-items:baseline;margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);font:500 28px var(--serif);color:var(--ink2)"><span><span class="c-acc" style="font-size:54px">+17.1</span> points over the base model</span><span><span class="c-acc" style="font-size:54px">+18.1</span> points over GRPO, mean of nine settings</span></div>
   </div>
 </section>
 
@@ -1033,11 +1033,11 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">A written belief helps most on unseen benchmarks</h2>
   <div class="body" style="--top:270px">
     <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:46px">
-      <div data-f="1">
+      <div>
         <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Accuracy (%) · 150 moves</p><div class="key"><span><i style="--c:#8ea2ff"></i>RLVB, no written belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
         <div class="bars" id="bars37" style="--h:470px;--w:36px;padding-left:44px;margin-top:26px;gap:30px"></div>
       </div>
-      <div class="card an" data-f="2" data-s="1" style="padding:28px 30px;align-self:start">
+      <div class="card an" data-s="1" style="padding:28px 30px;align-self:start">
         <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">A reward on the belief does not raise accuracy</h3>
         <div id="mini37" style="margin-top:22px"></div>
         <div class="src" style="margin-top:16px;line-height:1.5">Accuracy (%) · standard budget · <span style="white-space:nowrap">Qwen3-VL-4B</span> · small sample set · mean of three benchmarks</div>
@@ -1088,8 +1088,8 @@ svg text { font-family: var(--sans); }
   <div class="body">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><p class="lab">At the same states · several answers still possible · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
     <div class="rq1">
-      <div data-f="1"><p class="hl">Belief is exact <span>(%, higher is better)</span></p><div class="pairs an fade" id="exact24"></div></div>
-      <div data-f="2"><p class="hl">Names one answer too early <span>(%, lower is better)</span></p><div class="pairs an fade" id="early24"></div></div>
+      <div><p class="hl">Belief is exact <span>(%, higher is better)</span></p><div class="pairs an fade" id="exact24"></div></div>
+      <div><p class="hl">Names one answer too early <span>(%, lower is better)</span></p><div class="pairs an fade" id="early24"></div></div>
     </div>
     <div class="vrow fix"><span class="verdict c-open an" data-s="1"><span class="dot"></span>Not consistently</span><p class="cap an" data-s="1" style="--d:200;font-size:24px">At the same states, its belief is exact more often in 7 of 9 settings and too early less often in all 9.</p></div>
   </div>
@@ -1154,11 +1154,11 @@ svg text { font-family: var(--sans); }
   <div class="key" style="position:absolute;right:96px;top:214px;white-space:nowrap"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
   <div class="body" style="--top:280px">
     <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:70px">
-      <div data-f="1">
+      <div>
         <p class="lab">Mean posterior of the answer (%) · 150 moves</p>
         <div class="bars" id="bars35" style="--h:410px;--w:27px;padding-left:44px;margin-top:22px;gap:36px"></div>
       </div>
-      <div class="an" data-f="2" data-s="1">
+      <div class="an" data-s="1">
         <p class="lab">Answered with sufficient evidence (% of episodes)</p>
         <div id="suff35" style="margin-top:26px"></div>
         <p class="src" style="margin-top:20px">150 moves · three models pooled · RoboQuest has no posterior, so it is only in this chart</p>
@@ -1183,7 +1183,7 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">The gain is largest under two conditions</h2>
   <div class="body" style="--top:290px;--z:1.04">
     <div class="cols2" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px">
-      <div class="card an" data-f="1">
+      <div class="card an">
         <p class="lab c-acc">Condition 1</p><h3 style="margin-top:12px;font-size:34px">The compared agent answers early</h3>
         <p>Lead of RLVB over PPO with a judge,<br>task by task, standard budget</p>
         <div style="display:flex;gap:40px;align-items:flex-end;height:270px;margin-top:20px;border-bottom:1.5px solid var(--line2);padding:0 30px">
@@ -1192,7 +1192,7 @@ svg text { font-family: var(--sans); }
         </div>
         <div style="display:flex;gap:40px;padding:14px 30px 0;font:500 21px var(--sans);color:var(--ink2);text-align:center"><span style="flex:1">PPO gives &lt;40%<br>of its answers early</span><span style="flex:1">PPO gives ≥70%<br>of its answers early</span></div>
       </div>
-      <div class="card an" data-f="2" data-s="1">
+      <div class="card an" data-s="1">
         <p class="lab c-acc">Condition 2</p><h3 style="margin-top:12px;font-size:34px">More steps can reach sufficient evidence</h3>
         <p>Plays in which RLVB gets sufficient evidence (%) · 150 moves unless marked</p>
         <div id="reach29" style="margin-top:26px;display:grid;grid-template-columns:250px 1fr 110px 140px;row-gap:30px;column-gap:16px;align-items:center;font:500 23px var(--sans)"></div>
