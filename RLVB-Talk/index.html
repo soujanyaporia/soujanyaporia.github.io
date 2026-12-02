@@ -448,6 +448,24 @@ svg text { font-family: var(--sans); }
 .static .motif .ml b { animation: mlab 12s infinite both !important; }
 #p12-steps .lg { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 #p12-steps .lg.on, .still #p12-steps .lg { opacity: 1; transform: none; }
+.w39 { display: grid; grid-template-columns: 215px minmax(0, 1fr) 215px 265px; column-gap: 22px; align-items: center; }
+.w39 .h { font: 500 18px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); padding-bottom: 14px; border-bottom: 2px solid var(--line2); }
+.w39 .h.oc { color: #2c8a85; text-align: center; } .w39 .h.rl { color: var(--acc); text-align: center; }
+.w39 .nm, .w39 .sp, .w39 .c { min-height: 150px; border-bottom: 1px solid var(--line2); display: flex; align-items: center; }
+.w39 .nm { font: 600 27px/1.25 var(--sans); }
+.w39 .sp { gap: 12px; flex-wrap: nowrap; white-space: nowrap; }
+.w39 .sp .chip { height: 44px; font-size: 20px; padding: 0 14px; }
+.w39 .pl { font: 500 20px var(--mono); color: var(--open); background: var(--open-soft); border-radius: 8px; padding: 9px 12px; }
+.w39 .pl.ok { color: var(--ok); background: var(--ok-soft); }
+.w39 .ar { font: 500 22px var(--sans); color: var(--ink3); }
+.w39 .rs { font: 600 21px var(--sans); margin-left: 6px; } .w39 .rs.ok { color: var(--ok); } .w39 .rs.bad { color: var(--bad); }
+.w39 .c { justify-content: center; flex-direction: column; gap: 4px; }
+.w39 .c.oc { background: rgba(58,166,160,.07); } .w39 .c.rl { background: var(--acc-soft); }
+.w39 .v { font: 500 60px/1 var(--serif); letter-spacing: -.02em; } .w39 .v.ok { color: var(--ok); } .w39 .v.bad { color: var(--bad); } .w39 .v.mute { color: var(--ink3); }
+.w39 .two { display: flex; gap: 22px; } .w39 .two .v { font-size: 50px; }
+.w39 .c small { font: 500 17px var(--mono); color: var(--ink3); letter-spacing: .04em; }
+.w39 .f39 { padding-top: 16px; font: 600 21px/1.3 var(--sans); text-align: center; }
+.w39 .f39.oc { color: #2c8a85; } .w39 .f39.rl { color: var(--acc); }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -771,8 +789,23 @@ svg text { font-family: var(--sans); }
     <div class="tt" id="tt14" data-col="0"></div>
     <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:30px">
       <p class="cap an" data-s="1" style="--d:700"><b>The teacher prefers the action with the higher value.</b></p>
-      <p class="cap an" data-s="2" style="--d:800"><b>The reward is the log of that probability.</b> A guess gets −7.42, right or wrong.</p>
+      <p class="cap an" data-s="2" style="--d:800"><b>The reward is the log of that probability.</b></p>
     </div>
+  </div>
+</section>
+
+<section class="slide light" id="s39" data-sec="The method">
+  <div class="eb">The method · What the reward pays for</div>
+  <h2 class="ttl">RLVB rewards waiting for the evidence</h2>
+  <div class="body" style="--top:262px">
+    <div class="w39">
+      <div class="h"></div><div class="h">Three episodes in the cups game</div><div class="h oc">Outcome reward</div><div class="h rl">RLVB reward</div>
+      <div class="nm">Lucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
+      <div class="nm">Unlucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 2</span><span class="rs bad">✗ wrong</span></div><div class="c oc"><b class="v mute">0</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
+      <div class="nm">Waits for the evidence</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip ghost">LIFT 2</span><span class="ar">→</span><span class="pl ok">Possible: cup 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><span class="two"><b class="v ok">0.00</b><b class="v ok">0.00</b></span><small>at each step</small></div>
+      <div></div><div></div><div class="f39 oc">Same +1 for luck and for waiting</div><div class="f39 rl">Same −7.42 for any guess</div>
+    </div>
+    <p class="src" style="margin-top:22px">Outcome reward: 1 if the final answer is right, else 0. RLVB reward: the log of the teacher's probability for each action.</p>
   </div>
 </section>
 
@@ -1492,7 +1525,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
-  [["s12", 0], ["s13", 1], ["s14", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward", "update"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
+  [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward", "update"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
   [["s24", 0], ["s25", 1], ["s26", 2], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
