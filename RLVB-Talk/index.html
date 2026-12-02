@@ -543,6 +543,10 @@ svg text { font-family: var(--sans); }
 .t40 { display: inline-flex; align-items: baseline; gap: 7px; } .t40 i { font: 400 17px var(--sans); font-style: normal; color: var(--ink2); }
 .t40 b { font: 600 24px var(--mono); color: var(--ink); } .t40 em { font: 600 18px var(--sans); font-style: normal; }
 .t40.r i { color: var(--acc); } .t40.r b { color: var(--ok); }
+#prem21 { grid-template-columns: 230px 190px minmax(0, 1fr) 290px; }
+#prem21 .st21h { grid-column: 4; padding-left: 28px; margin-bottom: 4px; }
+#prem21 .st21 { grid-column: 4; height: 57px; display: flex; align-items: center; justify-content: space-between; padding-left: 28px; border-left: 1px solid var(--line2); }
+#prem21 .st21 b { width: 76px; text-align: right; font: 600 22px var(--mono); font-variant-numeric: tabular-nums; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1223,7 +1227,7 @@ svg text { font-family: var(--sans); }
   <div class="body">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Answers given before the evidence is sufficient (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
     <div class="pairs an fade" id="prem21"></div>
-    <p class="cap an" data-s="1" style="margin-top:18px">Lower is better. RLVB gives the fewest early answers in all nine settings.</p>
+    <p class="cap an" data-s="1" style="margin-top:18px">RLVB gives the fewest early answers (lower is better) and takes the most steps in all nine settings.</p>
   </div>
 </section>
 
@@ -1488,6 +1492,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   // s21: answers given before the evidence is sufficient, 150 moves (tab:process); p = PPO with a judge
   const byBench = (rows) => ["HiddenGames", "Pro-Worlds", "RoboQuest"].map((bn, j) => ({ name: bn, rows: MODELS.map((m, i) => ({ m, a: rows[i][j][0], b: rows[i][j][1], p: rows[i][j][2] })) }));
   pairs($("#prem21"), byBench([[[64.8, 16.7, 59.8], [94.7, 46.0, 76.3], [46.0, 21.6, 26.1]], [[96.8, 38.7, 97.6], [100, 57.0, 100], [61.6, 17.9, 60.1]], [[87.4, 44.6, 79.8], [100, 48.9, 99.7], [55.8, 16.4, 37.8]]]));
+  (() => { const ST = [[16.8, 16.3, 51.4], [18.9, 18.5, 25.4], [18.2, 18.2, 35.6], [19.9, 30.2, 70.7], [9.3, 3.7, 70.3], [10.2, 7.6, 88.1], [6.0, 7.7, 9.7], [4.2, 4.6, 15.0], [5.2, 7.6, 18.5]], C = ["var(--ink2)", "var(--ppo-ink)", "var(--acc)"], el = $("#prem21");  // steps per episode (tab:process)
+    el.insertAdjacentHTML("afterbegin", `<p class="lab st21h">Steps per episode</p>`);
+    $$(".pr", el).forEach((pr, i) => pr.insertAdjacentHTML("afterend", `<div class="st21">${ST[i].map((v, k) => `<b style="color:${C[k]}">${v.toFixed(1)}</b>`).join("")}</div>`)); })();
   // s24 left: exact belief line at the same states, before the evidence identifies the answer (tab:reading, 150 moves)
   pairs($("#exact24"), [["Tabletop", [[77.2, 69.9], [47.6, 90.1], [51.1, 80.5]]], ["MiniGrid, MineSweeper", [[31.1, 59.2], [33.9, 36.1], [50.1, 56.7]]], ["Pro-Worlds", [[72.7, 68.8], [70.9, 73.0], [71.1, 77.7]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) })));
   // s24 right: share of belief lines that name a single answer while several remain (tab:reading, same states)
