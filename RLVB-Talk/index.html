@@ -466,6 +466,54 @@ svg text { font-family: var(--sans); }
 .w39 .c small { font: 500 17px var(--mono); color: var(--ink3); letter-spacing: .04em; }
 .w39 .f39 { padding-top: 16px; font: 600 21px/1.3 var(--sans); text-align: center; }
 .w39 .f39.oc { color: #2c8a85; } .w39 .f39.rl { color: var(--acc); }
+#s40 .glow40 { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(900px 520px at 18% 8%, rgba(84,110,255,.20), transparent 70%), radial-gradient(800px 500px at 92% 100%, rgba(79,209,161,.10), transparent 70%); }
+.p40 { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.c40 { position: relative; overflow: hidden; border-radius: 24px; padding: 20px 22px 16px; border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(165deg, rgba(255,255,255,.08), rgba(255,255,255,.02) 55%, rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 50px rgba(0,0,0,.40); transition: opacity .5s, filter .5s, border-color .5s, box-shadow .5s; }
+.c40::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0)); }
+.c40.wait { opacity: .38; filter: saturate(.55); }
+.c40.on { border-color: rgba(125,145,255,.70); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(125,145,255,.30), 0 26px 80px rgba(70,95,255,.34); }
+.c40.done { border-color: rgba(79,209,161,.38); }
+.c40 .hd { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.c40 .bn { font: 600 27px var(--sans); color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.c40 .bn::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #7d8fff; box-shadow: 0 0 12px rgba(125,143,255,.9); }
+.c40.done .bn::before { background: var(--ok); box-shadow: 0 0 12px rgba(79,209,161,.9); }
+.c40 .q { font: 400 19px var(--sans); color: var(--ink2); } .c40 .q .pk { color: #ff7db5; font-weight: 600; }
+.pg40 { position: relative; height: 4px; margin: 14px 0 14px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+.pg40 i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: linear-gradient(90deg, #5a6dff, #a9b7ff); box-shadow: 0 0 10px rgba(125,145,255,.9); transition: width .35s var(--ease); }
+.c40.done .pg40 i { background: linear-gradient(90deg, #2fb383, #7ff0c3); box-shadow: 0 0 10px rgba(79,209,161,.8); }
+.c40 .st { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 50% 28%, #1f2433, #0e1016 75%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 -30px 60px rgba(0,0,0,.35); }
+.c40 .st svg, .c40 .st video, .c40 .st > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.c40 .st video, .c40 .st > img { object-fit: cover; } .c40 .st #rq40e { transition: opacity .4s; }
+.tn40 { position: absolute; right: 12px; top: 12px; z-index: 3; padding: 5px 11px; border-radius: 9px; background: rgba(10,11,15,.62); border: 1px solid rgba(255,255,255,.12); color: #fff; font: 500 15px var(--mono); backdrop-filter: blur(6px); }
+.c40 .ba { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 42px; }
+.c40 .ba.bb { margin-top: 14px; min-height: 50px; align-items: flex-start; } .c40 .ba.bb .lab { padding-top: 3px; }
+.c40 .ba .lab { width: 68px; flex: none; font-size: 15px; color: var(--ink3); }
+.c40 .bl2 { font: 500 18px/1.35 var(--mono); color: var(--open); } .c40 .bl2.one { color: var(--ok); text-shadow: 0 0 14px rgba(79,209,161,.45); }
+.c40 .ba .chip { height: 38px; font-size: 16px; padding: 0 13px; white-space: nowrap; border-radius: 10px; }
+.c40 .ba .chip.long { font-size: 13px; padding: 0 10px; letter-spacing: -.01em; }
+.c40 .ba .chip.ghost { background: none; border: 1px solid rgba(255,255,255,.18); color: var(--ink3); }
+.c40 .ba .chip.c40go { background: linear-gradient(180deg, #ffffff, #d6d9e3); color: #0c0d12; border: 0; box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(0,0,0,.45); }
+.c40 .ba .chip.c40ok { background: linear-gradient(180deg, #6ff0bf, #2fb383); color: #04170f; border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 18px rgba(79,209,161,.45); }
+.c40 .endrow { min-height: 40px; margin-top: 10px; }
+.end40 { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; font: 600 17px var(--sans); color: var(--ok); background: rgba(79,209,161,.12); border: 1px solid rgba(79,209,161,.40); box-shadow: 0 0 22px rgba(79,209,161,.18); opacity: 0; transition: opacity .5s; }
+.c40.done .end40 { opacity: 1; }
+.pwb40 { position: absolute; inset: 0; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px 18px 18px 22px; }
+.brd40 { position: relative; height: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.10); }
+.brd40 img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.fog40 { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); }
+.fog40 i { background: #161922; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.06); transition: opacity .3s; }
+.fog40 i.seen { opacity: 0; } .fog40 i.clue { opacity: 1; background: transparent; box-shadow: inset 0 0 0 3px #ffae5a, 0 0 16px rgba(255,160,70,.75); z-index: 1; }
+.win40 { position: absolute; left: 0; top: 0; width: 10%; height: 10%; box-sizing: border-box; border: 3px solid #fff; border-radius: 5px; z-index: 2; box-shadow: 0 0 0 2px rgba(13,14,18,.7), 0 0 20px 5px rgba(255,255,255,.4); transition: left .32s var(--ease), top .32s var(--ease); }
+.cnd40 { display: grid; gap: 7px; align-content: center; }
+.cnd40 span { height: 30px; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font: 500 15px var(--mono); color: var(--open); border: 1.5px solid var(--open); background: var(--open-soft); transition: all .35s; white-space: nowrap; }
+.cnd40 span.out { color: #8d909c; border-color: #3d404b; background: none; text-decoration: line-through; text-decoration-color: #6d7080; opacity: .6; }
+.cnd40 span.pick { color: #04170f; border-color: transparent; background: linear-gradient(180deg, #6ff0bf, #2fb383); box-shadow: 0 0 16px rgba(79,209,161,.5); font-weight: 700; }
+#cu40 .cu40g { transition: transform .7s var(--ease); } #cu40 .cu40g.up { transform: translateY(-112px); }
+#cu40 .cu40n { font: 700 30px var(--mono); fill: #1a1c24; text-anchor: middle; dominant-baseline: central; }
+#cu40 .cu40l { font: 600 18px var(--sans); text-anchor: middle; opacity: 0; transition: opacity .4s; } #cu40 .cu40l.show { opacity: 1; }
+#cu40 .cu40r { fill: none; stroke: var(--ok); stroke-width: 3.5; opacity: 0; transition: opacity .4s; filter: drop-shadow(0 0 8px rgba(79,209,161,.8)); } #cu40 .cu40r.show { opacity: 1; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -856,6 +904,41 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide dark" id="s40" data-sec="The method">
+  <div class="glow40" aria-hidden="true"></div>
+  <div class="eb">The method · At test time, the agent alone</div>
+  <h2 class="ttl">RLVB keeps working until its belief names one answer</h2>
+  <div class="body" style="--top:250px">
+    <div class="p40">
+      <div class="c40 wait" id="c40-0">
+        <div class="hd"><span class="bn">Pro-Worlds</span><span class="q">Which of the eight barns is it?</span></div>
+        <div class="pg40"><i id="g40-0"></i></div>
+        <div class="st"><span class="tn40" id="t40-0">turn 0 / 19</span><div class="pwb40"><div class="brd40" id="brd40"><img src="img/pw40_barn.jpg" alt=""><div class="fog40" id="fog40"></div><div class="win40" id="win40"></div></div><div class="cnd40" id="cnd40"><span>1 · jace</span><span>2 · kira</span><span>3 · lyle</span><span>4 · maeve</span><span>5 · nils</span><span>6 · opal</span><span>7 · penn</span><span>8 · rhys</span></div></div></div>
+        <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-0">&nbsp;</span></div>
+        <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-0">…</span></div>
+        <div class="endrow"><span class="end40" id="e40-0"></span></div>
+      </div>
+      <div class="c40 wait" id="c40-1">
+        <div class="hd"><span class="bn">HiddenGames</span><span class="q">Which cup hides the <b class="pk">pink cylinder</b>?</span></div>
+        <div class="pg40"><i id="g40-1"></i></div>
+        <div class="st"><span class="tn40" id="t40-1">turn 0 / 4</span><svg id="cu40" viewBox="0 0 560 420"></svg></div>
+        <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-1">&nbsp;</span></div>
+        <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-1">…</span></div>
+        <div class="endrow"><span class="end40" id="e40-1"></span></div>
+      </div>
+      <div class="c40 wait" id="c40-2">
+        <div class="hd"><span class="bn">RoboQuest</span><span class="q">Which colour is under each mug?</span></div>
+        <div class="pg40"><i id="g40-2"></i></div>
+        <div class="st"><span class="tn40" id="t40-2">turn 0 / 5</span><video id="rq40" src="img/rq_mugs.webm" muted playsinline preload="auto" poster="img/rq_mugs_start.jpg"></video><img id="rq40e" src="img/rq_mugs_end.jpg" alt="" style="opacity:0"></div>
+        <div class="ba bb"><span class="lab">Belief</span><span class="bl2" id="b40-2">&nbsp;</span></div>
+        <div class="ba"><span class="lab">Action</span><span class="chip ghost" id="a40-2">…</span></div>
+        <div class="endrow"><span class="end40" id="e40-2"></span></div>
+      </div>
+    </div>
+    <p class="src" style="margin-top:20px">Played by Qwen3-VL-8B trained with RLVB.</p>
+  </div>
+</section>
+
 <section class="slide dark" id="s17" data-sec="Results">
   <div class="eb">Results · Setup</div>
   <h2 class="ttl">Trained on one benchmark, tested on three</h2>
@@ -884,7 +967,6 @@ svg text { font-family: var(--sans); }
     </div>
   </div>
 </section>
-
 <section class="slide light" id="s18" data-sec="Results">
   <div class="eb">Results · Accuracy with 150 moves</div>
   <h2 class="ttl">With 150 moves, RLVB is best in all nine settings</h2>
@@ -1171,7 +1253,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
-  const SCENES = new Set(["s3", "s4", "s6", "s12", "s33"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
+  const SCENES = new Set(["s3", "s4", "s6", "s12", "s33", "s40"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -1522,6 +1604,71 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   // s19: Base, GRPO (action-only) and RLVB at the standard budget, all nine settings (tab:main; models in the order of MODELS)
   (() => { const D = { "HiddenGames": [[26.5, 32.5, 48.5], [24.6, 24.9, 36.2], [22.9, 23.1, 31.1]], "Pro-Worlds": [[20.2, 15.1, 32.1], [17.2, 15.2, 28.7], [14.8, 14.9, 29.9]], "RoboQuest": [[39.6, 36.9, 54.0], [28.4, 24.3, 61.2], [36.2, 34.7, 62.7]] }, C = [B, G, R], LC = ["var(--ink2)", "#2c8a85", R];
     bars($("#bars19"), Object.keys(D).map(bn => ({ name: bn, groups: MODELS.map((m, i) => ({ name: m.replace("Qwen", "Q"), bars: D[bn][i].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: k > 0, t: v.toFixed(1), ...(k === 1 && D[bn][i][0] > v ? { lv: D[bn][i][0] } : {}) })) })) })), 70, { stagger: 45, ticks: [0, 20, 40, 60], tickLab: true });
+  })();
+
+  // s40: how RLVB plays: three real test games (Qwen3-VL-8B trained with RLVB), one after another; data from the replay logs
+  (() => { const PW = {"start": [10, 1], "names": ["jace", "kira", "lyle", "maeve", "nils", "opal", "penn", "rhys"], "turns": [[9, 1, "Possible: all", "MOVE LEFT"], [8, 1, "Possible: all", "MOVE LEFT"], [7, 1, "Possible: all", "MOVE LEFT"], [6, 1, "Possible: all", "MOVE LEFT"], [5, 1, "Possible: all", "MOVE LEFT"], [6, 1, "Possible: 2, 4, 6, 7", "MOVE RIGHT"], [7, 1, "Possible: 2, 4, 6, 7", "MOVE RIGHT"], [7, 2, "Possible: 2, 4, 6, 7", "MOVE DOWN"], [8, 2, "Possible: 2, 4, 6, 7", "MOVE RIGHT"], [9, 2, "Possible: 2, 4, 6, 7", "MOVE RIGHT"], [10, 2, "Possible: 2, 4, 6, 7", "MOVE RIGHT"], [10, 3, "Possible: 2, 4", "MOVE DOWN"], [10, 4, "Possible: 2, 4", "MOVE DOWN"], [10, 5, "Possible: 2, 4", "MOVE DOWN"], [10, 6, "Possible: 2, 4", "MOVE DOWN"], [10, 7, "Possible: 2, 4", "MOVE DOWN"], [10, 8, "Possible: 2, 4", "MOVE DOWN"], [9, 8, "Possible: 2, 4", "MOVE LEFT"], [9, 8, "Possible: 4", "SUBMIT 4"]]}, CU = [["Possible: all", "LIFT 1"], ["Possible: cups 2, 3, 4", "LIFT 2"], ["Possible: cups 3, 4", "LIFT 3"], ["Possible: cup 4", "SUBMIT 4"]], MU = [["Possible: all colour assignments", "LIFT MUG 1"], ["Possible: mug 1 is blue; others unknown", "LIFT MUG 2"], ["Possible: mug 1 blue, mug 2 green; rest unknown", "LIFT MUG 3"], ["Possible: mug 4 yellow or red, mug 5 the other", "LIFT MUG 4"], ["Possible: 1 blue, 2 green, 3 purple, 4 red, 5 yellow", "SUBMIT 1:blue 2:green 3:purple 4:red 5:yellow"]];
+    const el = id => document.getElementById(id), cards = [0, 1, 2].map(k => el("c40-" + k));
+    const setBA = (k, belief, action, turn, n, one) => { const b = el("b40-" + k), a = el("a40-" + k);
+      b.textContent = belief || " "; b.classList.toggle("one", !!one);
+      a.textContent = action || "…"; a.className = "chip " + (!action ? "ghost" : /^SUBMIT/.test(action) ? "c40ok" : "c40go") + ((action || "").length > 24 ? " long" : "");
+      el("t40-" + k).textContent = `turn ${turn} / ${n}`; el("g40-" + k).style.width = (turn / n * 100) + "%"; };
+    const state = (k, st) => { cards[k].classList.remove("wait", "on", "done"); cards[k].classList.add(st); };
+    // ---- Pro-Worlds: the picture under fog, as on slide 4
+    const fog = el("fog40"), win = el("win40"), cnd = [...el("cnd40").children];
+    fog.innerHTML = "<i></i>".repeat(100); const cell = (c, r) => fog.children[(r - 1) * 10 + (c - 1)];
+    const ids = b => /all/.test(b) ? [1, 2, 3, 4, 5, 6, 7, 8] : (b.replace(/^Possible:\s*/, "").match(/\d+/g) || []).map(Number);
+    let at = PW.start;
+    const put = (c, r) => { win.style.left = (c - 1) * 10 + "%"; win.style.top = (r - 1) * 10 + "%"; cell(c, r).classList.add("seen"); at = [c, r]; };
+    const pwReset = () => { [...fog.children].forEach(x => x.classList.remove("seen", "clue")); cnd.forEach(x => x.classList.remove("out", "pick")); put(...PW.start); setBA(0, "", "", 0, PW.turns.length); };
+    const pwTurn = k => { const [c, r, b, a] = PW.turns[k], prev = k ? PW.turns[k - 1][2] : "Possible: all";
+      if (k && ids(b).join() !== ids(prev).join()) cell(...at).classList.add("clue");
+      const keep = ids(b); cnd.forEach((x, i) => x.classList.toggle("out", !keep.includes(i + 1)));
+      setBA(0, b, a, k + 1, PW.turns.length, keep.length === 1);
+      if (/^SUBMIT/.test(a)) { const pick = +a.match(/\d+/)[0]; cnd[pick - 1].classList.add("pick"); el("e40-0").textContent = `✓ Right: barn ${pick}, when one was left`; }
+      else put(c, r); };
+    // ---- HiddenGames cups: target under cup 4; cups 2 and 3 hide look-alikes; cup 1 is empty
+    const cg = el("cu40"), CX = [95, 215, 335, 455];
+    const defs = svg("defs", {}, cg), grad = (id, stops, x2 = 1, y2 = 0) => { const g = svg("linearGradient", { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(([o, c]) => svg("stop", { offset: o, "stop-color": c }, g)); };
+    grad("cuB", [[0, "#9ea2b2"], [.28, "#f6f7fb"], [.5, "#e4e6ee"], [1, "#8d91a1"]]); grad("cuT", [[0, "#ffffff"], [1, "#c9ccd8"]], 0, 1);
+    grad("tbl", [[0, "#3a3f4e"], [1, "#1c1f28"]], 0, 1);
+    [["pk", "#ff9cc6", "#d8457f"], ["cy", "#7ff3ff", "#0f9aa8"], ["bk", "#6b6f7c", "#22242b"]].forEach(([id, a, b]) => grad("o" + id, [[0, b], [.35, a], [1, b]]));
+    svg("ellipse", { cx: 280, cy: 346, rx: 250, ry: 22, style: "fill:rgba(0,0,0,.45);filter:blur(8px)" }, cg);
+    svg("rect", { x: 22, y: 330, width: 516, height: 16, rx: 8, style: "fill:url(#tbl)" }, cg); svg("rect", { x: 30, y: 330, width: 500, height: 2, rx: 1, style: "fill:rgba(255,255,255,.18)" }, cg);
+    [[1, "bk"], [2, "cy"], [3, "pk"]].forEach(([i, o]) => { const x = CX[i]; svg("rect", { x: x - 17, y: 286, width: 34, height: 44, rx: 3, style: `fill:url(#o${o})` }, cg);
+      svg("ellipse", { cx: x, cy: 286, rx: 17, ry: 6, style: `fill:url(#o${o});filter:brightness(1.35)` }, cg); });
+    const TL = ["empty", "black ✕", "cyan ✕", "pink ✓"], TC = ["var(--ink3)", "#ff8a8a", "#ff8a8a", "var(--ok)"];
+    const tls = TL.map((t, i) => svg("text", { x: CX[i], y: 382, class: "cu40l", style: `fill:${TC[i]}` }, cg, t));
+    const ring = svg("rect", { x: CX[3] - 60, y: 218, width: 120, height: 128, rx: 18, class: "cu40r" }, cg);
+    const cupG = CX.map((x, i) => { const g = svg("g", { class: "cu40g" }, cg);
+      svg("ellipse", { cx: x, cy: 332, rx: 52, ry: 7, style: "fill:rgba(0,0,0,.35)" }, g);
+      svg("path", { d: `M${x - 50} 330 L${x + 50} 330 L${x + 37} 228 L${x - 37} 228 Z`, style: "fill:url(#cuB)" }, g);
+      svg("ellipse", { cx: x, cy: 228, rx: 37, ry: 8, style: "fill:url(#cuT)" }, g);
+      svg("path", { d: `M${x - 30} 322 L${x - 22} 238`, style: "stroke:rgba(255,255,255,.75);stroke-width:5;stroke-linecap:round" }, g);
+      svg("text", { x, y: 288, class: "cu40n" }, g, String(i + 1)); return g; });
+    const cuReset = () => { cupG.forEach(g => g.classList.remove("up")); tls.forEach(t => t.classList.remove("show")); ring.classList.remove("show"); setBA(1, "", "", 0, CU.length); };
+    const cuTurn = k => { const [b, a] = CU[k]; setBA(1, b, a, k + 1, CU.length, /cup \d+$/.test(b)); const n = +a.match(/\d+/)[0] - 1;
+      if (/^LIFT/.test(a)) T(() => { cupG[n].classList.add("up"); T(() => tls[n].classList.add("show"), 500); }, 350);
+      else { ring.classList.add("show"); T(() => { cupG[n].classList.add("up"); tls[n].classList.add("show"); }, 600); el("e40-1").textContent = "✓ Right: cup 4, never lifted"; } };
+    // ---- RoboQuest time-lapse: five segments of 3.2 s, one per RLVB turn
+    const v = el("rq40"), vEnd = el("rq40e"), SEG = 3.2; let raf = 0;
+    const rqReset = () => { cancelAnimationFrame(raf); try { v.pause(); v.currentTime = 0; } catch (e) { } vEnd.style.opacity = 0; setBA(2, "", "", 0, MU.length); };
+    const rqTick = () => { const k = Math.min(MU.length - 1, Math.floor(v.currentTime / SEG)); setBA(2, MU[k][0], MU[k][1], k + 1, MU.length, k === 4); if (!v.ended) raf = requestAnimationFrame(rqTick); };
+    const rqEnd = () => { cancelAnimationFrame(raf); setBA(2, MU[4][0], MU[4][1], 5, MU.length, true); vEnd.style.opacity = 1; el("e40-2").textContent = "✓ Right: mug 5 inferred, never lifted"; state(2, "done"); };
+    v.addEventListener("ended", rqEnd);
+    const finalAll = () => { pwReset(); PW.turns.forEach((_, k) => pwTurn(k)); cuReset();
+      CU.forEach(([b, a], k) => { setBA(1, b, a, k + 1, CU.length, /cup \d+$/.test(b)); const n = +a.match(/\d+/)[0] - 1; cupG[n].classList.add("up"); tls[n].classList.add("show"); });
+      ring.classList.add("show"); el("e40-1").textContent = "✓ Right: cup 4, never lifted"; cancelAnimationFrame(raf);
+      setBA(2, MU[4][0], MU[4][1], 5, MU.length, true); vEnd.style.opacity = 1; el("e40-2").textContent = "✓ Right: mug 5 inferred, never lifted";
+      cards.forEach(c => { c.classList.remove("wait", "on"); c.classList.add("done"); }); };
+    SC.s40 = { enter() { if (STILL) { finalAll(); return; }
+        pwReset(); cuReset(); rqReset(); ["e40-0", "e40-1", "e40-2"].forEach(i => el(i).textContent = ""); cards.forEach(c => { c.classList.remove("on", "done"); c.classList.add("wait"); });
+        state(0, "on"); const MS = 520; PW.turns.forEach((_, k) => T(() => pwTurn(k), 700 + k * MS));
+        const t1 = 700 + PW.turns.length * MS + 1200; T(() => state(0, "done"), t1 - 600);
+        T(() => { state(1, "on"); CU.forEach((_, k) => T(() => cuTurn(k), 400 + k * 1600)); }, t1);
+        const t2 = t1 + 400 + CU.length * 1600 + 1400; T(() => state(1, "done"), t2 - 500);
+        T(() => { state(2, "on"); vEnd.style.opacity = 0; v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => rqEnd()); raf = requestAnimationFrame(rqTick); }, t2); },
+      leave() { rqReset(); } };
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
