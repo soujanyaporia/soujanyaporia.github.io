@@ -523,8 +523,8 @@ svg text { font-family: var(--sans); }
 .k18 > div { display: flex; align-items: center; gap: 16px; } .k18 b { font: 500 54px/1 var(--serif); }
 .k18 span:not(.pill) { font: 500 24px/1.25 var(--serif); color: var(--ink2); }
 #bars18 .g:last-child .gn { color: var(--open); }
-#bars41 .g .cols, #bars42 .g .cols { gap: 12px; } #bars41 .bv, #bars42 .bv { font-size: 20px; } #bars41 .gn, #bars42 .gn { font-size: 21px; }
-#bars41 .grid-y, #bars42 .grid-y { left: -90px; right: -90px; } #bars41 .g:first-child .grid-y, #bars42 .g:first-child .grid-y { left: 0; } #bars41 .g:last-child .grid-y, #bars42 .g:last-child .grid-y { right: 0; }
+#bars41 .g .cols, #bars42 .g .cols { gap: 10px; } #bars41 .bv, #bars42 .bv { font-size: 19px; } #bars41 .gn, #bars42 .gn { font-size: 20px; white-space: nowrap; }
+#bars41 .grid-y, #bars42 .grid-y { left: -70px; right: -70px; } #bars41 .g:first-child .grid-y, #bars42 .g:first-child .grid-y { left: 0; } #bars41 .g:last-child .grid-y, #bars42 .g:last-child .grid-y { right: 0; }
 #bars42 .gn .sh { display: block; margin-top: 6px; font: 600 19px var(--mono); color: #7c5cd6; }
 .v41 { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; margin-top: 22px; }
 .v41 .chip { height: 40px; font-size: 18px; padding: 0 13px; justify-self: start; } .v41 p { font: 400 22px/1.3 var(--sans); color: var(--ink2); margin: 0; }
@@ -1057,8 +1057,8 @@ svg text { font-family: var(--sans); }
       <div>
         <p class="lab">Accuracy (%) · Qwen3-VL-4B · 150 moves · three seeds</p>
         <div class="key" style="margin-top:16px"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i style="--c:#8ea2ff"></i>RLVB (SFT)</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
-        <div class="bars" id="bars41" style="--h:490px;--w:58px;padding-left:44px;margin-top:40px"></div>
-        <p class="src" style="margin-top:20px">On the other HiddenGames tasks, RLVB (SFT) is below the base model.</p>
+        <div class="bars" id="bars41" style="--h:490px;--w:44px;padding-left:44px;margin-top:40px"></div>
+        <p class="src" style="margin-top:20px">Other HiddenGames: MiniGrid, MineSweeper, FrozenLake, Sokoban.</p>
       </div>
       <div class="card" style="padding:30px 34px;align-self:start">
         <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">Same teacher and states, no reward</h3>
@@ -1181,8 +1181,8 @@ svg text { font-family: var(--sans); }
       <div>
         <p class="lab">Accuracy (%) · Qwen3-VL-4B · 150 moves · three seeds</p>
         <div class="key" style="margin-top:16px"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:#7c5cd6"></i>Base + harness</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
-        <div class="bars" id="bars42" style="--h:450px;--w:72px;padding-left:44px;margin-top:40px"></div>
-        <p class="src" style="margin-top:20px">On RoboQuest the agent checks its own free-text line. No gain on MiniGrid or MineSweeper.</p>
+        <div class="bars" id="bars42" style="--h:450px;--w:54px;padding-left:44px;margin-top:40px"></div>
+        <p class="src" style="margin-top:20px;line-height:1.5">On MiniGrid, MineSweeper and RoboQuest the agent checks its own line.<br>FrozenLake and Sokoban have no answer to hold.</p>
       </div>
       <div class="card" style="padding:30px 34px;align-self:start">
         <h3 style="font:600 28px/1.25 var(--sans);color:var(--ink);margin:0">The harness holds an answer while the agent's own line names several</h3>
@@ -1679,15 +1679,15 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   })();
 
   // s41: RLVB (SFT) against RLVB, Qwen3-VL-4B, 150 moves, seeds 0-2 (analysis/dagger/dagger_seeds.txt); answers its line rules out (tab:dagger_play)
-  (() => { const D = { "Tabletop": [19.8, 21.9, 50.3, 48.2], "Pro-Worlds": [18.3, 14.0, 29.4, 44.6], "RoboQuest": [34.0, 39.0, 49.2, 63.9] }, C = [B2, P, "#8ea2ff", R], LC = [null, null, "var(--ink2)", null];
+  (() => { const D = { "Tabletop": [19.8, 21.9, 50.3, 48.2], "Other HiddenGames": [31.9, 30.8, 26.5, 34.4], "Pro-Worlds": [18.3, 14.0, 29.4, 44.6], "RoboQuest": [34.0, 39.0, 49.2, 63.9] }, C = [B2, P, "#8ea2ff", R], LC = [null, null, "var(--ink2)", null];
     bars($("#bars41"), [{ name: "", groups: Object.keys(D).map(bn => ({ name: bn, bars: D[bn].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: true, t: v.toFixed(1) })) })) }], 70, { ticks: [0, 20, 40, 60], tickLab: true });
     $("#mini41").innerHTML = [["Base", 3.7, "var(--base2)", "var(--ink2)"], ["RLVB (SFT)", 16.0, "#8ea2ff", "var(--ink)"], ["RLVB", 0.0, "var(--acc)", "var(--acc)"]].map(r =>
       `<div class="m41"><span class="rn">${r[0]}</span><div class="tk"><i style="width:${r[1] / 20 * 100}%;background:${r[2]}"></i></div><b style="color:${r[3]}">${r[1].toFixed(1)}</b></div>`).join("");
   })();
 
   // s42: belief gate on Base (w/ belief), Qwen3-VL-4B, 150 moves, seeds 0-2 (tab:gate; RoboQuest: self-check gate, belief_gate/gate_selfcheck.txt)
-  (() => { const D = [["Tabletop", [19.8, 33.1, 48.2], 47], ["Pro-Worlds", [18.3, 32.1, 44.6], 53], ["RoboQuest", [34.0, 57.9, 63.9], 80]], C = [B2, "#7c5cd6", R];
-    bars($("#bars42"), [{ name: "", groups: D.map(([bn, v, sh]) => ({ name: `${bn}<span class="sh">${sh}% of the gain</span>`, bars: v.map((x, k) => ({ v: x, c: C[k], lab: true, t: x.toFixed(1) })) })) }], 70, { ticks: [0, 20, 40, 60], tickLab: true });
+  (() => { const D = [["Tabletop", [19.8, 33.1, 48.2], "47% of the gain"], ["MiniGrid, MineSweeper", [17.7, 15.8, 21.7], "no gain"], ["Pro-Worlds", [18.3, 32.1, 44.6], "53% of the gain"], ["RoboQuest", [34.0, 57.9, 63.9], "80% of the gain"]], C = [B2, "#7c5cd6", R];
+    bars($("#bars42"), [{ name: "", groups: D.map(([bn, v, sh]) => ({ name: `${bn}<span class="sh">${sh}</span>`, bars: v.map((x, k) => ({ v: x, c: C[k], lab: true, t: x.toFixed(1) })) })) }], 70, { ticks: [0, 20, 40, 60], tickLab: true });
   })();
 
   // s19: Base, GRPO (action-only) and RLVB at the standard budget, all nine settings (tab:main; models in the order of MODELS)
