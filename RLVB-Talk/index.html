@@ -514,6 +514,11 @@ svg text { font-family: var(--sans); }
 #cu40 .cu40n { font: 700 30px var(--mono); fill: #1a1c24; text-anchor: middle; dominant-baseline: central; }
 #cu40 .cu40l { font: 600 18px var(--sans); text-anchor: middle; opacity: 0; transition: opacity .4s; } #cu40 .cu40l.show { opacity: 1; }
 #cu40 .cu40r { fill: none; stroke: var(--ok); stroke-width: 3.5; opacity: 0; transition: opacity .4s; filter: drop-shadow(0 0 8px rgba(79,209,161,.8)); } #cu40 .cu40r.show { opacity: 1; }
+#s24 .rq1 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+#s24 .hl { font: 600 24px var(--sans); margin-bottom: 10px; } #s24 .hl span { font: 400 19px var(--sans); color: var(--ink3); }
+#s24 .pairs { grid-template-columns: 150px 118px 1fr; column-gap: 12px; }
+#s24 .pairs .gl { font-size: 21px; } #s24 .pairs .ml { font-size: 18px; height: 52px; } #s24 .pairs .pr { height: 52px; padding: 0 62px 0 50px; }
+#s24 .pairs .ax { padding-left: 50px; padding-right: 62px; font-size: 17px; } #s24 .pairs .v { font-size: 17px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1085,9 +1090,12 @@ svg text { font-family: var(--sans); }
   <div class="eb">Why it works</div>
   <h2 class="ttl">Does RLVB read its evidence better?</h2>
   <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns where the belief lists exactly the answers still possible (%, higher is better) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
-    <div class="pairs an fade" id="exact24"></div>
-    <div class="vrow fix"><span class="verdict c-open an" data-s="1"><span class="dot"></span>Not consistently</span><p class="cap an" data-s="1" style="--d:200;font-size:24px">Exact less often in 5 of 9 settings. RLVB spends more turns at late states, and its belief often still lists several answers after the evidence is sufficient.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><p class="lab">At the same states · several answers still possible · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
+    <div class="rq1">
+      <div><p class="hl">Belief is exact <span>(%, higher is better)</span></p><div class="pairs an fade" id="exact24"></div></div>
+      <div><p class="hl">Names one answer too early <span>(%, lower is better)</span></p><div class="pairs an fade" id="early24"></div></div>
+    </div>
+    <div class="vrow fix"><span class="verdict c-open an" data-s="1"><span class="dot"></span>Not consistently</span><p class="cap an" data-s="1" style="--d:200;font-size:24px">At the same states, its belief is exact more often in 7 of 9 settings and too early less often in all 9.</p></div>
   </div>
 </section>
 
@@ -1395,8 +1403,10 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   // s21: answers given before the evidence is sufficient, 150 moves (tab:process); p = PPO with a judge
   const byBench = (rows) => ["HiddenGames", "Pro-Worlds", "RoboQuest"].map((bn, j) => ({ name: bn, rows: MODELS.map((m, i) => ({ m, a: rows[i][j][0], b: rows[i][j][1], p: rows[i][j][2] })) }));
   pairs($("#prem21"), byBench([[[64.8, 16.7, 59.8], [94.7, 46.0, 76.3], [46.0, 21.6, 26.1]], [[96.8, 38.7, 97.6], [100, 57.0, 100], [61.6, 17.9, 60.1]], [[87.4, 44.6, 79.8], [100, 48.9, 99.7], [55.8, 16.4, 37.8]]]));
-  // s24: share of turns with an exact belief line (tab:exact_turns)
-  pairs($("#exact24"), byBench([[[45.4, 68.3], [82.5, 57.7], [84.3, 86.4]], [[47.7, 28.3], [80.2, 57.5], [70.5, 75.9]], [[48.4, 24.8], [81.4, 59.3], [74.2, 85.0]]]));
+  // s24 left: exact belief line at the same states, before the evidence identifies the answer (tab:reading, 150 moves)
+  pairs($("#exact24"), [["Tabletop", [[77.2, 69.9], [47.6, 90.1], [51.1, 80.5]]], ["MiniGrid, MineSweeper", [[31.1, 59.2], [33.9, 36.1], [50.1, 56.7]]], ["Pro-Worlds", [[72.7, 68.8], [70.9, 73.0], [71.1, 77.7]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) })));
+  // s24 right: share of belief lines that name a single answer while several remain (tab:reading, same states)
+  pairs($("#early24"), [["Tabletop", [[13.8, 2.2], [30.2, 3.2], [41.4, 15.6]]], ["MiniGrid, MineSweeper", [[43.2, 7.8], [35.3, 33.4], [39.8, 34.7]]], ["Pro-Worlds", [[7.5, 1.6], [2.6, 2.5], [3.4, 1.1]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) })));
   // s27: open beliefs, share of those turns on which the agent answers (tab:open_beliefs); a = PPO with a judge
   pairs($("#open27"), ["Tabletop", "Pro-Worlds", "RoboQuest"].map((bn, j) => ({ name: bn, rows: MODELS.map((m, i) => { const v = [[[8.3, 8.7], [82.5, 2.9], [30.7, 0.3]], [[1.5, 0.1], [20.7, 0.2], [12.7, 0.2]], [[2.8, 1.8], [10.8, 1.7], [5.9, 0.9]]][j][i]; return { m, a: v[0], b: v[1] }; }) })));
 
