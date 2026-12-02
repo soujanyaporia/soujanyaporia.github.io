@@ -443,9 +443,11 @@ svg text { font-family: var(--sans); }
 .w38 .tag { align-self: flex-start; margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 19px; border: 1.5px solid var(--ink); font: 600 19px var(--sans); color: var(--ink); }
 .w38 .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--open); }
 .static * { transition: none !important; animation: none !important; }
-.static .motif .d { opacity: .16; transform: scale(.82); }
-.static .motif .d.win { opacity: 1; transform: none; border-color: var(--ok); color: var(--ok); background: var(--ok-soft); box-shadow: 0 0 0 16px rgba(79,209,161,.16); }
-.static .motif .ml b { opacity: 1; }
+.static .motif .d { animation: mout 12s infinite both !important; animation-delay: calc(var(--k) * 1.05s) !important; }
+.static .motif .d.win { animation-name: mwin !important; animation-delay: 0s !important; }
+.static .motif .ml b { animation: mlab 12s infinite both !important; }
+#p12-steps .lg { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+#p12-steps .lg.on, .still #p12-steps .lg { opacity: 1; transform: none; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -716,22 +718,22 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s12" data-hold="2600,2600,2600" data-sec="The method">
+<section class="slide light" id="s12" data-sec="The method">
   <div class="eb">The method · The verifiable belief</div>
   <h2 class="ttl">The exact posterior gives the answers still possible</h2>
   <div class="body">
     <div style="display:grid;grid-template-columns:960px 1fr;gap:60px">
-      <div class="an">
+      <div>
         <svg class="cupsvg" id="cups12" style="width:960px;height:605px" viewBox="0 -210 1000 630" width="1000" height="630" role="img" aria-label="Posterior over the four cups: a quarter each, then a third each after lifting cup 1, then a half each after lifting cup 3, then cup 4 for certain after lifting cup 2."></svg>
       </div>
       <div style="padding-top:10px">
-        <p class="formula an" style="--d:200;font-size:42px;white-space:nowrap"><i>b<sub>t</sub></i>(<i>θ</i>) <span class="op prop">∝</span> <i>p</i><sub>0</sub>(<i>θ</i>) <span class="op bigop">∏</span><sub><i>s</i>&lt;<i>t</i></sub> <i>p</i>(<i>o<sub>s</sub></i> <span class="op">|</span> <i>θ</i>, <i>a</i><sub>1:<i>s</i></sub>)</p>
-        <p class="cap an" style="--d:350;margin-top:20px">θ is the hidden target, a is an action and o is what it showed. The simulator lists every possible target and drops those that disagree with what was seen.</p>
+        <p class="formula" style="font-size:42px;white-space:nowrap"><i>b<sub>t</sub></i>(<i>θ</i>) <span class="op prop">∝</span> <i>p</i><sub>0</sub>(<i>θ</i>) <span class="op bigop">∏</span><sub><i>s</i>&lt;<i>t</i></sub> <i>p</i>(<i>o<sub>s</sub></i> <span class="op">|</span> <i>θ</i>, <i>a</i><sub>1:<i>s</i></sub>)</p>
+        <p class="cap" style="margin-top:20px">θ is the hidden target, a is an action and o is what it showed. The simulator lists every possible target and drops those that disagree with what was seen.</p>
         <div style="margin-top:34px;display:flex;flex-direction:column;gap:14px" id="p12-steps">
-          <div class="an" data-s="1" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 1</span><span class="cap">a green cylinder</span></div>
-          <div class="an" data-s="2" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 3</span><span class="cap">empty</span></div>
-          <div class="an" data-s="3" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 2</span><span class="cap">empty</span></div>
-          <div class="an" data-s="3" style="--d:700;margin-top:18px"><span class="verdict c-ok" style="font-size:40px"><span class="dot"></span>Sufficient evidence</span><p class="cap" style="margin-top:6px">one answer has probability of at least 0.95</p></div>
+          <div class="lg" data-k="1" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 1</span><span class="cap">a green cylinder</span></div>
+          <div class="lg" data-k="2" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 3</span><span class="cap">empty</span></div>
+          <div class="lg" data-k="3" style="display:flex;gap:18px;align-items:center"><span class="chip ghost">LIFT 2</span><span class="cap">empty</span></div>
+          <div class="lg" data-k="4" style="margin-top:18px"><span class="verdict c-ok" style="font-size:40px"><span class="dot"></span>Sufficient evidence</span><p class="cap" style="margin-top:6px">one answer has probability of at least 0.95</p></div>
         </div>
       </div>
     </div>
@@ -1136,7 +1138,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
-  const SCENES = new Set(["s3", "s4", "s6"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
+  const SCENES = new Set(["s3", "s4", "s6", "s12", "s33"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -1344,7 +1346,11 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       T(() => { act.textContent = "SUBMIT 4"; act.style.opacity = 1; act.classList.add("bad"); }, 4700);
       T(() => { c6.ring.classList.add("show"); x.style.opacity = 1; }, 5300);
       })(); } };
-  SC.s12 = { step(n) { c12.lift([[], [1], [1, 3], [1, 2, 3]][n]); c12.post([[.25, .25, .25, .25], [0, .33, .33, .33], [0, .5, 0, .5], [0, 0, 0, 1]][n]); c12.ring.classList.toggle("show", n === 3); c12.ring.classList.add("ok"); }, leave() { SC.s12.step(0); } };
+  // s12: the posterior after each lift; plays once, and each log row appears with its lift
+  (() => { const L = [[], [1], [1, 3], [1, 2, 3]], PO = [[.25, .25, .25, .25], [0, .33, .33, .33], [0, .5, 0, .5], [0, 0, 0, 1]], rows = $$("#p12-steps .lg");
+    const st = n => { c12.lift(L[n]); c12.post(PO[n]); c12.ring.classList.add("ok"); c12.ring.classList.toggle("show", n === 3); rows.forEach(r => r.classList.toggle("on", +r.dataset.k <= n || (n === 3 && r.dataset.k === "4"))); };
+    SC.s12 = { enter() { if (STILL) { st(3); return; } st(0); T(() => st(1), 1300); T(() => st(2), 3300); T(() => st(3), 5300); }, leave() { st(0); } };
+  })();
 
   /* ---------------- s3: the kitchen episodes ---------------- */
   function lane(id, run, ms, okEnd) { const el = $(id), dots = $(".dots", el), act = $(".act", el), fb = $(".fb", el), bl = $(".bl", el), tn = $(".tn", el), res = $(".res", el), n = run.a.length;
@@ -1433,7 +1439,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     svg("text", { x: RX, y: 662, class: "capn" }, g, "Every turn is compared with other turns at the same state.");
     const set = n => { els.forEach(([el, f, t]) => el.classList.toggle("v", n >= f && n < t)); tok.style.transform = `translateX(${LX[Math.min(n, 4)] - LX[0]}px)`; tok.style.opacity = n >= 5 ? 0 : 1; };
     set(0);
-    SC.s33 = { enter() { if (STILL || $("#s33").classList.contains("static")) { set(12); return; } let n = 0; set(0); (function tick() { n = n >= 15 ? 0 : n + 1; set(n); T(tick, n === 0 ? 700 : n === 6 || n === 12 ? 1900 : 950); })(); }, leave() { set(0); } };
+    SC.s33 = { enter() { if (STILL || $("#s33").classList.contains("static")) { set(12); return; } let n = 0; set(0); const tick = () => { n += 1; set(n); if (n < 12) T(tick, n === 6 ? 1900 : 950); }; T(tick, 700); }, leave() { set(0); } };
   })();
 
   /* ---------------- s34: time spent sampling and updating ---------------- */
