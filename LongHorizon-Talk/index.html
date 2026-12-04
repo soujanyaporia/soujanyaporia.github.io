@@ -563,7 +563,10 @@ svg text { font-family: var(--sans); }
 .k1a { fill: none; stroke: var(--ink3); stroke-width: 2.5; }
 .two2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .card.arm { padding: 38px 42px; } .card.arm h3 { font: 500 50px/1.15 var(--serif); margin-top: 12px; } .card.arm > p:not(.lab):not(.src) { font: 400 27px/1.45 var(--sans); margin-top: 26px; }
-#k2 .card.arm { min-height: 520px; } #k2 .cap { font-size: 30px; }
+#k2 .card.arm { min-height: 0; padding: 28px 38px 26px; } #k2 .card.arm h3 { font-size: 44px; margin-top: 8px; } #k2 .card.arm > p:not(.lab):not(.src) { font-size: 24px; margin-top: 16px; } #k2 .tiles { margin-top: 20px; } #k2 .two2 { gap: 36px; }
+.lit2 { margin-top: 26px; padding: 24px 38px; border-top: 5px solid var(--ok); display: grid; grid-template-columns: 640px max-content minmax(0, 1fr); gap: 44px; align-items: center; }
+.lit2 .lab { color: var(--ok); } .lit2 h3 { font: 500 36px/1.15 var(--serif); margin-top: 8px; white-space: nowrap; } .lit2 > p { font: 400 23px/1.4 var(--sans); color: var(--ink2); margin: 0; }
+.lt2 { display: flex; align-items: center; gap: 10px; } .lt2 span { height: 46px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--ok); background: var(--ok-soft); color: var(--ok); font: 600 20px var(--mono); display: inline-flex; align-items: center; white-space: nowrap; } .lt2 span.g { border-style: dashed; background: none; } .lt2 i { font: 500 22px var(--mono); color: var(--ink3); font-style: normal; }
 .card.arm.dm { border-top: 5px solid var(--dm); } .card.arm.rl { border-top: 5px solid var(--acc); }
 .tiles { display: grid; grid-template-columns: repeat(12, 58px); gap: 8px; margin-top: 30px; }
 .tiles i { position: relative; width: 58px; height: 58px; border-radius: 7px; background: url(img/candle_board.jpg) 0 0 / 1000% 1000% no-repeat; box-shadow: inset 0 0 0 1px rgba(127,127,127,.25); }
@@ -1045,26 +1048,31 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="k2" data-sec="Long-horizon agents">
   <div class="eb">Long-horizon agents</div>
-  <h2 class="ttl">Long tasks ask two things of an agent</h2>
-  <div class="body" style="--top:250px">
+  <h2 class="ttl">What a long-horizon agent needs</h2>
+  <div class="body" style="--top:240px">
     <div class="two2">
       <div class="card arm dm">
-        <p class="lab c-dm">Ability 1 · <span class="nt">δ-mem</span></p>
+        <p class="lab c-dm">Within a task · Ability 1 · <span class="nt">δ-mem</span></p>
         <h3>Keep what it has seen</h3>
         <div class="tiles" id="k2t"></div>
         <p class="src" style="margin-top:10px">Pro-Worlds: one picture per turn, all kept in the prompt</p>
         <p>Keeping the whole history as text makes attention cost grow with the square of its length, and long contexts are used less well.</p>
       </div>
       <div class="card arm rl">
-        <p class="lab c-acc">Ability 2 · RLVB</p>
+        <p class="lab c-acc">Within a task · Ability 2 · RLVB</p>
         <h3>Know when it has seen enough</h3>
         <div class="k2b"><span class="lab">Its belief</span><span class="bl">Possible: cups 2, 4</span><span class="lab">Its action</span><span><span class="chip bad">SUBMIT 4</span></span></div>
         <p class="src" style="margin-top:10px">HiddenGames: two cups still possible</p>
         <p>With 150 moves, agents still answer after a few steps, while their own belief names several answers.</p>
       </div>
     </div>
-    <p class="cap" style="margin-top:34px">An agent needs both: it must keep the evidence, and wait until the evidence is enough.</p>
+    <div class="card lit2">
+      <div><p class="lab">Across tasks · <span class="nt" style="font-weight:600">LiT</span></p><h3>Keep learning from one task to the next</h3></div>
+      <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
+      <p>Continual learning. LiT trains a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p>
+    </div>
   </div>
+  <p class="cite">Lei, Zhang, Zhang, Guo, Poria. <i>LiT: Towards Efficient Training for Continual Learning Intelligence.</i> arXiv:2611.41224, 2026</p>
 </section>
 
 <section class="slide dark" id="d1" data-sec="δ-mem · The problem">
