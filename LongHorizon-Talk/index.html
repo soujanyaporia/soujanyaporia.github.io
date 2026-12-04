@@ -1486,6 +1486,33 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide light" id="s16" data-sec="RLVB · The method">
+  <div class="eb"><b>RLVB</b> · The method · <b>The idea</b> · Train and test</div>
+  <h2 class="ttl">But how do we get the posterior?</h2>
+  <p class="sub">Train in closed games whose rules are known, where it is exact. Then test where it is not.</p>
+  <div class="body" style="--top:340px;--z:1.22">
+    <div class="cols2">
+      <div class="card an" style="border-color:var(--line2)">
+        <p class="lab">Training · closed games with known rules</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+          <div class="an left" style="--d:200;display:flex;gap:16px;align-items:center"><span class="chip">simulator</span><span class="cap">hidden target, rules</span></div>
+          <div class="an left" style="--d:400;display:flex;gap:16px;align-items:center"><span class="chip" style="background:var(--open);color:var(--bg)">exact posterior</span><span class="cap">after every step</span></div>
+          <div class="an left" style="--d:600;display:flex;gap:16px;align-items:center"><span class="chip" style="background:var(--acc);color:var(--bg)">teacher</span><span class="cap">scores each action</span></div>
+        </div>
+        <p style="margin-top:30px">The reward needs no judge, critic or reward model.</p>
+      </div>
+      <div class="card an" data-s="1" style="border-color:var(--acc)">
+        <p class="lab c-acc">Test · unseen tasks, the agent alone</p>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+          <div style="display:flex;gap:16px;align-items:center"><span class="chip ghost">history</span><span class="cap">→</span><span class="bl">Possible: …</span><span class="cap">→</span><span class="chip">action</span></div>
+        </div>
+        <p style="margin-top:30px">No posterior and no teacher. Does acting on its own belief carry over to games it never saw, and to RoboQuest, where the belief is free text and no posterior can be computed?</p>
+        <p class="bl an" data-s="2" style="margin-top:22px;font-size:23px"><i>RoboQuest ·</i> Possible: blue water bottle may be in drawer 2 or another compartment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light" id="s12" data-sec="RLVB · The method">
   <div class="eb"><b>RLVB</b> · The method · The verifiable belief</div>
   <h2 class="ttl">The exact posterior gives the answers still possible</h2>
@@ -1822,31 +1849,6 @@ svg text { font-family: var(--sans); }
     <div style="display:flex;gap:60px;margin-top:30px;align-items:flex-start">
       <p class="formula an" data-s="1" style="font-size:40px;white-space:nowrap"><i>w<sub>i</sub></i> <span class="op prop">∝</span> <i>R<sub>i</sub></i> − mean<sub><i>j</i>≠<i>i</i></sub> <i>R<sub>j</sub></i></p>
       <p class="cap an" data-s="2" style="font-size:26px">The reward looks <b>only at the action</b>. <span class="c-acc" style="font-weight:600">The update raises or lowers the whole turn, so the belief is trained together with the action.</span></p>
-    </div>
-  </div>
-</section>
-<section class="spare light" id="s16" data-sec="The method">
-  <div class="eb">The method · Train and test</div>
-  <h2 class="ttl">The posterior is needed only in training</h2>
-  <div class="body" style="--top:300px;--z:1.28">
-    <div class="cols2">
-      <div class="card an" style="border-color:var(--line2)">
-        <p class="lab">Training · in the simulator</p>
-        <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
-          <div class="an left" style="--d:200;display:flex;gap:16px;align-items:center"><span class="chip">simulator</span><span class="cap">hidden target, rules</span></div>
-          <div class="an left" style="--d:400;display:flex;gap:16px;align-items:center"><span class="chip" style="background:var(--open);color:var(--bg)">exact posterior</span><span class="cap">after every step</span></div>
-          <div class="an left" style="--d:600;display:flex;gap:16px;align-items:center"><span class="chip" style="background:var(--acc);color:var(--bg)">teacher</span><span class="cap">scores each action</span></div>
-        </div>
-        <p style="margin-top:30px">The reward needs no judge, critic or reward model.</p>
-      </div>
-      <div class="card an" data-s="1" style="border-color:var(--acc)">
-        <p class="lab c-acc">Test · the agent alone</p>
-        <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
-          <div style="display:flex;gap:16px;align-items:center"><span class="chip ghost">history</span><span class="cap">→</span><span class="bl">Possible: …</span><span class="cap">→</span><span class="chip">action</span></div>
-        </div>
-        <p style="margin-top:30px">It acts on its own belief. This also works in RoboQuest, where the belief is free text and the simulator cannot compute a posterior.</p>
-        <p class="bl an" data-s="2" style="margin-top:22px;font-size:23px"><i>RoboQuest ·</i> Possible: blue water bottle may be in drawer 2 or another compartment</p>
-      </div>
     </div>
   </div>
 </section>
