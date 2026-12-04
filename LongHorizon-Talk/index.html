@@ -930,6 +930,19 @@ svg text { font-family: var(--sans); }
 #hb8 .hb { height: 55px; } #hb8 .hb .tk { height: 32px; } #hb8 .hb .nm { font-size: 25px; } #hb8 .hb b { font-size: 25px; }
 .g9s { display: block; overflow: visible; }
 .tags1 { gap: 26px; margin-top: 30px; } .tags1 span { padding: 22px 26px; font-size: 25px; } .tags1 b { font-size: 29px; margin-bottom: 6px; }
+/* RLVB-style rebuild of the opening δ-mem slides */
+.steps4.dmk i.on { background: var(--dm); border-color: var(--dm); color: #fff; }
+.veq .vrow { display: grid; grid-template-columns: 380px minmax(0, 1fr) 320px; gap: 40px; align-items: start; padding: 38px 0 44px; margin-top: 0; }
+.veq .vrow + .vrow { border-top: 1px solid var(--line2); }
+.veq .vrow .vis .note { margin-top: 14px; } .veq .tk13 { display: flex; gap: 8px; } .veq .tk13 .chip { height: 44px; padding: 0 13px; font-size: 20px; }
+.veq .chip.dmc { background: var(--dm); color: #fff; }
+.veq .vrow .val { text-align: right; } .veq .vrow .val b { display: block; font: 500 88px/1 var(--serif); letter-spacing: -.02em; } .veq .vrow .val span { display: block; margin-top: 12px; font: 400 24px/1.3 var(--sans); color: var(--ink3); }
+.veq .eqr .tm .wd { max-width: 260px; } .veq .eqr .tm .vl { color: var(--c, var(--ink)); } .veq .eqr .tm .sy { color: var(--c, inherit); }
+#di1 .tk rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; } #di1 .tk text { font: 500 22px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+#di1 .blk { fill: var(--bad); opacity: .85; } #di1 .cell { stroke: var(--line2); stroke-width: .6; } #di1 .arw { stroke: #ff78b8; stroke-width: 3; fill: none; }
+#di1 .tlA { font: 500 44px var(--serif); fill: var(--ink); } #di1 .tlA.dm { fill: var(--dm); } #di1 .tlS { font: 500 17px var(--mono); letter-spacing: .1em; fill: var(--ink3); }
+#di1 .tlN { font: 500 26px var(--sans); } #di1 .tlN.bad { fill: var(--bad); } #di1 .tlN.dm { fill: var(--dm); }
+.veq .ar13 { font: 500 24px var(--mono); color: var(--ink3); margin: 0 8px; } .veq .eqr .tm .vl i { font-style: italic; font-family: var(--serif); }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1023,15 +1036,71 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide dark" id="d1" data-sec="δ-mem · The problem">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · The problem</div>
-  <h2 class="ttl">Keeping the whole history in context does not scale</h2>
-  <div class="body" style="--top:262px">
-    <svg id="d1c" viewBox="0 0 1728 500" width="1728" height="500" role="img" aria-label="Attention cost grows with the square of the history length when the history stays in context; a fixed-size state does not grow."></svg>
-    <div class="tags1">
-      <span><b>Longer context</b>costs more and is used less well</span>
-      <span><b>Text memory</b>retrieval and compression lose detail</span>
-      <span><b>Adapters</b>fixed once written</span>
+<section class="slide light" id="dp" data-sec="δ-mem · The problem">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · The problem · What has been tried</div>
+  <h2 class="ttl">Existing memory methods lower the average score</h2>
+  <div class="body" style="--top:262px;--z:1.15">
+    <div class="cols3">
+      <div class="card"><p class="lab">Text memory</p><h3 style="margin-top:12px;min-height:68px">Retrieve or compress the history into the prompt</h3><div class="mini8"><span class="chip ghost">history</span><span class="ar">→</span><span class="chip ghost">a few passages</span><span class="ar">→ prompt</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−2.2<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">to</span>−3.8</div><p>points for BM25 retrieval, MemoryBank and LLMLingua-2. Retrieved or compressed text loses detail.</p></div>
+      <div class="card"><p class="lab">Weights</p><h3 style="margin-top:12px;min-height:68px">Write the context into adapter weights</h3><div class="mini8"><span class="chip ghost">context</span><span class="ar">→</span><span class="chip ghost">LoRA weights</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.9<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">Context2LoRA</span></div><p>points, and −16.1 for MemGen. What is written into weights does not change during the task.</p></div>
+      <div class="card"><p class="lab">Outside module</p><h3 style="margin-top:12px;min-height:68px">Add a separate memory network</h3><div class="mini8"><span class="chip ghost">LLM</span><span class="ar">⇄</span><span class="chip ghost">memory network</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−23.9<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">MLP Memory</span></div><p>points. The module sits outside the model's own attention.</p></div>
+    </div>
+    <p class="cap" style="margin-top:26px;font-size:24px">Average of five benchmarks on Qwen3-4B-Instruct, against the same model with no added memory (46.8).</p>
+  </div>
+</section>
+
+<section class="slide dark" id="di" data-sec="δ-mem · The idea">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · The idea</div>
+  <h2 class="ttl">δ-mem keeps the history in an 8 × 8 state</h2>
+  <p class="sub">Every token reads the state, then updates it. The text grows; the state does not.</p>
+  <div class="body" style="--top:330px">
+    <svg viewBox="0 0 1728 560" width="1728" height="560" id="di1" style="overflow:visible;display:block" role="img" aria-label="As tokens arrive, the text the model must attend to grows by one block per token, while the delta-mem state stays one 8 by 8 grid that is read and rewritten at every token."></svg>
+  </div>
+</section>
+
+<section class="slide light" id="drs" data-sec="δ-mem · The method">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · The method · Using the state</div>
+  <h2 class="ttl">Each token reads the state, then steers attention</h2>
+  <div class="steps4 dmk" aria-hidden="true"><i class="on">1 · read</i><i class="on">2 · steer</i><i class="">3</i><i class="">4</i></div>
+  <div class="body veq" style="--top:258px">
+    <div class="vrow">
+      <div class="vis"><p class="lab" style="margin-bottom:16px">A token arrives</p><div class="tk13"><span class="chip ghost">Where</span><span class="chip ghost">is</span><span class="chip dmc">Ana</span><span class="chip ghost">?</span></div><p class="note">its hidden state <i>x</i> gives a query <i>q</i></p></div>
+      <p class="formula eqr"><span><i>r</i> =</span>
+        <span class="tm" style="--c:var(--dm)"><span class="sy"><i>S</i></span><span class="br"></span><span class="wd">the state so far</span><span class="vl">8 × 8</span></span>
+        <span class="tm"><span class="sy"><i>q</i></span><span class="br"></span><span class="wd">what this token asks</span><span class="vl mute">8 numbers, from <i>x</i></span></span></p>
+      <div class="val c-dm"><b>8</b><span>numbers come back, at any history length</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vis"><p class="lab" style="margin-bottom:16px">Attention in the LLM</p><span class="chip">❄ FROZEN LLM</span><p class="note">the correction is added at its query and at its output</p></div>
+      <p class="formula eqr"><span>query =</span>
+        <span class="tm"><span class="sy"><i>W</i><sub>Q</sub> <i>x</i></span><span class="br"></span><span class="wd">the LLM's own attention query</span><span class="vl mute">frozen</span></span>
+        <span>+</span>
+        <span class="tm" style="--c:var(--dm)"><span class="sy"><i>W</i><sub>Δ</sub> <i>r</i></span><span class="br"></span><span class="wd">a correction made from the reading</span><span class="vl">trained</span></span></p>
+      <div class="val"><b>0</b><span>weights of the LLM change</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" id="d3" data-sec="δ-mem · The method">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · The method · Updating the state</div>
+  <h2 class="ttl">It writes only what it did not predict</h2>
+  <div class="steps4 dmk" aria-hidden="true"><i class="">1</i><i class="">2</i><i class="on">3 · compare</i><i class="on">4 · write</i></div>
+  <div class="body veq" style="--top:258px">
+    <div class="vrow">
+      <div class="vis"><p class="lab" style="margin-bottom:16px">The same token</p><div class="tk13"><span class="chip ghost">Ana</span><span class="chip ghost">moved</span><span class="chip ghost">to</span><span class="chip dmc">Boston</span></div><p class="note">its hidden state <i>x</i> also gives a key <i>k</i> and a value <i>v</i></p></div>
+      <p class="formula eqr"><span><i>e</i> =</span>
+        <span class="tm"><span class="sy"><i>v</i></span><span class="br"></span><span class="wd">what this token wants stored</span><span class="vl mute">8 numbers</span></span>
+        <span>−</span>
+        <span class="tm" style="--c:var(--dm)"><span class="sy"><i>S</i> <i>k</i></span><span class="br"></span><span class="wd">what the state already holds under its key</span><span class="vl">8 numbers</span></span></p>
+      <div class="val c-dm"><b>≈ 0</b><span>for a fact it already holds; large for a new fact</span></div>
+    </div>
+    <div class="vrow">
+      <div class="vis"><p class="lab" style="margin-bottom:16px">The state is updated</p><span class="chip ghost">S before</span> <span class="ar13">→</span> <span class="chip dmc">S after</span><p class="note">one small update per token, in every layer</p></div>
+      <p class="formula eqr"><span><i>S</i> ←</span>
+        <span class="tm"><span class="sy"><i>λ</i> <i>S</i></span><span class="br"></span><span class="wd">keep the old state, with some forgetting</span><span class="vl mute">gate <i>λ</i> = 1 − <i>β</i></span></span>
+        <span>+</span>
+        <span class="tm" style="--c:var(--dm)"><span class="sy"><i>β</i> <i>e</i> <i>k</i><sup>⊤</sup></span><span class="br"></span><span class="wd">add only the error, under the key</span><span class="vl">write gate <i>β</i></span></span></p>
+      <div class="val"><b>64</b><span>numbers per layer, before and after</span></div>
     </div>
   </div>
 </section>
@@ -1052,26 +1121,7 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="d4" data-sec="δ-mem · The idea">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · Steps 1 and 2 · read, steer</div>
-  <h2 class="ttl">The same weights steer differently under different histories</h2>
-  <div class="body" style="--top:280px">
-    <svg id="d4v" viewBox="0 0 1728 520" width="1728" height="520" role="img" aria-label="Two histories give two states. The same frozen model with the same delta-mem weights answers the same question differently."></svg>
-    <p class="cap" style="margin-top:18px">The steering weights are fixed after training; the state carries the history. A LoRA adapter gives one fixed change for every history.</p>
-    <p class="src" style="position:absolute;right:0;top:-24px">Illustration</p>
-  </div>
-</section>
-
-<section class="slide light" id="d3" data-sec="δ-mem · The idea">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · Steps 3 and 4 · compare, write</div>
-  <h2 class="ttl">It writes only what it did not predict</h2>
-  <div class="body" style="--top:250px">
-    <svg id="d3v" viewBox="0 0 1728 580" width="1728" height="580" role="img" aria-label="Two cases of the delta rule. A fact the state already holds: what the state returns for the key matches the token's value, the error is near zero and the state stays unchanged. A new fact: the error is large in three rows and only those rows are rewritten."></svg>
-    <div class="f3r"><span>e = v − S k</span><span>S ← λ S + β e k<sup>⊤</sup></span><p class="src">Illustration</p></div>
-  </div>
-</section>
-
-<section class="slide light" id="d5" data-sec="δ-mem · The idea">
+<section class="slide light" id="d5" data-sec="δ-mem · The method">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Writing</div>
   <h2 class="ttl">Three ways to write the state</h2>
   <div class="body" style="--top:250px">
@@ -1126,7 +1176,7 @@ svg text { font-family: var(--sans); }
       <div><p class="hl12">GPU memory (GB)</p><div id="hb13a" style="margin-top:16px"></div></div>
       <div><p class="hl12">Decoding speed (tokens per second)</p><div id="hb13b" style="margin-top:16px"></div></div>
     </div>
-    <div class="k9" style="margin-top:44px"><span>Trained parameters</span><span><b class="c-dm">4.87M</b> δ-mem</span><span><b>46.2M</b> MemGen</span><span><b>3,078M</b> MLP Memory</span></div>
+    <div style="margin-top:34px;display:flex;gap:44px;align-items:center"><span class="big c-dm" style="font-size:118px;white-space:nowrap">0.12%</span><span class="cap" style="max-width:1050px;font-size:29px">of the model’s parameters are trained: 4.87M. MemGen trains 46.2M and MLP Memory 3,078M.</span></div>
   </div>
 </section>
 
@@ -2028,6 +2078,20 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       P_(d, "d1big", g); P_(`M${x0} ${y0 - 26} H${x1}`, "d1dm", g);
       T_(x1 - 720, y1 + 30, "Whole history in context", "d1l", g, { style: "fill:var(--bad)" }); T_(x1 - 720, y1 + 64, "attention cost grows with the square of the length", "d1s", g);
       T_(x1 - 300, y0 - 104, "History in an 8 × 8 state", "d1l", g, { style: "fill:var(--dm)" }); T_(x1 - 300, y0 - 70, "the state does not grow", "d1s", g); } }
+
+    // ---- di: the idea. Tokens arrive; the text to attend to grows by one block per token, the state stays one 8x8 grid (illustration).
+    { const g = $("#di1"); if (g) { sd = 404; const WS = ["Ana", "moved", "to", "Seattle", "…", "Where", "?"], X = i => 400 + i * 180;
+      g.innerHTML = '<defs><marker id="dih" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff78b8"/></marker></defs>';
+      T_(0, 150, "Keep the text", "tlA", g); T_(0, 186, "WHAT ATTENTION MUST COVER", "tlS", g);
+      T_(0, 400, "δ-mem", "tlA dm", g); T_(0, 436, "THE STATE, READ THEN WRITTEN", "tlS", g);
+      let S = Array.from({ length: 8 }, () => rvec(8, .05));
+      WS.forEach((w, i) => { const x = X(i), wd = w.length * 13.5 + 26; const cc = svg("g", { class: "tk" }, g); svg("rect", { x: x - wd / 2, y: 0, width: wd, height: 48, rx: 10 }, cc); T_(x, 25, w, "", cc);
+        for (let k = 0; k <= i; k++) svg("rect", { x: x - 38, y: 196 - k * 17, width: 76, height: 13, rx: 3, class: "blk" }, g);
+        const k = unit(rvec(8)), v = rvec(8, .9), p = S.map(r => r.reduce((a2, z, n) => a2 + z * k[n], 0)); S = S.map((r, a2) => r.map((z, b2) => .92 * z + .7 * (v[a2] - p[a2]) * k[b2]));
+        grid(g, S.map(r => r.map(z => z * 2.2)), x - 40, 372, 10, "cell");
+        if (i < WS.length - 1) { const pth = P_(`M${x + 48} 412 H${x + 128}`, "arw", g); pth.setAttribute("marker-end", "url(#dih)"); } });
+      T_(X(6) + 70, 150, "one more block", "tlN bad", g); T_(X(6) + 70, 182, "per token", "tlN bad", g);
+      T_(X(6) + 70, 404, "always", "tlN dm", g); T_(X(6) + 70, 436, "8 × 8", "tlN dm", g); } }
 
     // ---- d2 (training) and d2b (test): one flow diagram each, drawn large; the zones light up in order, once.
     //      Follows the released code (train: write pass, then read pass without the context, loss on the answer;
