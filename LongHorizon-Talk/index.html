@@ -633,7 +633,9 @@ svg text { font-family: var(--sans); }
 .st37 b { font: 500 56px/1 var(--serif); letter-spacing: -.02em; } .st37 span { font: 400 24px/1.35 var(--sans); color: var(--ink2); }
 .nx38 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 70px; }
 .nx38 > div { border-top: 1px solid var(--line2); padding-top: 22px; } .nx38 h3 { font: 500 40px/1.15 var(--serif); margin: 12px 0 0; } .nx38 p:not(.lab) { font: 400 25px/1.42 var(--sans); color: var(--ink2); margin-top: 12px; }
-.refs39 { display: grid; gap: 40px; } .refs39 .rt { font: 500 40px/1.2 var(--serif); color: var(--ink); margin: 8px 0 6px; }
+.refs39 { display: grid; gap: 30px; } .refs39 .rt { font: 500 36px/1.2 var(--serif); color: var(--ink); margin: 6px 0 4px; }
+.c-ok { color: var(--ok) !important; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
+#k37 .card.arm { padding: 30px 38px 28px; } #k37 .card.arm h3 { font-size: 42px; } #k37 .st37 { gap: 16px; margin-top: 22px; } #k37 .st37 b { font-size: 50px; }
 /* ---------- delta-mem section (dm.html) */
 .tags1 { display: flex; gap: 22px; margin-top: 26px; }
 .tags1 span { flex: 1; padding: 18px 22px; border-radius: 16px; background: var(--soft); border: 1px solid var(--line2); font: 400 22px/1.35 var(--sans); color: var(--ink2); }
@@ -1701,8 +1703,8 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="k37" data-sec="Summary">
   <div class="eb">Summary</div>
-  <h2 class="ttl">Two abilities of a long-horizon agent</h2>
-  <div class="body" style="--top:260px">
+  <h2 class="ttl">Two abilities within a task, one direction across tasks</h2>
+  <div class="body" style="--top:250px">
     <div class="two2">
       <div class="card arm dm">
         <p class="lab c-dm"><span class="nt">δ-mem</span> · remember</p>
@@ -1715,18 +1717,24 @@ svg text { font-family: var(--sans); }
         <div class="st37"><div><b class="c-acc">9 / 9</b><span>settings best with 150 moves</span></div><div><b class="c-acc">+21.4</b><span>points over the base model stating its belief</span></div><div><b class="c-acc"><span class="sym">≤</span>1.0%</b><span>answers while its belief is open</span></div></div>
       </div>
     </div>
+    <div class="card lit2 s37">
+      <div><p class="lab">Across tasks · <span class="nt" style="font-weight:600">LiT</span></p><h3>Keep learning from one task to the next</h3></div>
+      <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
+      <p>Continual learning, by training a small random subset of the model’s own weights.</p>
+    </div>
   </div>
 </section>
 
 <section class="slide dark" id="k38" data-sec="Next">
   <div class="eb">Next</div>
-  <h2 class="ttl">One agent with both abilities</h2>
-  <div class="body" style="--top:270px">
+  <h2 class="ttl">One agent with both abilities, that keeps learning</h2>
+  <div class="body" style="--top:250px">
     <div class="nx38">
       <div><p class="lab c-dm">Memory in the RL loop</p><h3>Learn what to keep for the decision</h3><p>Train the memory state with the RLVB reward, so the agent keeps what tells it whether the evidence is enough.</p></div>
       <div><p class="lab c-acc">Check the memory</p><h3>Score what the state holds</h3><p>The simulator's posterior can score the belief line. It could also score what the memory recalls.</p></div>
       <div><p class="lab">Unknown rules</p><h3>Estimate the posterior</h3><p>Where no simulator gives the exact posterior, it must be estimated.</p></div>
       <div><p class="lab">Full history</p><h3>Close the gap to the full context</h3><p>The compact state recovers part of the history. More of it is needed for exact recall.</p></div>
+      <div class="wide"><p class="lab c-ok">Across tasks · <span class="nt" style="font-weight:600">LiT</span></p><h3>Keep learning from one task to the next</h3><p>Continual learning, so that the agent improves over many tasks and a new task disturbs the earlier ones less.</p></div>
     </div>
   </div>
 </section>
@@ -1738,7 +1746,8 @@ svg text { font-family: var(--sans); }
   <div class="body" style="--top:420px">
     <div class="refs39">
       <div><p class="lab c-dm nt">δ-mem</p><p class="rt">δ-mem: Efficient Online Memory for Large Language Models</p><p class="src">arXiv 2605.12357 · github.com/declare-lab/delta-Mem</p></div>
-      <div><p class="lab c-acc">RLVB</p><p class="rt">Lazy Agents Answer Against Their Own Beliefs</p><p class="src">declare-lab.github.io/RLVB</p></div>
+      <div><p class="lab c-acc">RLVB</p><p class="rt">Lazy Agents Answer Against Their Own Beliefs</p><p class="src">arXiv 2611.32884 · declare-lab.github.io/RLVB</p></div>
+      <div><p class="lab c-ok nt" style="font-weight:600">LiT</p><p class="rt">LiT: Towards Efficient Training for Continual Learning Intelligence</p><p class="src">arXiv 2611.41224</p></div>
     </div>
   </div>
 </section>
