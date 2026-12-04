@@ -872,6 +872,7 @@ svg text { font-family: var(--sans); }
 .fl .tk rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; transition: all .25s; } .fl .tk text { font: 500 22px var(--mono); fill: var(--ink2); text-anchor: middle; dominant-baseline: central; }
 .fl .tk.on rect { stroke: var(--dm); stroke-width: 3; fill: var(--dm-soft); } .fl .tk.on text { fill: var(--ink); }
 .fl .tk.ans rect, .fl .ans rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; } .fl .tk.ans text, .fl .ans .bt { fill: var(--ok); font: 600 21px var(--mono); }
+.fl .ans .sm { fill: var(--ink3); }
 .fl .bt { font: 600 25px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; } .fl .bs { font: 500 18px var(--mono); fill: var(--dm); text-anchor: middle; dominant-baseline: central; }
 .fl .llm rect { fill: var(--soft); stroke: var(--line2); stroke-width: 2; }
 .fl .mod rect { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 2.5; transition: all .4s; } .fl .mod.lrn rect { stroke: #ff9a3d; stroke-width: 4; }
@@ -901,6 +902,10 @@ svg text { font-family: var(--sans); }
 .mb .anc { fill: #e7f4f1; stroke: #0f766e; stroke-width: 2.5; } .mb .sta { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 2.5; }
 .mb .st { font: 600 26px var(--sans); } .mb .st.t { fill: #0f766e; } .mb .st.m { fill: var(--dm); } .mb .cell { stroke: #fff; stroke-width: 1; }
 .mb .lg { font: 500 20px var(--sans); fill: var(--ink2); dominant-baseline: central; }
+.fl .sr rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; transition: all .2s; } .fl .sr.on rect { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 3; }
+.fl .rn { fill: none; stroke: var(--dm); stroke-width: 2; } .fl .rnt { font: 600 18px var(--mono); fill: var(--dm); text-anchor: middle; dominant-baseline: central; } .fl .sr.on .rn { fill: var(--dm); } .fl .sr.on .rnt { fill: #14151c; }
+.fl .rt { font: 600 23px var(--sans); fill: var(--ink); dominant-baseline: central; } .fl .rf { font: 500 20px var(--mono); fill: var(--dm); text-anchor: end; dominant-baseline: central; } .fl .rm { font: 400 18px var(--sans); fill: var(--ink2); dominant-baseline: central; }
+.fl .sr.off { opacity: .32; } .fl .sr.off .rt { text-decoration: line-through; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -2027,60 +2032,69 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         return { enter() { if (STILL || root.closest("section").classList.contains("static")) { fin(); return; } root.classList.add("playing"); show(-1); seq.forEach(([ms, f, k]) => T(() => { if (k != null) show(k); f(false); }, ms)); T(() => root.classList.remove("playing"), total); }, leave() { fin(); } }; };
 
       // ================= training =================
+      // Per token and layer (paper Sec. 3, delta_impl._memory_affine_scan_torch): from the hidden state x get q, k, v, beta;
+      // 1 read r = S q, 2 steer (dq, do), 3 predict S k and take the error, 4 write. Write pass: all four at every token.
+      // Read pass: writing is off, so only 1 and 2.
       const R4 = $("#tr4");
       if (R4) { defs(R4); sd = 909;
         const z1 = zone(R4, "z1"), zw = zone(R4, "zw"), z2 = zone(R4, "z2"), z3 = zone(R4, "z3");
+        const STEPS = [["Read", "r = S q", "what the state holds for this token"], ["Steer", "Δq, Δo = W r", "the reading shifts the LLM's attention"],
+          ["Compare", "e = v − S k", "the token's value against the state's prediction"], ["Write", "S ← λS + β e kᵀ", "only the error is stored"]];
+        const rows = (g, x, w, full) => STEPS.map(([nm, fx, mean], i) => { const y = 296 + i * 70, gg = svg("g", { class: "sr" }, g);
+          svg("rect", { x, y, width: w, height: 62, rx: 12 }, gg); svg("circle", { cx: x + 30, cy: y + 31, r: 16, class: "rn" }, gg); T_(x + 30, y + 32, i + 1, "rnt", gg);
+          T_(x + 58, y + (full ? 23 : 32), nm, "rt", gg); T_(x + w - 18, y + (full ? 23 : 32), fx, "rf", gg); if (full) T_(x + 58, y + 47, mean, "rm", gg); return gg; });
         // 1 · write pass
-        hd(z1, 0, 24, "1", "Write pass: the LLM reads the document");
+        hd(z1, 0, 24, "1", "Write pass: every token of the document runs four steps");
         const tk = toks(z1, 0, 62, ["The", "models", "train", "on", "SQuAD", "and", "TriviaQA", "…"]);
         const feed = ar(z1, "M354 116 V156");
         box(z1, 0, 160, 708, 66, "llm", "❄  Frozen LLM");
-        ar(z1, "M120 230 V386"); T_(140, 314, "hidden state of each token", "nt2", z1);
-        const wm = box(z1, 0, 392, 240, 96, "mod", "Writer", "δ-mem · trained");
-        ar(z1, "M246 440 H290", "m");
-        T_(300, 386, "key: where to store", "lbm", z1); const kv = vrow(z1, 300, 398, 8, 24);
-        T_(300, 458, "value: what to store", "lbm", z1); const vv = vrow(z1, 300, 470, 8, 24);
-        ar(z1, "M530 440 H596", "m"); T_(563, 424, "write", "lbm c", z1);
-        T_(696, 332, "state S · 8 × 8", "lbm c", z1);
-        const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S1 = S0; const S1c = grid(z1, S0, 604, 348, 23, "cell");
+        ar(z1, "M60 230 V290"); T_(78, 266, "hidden state x gives q, k, v, β", "nt2", z1);
+        ar(z1, "M520 290 V232", "m"); T_(538, 266, "Δq, Δo", "lbm", z1);
+        const L = rows(z1, 0, 560, 1);
+        T_(708, 322, "state S · 8 × 8", "lbm c", z1);
+        const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S1 = S0; const S1c = grid(z1, S0, 616, 340, 23, "cell");
+        ar(z1, "M612 366 H588 V327 H566", "m"); ar(z1, "M566 537 H588 V498 H610", "m");
         const VEC = tk.map(() => ({ k: unit(rvec(8)), v: rvec(8, .9) }));
-        const wr = i => { const { k, v } = VEC[i]; tk.forEach((t, n) => t.g.classList.toggle("on", n === i)); feed.setAttribute("d", `M${tk[i].cx} 116 V136 H354 V156`); fillv(kv, k, 2.4); fillv(vv, v); S1 = upd(S1, k, v); paint(S1c, S1); };
+        const tokOn = i => { tk.forEach((t, n) => t.g.classList.toggle("on", n === i)); feed.setAttribute("d", i < 0 ? "M354 116 V156" : `M${tk[i].cx} 116 V136 H354 V156`); };
+        const stepOn = (R, s) => R.forEach((r, n) => r.classList.toggle("on", n === s));
+        const write = i => { S1 = upd(S1, VEC[i].k, VEC[i].v); paint(S1c, S1); };
         // wall: the document stops, only S crosses
-        P_("M880 50 V398 M880 478 V566", "wall", zw);
-        ar(zw, "M722 87 H842", "r"); T_(862, 88, "✕", "x", zw); T_(790, 136, "not passed on", "xr c", zw);
-        ar(zw, "M796 440 H990", "m big"); T_(884, 414, "only S crosses", "lbm c b", zw);
+        P_("M870 50 V408 M870 456 V566", "wall", zw);
+        ar(zw, "M722 87 H832", "r"); T_(852, 88, "✕", "x", zw); T_(786, 136, "not passed on", "xr c", zw);
+        ar(zw, "M808 432 H932", "m big"); T_(870, 594, "only S crosses", "lbm c b", zw);
         // 2 · read pass
-        hd(z2, 940, 24, "2", "Read pass: only the question goes in");
+        hd(z2, 940, 24, "2", "Read pass: the question alone, writing off");
         const qk = toks(z2, 1000, 62, ["Which", "datasets", "?"]);
         ar(z2, "M1141 116 V156");
         box(z2, 1000, 160, 400, 66, "llm", "❄  Frozen LLM");
-        T_(1092, 332, "state S", "lbm c", z2); const S2c = grid(z2, S0, 1000, 348, 23, "cell");
-        ar(z2, "M1192 440 H1238", "m"); T_(1215, 424, "read", "lbm c", z2);
-        const rm = box(z2, 1244, 392, 240, 96, "mod", "Reader", "δ-mem · trained");
-        ar(z2, "M1364 388 V232", "m"); T_(1384, 314, "steers the LLM's attention", "nt2", z2);
+        ar(z2, "M1228 230 V290"); T_(1244, 266, "x", "nt2", z2); ar(z2, "M1360 290 V232", "m"); T_(1376, 266, "Δq, Δo", "lbm", z2);
+        const R = rows(z2, 1168, 520, 0); R[2].classList.add("off"); R[3].classList.add("off"); T_(1688, 590, "steps 3 and 4 are off: S is not changed", "sm e", z2);
+        T_(1032, 322, "state S", "lbm c", z2); const S2c = grid(z2, S0, 940, 340, 23, "cell");
+        ar(z2, "M1128 366 H1146 V327 H1164", "m");
         ar(z2, "M1404 193 H1450");
-        const ans = box(z2, 1456, 160, 272, 66, "ans", "SQuAD and TriviaQA"); T_(1580, 256, "the LLM's answer", "sm c", z2);
+        const ans = box(z2, 1456, 160, 272, 66, "ans", "SQuAD and TriviaQA"); T_(1580, 254, "the LLM's answer", "sm c", ans);
         // 3 · grade
         box(z3, 1456, 62, 272, 50, "gold", "correct answer");
         const cmp = P_("M1592 120 V152", "a o", z3); cmp.setAttribute("marker-end", `url(#${R4.dataset.u}ho)`); cmp.setAttribute("marker-start", `url(#${R4.dataset.u}ho)`);
         T_(1608, 137, "compare", "lbo", z3);
-        ar(z3, "M1712 232 V610 H120 V496", "o"); ar(z3, "M1364 610 V496", "o");
-        hd(z3, 0, 664, "3", "Grade the answer. The error trains only the Writer and the Reader: 4.87M parameters. The LLM never changes.", 1);
-        const seq = [[400, () => { S1 = S0; [wm, rm].forEach(m => m.classList.remove("lrn")); wr(0); }, 0]];
-        for (let i = 1; i < tk.length; i++) seq.push([400 + i * 750, () => wr(i)]);
-        seq.push([6700, () => { tk.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", "M354 116 V156"); paint(S2c, S1); }, 1]);
-        seq.push([8600, f => { if (!f) ans.classList.add("hide"); }, 2]);
-        qk.forEach((q, i) => seq.push([9000 + i * 550, f => qk.forEach((t, n) => t.g.classList.toggle("on", !f && n === i))]));
-        seq.push([10900, () => { qk.forEach(t => t.g.classList.remove("on")); ans.classList.remove("hide"); }]);
-        seq.push([12800, () => [wm, rm].forEach(m => m.classList.add("lrn")), 3]);
-        SC.d2 = play(R4, [z1, zw, z2, z3], seq, 16500); SC.d2.leave(); }
+        ar(z3, "M1712 232 V622 H280 V572", "o"); ar(z3, "M1200 622 V572", "o");
+        hd(z3, 0, 668, "3", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
+        // first token slowly (the four steps in order), the rest quickly
+        const seq = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
+        for (let i = 1; i < tk.length; i++) { const t0 = 4200 + (i - 1) * 640; seq.push([t0, f => { if (!f) { tokOn(i); stepOn(L, 0); } }], [t0 + 160, f => f || stepOn(L, 1)], [t0 + 320, f => f || stepOn(L, 2)], [t0 + 480, f => { f || stepOn(L, 3); write(i); }]); }
+        seq.push([9300, () => { tokOn(-1); stepOn(L, -1); paint(S2c, S1); }, 1]);
+        seq.push([10900, f => { if (!f) ans.classList.add("hide"); }, 2]);
+        qk.forEach((q, i) => seq.push([11300 + i * 800, f => { qk.forEach((t, n) => t.g.classList.toggle("on", !f && n === i)); stepOn(R, f ? -1 : 0); }], [11700 + i * 800, f => f || stepOn(R, 1)]));
+        seq.push([13900, () => { qk.forEach(t => t.g.classList.remove("on")); stepOn(R, -1); ans.classList.remove("hide"); }]);
+        seq.push([15400, () => {}, 3]);
+        SC.d2 = play(R4, [z1, zw, z2, z3], seq, 19000); SC.d2.leave(); }
 
       // ================= test time =================
       const R5 = $("#te5");
       if (R5) { defs(R5); sd = 1212;
         const z1 = zone(R5, "z1"), z2 = zone(R5, "z2"), z3 = zone(R5, "z3");
         // 1 · every token, twice
-        hd(z1, 0, 24, "1", "Every token of the prompt and the answer is stored twice");
+        hd(z1, 0, 24, "1", "Every token is stored twice and runs all four steps");
         const h = toks(z1, 0, 86, ["Ana:", "I", "moved", "to", "Seattle", "…"]), q = toks(z1, h[5].x1 + 30, 86, ["Where", "is", "Ana", "?"]), a = toks(z1, q[3].x1 + 30, 86, ["Seattle"], "ans");
         T_(0, 72, "HISTORY", "gl", z1); T_(q[0].x0, 72, "QUESTION", "gl", z1); T_(a[0].x0, 72, "ANSWER", "gl", z1);
         const all = [...h, ...q, ...a], W = a[0].x1, mid = Math.round(W / 2);
@@ -2090,7 +2104,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         svg("rect", { x: 0, y: 326, width: 440, height: 224, rx: 16, class: "store" }, z1); T_(24, 370, "KV cache", "st", z1);
         const kc = all.map((_, i) => svg("rect", { x: 24 + i * 36, y: 392, width: 30, height: 30, rx: 6, class: "kc" }, z1));
         T_(24, 468, "every token, exact", "nt2", z1); T_(24, 504, "grows with the text", "nt2", z1);
-        ar(z1, "M620 252 V322", "m"); T_(636, 294, "key and value", "lbm", z1); ar(z1, "M850 322 V252", "m"); T_(866, 294, "read", "lbm", z1);
+        ar(z1, "M560 322 V252", "m"); T_(576, 294, "read, steer", "lbm", z1); ar(z1, "M770 252 V322", "m"); T_(786, 294, "compare, write", "lbm", z1);
         svg("rect", { x: 500, y: 326, width: W - 500, height: 224, rx: 16, class: "store m" }, z1);
         const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S = S0; const Sc = grid(z1, S0, 524, 358, 20, "cell");
         T_(708, 398, "State S", "st m", z1); T_(708, 442, "8 × 8 per layer", "nt2", z1); T_(708, 478, "never grows", "nt2", z1);
