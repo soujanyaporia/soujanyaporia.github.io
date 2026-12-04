@@ -645,7 +645,7 @@ svg text { font-family: var(--sans); }
 .rm2 .ag { position: relative; height: 42px; padding: 0 14px 6px; border-radius: 10px; border: 1.5px solid var(--ok); background: var(--ok-soft); color: var(--ok); font: 600 19px var(--mono); display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; }
 .rm2 .ag b { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--v); background: var(--ok); }
 #k2 .card.arm { padding: 24px 38px 22px; } #k2 .card.arm h3 { font-size: 42px; margin-top: 6px; } #k2 .k2b { margin-top: 18px; min-height: 0; gap: 10px 18px; } #k2 .tiles { margin-top: 16px; } #k2 .card.arm > p:not(.lab):not(.src) { margin-top: 12px; font-size: 23px; }
-.c-ok { color: var(--ok) !important; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
+.c-ok { color: var(--ok) !important; } .cap.u39 { position: absolute; left: 96px; right: 96px; bottom: 150px; font-size: 28px; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
 #k37 .card.arm { padding: 24px 38px 22px; } #k37 .card.arm h3 { font-size: 40px; margin-top: 6px; } #k37 .st37 { gap: 8px; margin-top: 14px; } #k37 .st37 b { font-size: 46px; } #k37 .lit4 { margin-top: 20px; }
 /* ---------- delta-mem section (dm.html) */
 .tags1 { display: flex; gap: 22px; margin-top: 26px; }
@@ -1477,16 +1477,6 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s10" data-hold="3400,2600" data-sec="RLVB · The method">
-  <div class="eb"><b>RLVB</b> · The problem · Why outcome RL cannot teach this</div>
-  <h2 class="ttl">The outcome reward gives the same steps opposite credit</h2>
-  <div class="body">
-    <svg viewBox="0 0 1728 640" width="1728" height="640" role="img" aria-label="Two episodes share the same two lifts and then guess. The lucky one gets reward 1 on every step, the unlucky one gets 0 on every step.">
-      <g id="ep10"></g>
-    </svg>
-  </div>
-</section>
-
 <section class="slide dark" id="s11" data-sec="RLVB · The method">
   <div class="eb"><b>RLVB</b> · The method · <b>The idea</b></div>
   <h2 class="ttl">The simulator knows more than the final answer</h2>
@@ -1554,19 +1544,7 @@ svg text { font-family: var(--sans); }
     </div>
     <p class="src" style="margin-top:22px">Outcome reward: 1 if the final answer is right, else 0. RLVB reward: the log of the teacher's probability for each action.</p>
   </div>
-</section>
-
-<section class="slide light" id="s15" data-sec="RLVB · The method">
-  <div class="eb"><b>RLVB</b> · The method · The update</div>
-  <h2 class="ttl">Compare several turns sampled at the same state</h2>
-  <div class="body" style="--z:1.08">
-    <p class="cap" style="margin-bottom:18px">Cups 2 and 4 remain. Four turns are sampled at this state.</p>
-    <div id="turns15" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px"></div>
-    <div style="display:flex;gap:60px;margin-top:30px;align-items:flex-start">
-      <p class="formula an" data-s="1" style="font-size:40px;white-space:nowrap"><i>w<sub>i</sub></i> <span class="op prop">∝</span> <i>R<sub>i</sub></i> − mean<sub><i>j</i>≠<i>i</i></sub> <i>R<sub>j</sub></i></p>
-      <p class="cap an" data-s="2" style="font-size:26px">The reward looks <b>only at the action</b>. <span class="c-acc" style="font-weight:600">The update raises or lowers the whole turn, so the belief is trained together with the action.</span></p>
-    </div>
-  </div>
+  <p class="cap u39">The reward looks only at the action. The update raises or lowers the whole turn, so <b class="c-acc">the belief is trained together with the action</b>.</p>
 </section>
 
 <section class="slide dark" id="s40" data-sec="RLVB · The method">
@@ -1796,6 +1774,15 @@ svg text { font-family: var(--sans); }
   </div>
   <div class="t3 an fade" style="--d:900">declare-lab.github.io/RLVB</div>
 </section>
+<section class="spare light" id="s10" data-hold="3400,2600" data-sec="The problem">
+  <div class="eb">The problem · Why outcome RL cannot teach this</div>
+  <h2 class="ttl">The outcome reward gives the same steps opposite credit</h2>
+  <div class="body">
+    <svg viewBox="0 0 1728 640" width="1728" height="640" role="img" aria-label="Two episodes share the same two lifts and then guess. The lucky one gets reward 1 on every step, the unlucky one gets 0 on every step.">
+      <g id="ep10"></g>
+    </svg>
+  </div>
+</section>
 <section class="spare dark" id="s9" data-sec="What we need">
   <div style="position:absolute;left:-320px;bottom:-560px;width:1300px;height:1300px;border-radius:50%;background:radial-gradient(closest-side, rgba(84,110,255,.2), rgba(84,110,255,0))"></div>
   <div class="state" style="transform:translateY(-54%)">
@@ -1824,6 +1811,18 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">One sequence, or several turns at one state</h2>
   <div class="body" style="--top:250px">
     <svg class="tl" id="tl33" viewBox="0 0 1728 720" width="1728" height="720" style="overflow:visible" role="img" aria-label="Left: RLVR and RL with a process reward follow one sampled sequence and credit its steps along that sequence. Right: RLVB samples several turns at one state, scores each against the posterior teacher, compares them and raises the better ones, then moves to the next state."></svg>
+  </div>
+</section>
+<section class="spare light" id="s15" data-sec="The method">
+  <div class="eb">The method · The update</div>
+  <h2 class="ttl">Compare several turns sampled at the same state</h2>
+  <div class="body" style="--z:1.08">
+    <p class="cap" style="margin-bottom:18px">Cups 2 and 4 remain. Four turns are sampled at this state.</p>
+    <div id="turns15" style="display:grid;grid-template-columns:repeat(4,1fr);gap:26px"></div>
+    <div style="display:flex;gap:60px;margin-top:30px;align-items:flex-start">
+      <p class="formula an" data-s="1" style="font-size:40px;white-space:nowrap"><i>w<sub>i</sub></i> <span class="op prop">∝</span> <i>R<sub>i</sub></i> − mean<sub><i>j</i>≠<i>i</i></sub> <i>R<sub>j</sub></i></p>
+      <p class="cap an" data-s="2" style="font-size:26px">The reward looks <b>only at the action</b>. <span class="c-acc" style="font-weight:600">The update raises or lowers the whole turn, so the belief is trained together with the action.</span></p>
+    </div>
   </div>
 </section>
 <section class="spare light" id="s16" data-sec="The method">
@@ -2885,7 +2884,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
-  [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward", "update"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
+  [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
   [["s24", 0], ["s25", 1], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
