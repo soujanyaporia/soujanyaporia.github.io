@@ -956,6 +956,8 @@ svg text { font-family: var(--sans); }
 .ac rect.mem { fill: var(--base2); } .ac text.bt { font: 500 14px var(--mono); text-anchor: middle; dominant-baseline: central; } .ac text.bt.mem { fill: #fff; } .ac rect.pr { fill: var(--bg); stroke: var(--line2); stroke-width: 1.5; } .ac text.bt.pr { fill: var(--ink2); }
 .ac .sm { font: 500 15px var(--sans); fill: var(--ink3); } .ac .sm.dm { fill: var(--dm); font-weight: 600; font-size: 17px; } .ac .st { fill: #fff; stroke: var(--dm); stroke-width: 2; }
 .ac .lab { min-height: 30px; display: flex; align-items: center; }
+.ac { padding: 24px 26px 20px; } .ac .ex { margin: 2px 0 0; padding: 0; border: 0; min-height: 0; font-size: 16px; } .ac svg { margin: 12px 0 12px; }
+.ac dt { margin-top: 11px; } .ac dd { min-height: 58px; font-size: 23px; } .ac dt.lim { color: var(--bad); } .ac dd.lim { color: var(--bad); font-weight: 500; } .ac.dm dt.lim { color: var(--dm); } .ac.dm dd.lim { color: var(--dm); font-weight: 600; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1065,12 +1067,12 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="da" data-sec="δ-mem · The idea">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · How it differs</div>
   <h2 class="ttl">δ-mem puts the memory inside attention</h2>
-  <div class="body" style="--top:250px">
+  <div class="body" style="--top:240px">
     <div class="arch4">
-      <div class="ac "><p class="lab">Text memory</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd></dl><p class="ex">BM25 · MemoryBank · LLMLingua-2</p></div>
-      <div class="ac "><p class="lab">Parametric memory</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, fixed once written</dd></dl><p class="ex">Context2LoRA · MemGen</p></div>
-      <div class="ac "><p class="lab">Outside module</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd></dl><p class="ex">MLP Memory</p></div>
-      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd></dl><p class="ex">updated during the task</p></div>
+      <div class="ac "><p class="lab">Text memory</p><p class="ex">BM25 · MemoryBank · LLMLingua-2</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd><dt class="lim">Drawback</dt><dd class="lim">retrieval noise, lost detail, a longer prompt</dd></dl></div>
+      <div class="ac "><p class="lab">Parametric memory</p><p class="ex">Context2LoRA · MemGen</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, or latent tokens</dd><dt class="lim">Drawback</dt><dd class="lim">static: it does not follow the task as it changes</dd></dl></div>
+      <div class="ac "><p class="lab">Outside module</p><p class="ex">MLP Memory</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd><dt class="lim">Drawback</dt><dd class="lim">extra cost, and not aligned with the model</dd></dl></div>
+      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><p class="ex">this work</p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd><dt class="lim">In contrast</dt><dd class="lim">fixed size, no extra tokens, updated as the task goes on</dd></dl></div>
     </div>
   </div>
 </section>
