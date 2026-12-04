@@ -757,10 +757,10 @@ svg text { font-family: var(--sans); }
 #d2v .llm { fill: var(--bg); stroke: var(--line2); stroke-width: 2; } #d2v .rw.on .llm { stroke: var(--dm); stroke-width: 3; }
 #d2v .ans2 rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; } #d2v .ans2 text { font: 600 21px var(--mono); fill: var(--ok); text-anchor: middle; dominant-baseline: central; } #d2v .ans2 { transition: opacity .4s; } #d2v .ans2.hide { opacity: 0; }
 #d2v .p.hotk { stroke: var(--ok); stroke-width: 3; }
-#g9 .g9h { font: 500 19px var(--mono); letter-spacing: .1em; fill: var(--ink3); } #g9 .g9d { stroke: var(--line2); stroke-width: 1.5; stroke-dasharray: 6 6; } #g9 .g9a { stroke: var(--line2); stroke-width: 2; }
-#g9 .g9v { font: 600 22px var(--mono); fill: var(--ink2); text-anchor: middle; } #g9 .g9v.dm { fill: var(--dm); }
-#g9 .g9g { font: 500 64px var(--serif); fill: var(--ink3); text-anchor: middle; letter-spacing: -.02em; } #g9 .g9g.dm { fill: var(--dm); }
-#g9 .g9n { font: 600 25px var(--sans); fill: var(--ink); text-anchor: middle; }
+.g9s .g9h { font: 500 19px var(--mono); letter-spacing: .1em; fill: var(--ink3); } .g9s .g9d { stroke: var(--line2); stroke-width: 1.5; stroke-dasharray: 6 6; } .g9s .g9a { stroke: var(--line2); stroke-width: 2; }
+.g9s .g9v { font: 600 22px var(--mono); fill: var(--ink2); text-anchor: middle; } .g9s .g9v.dm { fill: var(--dm); }
+.g9s .g9g { font: 500 64px var(--serif); fill: var(--ink3); text-anchor: middle; letter-spacing: -.02em; } .g9s .g9g.dm { fill: var(--dm); }
+.g9s .g9n { font: 600 25px var(--sans); fill: var(--ink); text-anchor: middle; }
 /* training and test scenes */
 .pht { top: 74px; }
 #trv .sc, #tsv .sc { fill: var(--soft); stroke: var(--line2); stroke-width: 1; transition: fill .2s, stroke .2s; }
@@ -914,6 +914,22 @@ svg text { font-family: var(--sans); }
 .mb .cl { font: 400 20px var(--sans); fill: var(--ink2); } .mb .c { text-anchor: middle; } .mb .st.c { font-size: 21px; dominant-baseline: central; } .mb .nx.c { font-size: 18px; dominant-baseline: central; }
 .mb .lb { font: 500 19px var(--mono); } .mb .lb.m { fill: var(--dm); } .mb .gl { font: 500 16px var(--mono); letter-spacing: .1em; fill: #0f766e; }
 .mb .chip { fill: #e7f4f1; stroke: #0f766e; stroke-width: 1.5; } .mb .chipt { font: 500 19px var(--sans); fill: #0f766e; text-anchor: middle; dominant-baseline: central; }
+/* polish pass, 4 Dec */
+#d3v .h3t { font: 600 30px var(--sans); fill: var(--ink); dominant-baseline: central; } #d3v .h3t.dm { fill: var(--dm); }
+#d3v .chip rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; } #d3v .chip text { font: 500 22px var(--mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+#d3v .tag { font: 500 18px var(--mono); fill: var(--ink3); letter-spacing: .06em; dominant-baseline: central; text-transform: uppercase; }
+#d3v .cl { font: 500 18px var(--mono); fill: var(--ink3); text-anchor: middle; } #d3v .cl.dm { fill: var(--dm); font-weight: 600; }
+#d3v .vs { font: 500 18px var(--mono); fill: var(--ink3); text-anchor: middle; dominant-baseline: central; }
+#d3v .ar { stroke: #6b7080; stroke-width: 2.5; fill: none; } #d3v .hot { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+#d3v .nt3 { font: 400 20px var(--sans); fill: var(--ink2); } #d3v .vd { font: 500 34px var(--serif); fill: var(--ink); } #d3v .vd.dm { fill: var(--dm); }
+#d3v .div { stroke: var(--line2); stroke-width: 1.5; stroke-dasharray: 5 7; } #d3v { display: block; overflow: visible; }
+.f3r { display: flex; gap: 70px; align-items: baseline; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); } .f3r span { font: 500 34px var(--serif); color: var(--ink); } .f3r .src { margin-left: auto; }
+.w5 svg { margin: 30px 0 22px !important; }
+.st5 { display: grid; gap: 0; border-top: 1px solid var(--line2); } .st5 div { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.st5 span { font: 400 23px var(--sans); color: var(--ink2); } .st5 b { font: 600 27px var(--mono); color: var(--ink2); } .st5 .best b { color: var(--dm); } .st5 .best span { color: var(--ink); font-weight: 600; }
+#hb8 .hb { height: 55px; } #hb8 .hb .tk { height: 32px; } #hb8 .hb .nm { font-size: 25px; } #hb8 .hb b { font-size: 25px; }
+.g9s { display: block; overflow: visible; }
+.tags1 { gap: 26px; margin-top: 30px; } .tags1 span { padding: 22px 26px; font-size: 25px; } .tags1 b { font-size: 29px; margin-bottom: 6px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1036,24 +1052,8 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="d3" data-sec="δ-mem · The idea">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · The delta rule</div>
-  <h2 class="ttl">It writes only what it did not predict</h2>
-  <div class="body" style="--top:262px">
-    <div class="dr3">
-      <div class="p3"><p class="lab">1 · Predict</p><svg id="d3a" viewBox="0 0 420 330"></svg><p class="f3">v̂ₜ = S<sub>t−1</sub> kₜ</p></div>
-      <div class="op3">→</div>
-      <div class="p3"><p class="lab">2 · Compare</p><svg id="d3b" viewBox="0 0 420 330"></svg><p class="f3">eₜ = vₜ − v̂ₜ</p></div>
-      <div class="op3">→</div>
-      <div class="p3"><p class="lab">3 · Write</p><svg id="d3c" viewBox="0 0 420 330"></svg><p class="f3">Sₜ = λₜ ⊙ S<sub>t−1</sub> + βₜ ⊙ eₜ kₜ<sup>⊤</sup></p></div>
-    </div>
-    <p class="cap" style="margin-top:44px">Pairs it already predicts barely change the state. New pairs change it most.</p>
-    <p class="src" style="position:absolute;right:0;top:-6px">Illustration</p>
-  </div>
-</section>
-
 <section class="slide light" id="d4" data-sec="δ-mem · The idea">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · Steering</div>
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · Steps 1 and 2 · read, steer</div>
   <h2 class="ttl">The same weights steer differently under different histories</h2>
   <div class="body" style="--top:280px">
     <svg id="d4v" viewBox="0 0 1728 520" width="1728" height="520" role="img" aria-label="Two histories give two states. The same frozen model with the same delta-mem weights answers the same question differently."></svg>
@@ -1062,16 +1062,25 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide light" id="d3" data-sec="δ-mem · The idea">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · Steps 3 and 4 · compare, write</div>
+  <h2 class="ttl">It writes only what it did not predict</h2>
+  <div class="body" style="--top:250px">
+    <svg id="d3v" viewBox="0 0 1728 580" width="1728" height="580" role="img" aria-label="Two cases of the delta rule. A fact the state already holds: what the state returns for the key matches the token's value, the error is near zero and the state stays unchanged. A new fact: the error is large in three rows and only those rows are rewritten."></svg>
+    <div class="f3r"><span>e = v − S k</span><span>S ← λ S + β e k<sup>⊤</sup></span><p class="src">Illustration</p></div>
+  </div>
+</section>
+
 <section class="slide light" id="d5" data-sec="δ-mem · The idea">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Writing</div>
   <h2 class="ttl">Three ways to write the state</h2>
-  <div class="body" style="--top:270px">
+  <div class="body" style="--top:250px">
     <div class="w5">
-      <div class="card"><p class="lab">TSW</p><h3>Every token</h3><svg viewBox="0 0 460 170" id="d5a"></svg></div>
-      <div class="card"><p class="lab">SSW</p><h3>Every message</h3><svg viewBox="0 0 460 170" id="d5b"></svg></div>
-      <div class="card"><p class="lab">MSW</p><h3>Four states, read together</h3><svg viewBox="0 0 460 170" id="d5c"></svg></div>
+      <div class="card"><p class="lab">TSW</p><h3>Every token</h3><svg viewBox="0 0 460 170" id="d5a"></svg><div class="st5"><div class=best><span>Average</span><b>51.7</b></div><div><span>MemoryAgentBench</span><b>36.5</b></div><div><span>LoCoMo</span><b>46.5</b></div></div></div>
+      <div class="card"><p class="lab">SSW</p><h3>Every message</h3><svg viewBox="0 0 460 170" id="d5b"></svg><div class="st5"><div><span>Average</span><b>51.4</b></div><div><span>MemoryAgentBench</span><b>37.8</b></div><div><span>LoCoMo</span><b>47.1</b></div></div></div>
+      <div class="card"><p class="lab">MSW</p><h3>Four states, read together</h3><svg viewBox="0 0 460 170" id="d5c"></svg><div class="st5"><div><span>Average</span><b>50.7</b></div><div class=best><span>MemoryAgentBench</span><b>38.9</b></div><div class=best><span>LoCoMo</span><b>49.1</b></div></div></div>
     </div>
-    <p class="cap" style="margin-top:56px">On Qwen3-4B, writing every token gives the best average. Four states do best on the memory-heavy benchmarks.</p>
+    <p class="cap" style="margin-top:30px">Qwen3-4B-Instruct. Without δ-mem the same model scores 46.8, 29.5 and 40.8.</p>
   </div>
 </section>
 
@@ -1093,18 +1102,18 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="d9" data-sec="δ-mem · Results">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Results</div>
   <h2 class="ttl">The gain is largest where memory matters</h2>
-  <div class="body" style="--top:262px">
+  <div class="body" style="--top:250px">
     <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Score · Qwen3-4B-Instruct · <span class="nt">δ-mem</span> with four states (MSW)</p><div class="key"><span><i style="--c:var(--base2)"></i>Frozen backbone</span><span><i style="--c:var(--dm)"></i>With δ-mem</span></div></div>
-    <svg id="g9" viewBox="0 0 1728 600" width="1728" height="600" role="img" aria-label="Scores with and without delta-mem on five benchmarks."></svg>
+    <svg id="g9" class="g9s" viewBox="0 0 1728 670" width="1728" height="670" role="img" aria-label="Scores with and without delta-mem on five benchmarks."></svg>
   </div>
 </section>
 
 <section class="slide light" id="d10" data-sec="δ-mem · Results">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Results</div>
   <h2 class="ttl">It carries over to other backbones</h2>
-  <div class="body" style="--top:262px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Average score</p><div class="key"><span><i style="--c:var(--base2)"></i>Frozen backbone</span><span><i style="--c:var(--base)"></i>Context2LoRA</span><span><i style="--c:var(--dm3)"></i>δ-mem SSW</span><span><i style="--c:var(--dm2)"></i>TSW</span><span><i style="--c:var(--dm)"></i>MSW</span></div></div>
-    <div class="bars" id="bars10" style="--h:480px;--w:52px;margin-top:30px;padding-left:44px"></div>
+  <div class="body" style="--top:250px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Average score · gain of the best <span class="nt">δ-mem</span> variant</p><div class="key"><span><i style="--c:var(--base2)"></i>Frozen backbone</span><span><i style="--c:var(--base)"></i>Context2LoRA</span><span><i style="--c:var(--dm3)"></i>δ-mem SSW</span><span><i style="--c:var(--dm2)"></i>TSW</span><span><i style="--c:var(--dm)"></i>MSW</span></div></div>
+    <svg id="g10" class="g9s" viewBox="0 0 1728 630" width="1728" height="630" role="img" aria-label="Average score on three backbones for the frozen model, Context2LoRA and three delta-mem variants, with the gain of the best delta-mem variant over the frozen model."></svg>
   </div>
 </section>
 
@@ -2047,7 +2056,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       if (R4) { defs(R4); sd = 909;
         const z1 = zone(R4, "z1"), zw = zone(R4, "zw"), z2 = zone(R4, "z2"), z3 = zone(R4, "z3");
         const STEPS = [["Read", "r = S q", "what the state holds for this token"], ["Steer", "Δq, Δo = W r", "the reading shifts the LLM's attention"],
-          ["Compare", "e = v − S k", "the token's value against the state's prediction"], ["Write", "S ← λS + β e kᵀ", "only the error is stored"]];
+          ["Compare", "e = v − S k", "the token's value against what the state stores for its key"], ["Write", "S ← λS + β e kᵀ", "only the error is stored"]];
         // rows 1-2 use the old state, rows 3-4 update it; within one layer the two pairs do not feed each other
         const YS = [310, 372, 462, 524];
         const rows = (g, x, w, full, off) => { T_(off ? x + w : x, 298, "USE THE OLD STATE", "gl" + (off ? " e" : ""), g); T_(off ? x + w : x, 452, off ? "UPDATE THE STATE · OFF IN THIS PASS" : "UPDATE THE STATE", "gl" + (off ? " r e" : ""), g);
@@ -2138,15 +2147,28 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         seq.push([13600, () => {}, 2]);
         SC.d2b = play(R5, [z1, z2, z3], seq, 16500); SC.d2b.leave(); } }
 
-    // ---- d3: the delta rule on an illustrative state
-    { const a = $("#d3a"); if (a) { sd = 7; const S = rmat(8, .7), kv = unit(rvec(8)); const vh = mv(S, kv), v = vh.map((x, i) => i % 3 === 1 ? x + (rnd() > .5 ? .9 : -.9) : x + (rnd() - .5) * .15), e = v.map((x, i) => x - vh[i]);
-      const Sn = S.map((r, i) => r.map((x, k) => .9 * x + .6 * e[i] * kv[k])), C = 32;
-      grid(a, S, 0, 30, C); T_(0, 18, "Sₜ₋₁", "g3t", a); col(a, kv.map(x => x * 2.2), 280, 30, C); T_(280, 18, "kₜ", "g3t", a); col(a, vh.map(x => x * 1.4), 360, 30, C); T_(360, 18, "v̂ₜ", "g3t", a); T_(318, 165, "→", "g3n", a);
-      const b = $("#d3b"); col(b, vh.map(x => x * 1.4), 60, 30, C); T_(60, 18, "v̂ₜ", "g3t", b); col(b, v.map(x => x * 1.4), 170, 30, C); T_(170, 18, "vₜ", "g3t", b); col(b, e.map(x => x * 1.4), 300, 30, C); T_(300, 18, "eₜ", "g3t", b); T_(108, 165, "vs", "g3n", b); T_(230, 165, "→", "g3n", b);
-      e.forEach((x, i) => { if (Math.abs(x) > .5) svg("rect", { x: 298, y: 28 + i * C, width: C + 1, height: C + 1, rx: 5, style: "fill:none;stroke:var(--ink);stroke-width:2" }, b); });
-      const c = $("#d3c"); grid(c, Sn, 0, 30, C); T_(0, 18, "Sₜ", "g3t", c);
-      e.forEach((x, i) => { if (Math.abs(x) > .5) svg("rect", { x: -2, y: 28 + i * C, width: 8 * C + 1, height: C + 1, rx: 5, style: "fill:none;stroke:var(--ink);stroke-width:2" }, c); });
-      T_(280, 120, "rows with a", "g3t", c); T_(280, 146, "large error", "g3t", c); T_(280, 172, "change most", "g3t", c); } }
+    // ---- d3: the delta rule on two illustrative cases: a fact the state already holds (error near zero) and a new fact
+    { const g = $("#d3v"); if (g) { const C = 28, GS = 224;
+      g.innerHTML = '<defs><marker id="d3h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b7080"/></marker></defs>';
+      const arw = (x, y) => { const p = P_(`M${x} ${y} H${x + 40}`, "ar", g); p.setAttribute("marker-end", "url(#d3h)"); };
+      const panel = (px, seed, title, words, tag, big, verdict, after) => { sd = seed; const S = rmat(8, .7), k = unit(rvec(8)), pred = mv(S, k);
+        const e = pred.map((_, i) => big && (i === 1 || i === 4 || i === 6) ? (rnd() > .5 ? 1 : -1) * (.75 + rnd() * .3) : (rnd() - .5) * .06), v = pred.map((x, i) => x + e[i]);
+        const Sn = S.map((r, i) => r.map((x, j) => x + .9 * e[i] * k[j] * 2.2));
+        T_(px, 22, title, "h3t" + (big ? " dm" : ""), g);
+        let x = px; words.forEach(w => { const wd = w.length * 13.5 + 28, cc = svg("g", { class: "chip" }, g); svg("rect", { x, y: 52, width: wd, height: 48, rx: 10 }, cc); T_(x + wd / 2, 77, w, "", cc); x += wd + 8; });
+        T_(x + 10, 78, tag, "tag", g);
+        const y0 = 176, mid = y0 + GS / 2;
+        T_(px + 14, y0 - 14, "S k", "cl", g); col(g, pred.map(z => z * 1.4), px, y0, C); T_(px + 48, mid, "vs", "vs", g);
+        T_(px + 82, y0 - 14, "v", "cl", g); col(g, v.map(z => z * 1.4), px + 68, y0, C); arw(px + 108, mid);
+        T_(px + 176, y0 - 14, "error", "cl", g); col(g, e.map(z => z * 1.6), px + 162, y0, C); arw(px + 202, mid);
+        T_(px + 258 + GS / 2, y0 - 14, "state before", "cl", g); grid(g, S, px + 258, y0, C); arw(px + 492, mid);
+        T_(px + 550 + GS / 2, y0 - 14, after, "cl" + (big ? " dm" : ""), g); grid(g, Sn, px + 550, y0, C);
+        e.forEach((z, i) => { if (Math.abs(z) > .5) { svg("rect", { x: px + 160, y: y0 - 2 + i * C, width: C + 1, height: C + 1, rx: 5, class: "hot" }, g); svg("rect", { x: px + 548, y: y0 - 2 + i * C, width: GS + 1, height: C + 1, rx: 5, class: "hot" }, g); } });
+        T_(px, y0 + GS + 36, "S k: what the state returns for this key", "nt3", g); T_(px, y0 + GS + 66, "v: the value of this token", "nt3", g);
+        T_(px, 540, verdict, "vd" + (big ? " dm" : ""), g); };
+      panel(0, 7, "A fact the state already holds", ["Ana", "lives", "in", "Seattle"], "said before", 0, "Error near zero: almost nothing is written", "state after: unchanged");
+      panel(940, 19, "A new fact", ["Ana", "moved", "to", "Boston"], "new", 1, "Large error: only that part is written", "state after: 3 rows rewritten");
+      P_("M858 0 V560", "div", g); } }
 
     // ---- d4: two histories, two states, the same weights, two answers (illustration)
     { const g = $("#d4v"); if (g) { sd = 31;
@@ -2193,16 +2215,21 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     const grp = (name, vals, cols, lcs) => ({ name, bars: vals.map((v, k) => ({ v, c: cols[k], lc: lcs && lcs[k], lab: true, t: v.toFixed(1) })) });
     // ---- d9: frozen backbone vs delta-mem (MSW) on five benchmarks (Table 1); the gain written above each pair
     { const g = $("#g9"); if (g) { const D = [["MemoryAgentBench", 29.54, 38.85, 1], ["LoCoMo", 40.79, 49.12, 1], ["HotpotQA (F1)", 56.00, 60.47, 1], ["IFEval", 81.89, 81.52, 0], ["GPQA-Diamond", 39.39, 37.37, 0]];
-      const Y0 = 500, SC = 4.2, BW = 92, XS = [120, 430, 740, 1180, 1460];
-      T_(120, 30, "MEMORY-HEAVY", "g9h", g); T_(1180, 30, "GENERAL", "g9h", g); P_("M1060 10 V530", "g9d", g); P_(`M60 ${Y0} H1700`, "g9a", g);
+      const Y0 = 600, SC = 5.3, BW = 104, XS = [110, 420, 730, 1180, 1460];
+      T_(120, 30, "MEMORY-HEAVY", "g9h", g); T_(1180, 30, "GENERAL", "g9h", g); P_("M1060 10 V636", "g9d", g); P_(`M60 ${Y0} H1700`, "g9a", g);
       D.forEach(([n, a2, b2, mem], i) => { const x = XS[i], ha = a2 * SC, hb = b2 * SC, d = b2 - a2;
         svg("rect", { x, y: Y0 - ha, width: BW, height: ha, rx: 6, style: "fill:var(--base2)" }, g); svg("rect", { x: x + BW + 14, y: Y0 - hb, width: BW, height: hb, rx: 6, style: "fill:var(--dm)" }, g);
         T_(x + BW / 2, Y0 - ha - 12, a2.toFixed(1), "g9v", g); T_(x + BW * 1.5 + 14, Y0 - hb - 12, b2.toFixed(1), "g9v dm", g);
-        T_(x + BW + 7, Y0 - Math.max(ha, hb) - 60, (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1), "g9g" + (mem ? " dm" : ""), g);
-        T_(x + BW + 7, Y0 + 40, n, "g9n", g); }); } }
-    // ---- d10: across backbones (Table 2, final average)
-    { const C10 = ["var(--base2)", BL, DM3, DM2, DMC], L10 = [null, "var(--ink2)", "var(--dm)", "var(--dm)", null];
-      vb($("#bars10"), [{ name: "", groups: [grp("Qwen3-4B-Instruct", [46.79, 44.90, 51.44, 51.66, 50.74], C10, L10), grp("Qwen3-8B", [47.20, 45.92, 50.86, 50.68, 50.84], C10, L10), grp("SmolLM3-3B", [26.08, 34.94, 36.67, 34.74, 36.96], C10, L10)] }], 60, [0, 20, 40, 60]); }
+        T_(x + BW + 7, Y0 - Math.max(ha, hb) - 62, (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1), "g9g" + (mem ? " dm" : ""), g);
+        T_(x + BW + 7, Y0 + 44, n, "g9n", g); }); } }
+    // ---- d10: across backbones (Table 2, final average); gain = best delta-mem variant minus the frozen backbone
+    { const g = $("#g10"); if (g) { const C10 = ["var(--base2)", BL, DM3, DM2, DMC], Y0 = 560, SC = 7.6, BW = 78, GP = 10;
+      const D = [["Qwen3-4B-Instruct", [46.79, 44.90, 51.44, 51.66, 50.74]], ["Qwen3-8B", [47.20, 45.92, 50.86, 50.68, 50.84]], ["SmolLM3-3B", [26.08, 34.94, 36.67, 34.74, 36.96]]];
+      P_(`M40 ${Y0} H1700`, "g9a", g);
+      D.forEach(([n, vs], i) => { const x0 = 90 + i * 570, best = Math.max(...vs.slice(2)), bi = vs.indexOf(best);
+        vs.forEach((v, k) => { const x = x0 + k * (BW + GP), hh = v * SC; svg("rect", { x, y: Y0 - hh, width: BW, height: hh, rx: 6, style: `fill:${C10[k]}` }, g); T_(x + BW / 2, Y0 - hh - 12, v.toFixed(1), "g9v" + (k === bi ? " dm" : ""), g); });
+        T_(x0 + 2 * (BW + GP) + BW * 1.5 + GP, Y0 - best * SC - 62, "+" + (best - vs[0]).toFixed(1), "g9g dm", g);
+        T_(x0 + (5 * BW + 4 * GP) / 2, Y0 + 44, n, "g9n", g); }); } }
     // ---- d11: context recovery (Figure 2, HotpotQA)
     { const C11 = [BL, DMC], L11 = ["var(--ink2)", null];
       vb($("#bars11"), [{ name: "", groups: [grp("Overall EM", [0.08, 6.48], C11, L11), grp("Overall F1", [8.27, 15.20], C11, L11), grp("Bridge EM", [0.08, 3.97], C11, L11), grp("Bridge F1", [6.25, 11.05], C11, L11), grp("Comparison EM", [0.07, 16.48], C11, L11), grp("Comparison F1", [16.31, 31.70], C11, L11)] }], 35, [0, 10, 20, 30]); }
