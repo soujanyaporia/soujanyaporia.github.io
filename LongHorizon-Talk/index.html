@@ -943,6 +943,19 @@ svg text { font-family: var(--sans); }
 #di1 .tlA { font: 500 44px var(--serif); fill: var(--ink); } #di1 .tlA.dm { fill: var(--dm); } #di1 .tlS { font: 500 17px var(--mono); letter-spacing: .1em; fill: var(--ink3); }
 #di1 .tlN { font: 500 26px var(--sans); } #di1 .tlN.bad { fill: var(--bad); } #di1 .tlN.dm { fill: var(--dm); }
 .veq .ar13 { font: 500 24px var(--mono); color: var(--ink3); margin: 0 8px; } .veq .eqr .tm .vl i { font-style: italic; font-family: var(--serif); }
+/* da: four kinds of memory, by where the memory sits */
+.arch4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+.ac { border: 1px solid var(--line); border-radius: 22px; background: var(--soft); padding: 28px 26px 26px; } .ac.dm { border: 2.5px solid var(--dm); background: var(--dm-soft); }
+.ac .lab { font-size: 19px; } .ac.dm .lab { color: var(--dm); font-weight: 600; font-size: 22px; }
+.ac svg { display: block; width: 100%; height: auto; margin: 22px 0 22px; overflow: visible; }
+.ac dl { margin: 0; border-top: 1px solid var(--line2); } .ac dt { font: 500 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-top: 14px; } .ac dd { margin: 4px 0 0; font: 500 24px/1.25 var(--sans); color: var(--ink); min-height: 60px; } .ac.dm dd { color: var(--dm); font-weight: 600; }
+.ac .ex { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line2); font: 500 17px var(--mono); color: var(--ink3); min-height: 44px; }
+.ac .llm { fill: var(--bg); stroke: var(--ink2); stroke-width: 2; } .ac .lt { font: 600 17px var(--sans); fill: var(--ink2); text-anchor: middle; dominant-baseline: central; }
+.ac .att { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; } .ac .at { font: 500 14px var(--mono); fill: var(--ink3); text-anchor: middle; dominant-baseline: central; } .ac .at.l { text-anchor: start; }
+.ac .a { fill: none; stroke: #5d606c; stroke-width: 2.5; stroke-linejoin: round; } .ac.dm .a { stroke: #b0226f; }
+.ac rect.mem { fill: var(--base2); } .ac text.bt { font: 500 14px var(--mono); text-anchor: middle; dominant-baseline: central; } .ac text.bt.mem { fill: #fff; } .ac rect.pr { fill: var(--bg); stroke: var(--line2); stroke-width: 1.5; } .ac text.bt.pr { fill: var(--ink2); }
+.ac .sm { font: 500 15px var(--sans); fill: var(--ink3); } .ac .sm.dm { fill: var(--dm); font-weight: 600; font-size: 17px; } .ac .st { fill: #fff; stroke: var(--dm); stroke-width: 2; }
+.ac .lab { min-height: 30px; display: flex; align-items: center; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1036,16 +1049,29 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="dp" data-sec="δ-mem · The problem">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · The problem · What has been tried</div>
-  <h2 class="ttl">Existing memory methods lower the average score</h2>
-  <div class="body" style="--top:262px;--z:1.15">
-    <div class="cols3">
-      <div class="card"><p class="lab">Text memory</p><h3 style="margin-top:12px;min-height:68px">Retrieve or compress the history into the prompt</h3><div class="mini8"><span class="chip ghost">history</span><span class="ar">→</span><span class="chip ghost">a few passages</span><span class="ar">→ prompt</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−2.2<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">to</span>−3.8</div><p>points for BM25 retrieval, MemoryBank and LLMLingua-2. Retrieved or compressed text loses detail.</p></div>
-      <div class="card"><p class="lab">Weights</p><h3 style="margin-top:12px;min-height:68px">Write the context into adapter weights</h3><div class="mini8"><span class="chip ghost">context</span><span class="ar">→</span><span class="chip ghost">LoRA weights</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−1.9<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">Context2LoRA</span></div><p>points, and −16.1 for MemGen. What is written into weights does not change during the task.</p></div>
-      <div class="card"><p class="lab">Outside module</p><h3 style="margin-top:12px;min-height:68px">Add a separate memory network</h3><div class="mini8"><span class="chip ghost">LLM</span><span class="ar">⇄</span><span class="chip ghost">memory network</span></div><div class="n c-bad" style="white-space:nowrap;font-size:62px">−23.9<span class="mono" style="font-size:21px;color:var(--ink3);margin:0 16px;letter-spacing:.08em">MLP Memory</span></div><p>points. The module sits outside the model's own attention.</p></div>
+<section class="slide dark" id="d1" data-sec="δ-mem · The problem">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · The problem</div>
+  <h2 class="ttl">Keeping the whole history in context does not scale</h2>
+  <div class="body" style="--top:262px">
+    <svg id="d1c" viewBox="0 0 1728 500" width="1728" height="500" role="img" aria-label="Attention cost grows with the square of the history length when the history stays in context; a fixed-size state does not grow."></svg>
+    <div class="tags1">
+      <span><b>Longer context</b>costs more and is used less well</span>
+      <span><b>Text memory</b>retrieval and compression lose detail</span>
+      <span><b>Adapters</b>fixed once written</span>
     </div>
-    <p class="cap" style="margin-top:26px;font-size:24px">Average of five benchmarks on Qwen3-4B-Instruct, against the same model with no added memory (46.8).</p>
+  </div>
+</section>
+
+<section class="slide light" id="da" data-sec="δ-mem · The idea">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · How it differs</div>
+  <h2 class="ttl">δ-mem puts the memory inside attention</h2>
+  <div class="body" style="--top:250px">
+    <div class="arch4">
+      <div class="ac "><p class="lab">Text memory</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd></dl><p class="ex">BM25 · MemoryBank · LLMLingua-2</p></div>
+      <div class="ac "><p class="lab">Parametric memory</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, fixed once written</dd></dl><p class="ex">Context2LoRA · MemGen</p></div>
+      <div class="ac "><p class="lab">Outside module</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd></dl><p class="ex">MLP Memory</p></div>
+      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd></dl><p class="ex">updated during the task</p></div>
+    </div>
   </div>
 </section>
 
@@ -2078,6 +2104,24 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       P_(d, "d1big", g); P_(`M${x0} ${y0 - 26} H${x1}`, "d1dm", g);
       T_(x1 - 720, y1 + 30, "Whole history in context", "d1l", g, { style: "fill:var(--bad)" }); T_(x1 - 720, y1 + 64, "attention cost grows with the square of the length", "d1s", g);
       T_(x1 - 300, y0 - 104, "History in an 8 × 8 state", "d1l", g, { style: "fill:var(--dm)" }); T_(x1 - 300, y0 - 70, "the state does not grow", "d1s", g); } }
+
+    // ---- da: where the memory sits in four kinds of memory (after the paper's Sec. 1: memory state and memory steering)
+    { const mk = id => $("#" + id); if (mk("ar1")) {
+      const base = (g, opt = {}) => { g.innerHTML = `<defs><marker id="${g.id}h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${opt.dm ? "#b0226f" : "#5d606c"}"/></marker></defs>`;
+        svg("rect", { x: 110, y: 22, width: 160, height: 196, rx: 14, class: "llm" }, g); T_(190, 44, "LLM", "lt", g);
+        [62, 110, 158].forEach(y => { svg("rect", { x: 126, y, width: 128, height: 36, rx: 8, class: "att" }, g); T_(opt.left ? 134 : 190, y + 19, "attention", "at" + (opt.left ? " l" : ""), g); });
+        const p = P_("M190 258 V224", "a", g); p.setAttribute("marker-end", `url(#${g.id}h)`); const o = P_("M190 20 V2", "a", g); o.setAttribute("marker-end", `url(#${g.id}h)`); };
+      const A = (g, d, cls) => { const p = P_(d, "a " + (cls || ""), g); p.setAttribute("marker-end", `url(#${g.id}h)`); return p; };
+      const blk = (g, x, y, w, hh, t, cls) => { svg("rect", { x, y, width: w, height: hh, rx: 7, class: cls }, g); T_(x + w / 2, y + hh / 2 + 1, t, "bt " + cls, g); };
+      // 1 text memory: retrieved text is put in front of the prompt
+      let g = mk("ar1"); base(g); blk(g, 62, 262, 128, 30, "memory text", "mem"); blk(g, 194, 262, 124, 30, "prompt", "pr"); blk(g, 0, 112, 84, 44, "store", "mem"); A(g, "M30 160 V277 H58", "m");
+      // 2 parametric: weights attached to the layers, written once
+      g = mk("ar2"); base(g); blk(g, 126, 262, 128, 30, "prompt", "pr"); [62, 110, 158].forEach(y => blk(g, 76, y + 4, 44, 28, "ΔW", "mem")); blk(g, 0, 244, 72, 30, "context", "pr"); A(g, "M36 240 V200 H70", "m"); T_(0, 294, "written once", "sm", g);
+      // 3 outside module: a network next to the model, merged at the output
+      g = mk("ar3"); base(g); blk(g, 126, 262, 128, 30, "prompt", "pr"); blk(g, 292, 96, 88, 52, "memory", "mem"); T_(336, 136, "", "sm", g); A(g, "M258 277 H336 V152", "m"); A(g, "M336 92 V11 H204", "m");
+      // 4 delta-mem: a state inside each attention layer
+      g = mk("ar4"); base(g, { dm: 1, left: 1 }); blk(g, 126, 262, 128, 30, "prompt", "pr"); sd = 5; [62, 110, 158].forEach(y => { svg("rect", { x: 218, y: y + 3, width: 30, height: 30, rx: 6, class: "st" }, g); for (let i = 0; i < 9; i++) svg("rect", { x: 221 + (i % 3) * 8.4, y: y + 6 + (i / 3 | 0) * 8.4, width: 7, height: 7, rx: 1.5, style: `fill:#b0226f;fill-opacity:${(.25 + rnd() * .75).toFixed(2)}` }, g); });
+      T_(286, 136, "state S", "sm dm", g); T_(286, 158, "in every", "sm dm", g); T_(286, 180, "layer", "sm dm", g); } }
 
     // ---- di: the idea. Tokens arrive; the text to attend to grows by one block per token, the state stays one 8x8 grid (illustration).
     { const g = $("#di1"); if (g) { sd = 404; const WS = ["Ana", "moved", "to", "Seattle", "…", "Where", "?"], X = i => 400 + i * 180;
