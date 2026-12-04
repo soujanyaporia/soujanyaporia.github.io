@@ -1753,20 +1753,6 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide dark" id="k38" data-sec="Next">
-  <div class="eb">Next</div>
-  <h2 class="ttl">One agent with both abilities, that keeps learning</h2>
-  <div class="body" style="--top:250px">
-    <div class="nx38">
-      <div><p class="lab c-dm">Memory in the RL loop</p><h3>Learn what to keep for the decision</h3><p>Train the memory state with the RLVB reward, so the agent keeps what tells it whether the evidence is enough.</p></div>
-      <div><p class="lab c-acc">Check the memory</p><h3>Score what the state holds</h3><p>The simulator's posterior can score the belief line. It could also score what the memory recalls.</p></div>
-      <div><p class="lab">Unknown rules</p><h3>Estimate the posterior</h3><p>Where no simulator gives the exact posterior, it must be estimated.</p></div>
-      <div><p class="lab">Full history</p><h3>Close the gap to the full context</h3><p>The compact state recovers part of the history. More of it is needed for exact recall.</p></div>
-      <div class="wide"><p class="lab c-ok">Across tasks · <span class="nt b">LiT</span> · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p><h3>Keep learning from one task to the next</h3><p>Continual learning in the weights, and in a reliability memory that is updated online from feedback, so the agent improves over many tasks.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="slide dark" id="k39" data-sec="">
   <div class="glow"></div>
   <div class="eb">Thank you</div>
@@ -2228,7 +2214,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       const paint = (cells, S) => cells.forEach((r, a) => r.forEach((c, b) => setCell(c, S[a][b] * 1.3)));
       const play = (root, zs, seq, total) => { const show = k => zs.forEach((z, i) => z.classList.toggle("on", i <= k));
         const fin = () => { root.classList.remove("playing"); seq.forEach(([, f]) => f(true)); };
-        return { enter() { if (STILL || root.closest("section").classList.contains("static")) { fin(); return; } root.classList.add("playing"); show(-1); seq.forEach(([ms, f, k]) => T(() => { if (k != null) show(k); f(false); }, ms)); T(() => root.classList.remove("playing"), total); }, leave() { fin(); } }; };
+        return { enter() { if (STILL || root.closest("section").classList.contains("static")) { fin(); return; } root.classList.add("playing"); show(-1); seq.forEach(([ms, f, k]) => T(() => { if (k != null) show(k); f(false); }, ms)); T(() => root.classList.remove("playing"), total); }, leave() { fin(); }, dur: total - 1500 }; };
 
       // ================= training =================
       // Per token and layer (paper Sec. 3, delta_impl._memory_affine_scan_torch): from the hidden state x get q, k, v, beta;
@@ -2494,7 +2480,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       h14($("#hb14b"), [["π0, no memory", 3.3, "var(--base2)"], ["MemBodied", 26.7, DMC, 1]], 60);
       const v = $("#v14"), lit = k => cards.forEach((c, i) => c.classList.toggle("on", i === k));
       if (v) SC.d14 = { enter() { if (STILL) { v.poster = "img/membodied_robot_end.jpg"; lit(-1); return; } v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {});
-          [0, 1, 2, 3].forEach(k => T(() => lit(k), 500 + k * 1500)); T(() => lit(-1), 6800); }, leave() { v.pause(); v.currentTime = 0; lit(-1); } }; }
+          [0, 1, 2, 3].forEach(k => T(() => lit(k), 500 + k * 1500)); T(() => lit(-1), 6800); }, leave() { v.pause(); v.currentTime = 0; lit(-1); }, dur: 7400 }; }
   })();
 
   /* ---------------- static charts ---------------- */
@@ -2674,7 +2660,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   // s12: the posterior after each lift; plays once, and each log row appears with its lift
   (() => { const L = [[], [1], [1, 3], [1, 2, 3]], PO = [[.25, .25, .25, .25], [0, .33, .33, .33], [0, .5, 0, .5], [0, 0, 0, 1]], rows = $$("#p12-steps .lg");
     const st = n => { c12.lift(L[n]); c12.post(PO[n]); c12.ring.classList.add("ok"); c12.ring.classList.toggle("show", n === 3); rows.forEach(r => r.classList.toggle("on", +r.dataset.k <= n || (n === 3 && r.dataset.k === "4"))); };
-    SC.s12 = { enter() { if (STILL) { st(3); return; } st(0); T(() => st(1), 1300); T(() => st(2), 3300); T(() => st(3), 5300); }, leave() { st(0); } };
+    SC.s12 = { enter() { if (STILL) { st(3); return; } st(0); T(() => st(1), 1300); T(() => st(2), 3300); T(() => st(3), 5300); }, leave() { st(0); }, dur: 6800 };
   })();
 
   /* ---------------- s3: the kitchen episodes ---------------- */
@@ -2692,7 +2678,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         if (last) { ds[i].classList.add("end", okEnd ? "okend" : "badend"); ltype(bl, run.b[i], 14, () => res.classList.add("show")); } else bl.textContent = run.b[i]; }, 500 + i * ms); } };
   }
   const kb = lane("#k-base", D.kitchen.base_b, 520, false), kr = lane("#k-rlvb", D.kitchen.rlvb_grpo, 400, true);
-  SC.s3 = { enter(dir) { kr.reset(); if (dir === 1) kb.play(); else kb.finish(); }, step(n, dir) { if (n === 1 && dir === 1) kr.play(); else if (n === 1) { kb.finish(); kr.finish(); } else if (dir < 0) { kr.reset(); } }, leave() { kb.reset(); kr.reset(); } };
+  SC.s3 = { enter(dir) { kr.reset(); if (dir === 1) kb.play(); else kb.finish(); }, step(n, dir) { if (n === 1 && dir === 1) kr.play(); else if (n === 1) { kb.finish(); kr.finish(); } else if (dir < 0) { kr.reset(); } }, leave() { kb.reset(); kr.reset(); }, dur: () => 500 + D.kitchen.rlvb_grpo.a.length * 400 + 2600 };
 
   /* ---------------- s4: the Pro-Worlds board ---------------- */
   (() => { const run = D.candle.base_b, fog = $("#pw-board .fog"), win = $("#pw-board .win"), cands = $("#pw-cands");
@@ -2708,7 +2694,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     const clear = () => { cells.forEach(c => c.classList.remove("seen")); cs.forEach(c => c.className = ""); $("#pw-end").classList.remove("show"); const act = $("#pw-act"); act.className = "chip ghost"; act.textContent = "…"; $("#pw-bl").textContent = ""; $("#pw-fill").style.width = 0; $("#pw-mv").textContent = "MOVE 0"; at(0); hist.innerHTML = ""; };
     SC.s4 = { enter(dir) { clear(); const n = run.sites.length;
       if (dir !== 1) { for (let i = 0; i < n; i++) paint(i, i === n - 1); verdict(); return; }
-      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 300); }, 400 + i * 170)); }, leave() { clear(); } };
+      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 300); }, 400 + i * 170)); }, leave() { clear(); }, dur: () => 400 + run.sites.length * 170 + 1800 };
   })();
 
   /* ---------------- s33: one sequence against several turns at one state ---------------- */
@@ -2892,7 +2878,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         T(() => { state(1, "on"); CU.forEach((_, k) => T(() => cuTurn(k), 250 + k * CS)); }, t1);
         const t2 = t1 + 250 + CU.length * CS + 800; T(() => state(1, "done"), t2 - 300);
         T(() => { state(2, "on"); vEnd.style.opacity = 0; v.currentTime = 0; v.playbackRate = 1.75; const p = v.play(); if (p && p.catch) p.catch(() => rqEnd()); raf = requestAnimationFrame(rqTick); }, t2); },
-      leave() { rqReset(); } };
+      leave() { rqReset(); }, dur() { const t1 = 400 + PW.turns.length * 270 + 700, t2 = t1 + 250 + CU.length * 1000 + 800; return t2 + (isFinite(v.duration) ? v.duration : 12) / 1.75 * 1000 + 900; } };
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
@@ -2907,6 +2893,11 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   function apply(s, n) { if (focusN(s)) $$("[data-f]", s).forEach(e => e.classList.toggle("dimf", !STILL && n > 0 && +e.dataset.f !== n)); $$(".an", s).forEach(e => { let st = 0; for (let a = e; a && a !== s; a = a.parentElement) if (a.dataset && a.dataset.s) st = Math.max(st, +a.dataset.s); const on = s.classList.contains("static") || st <= n, was = e.classList.contains("shown"); e.classList.toggle("shown", on); if (on && !was) $$("[data-n]", e).concat(e.matches("[data-n]") ? [e] : []).forEach(count); }); }
   function dots() { const s = slides[cur], sd = $(".sd", s), m = maxStep(s); if (!sd) return; sd.innerHTML = m ? Array.from({ length: m + 1 }, (_, k) => `<i class="${k <= step ? "on" : ""}"></i>`).join("") : ""; }
   function arm() { clearTimeout(autoT); const s = slides[cur]; if (!auto || STILL || step >= maxStep(s) || focusN(s)) return; const hold = (s.dataset.hold || "").split(",")[step]; autoT = setTimeout(() => show(cur, step + 1, 1), +hold || 2300); }
+  let loopT = 0; const LOOP_PAUSE = 2500;
+  function armLoop() { clearTimeout(loopT); if (STILL || cur < 0) return; const s = slides[cur], sc = SC[s.id];
+    if (!sc || !sc.dur || s.classList.contains("static") || step < maxStep(s)) return;
+    const d = typeof sc.dur === "function" ? sc.dur(step) : sc.dur;
+    loopT = setTimeout(() => { if (slides[cur] !== s) return; clearT(); sc.leave && sc.leave(); step = 0; apply(s, 0); sc.enter && sc.enter(1); sc.step && sc.step(0, 1); dots(); arm(); armLoop(); }, d + LOOP_PAUSE); }
   function show(i, st = 0, dir = 1) {
     i = Math.max(0, Math.min(slides.length - 1, i)); pendDir = dir;
     if (i !== cur) { clearT(); if (cur >= 0) { const old = slides[cur]; old.classList.remove("on"); slides.forEach(x => { if (x !== old && x.classList.contains("out")) { clearTimeout(x._out); x.classList.remove("out"); $$(".an", x).forEach(e => e.classList.remove("shown")); const sx = SC[x.id]; sx && sx.leave && sx.leave(); } }); old.classList.add("out"); clearTimeout(old._out);
@@ -2916,7 +2907,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       $("#prog").style.width = (i / (slides.length - 1) * 100) + "%";
       try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) { }
     } else { step = st; if (entered) { apply(slides[i], step); const sc = SC[slides[i].id]; sc && sc.step && sc.step(step, dir); } }
-    dots(); arm();
+    dots(); arm(); armLoop();
   }
   const next = () => { const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
   const prev = () => { if (step > 0 && (!auto || focusN(slides[cur]))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
