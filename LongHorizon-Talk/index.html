@@ -556,7 +556,8 @@ svg text { font-family: var(--sans); }
 .t1k { position: absolute; left: 96px; top: 230px; width: 1120px; font: 500 96px/1.04 var(--serif); letter-spacing: -.025em; text-wrap: balance; margin: 0; }
 .t1k em { font-style: italic; }
 .t2k { position: absolute; left: 96px; top: 660px; width: 1040px; font: 400 34px/1.38 var(--sans); color: var(--ink2); margin: 0; }
-.t3k { position: absolute; left: 96px; bottom: 96px; font: 500 24px var(--mono); letter-spacing: .06em; color: var(--ink2); }
+.t3k { position: absolute; left: 96px; bottom: 96px; display: grid; gap: 8px; } .t3k b { font: 600 34px var(--sans); color: var(--ink); } .t3k span { font: 500 22px var(--mono); letter-spacing: .06em; color: var(--ink2); }
+.c-bad { color: var(--bad) !important; }
 .k1v { position: absolute; right: 120px; top: 170px; width: 560px; height: 700px; overflow: visible; }
 .k1l { font: 500 22px var(--mono); fill: var(--ink3); letter-spacing: .04em; } .k1m { font: 500 30px var(--mono); fill: var(--ok); }
 .k1a { fill: none; stroke: var(--ink3); stroke-width: 2.5; }
@@ -1025,20 +1026,20 @@ svg text { font-family: var(--sans); }
 <section class="slide dark" id="k1" data-sec="">
   <div class="glow"></div>
   <div class="eb">Keynote · Long-horizon agents</div>
-  <h1 class="t1k">Long-horizon agents: <em class="c-dm">what to remember</em> and <em class="c-acc">when to stop</em></h1>
-  <p class="t2k"><b class="c-dm nt">δ-mem</b> keeps a small memory that changes with every step. <b class="c-acc">RLVB</b> teaches the agent to act on what it believes.</p>
+  <h1 class="t1k">From <em class="c-bad">lazy</em> agents<br>to <em class="c-acc">hard-working</em><br><span style="white-space:nowrap">long-horizon agents</span></h1>
+  <p class="t2k">What an agent must remember over a long task, and how it learns not to stop too soon.</p>
   <svg class="k1v" viewBox="0 0 560 700" aria-hidden="true">
     <text x="0" y="40" class="k1l">every step adds a glimpse</text>
     <g id="k1g"></g>
     <path d="M140 150 V205" class="k1a"/><path d="M134 197 l6 10 l6 -10" class="k1a"/>
-    <text x="300" y="300" class="k1l c-dm-f">δ-mem · remember</text>
+    <text x="300" y="300" class="k1l c-dm-f">remember</text>
     <g id="k1s" transform="translate(20 220)"></g>
     <path d="M140 470 V525" class="k1a"/><path d="M134 517 l6 10 l6 -10" class="k1a"/>
     <text x="0" y="575" class="k1m">Possible: 6</text>
-    <text x="300" y="575" class="k1l c-acc-f">RLVB · decide</text>
+    <text x="300" y="575" class="k1l c-acc-f">decide</text>
     <g id="k1c" transform="translate(0 610)"></g>
   </svg>
-  <div class="t3k">Soujanya Poria · Nanyang Technological University</div>
+  <div class="t3k"><b>Soujanya Poria</b><span>DeCLaRe Lab · Nanyang Technological University</span></div>
 </section>
 
 <section class="slide light" id="k2" data-sec="Long-horizon agents">
