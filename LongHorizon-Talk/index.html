@@ -997,6 +997,17 @@ svg text { font-family: var(--sans); }
 .cite { position: absolute; left: 96px; right: 96px; bottom: 86px; margin: 0; font: 400 19px/1.35 var(--sans); color: var(--ink3); } .cite i { font-style: italic; color: var(--ink2); }
 #cite16 .lane16 { stroke: var(--line2); stroke-width: 2; } #cite16 .start16 { stroke: var(--dm); stroke-width: 2.5; stroke-dasharray: 6 6; } #cite16 .ln16s { font: 400 20px var(--sans); fill: var(--ink3); }
 #cite16 .gl16 { stroke: var(--line); stroke-width: 1; } #cite16 .lt16 { font-size: 27px; }
+/* d16: adoption timeline */
+.ad16 { display: block; overflow: visible; }
+#cite16.ad16 .ax { stroke: var(--ink2); stroke-width: 3; stroke-linecap: round; } #cite16.ad16 .tk { stroke: var(--ink2); stroke-width: 2; } #cite16.ad16 .mo { font: 500 19px var(--mono); fill: var(--ink3); text-anchor: middle; }
+#cite16.ad16 .rel { fill: var(--dm); stroke: var(--bg); stroke-width: 5; } #cite16.ad16 .relt { font: 600 27px var(--sans); fill: var(--dm); } #cite16.ad16 .rels { font: 500 19px var(--mono); fill: var(--ink3); }
+#cite16.ad16 .stem { stroke: var(--ink3); stroke-width: 2; fill: none; } #cite16.ad16 .stem.dm { stroke: var(--dm); stroke-width: 2; }
+#cite16.ad16 .bd { fill: var(--dm); stroke: var(--bg); stroke-width: 4; } #cite16.ad16 .bl { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
+#cite16.ad16 .hd { font: 600 30px var(--sans); fill: var(--ink); } #cite16.ad16 .hs { font: 400 22px var(--sans); fill: var(--ink3); }
+#cite16.ad16 .card rect { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 2.5; } #cite16.ad16 .cn { font: 600 30px var(--sans); fill: var(--dm); } #cite16.ad16 .cw { font: 500 19px var(--mono); fill: var(--ink2); }
+#cite16.ad16 .span { stroke: var(--ink2); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; } #cite16.ad16 .span.dm { stroke: var(--dm); }
+#cite16.ad16 .spt { font: 500 25px var(--serif); fill: var(--ink); text-anchor: middle; } #cite16.ad16 .spt.dm { fill: var(--dm); }
+#cite16.ad16 .chip rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; } #cite16.ad16 .chip text { font: 500 21px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1268,11 +1279,11 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="d16" data-sec="δ-mem · Follow-up work">
-  <div class="eb"><b class="c-dm nt">δ-mem</b> · Follow-up work</div>
-  <h2 class="ttl">Others now build on δ-mem and test against it</h2>
-  <div class="body" style="--top:250px">
-    <svg id="cite16" viewBox="0 0 1728 700" width="1728" height="700" role="img" aria-label="Works citing delta-mem, accumulating from May to December 2026, by how they use it."></svg>
+<section class="slide light" id="d16" data-sec="δ-mem · Adoption">
+  <div class="eb"><b class="c-dm nt">δ-mem</b> · Adoption</div>
+  <h2 class="ttl">Within months, others build on δ-mem and test against it</h2>
+  <div class="body" style="--top:262px">
+    <svg id="cite16" class="ad16" viewBox="0 0 1728 620" width="1728" height="620" role="img" aria-label="Timeline from May to December 2026. Delta-mem was released on 12 May. Eleven weeks later it was first used as a baseline, and four months later the first new memory design was built on its state: LifeFuse-Mem, then MemBodied and LSTMem. Eight other works use it as a baseline."></svg>
   </div>
 </section>
 
@@ -2444,28 +2455,29 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       T_(X(b) + 14, Y(1) + 8, "#1 for 3 h 40 min", "lb", g);
       [[1, "10:00"], [9, "18:00"], [17, "02:00"], [25, "10:00"]].forEach(([h, s]) => T_(X(h), 444, s, "t", g, { "text-anchor": "middle" })); } }
 
-    // ---- d16: works citing δ-mem (confirmed in their text; OpenAlex + Semantic Scholar + arXiv, checked 3 Dec 2026), drawn as
-    //      a timeline with one lane per kind of use. No counts on the slide (user, 5 Dec: "27 is not a big number").
+    // ---- d16: adoption of δ-mem in its first months (works confirmed in their text; checked 3 Dec 2026). One time axis:
+    //      designs that build on its state above it, uses as a baseline below it. No counts (user, 5 Dec).
     { const g = $("#cite16"); if (g) {
-      const W = [["09-11", 1, "LifeFuse-Mem", "BAAI · CAS"], ["09-23", 1, "MemBodied", "robot policies"], ["09-27", 1, "LSTMem", "USTC"],
-        ["07-29", 2], ["07-31", 2], ["08-03", 2], ["09-26", 2], ["10-05", 2], ["10-08", 2], ["10-19", 2], ["11-20", 2],
-        ["05-28", 3], ["06-01", 3], ["07-02", 3], ["07-30", 3], ["08-10", 3], ["09-20", 3], ["09-28", 3], ["10-06", 3], ["10-15", 3], ["10-22", 3], ["10-26", 3], ["10-30", 3], ["11-11", 3], ["11-16", 3], ["11-26", 3], ["11-30", 3]];
-      const X0 = 330, X1 = 1690, day = s => (Date.parse("2026-" + s) - Date.parse("2026-05-01")) / 864e5, X = s => X0 + day(s) * (X1 - X0) / 216;
-      const LY = { 1: 170, 2: 385, 3: 560 };
-      // months
-      ["05-01", "06-01", "07-01", "08-01", "09-01", "10-01", "11-01", "12-01"].forEach((m, i) => { P_(`M${X(m)} 60 V640`, "gl16", g); T_(X(m) + 8, 676, ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i], "tk16", g); });
-      // lanes
-      [[1, "Build on its state", "new memory designs"], [2, "Test against it", "as a baseline"], [3, "Discuss or cite it", "memory, agents, video, surveys"]].forEach(([q, t, sub]) => { const y = LY[q];
-        P_(`M${X0} ${y} H${X1}`, "lane16", g); T_(0, y - 4, t, "lt16", g); T_(0, y + 28, sub, "ln16s", g); });
-      // the paper itself
-      P_(`M${X("05-12")} 70 V640`, "start16", g); svg("circle", { cx: X("05-12"), cy: 70, r: 11, class: "o16" }, g); T_(X("05-12") + 20, 78, "δ-mem · 12 May", "o16t", g);
-      // works
-      W.forEach(([s, q]) => svg("circle", { cx: X(s), cy: LY[q], r: q === 1 ? 13 : q === 2 ? 10 : 8, class: "w" + q }, g));
-      // names of the three that build on the state (close together in September, so stepped)
-      [["LifeFuse-Mem", "09-11", -50], ["MemBodied", "09-23", -92], ["LSTMem", "09-27", -50]].forEach(([nm, s, dy], i) => { const y = LY[1] + dy; P_(`M${X(s)} ${LY[1] - 14} V${y + 8} H${X(s) + (i === 2 ? 26 : -26)}`, "lead16", g);
-        T_(X(s) + (i === 2 ? 34 : -34), y + 14, nm, "nm16", g, { "text-anchor": i === 2 ? "start" : "end" }); });
-      // names of the eight that test against it
-      T_(X("06-20"), LY[2] - 54, "Metis · TransMem · LiveMem · ProTTT · Compacted context · DPPM · MemT-1.0 · MemOnce", "ln16", g); } }
+      const X0 = 60, X1 = 1680, AY = 352, day = s => (Date.parse("2026-" + s) - Date.parse("2026-05-01")) / 864e5, X = s => X0 + day(s) * (X1 - X0) / 216;
+      // axis and months
+      P_(`M${X0} ${AY} H${X1}`, "ax", g);
+      ["05-01", "06-01", "07-01", "08-01", "09-01", "10-01", "11-01", "12-01"].forEach((m, i) => { P_(`M${X(m)} ${AY - 7} V${AY + 7}`, "tk", g); T_(X(m), AY + 36, ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i], "mo", g); });
+      // release
+      const xr = X("05-12"); P_(`M${xr} ${AY} V${AY - 96}`, "stem dm", g); svg("circle", { cx: xr, cy: AY, r: 15, class: "rel" }, g);
+      T_(xr - 8, AY - 136, "δ-mem released", "relt", g); T_(xr - 8, AY - 108, "12 May 2026", "rels", g);
+      ["07-29", "07-31", "08-03", "09-26", "10-05", "10-08", "10-19", "11-20"].forEach(s => svg("circle", { cx: X(s), cy: AY, r: 10, class: "bl" }, g));
+      // above: designs that build on its state
+      T_(X0, 34, "Built on its state", "hd", g); T_(X0, 68, "new memory designs", "hs", g);
+      const B = [["LifeFuse-Mem", "BAAI · CAS", "09-11", 700], ["MemBodied", "robot policies", "09-23", 1040], ["LSTMem", "USTC", "09-27", 1380]];
+      B.forEach(([nm, who, s, cx]) => { const x = X(s); P_(`M${x} ${AY - 16} L${cx + 150} 132`, "stem dm", g); svg("circle", { cx: x, cy: AY, r: 13, class: "bd" }, g);
+        const c = svg("g", { class: "card" }, g); svg("rect", { x: cx, y: 30, width: 300, height: 100, rx: 16 }, c); T_(cx + 26, 70, nm, "cn", c); T_(cx + 26, 104, who, "cw", c); });
+      const xb = X("09-11"); P_(`M${xr + 22} ${AY - 44} H${xb - 20}`, "span dm", g); P_(`M${xb - 30} ${AY - 51} l10 7 l-10 7`, "span dm", g);
+      T_((xr + xb) / 2 + 40, AY - 58, "4 months to the first design built on it", "spt dm", g);
+      // below: used as a baseline
+      const xf = X("07-29"); P_(`M${xr + 22} ${AY + 78} H${xf - 14}`, "span", g); P_(`M${xf - 24} ${AY + 71} l10 7 l-10 7`, "span", g); P_(`M${xf} ${AY + 14} V${AY + 78}`, "stem", g);
+      T_((xr + xf) / 2 + 10, AY + 112, "11 weeks to the first use as a baseline", "spt", g);
+      T_(X0, 560, "Used as a baseline", "hd", g); T_(X0, 594, "in other groups' papers", "hs", g);
+      let cx = 430; ["Metis", "TransMem", "LiveMem", "ProTTT", "Compacted context", "DPPM", "MemT-1.0", "MemOnce"].forEach(nm => { const w = nm.length * 11.6 + 40, c = svg("g", { class: "chip" }, g); svg("rect", { x: cx, y: 536, width: w, height: 52, rx: 26 }, c); T_(cx + w / 2, 563, nm, "", c); cx += w + 12; }); } }
 
     // ---- d14: MemBodied (arXiv 2609.28256), one policy call drawn as four steps (its Sec. 3.5: read M(t-1) -> act -> next view
     //      -> write M(t); Sec. 3.3.1 memory token; Sec. 3.2 value = action chunk + next observation, gated delta rule; Sec. 3.4 anchor).
