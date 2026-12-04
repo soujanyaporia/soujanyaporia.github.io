@@ -906,6 +906,14 @@ svg text { font-family: var(--sans); }
 .fl .rn { fill: none; stroke: var(--dm); stroke-width: 2; } .fl .rnt { font: 600 18px var(--mono); fill: var(--dm); text-anchor: middle; dominant-baseline: central; } .fl .sr.on .rn { fill: var(--dm); } .fl .sr.on .rnt { fill: #14151c; }
 .fl .rt { font: 600 23px var(--sans); fill: var(--ink); dominant-baseline: central; } .fl .rf { font: 500 20px var(--mono); fill: var(--dm); text-anchor: end; dominant-baseline: central; } .fl .rm { font: 400 18px var(--sans); fill: var(--ink2); dominant-baseline: central; }
 .fl .sr.off { opacity: .32; } .fl .sr.off .rt { text-decoration: line-through; }
+.fl .gl.r { fill: #ff6b6b; }
+.fl .bd.kept { fill: #7b8094; } .fl .bd.old { fill: none; stroke: #ff6b6b; stroke-width: 2; stroke-dasharray: 6 5; } .fl .bd.gone { fill: none; stroke: var(--line2); stroke-width: 2; stroke-dasharray: 6 5; } .fl .bd.all { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 2.5; }
+.fl text.bdt { font: 500 20px var(--mono); text-anchor: middle; dominant-baseline: central; } .fl .t-kept { fill: #14151c; } .fl .t-old { fill: #ff6b6b; } .fl .t-gone { fill: var(--ink3); } .fl .t-all { fill: var(--dm); }
+.mb .cd rect { fill: var(--soft); stroke: var(--line2); stroke-width: 2; transition: all .25s; } .mb .cd.on rect { fill: var(--dm-soft); stroke: var(--dm); stroke-width: 3.5; }
+.mb .cn { fill: var(--dm); } .mb .cnt { font: 600 19px var(--mono); fill: #fff; text-anchor: middle; dominant-baseline: central; } .mb .ct { font: 600 27px var(--sans); fill: var(--ink); dominant-baseline: central; }
+.mb .cl { font: 400 20px var(--sans); fill: var(--ink2); } .mb .c { text-anchor: middle; } .mb .st.c { font-size: 21px; dominant-baseline: central; } .mb .nx.c { font-size: 18px; dominant-baseline: central; }
+.mb .lb { font: 500 19px var(--mono); } .mb .lb.m { fill: var(--dm); } .mb .gl { font: 500 16px var(--mono); letter-spacing: .1em; fill: #0f766e; }
+.mb .chip { fill: #e7f4f1; stroke: #0f766e; stroke-width: 1.5; } .mb .chipt { font: 500 19px var(--sans); fill: #0f766e; text-anchor: middle; dominant-baseline: central; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1022,7 +1030,7 @@ svg text { font-family: var(--sans); }
 
 <section class="slide dark" id="d2b" data-sec="δ-mem · Test time">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Test time</div>
-  <h2 class="ttl">At test time, each token goes to the cache and the state</h2>
+  <h2 class="ttl">At test time, the state keeps what the context drops</h2>
   <div class="body" style="--top:250px">
     <svg id="te5" class="fl" viewBox="0 0 1728 680" width="1728" height="680" role="img" aria-label="Test time. History, question and generated answer are one prompt. Every token is kept word for word in the KV cache, which grows, and as a key and a value in the 8 by 8 state, which does not grow. A text longer than the window is cut; the cut part is never read and never written."></svg>
   </div>
@@ -1138,8 +1146,8 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">The same memory helps a robot remember</h2>
   <div class="body" style="--top:244px">
     <div class="d14n">
-      <div><p class="lab"><span class="nt">δ-mem</span> inside the π0 robot policy</p>
-        <svg id="st14" class="mb" viewBox="0 0 1000 610" width="1000" height="610" role="img" aria-label="MemBodied structure. The pi-zero policy takes the camera views, robot state and instruction and outputs an action chunk. Before acting it reads a fixed-size associative state as a memory token. After acting it writes the action and the next camera view into the state with the delta rule. An episode anchor keeps the first scene for the whole episode."></svg></div>
+      <div><p class="lab">One policy call of MemBodied</p>
+        <svg id="st14" class="mb" viewBox="0 0 1000 590" width="1000" height="590" role="img" aria-label="One policy call of MemBodied in four steps. Read: before acting, the associative state gives the policy a memory token. Act: the pi-zero policy outputs an action chunk. Observe: the camera shows what followed. Write: the action and what followed are written with the delta rule. An episode anchor keeps the first scene."></svg></div>
       <div class="rt14"><video id="v14" src="img/membodied_robot.mp4" muted playsinline preload="auto" poster="img/membodied_robot_start.jpg"></video>
         <p class="lab" style="margin-top:20px">Simulation · 5 memory tasks · success (%)</p>
         <div id="hb14a" style="margin-top:6px"></div>
@@ -2040,20 +2048,23 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const z1 = zone(R4, "z1"), zw = zone(R4, "zw"), z2 = zone(R4, "z2"), z3 = zone(R4, "z3");
         const STEPS = [["Read", "r = S q", "what the state holds for this token"], ["Steer", "Δq, Δo = W r", "the reading shifts the LLM's attention"],
           ["Compare", "e = v − S k", "the token's value against the state's prediction"], ["Write", "S ← λS + β e kᵀ", "only the error is stored"]];
-        const rows = (g, x, w, full) => STEPS.map(([nm, fx, mean], i) => { const y = 296 + i * 70, gg = svg("g", { class: "sr" }, g);
-          svg("rect", { x, y, width: w, height: 62, rx: 12 }, gg); svg("circle", { cx: x + 30, cy: y + 31, r: 16, class: "rn" }, gg); T_(x + 30, y + 32, i + 1, "rnt", gg);
-          T_(x + 58, y + (full ? 23 : 32), nm, "rt", gg); T_(x + w - 18, y + (full ? 23 : 32), fx, "rf", gg); if (full) T_(x + 58, y + 47, mean, "rm", gg); return gg; });
+        // rows 1-2 use the old state, rows 3-4 update it; within one layer the two pairs do not feed each other
+        const YS = [310, 372, 462, 524];
+        const rows = (g, x, w, full, off) => { T_(off ? x + w : x, 298, "USE THE OLD STATE", "gl" + (off ? " e" : ""), g); T_(off ? x + w : x, 452, off ? "UPDATE THE STATE · OFF IN THIS PASS" : "UPDATE THE STATE", "gl" + (off ? " r e" : ""), g);
+          return STEPS.map(([nm, fx, mean], i) => { const y = YS[i], gg = svg("g", { class: "sr" }, g);
+            svg("rect", { x, y, width: w, height: 56, rx: 12 }, gg); svg("circle", { cx: x + 30, cy: y + 28, r: 16, class: "rn" }, gg); T_(x + 30, y + 29, i + 1, "rnt", gg);
+            T_(x + 58, y + (full ? 20 : 29), nm, "rt", gg); T_(x + w - 18, y + (full ? 20 : 29), fx, "rf", gg); if (full) T_(x + 58, y + 42, mean, "rm", gg); return gg; }); };
         // 1 · write pass
         hd(z1, 0, 24, "1", "Write pass: every token of the document runs four steps");
         const tk = toks(z1, 0, 62, ["The", "models", "train", "on", "SQuAD", "and", "TriviaQA", "…"]);
         const feed = ar(z1, "M354 116 V156");
         box(z1, 0, 160, 708, 66, "llm", "❄  Frozen LLM");
-        ar(z1, "M60 230 V290"); T_(78, 266, "hidden state x gives q, k, v, β", "nt2", z1);
-        ar(z1, "M520 290 V232", "m"); T_(538, 266, "Δq, Δo", "lbm", z1);
+        ar(z1, "M300 230 V302"); T_(318, 264, "x gives q, k, v, β", "nt2", z1);
+        ar(z1, "M540 302 V232", "m"); T_(558, 264, "Δq, Δo", "lbm", z1);
         const L = rows(z1, 0, 560, 1);
         T_(708, 322, "state S · 8 × 8", "lbm c", z1);
         const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S1 = S0; const S1c = grid(z1, S0, 616, 340, 23, "cell");
-        ar(z1, "M612 366 H588 V327 H566", "m"); ar(z1, "M566 537 H588 V498 H610", "m");
+        ar(z1, "M612 366 H588 V338 H566", "m"); ar(z1, "M566 552 H588 V498 H610", "m");
         const VEC = tk.map(() => ({ k: unit(rvec(8)), v: rvec(8, .9) }));
         const tokOn = i => { tk.forEach((t, n) => t.g.classList.toggle("on", n === i)); feed.setAttribute("d", i < 0 ? "M354 116 V156" : `M${tk[i].cx} 116 V136 H354 V156`); };
         const stepOn = (R, s) => R.forEach((r, n) => r.classList.toggle("on", n === s));
@@ -2067,17 +2078,17 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const qk = toks(z2, 1000, 62, ["Which", "datasets", "?"]);
         ar(z2, "M1141 116 V156");
         box(z2, 1000, 160, 400, 66, "llm", "❄  Frozen LLM");
-        ar(z2, "M1228 230 V290"); T_(1244, 266, "x", "nt2", z2); ar(z2, "M1360 290 V232", "m"); T_(1376, 266, "Δq, Δo", "lbm", z2);
-        const R = rows(z2, 1168, 520, 0); R[2].classList.add("off"); R[3].classList.add("off"); T_(1688, 590, "steps 3 and 4 are off: S is not changed", "sm e", z2);
+        ar(z2, "M1250 230 V302"); T_(1266, 264, "x", "nt2", z2); ar(z2, "M1370 302 V232", "m"); T_(1386, 264, "Δq, Δo", "lbm", z2);
+        const R = rows(z2, 1168, 520, 0, 1); R[2].classList.add("off"); R[3].classList.add("off");
         T_(1032, 322, "state S", "lbm c", z2); const S2c = grid(z2, S0, 940, 340, 23, "cell");
-        ar(z2, "M1128 366 H1146 V327 H1164", "m");
+        ar(z2, "M1128 366 H1146 V338 H1164", "m");
         ar(z2, "M1404 193 H1450");
         const ans = box(z2, 1456, 160, 272, 66, "ans", "SQuAD and TriviaQA"); T_(1580, 254, "the LLM's answer", "sm c", ans);
         // 3 · grade
         box(z3, 1456, 62, 272, 50, "gold", "correct answer");
         const cmp = P_("M1592 120 V152", "a o", z3); cmp.setAttribute("marker-end", `url(#${R4.dataset.u}ho)`); cmp.setAttribute("marker-start", `url(#${R4.dataset.u}ho)`);
         T_(1608, 137, "compare", "lbo", z3);
-        ar(z3, "M1712 232 V622 H280 V572", "o"); ar(z3, "M1200 622 V572", "o");
+        ar(z3, "M1712 232 V624 H280 V584", "o"); ar(z3, "M1428 624 V584", "o");
         hd(z3, 0, 668, "3", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
         // first token slowly (the four steps in order), the rest quickly
         const seq = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
@@ -2110,21 +2121,22 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         T_(708, 398, "State S", "st m", z1); T_(708, 442, "8 × 8 per layer", "nt2", z1); T_(708, 478, "never grows", "nt2", z1);
         const VEC = all.map(() => ({ k: unit(rvec(8)), v: rvec(8, .9) }));
         const wr = i => { const { k, v } = VEC[i]; all.forEach((t, n) => { t.g.classList.toggle("on", n === i); }); feed.setAttribute("d", `M${all[i].cx} 140 V158 H${mid} V178`); kc.forEach((c, n) => c.classList.toggle("on", n <= i)); S = upd(S, k, v); paint(Sc, S); };
-        // 2 · longer than the window
-        hd(z2, 1080, 24, "2", "A text longer than the window");
-        [[1080, 250, ""], [1336, 140, " cut"], [1482, 246, ""]].forEach(([x, w, c]) => { svg("rect", { x, y: 86, width: w, height: 50, rx: 10, class: "sg" + c }, z2); T_(x + w / 2, 112, c ? "cut" : "kept", "sgt" + (c ? " r" : ""), z2); });
-        const row = (y, t, cls, sub) => { const g = svg("g", { class: "rw" }, z2); svg("rect", { x: 1080, y, width: 648, height: 104, rx: 14, class: "store" }, g); T_(1192, y + 42, t, "st " + cls, g); T_(1192, y + 78, sub, "nt2", g); return g; };
-        const rA = row(182, "KV cache", "", "holds the kept text; the window is full"); svg("rect", { x: 1106, y: 221, width: 58, height: 26, rx: 6, class: "sg" }, rA);
-        const rB = row(306, "State S", "m", "written from the kept text; still 8 × 8"); grid(rB, S0.map(r => r.map(x => x * 12)), 1107, 330, 7, "cell");
-        const rC = row(430, "The cut text", "r", "never read, never written to S"); T_(1135, 483, "✕", "x", rC);
+        // 2 · when the text has to be cut or compressed: the cache keeps what fits, S keeps what was written (paper Sec. 5.1)
+        hd(z2, 1080, 24, "2", "When the text must be cut or compressed");
+        const band = (y, lab, parts) => { const g = svg("g", {}, z2); T_(1080, y - 12, lab, "gl", g); parts.forEach(([x, w, cls, t]) => { svg("rect", { x, y, width: w, height: 50, rx: 10, class: cls }, g); T_(x + w / 2, y + 26, t, "bdt " + cls.replace("bd ", "t-"), g); }); return g; };
+        const rA = band(96, "TEXT SEEN SO FAR", [[1080, 340, "bd old", "old text: dropped"], [1428, 300, "bd kept", "recent text"]]);
+        const rB = band(206, "KV CACHE · EXACT", [[1080, 340, "bd gone", "gone"], [1428, 300, "bd kept", "recent text"]]);
+        const rC = band(316, "STATE S · 8 × 8", [[1080, 648, "bd all", "all of it, compressed"]]);
+        P_("M1424 84 V268", "wall", z2);
+        const rD = svg("g", {}, z2); T_(1080, 432, "The cache is exact, but holds only what still fits.", "nt2", rD); T_(1080, 470, "S is compressed, but holds everything written to it.", "nt2", rD);
         // 3 · S alone
-        hd(z3, 0, 640, "3", "With the history text removed and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
+        hd(z3, 0, 640, "3", "With all of the history text dropped and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
         const seq = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0); }, 0]];
         for (let i = 1; i < all.length; i++) seq.push([400 + i * 620, () => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i); }]);
-        seq.push([7900, f => { all.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", `M${mid} 140 V178`); [rA, rB, rC].forEach(r => r.classList.toggle("hide", !f)); }, 1]);
-        [rA, rB, rC].forEach((r, i) => seq.push([8900 + i * 900, () => r.classList.remove("hide")]));
-        seq.push([12400, () => {}, 2]);
-        SC.d2b = play(R5, [z1, z2, z3], seq, 15000); SC.d2b.leave(); } }
+        seq.push([7900, f => { all.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", `M${mid} 140 V178`); [rA, rB, rC, rD].forEach(r => r.classList.toggle("hide", !f)); }, 1]);
+        [rA, rB, rC, rD].forEach((r, i) => seq.push([8600 + i * 1100, () => r.classList.remove("hide")]));
+        seq.push([13600, () => {}, 2]);
+        SC.d2b = play(R5, [z1, z2, z3], seq, 16500); SC.d2b.leave(); } }
 
     // ---- d3: the delta rule on an illustrative state
     { const a = $("#d3a"); if (a) { sd = 7; const S = rmat(8, .7), kv = unit(rvec(8)); const vh = mv(S, kv), v = vh.map((x, i) => i % 3 === 1 ? x + (rnd() > .5 ? .9 : -.9) : x + (rnd() - .5) * .15), e = v.map((x, i) => x - vh[i]);
@@ -2248,35 +2260,33 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       L(240, 2, "Test against it", "8 WORKS", ["Metis", "TransMem", "LiveMem", "ProTTT", "Compacted context", "DPPM", "MemT-1.0", "MemOnce"]);
       L(470, 3, "Discuss or cite it", "16 WORKS", []); T_(1236, 532, "LLM memory, agents, video,", "ln16", g); T_(1236, 564, "continual learning, two surveys", "ln16", g); } }
 
-    // ---- d14: MemBodied (arXiv 2609.28256). Structure after its Figure 1 and Section 3: read S before acting (memory token),
-    //      write the action and the next observation after acting (gated delta rule), fixed episode anchor from the first scene.
+    // ---- d14: MemBodied (arXiv 2609.28256), one policy call drawn as four steps (its Sec. 3.5: read M(t-1) -> act -> next view
+    //      -> write M(t); Sec. 3.3.1 memory token; Sec. 3.2 value = action chunk + next observation, gated delta rule; Sec. 3.4 anchor).
     //      Bars: RMBench Table 1 means; real robot Fig. 3b (2/60 and 16/60 successful runs).
-    { const g = $("#st14"); if (g) { const MG = "#b0226f", TL = "#0f766e", GY = "#6b7080";
-        g.innerHTML = "<defs>" + [["k", GY], ["m", MG], ["t", TL]].map(([s, c]) => `<marker id="mb${s}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`).join("") + "</defs>";
-        const A = (d, c, head) => { const p = P_(d, "a " + c, g); if (head !== 0) p.setAttribute("marker-end", `url(#mb${c})`); return p; };
-        const Bx = (x, y, w, h, cls, lines) => { svg("rect", { x, y, width: w, height: h, rx: 14, class: cls }, g); const n = lines.length; lines.forEach((t, i) => T_(x + w / 2, y + h / 2 + (i - (n - 1) / 2) * 28 + 1, t, "bt", g)); };
-        // the policy loop
-        Bx(0, 60, 204, 100, "nb", ["Camera, robot", "state, instruction"]); A("M208 110 H262", "k");
-        svg("rect", { x: 270, y: 26, width: 350, height: 164, rx: 16, class: "pol" }, g); T_(290, 58, "π0 policy", "pt", g);
-        Bx(290, 82, 130, 90, "in", ["VLM"]); Bx(436, 82, 166, 90, "in", ["Action", "expert"]);
-        A("M624 110 H682", "k"); Bx(690, 60, 130, 100, "nb", ["Action", "chunk"]); A("M824 110 H868", "k"); Bx(876, 60, 124, 100, "nb", ["Next", "view"]);
-        // read (from the state) and anchor
-        A("M500 356 V194", "m"); T_(516, 232, "read before acting,", "nx", g); T_(516, 260, "as a memory token", "nx t", g);
-        A("M300 356 V194", "t"); T_(284, 232, "looked up at", "nx e", g); T_(284, 260, "every step", "nx e", g);
-        // write (action + what followed)
-        A("M755 164 V204 H938 V164", "t", 0); A("M846 204 V356", "t"); T_(830, 296, "write after acting:", "nx e", g); T_(830, 324, "the action and what followed", "nx t e", g);
-        // memory
-        svg("rect", { x: 0, y: 360, width: 336, height: 170, rx: 16, class: "anc" }, g); T_(24, 406, "Episode anchor", "st t", g); T_(24, 448, "the first scene, kept", "nx", g); T_(24, 478, "for the whole episode", "nx", g);
-        svg("rect", { x: 380, y: 360, width: 620, height: 170, rx: 16, class: "sta" }, g); sd = 77; grid(g, rmat(8, .9), 404, 381, 16, "cell");
-        T_(556, 406, "Associative state S", "st m", g); T_(556, 448, "fixed size, one per layer", "nx", g); T_(556, 478, "delta-rule write, as in δ-mem", "nx", g);
-        // legend
-        svg("rect", { x: 0, y: 574, width: 22, height: 22, rx: 5, style: `fill:${MG}` }, g); T_(34, 586, "from δ-mem", "lg", g);
-        svg("rect", { x: 220, y: 574, width: 22, height: 22, rx: 5, style: `fill:${TL}` }, g); T_(254, 586, "added for robots", "lg", g); }
+    { const g = $("#st14"); let cards = [];
+      if (g) { const MG = "#b0226f", TL = "#0f766e";
+        g.innerHTML = "<defs>" + [["k", "#6b7080"], ["m", MG], ["t", TL]].map(([s, c]) => `<marker id="mb${s}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`).join("") + "</defs>";
+        const A = (d, c) => { const p = P_(d, "a " + c, g); p.setAttribute("marker-end", `url(#mb${c})`); return p; };
+        const CARDS = [["Read", ["before acting, S gives", "the policy a", "memory token"]], ["Act", ["π0 sees camera, robot", "state and instruction;", "outputs actions"]],
+          ["Observe", ["the robot moves;", "the camera shows", "what followed"]], ["Write", ["the action and what", "followed; only what S", "did not predict"]]];
+        cards = CARDS.map(([t, lines], i) => { const x = i * 255, gg = svg("g", { class: "cd" }, g); svg("rect", { x, y: 96, width: 235, height: 190, rx: 16 }, gg);
+          svg("circle", { cx: x + 34, cy: 132, r: 18, class: "cn" }, gg); T_(x + 34, 133, i + 1, "cnt", gg); T_(x + 64, 133, t, "ct", gg);
+          lines.forEach((l, k) => T_(x + 18, 184 + k * 30, l, "cl", gg)); if (i < 3) A(`M${x + 238} 191 H${x + 252}`, "k"); return gg; });
+        // episode anchor feeds the acting step
+        svg("rect", { x: 255, y: 0, width: 235, height: 64, rx: 14, class: "anc" }, g); T_(372, 22, "Episode anchor", "st t c", g); T_(372, 46, "the first scene, kept", "nx c", g); A("M372 68 V92", "t");
+        // the state, read before acting and written after
+        svg("rect", { x: 0, y: 372, width: 1000, height: 104, rx: 16, class: "sta" }, g); sd = 77; grid(g, rmat(8, .9), 22, 382, 10.5, "cell");
+        T_(130, 408, "Associative state S", "st m", g); T_(130, 446, "fixed size · delta-rule write, as in δ-mem · carried from one policy call to the next", "nx", g);
+        A("M117 368 V292", "m"); T_(133, 336, "read", "lb m", g); A("M882 290 V366", "m"); T_(898, 336, "write", "lb m", g);
+        // what changed for robots
+        T_(0, 514, "CHANGED FOR ROBOTS", "gl", g);
+        let cx = 0; ["once per policy call, not per token", "writes the action and what followed", "read as a memory token"].forEach(t => { const w = t.length * 9.5 + 34; svg("rect", { x: cx, y: 528, width: w, height: 46, rx: 23, class: "chip" }, g); T_(cx + w / 2, 552, t, "chipt", g); cx += w + 12; }); }
       const h14 = (el, rows, mx) => { if (el) el.innerHTML = rows.map(([n, v, c, dm]) => `<div class="hb hb14"><span class="nm${dm ? " dm" : ""}">${n}</span><div class="tk"><i style="width:${v / mx * 100}%;background:${c}"></i></div><b style="color:${dm ? "var(--dm)" : "var(--ink2)"}">${v.toFixed(1)}</b></div>`).join(""); };
       h14($("#hb14a"), [["π0, no memory", 6.4, "var(--base2)"], ["π0 + δ-mem memory", 16.8, DM3, 1], ["MemBodied", 50.0, DMC, 1]], 60);
       h14($("#hb14b"), [["π0, no memory", 3.3, "var(--base2)"], ["MemBodied", 26.7, DMC, 1]], 60);
-      const v = $("#v14");
-      if (v) SC.d14 = { enter() { if (STILL) { v.poster = "img/membodied_robot_end.jpg"; return; } v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); }, leave() { v.pause(); v.currentTime = 0; } }; }
+      const v = $("#v14"), lit = k => cards.forEach((c, i) => c.classList.toggle("on", i === k));
+      if (v) SC.d14 = { enter() { if (STILL) { v.poster = "img/membodied_robot_end.jpg"; lit(-1); return; } v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {});
+          [0, 1, 2, 3].forEach(k => T(() => lit(k), 500 + k * 1500)); T(() => lit(-1), 6800); }, leave() { v.pause(); v.currentTime = 0; lit(-1); } }; }
   })();
 
   /* ---------------- static charts ---------------- */
