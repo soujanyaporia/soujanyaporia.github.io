@@ -645,7 +645,12 @@ svg text { font-family: var(--sans); }
 .rm2 .ag { position: relative; height: 42px; padding: 0 14px 6px; border-radius: 10px; border: 1.5px solid var(--ok); background: var(--ok-soft); color: var(--ok); font: 600 19px var(--mono); display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; }
 .rm2 .ag b { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--v); background: var(--ok); }
 #k2 .card.arm { padding: 24px 38px 22px; } #k2 .card.arm h3 { font-size: 42px; margin-top: 6px; } #k2 .k2b { margin-top: 18px; min-height: 0; gap: 10px 18px; } #k2 .tiles { margin-top: 16px; } #k2 .card.arm > p:not(.lab):not(.src) { margin-top: 12px; font-size: 23px; }
-.c-ok { color: var(--ok) !important; } .cap.u39 { position: absolute; left: 96px; right: 96px; bottom: 150px; font-size: 28px; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
+.c-ok { color: var(--ok) !important; }
+#s13 .body.m13 .hrow, #s13 .body.m13 .vrow { display: grid; grid-template-columns: 300px minmax(0, 1fr) 210px 200px 210px; column-gap: 26px; }
+#s13 .body.m13 .hrow { align-items: end; padding-bottom: 12px; border-bottom: 2px solid var(--line2); } #s13 .body.m13 .hrow .lab { text-align: center; font-size: 17px; } #s13 .body.m13 .hrow .oc { color: #2c8a85; }
+#s13 .body.m13 .vrow { padding: 26px 0 30px; margin-top: 0; align-items: stretch; } #s13 .body.m13 .vrow .eqr { font-size: 42px !important; align-self: start; } #s13 .body.m13 .vrow .eqr .tm .wd { font-size: 20px !important; max-width: 190px; min-width: 110px; } #s13 .body.m13 .vrow .eqr .tm .vl { font-size: 25px !important; } #s13 .body.m13 .vrow .eqr .cl { margin-left: -40px; }
+#s13 .body.m13 .vrow .val { text-align: center !important; display: flex; flex-direction: column; justify-content: center; border-radius: 10px; padding: 6px 4px; } #s13 .body.m13 .vrow .val b { font-size: 58px !important; white-space: nowrap; } #s13 .body.m13 .vrow .val b small { font: 500 22px var(--sans); color: var(--ink3); } #s13 .body.m13 .vrow .val span { font-size: 20px !important; margin-top: 8px; text-align: center; }
+#s13 .body.m13 .val.rl { background: var(--acc-soft); } #s13 .body.m13 .val.oc { background: rgba(58,166,160,.07); } #s13 .body.m13 .val.oc b { color: #2c8a85; } #s13 .body.m13 .vis .note { font-size: 21px; } #s13 .body.m13 .outs { font-size: 21px; } .cap.u39 { position: absolute; left: 96px; right: 96px; bottom: 150px; font-size: 28px; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
 #k37 .card.arm { padding: 24px 38px 22px; } #k37 .card.arm h3 { font-size: 40px; margin-top: 6px; } #k37 .st37 { gap: 8px; margin-top: 14px; } #k37 .st37 b { font-size: 46px; } #k37 .lit4 { margin-top: 20px; }
 /* ---------- delta-mem section (dm.html) */
 .tags1 { display: flex; gap: 22px; margin-top: 26px; }
@@ -1535,43 +1540,34 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s13" data-hold="4200" data-sec="RLVB · The method">
-  <div class="eb"><b>RLVB</b> · The method · The posterior teacher</div>
-  <h2 class="ttl">The teacher compares answering now with one more step</h2>
-  <div class="body" style="--top:270px">
-    <div class="vrow an">
+<section class="slide light" id="s13" data-sec="RLVB · The method">
+  <div class="eb"><b>RLVB</b> · The method · The posterior teacher and the reward</div>
+  <h2 class="ttl">The teacher and the reward both prefer one more step</h2>
+  <div class="body m13" style="--top:262px">
+    <div class="hrow"><span></span><span></span><span class="lab">Teacher’s value</span><span class="lab c-acc">RLVB reward</span><span class="lab oc">Outcome reward</span></div>
+    <div class="vrow">
       <div class="vis"><p class="lab" style="margin-bottom:16px">Answer now</p><span class="chip bad">SUBMIT 4</span><p class="note">cups 2 and 4 are equally likely</p></div>
       <p class="formula eqr"><span><i>Q</i>(<i>b</i>, <i>y</i>) = log(</span>
-        <span class="tm an" style="--d:500;"><span class="sy"><i>c</i>(<i>t</i>)</span><span class="br"></span><span class="wd">discount for the time used</span><span class="vl mute">a small cost per step</span></span>
-        <span class="tm an" style="--d:800;--c:var(--open)"><span class="sy"><i>b</i>(<i>y</i>)</span><span class="br"></span><span class="wd">chance that cup 4 is right at this state</span><span class="vl">1/2</span></span>
+        <span class="tm"><span class="sy"><i>c</i>(<i>t</i>)</span><span class="br"></span><span class="wd">discount for the time used</span><span class="vl mute">a small cost per step</span></span>
+        <span class="tm" style="--c:var(--open)"><span class="sy"><i>b</i>(<i>y</i>)</span><span class="br"></span><span class="wd">chance that cup 4 is right at this state</span><span class="vl">1/2</span></span>
         <span class="cl">)</span></p>
-      <div class="val an c-bad" style="--d:1500"><b>−0.69</b><span>the log of 1/2</span></div>
+      <div class="val c-bad"><b>−0.69</b><span>the log of 1/2</span></div>
+      <div class="val c-bad rl"><b>−7.42</b><span>for any guess</span></div>
+      <div class="val oc"><b>+1 <small>or</small> 0</b><span>by luck</span></div>
     </div>
-    <div class="vrow an" data-s="1">
+    <div class="vrow">
       <div class="vis"><p class="lab" style="margin-bottom:16px">One more step</p><span class="chip accb">LIFT 2</span>
         <div class="outs"><span>empty: it is cup 4</span><span>red cylinder: it is cup 2</span></div></div>
       <p class="formula eqr"><span><i>Q</i>(<i>b</i>, <i>a</i>) =</span>
-        <span class="tm an" style="--d:500;"><span class="sy"><span class="op bigop">Σ</span><sub><i>o</i></sub> <i>p</i>(<i>o</i> <span class="op">|</span> <i>b</i>, <i>a</i>)</span><span class="br"></span><span class="wd">each thing the lift can show</span><span class="vl">1/2 and 1/2</span></span>
-        <span class="tm an" style="--d:800;--c:var(--acc)"><span class="sy"><i>V</i>(<i>b</i>′)</span><span class="br"></span><span class="wd">value of the best action after it</span><span class="vl">−0.02</span></span></p>
-      <div class="val an c-acc" style="--d:1200"><b>−0.02</b><span>a sure answer, minus one step of time</span></div>
+        <span class="tm"><span class="sy"><span class="op bigop">Σ</span><sub><i>o</i></sub> <i>p</i>(<i>o</i> <span class="op">|</span> <i>b</i>, <i>a</i>)</span><span class="br"></span><span class="wd">each thing the lift can show</span><span class="vl">1/2 and 1/2</span></span>
+        <span class="tm" style="--c:var(--acc)"><span class="sy"><i>V</i>(<i>b</i>′)</span><span class="br"></span><span class="wd">value of the best action after it</span><span class="vl">−0.02</span></span></p>
+      <div class="val c-acc"><b>−0.02</b><span>a sure answer, minus one step</span></div>
+      <div class="val c-ok rl"><b>0.00</b><span>at each step</span></div>
+      <div class="val oc"><b>+1</b><span>after the sure answer</span></div>
     </div>
+    <p class="src" style="margin-top:18px">RLVB reward: the log of the teacher’s probability for each action. Outcome reward: 1 if the final answer is right, else 0.</p>
+    <p class="cap" style="margin-top:14px;font-size:27px">The outcome reward pays a lucky guess as much as waiting. The update raises or lowers the whole turn, so <b class="c-acc">the belief is trained together with the action</b>.</p>
   </div>
-</section>
-
-<section class="slide light" id="s39" data-sec="RLVB · The method">
-  <div class="eb"><b>RLVB</b> · The method · What the reward pays for</div>
-  <h2 class="ttl">RLVB rewards waiting for the evidence</h2>
-  <div class="body" style="--top:262px">
-    <div class="w39">
-      <div class="h"></div><div class="h">Three episodes in the cups game</div><div class="h oc">Outcome reward</div><div class="h rl">RLVB reward</div>
-      <div class="nm">Lucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
-      <div class="nm">Unlucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 2</span><span class="rs bad">✗ wrong</span></div><div class="c oc"><b class="v mute">0</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
-      <div class="nm">Waits for the evidence</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip ghost">LIFT 2</span><span class="ar">→</span><span class="pl ok">Possible: cup 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><span class="two"><b class="v ok">0.00</b><b class="v ok">0.00</b></span><small>at each step</small></div>
-      <div></div><div></div><div class="f39 oc">Same +1 for luck and for waiting</div><div class="f39 rl">Same −7.42 for any guess</div>
-    </div>
-    <p class="src" style="margin-top:22px">Outcome reward: 1 if the final answer is right, else 0. RLVB reward: the log of the teacher's probability for each action.</p>
-  </div>
-  <p class="cap u39">The reward looks only at the action. The update raises or lowers the whole turn, so <b class="c-acc">the belief is trained together with the action</b>.</p>
 </section>
 
 <section class="slide dark" id="s40" data-sec="RLVB · The method">
@@ -1831,6 +1827,20 @@ svg text { font-family: var(--sans); }
       <p class="cap an" data-s="1" style="--d:700"><b>The teacher prefers the action with the higher value.</b></p>
       <p class="cap an" data-s="2" style="--d:800"><b>The reward is the log of that probability.</b></p>
     </div>
+  </div>
+</section>
+<section class="spare light" id="s39" data-sec="The method">
+  <div class="eb">The method · What the reward pays for</div>
+  <h2 class="ttl">RLVB rewards waiting for the evidence</h2>
+  <div class="body" style="--top:262px">
+    <div class="w39">
+      <div class="h"></div><div class="h">Three episodes in the cups game</div><div class="h oc">Outcome reward</div><div class="h rl">RLVB reward</div>
+      <div class="nm">Lucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
+      <div class="nm">Unlucky guess</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip">SUBMIT 2</span><span class="rs bad">✗ wrong</span></div><div class="c oc"><b class="v mute">0</b></div><div class="c rl"><b class="v bad">−7.42</b></div>
+      <div class="nm">Waits for the evidence</div><div class="sp"><span class="pl">Possible: cups 2, 4</span><span class="ar">→</span><span class="chip ghost">LIFT 2</span><span class="ar">→</span><span class="pl ok">Possible: cup 4</span><span class="ar">→</span><span class="chip">SUBMIT 4</span><span class="rs ok">✓ right</span></div><div class="c oc"><b class="v ok">+1</b></div><div class="c rl"><span class="two"><b class="v ok">0.00</b><b class="v ok">0.00</b></span><small>at each step</small></div>
+      <div></div><div></div><div class="f39 oc">Same +1 for luck and for waiting</div><div class="f39 rl">Same −7.42 for any guess</div>
+    </div>
+    <p class="src" style="margin-top:22px">Outcome reward: 1 if the final answer is right, else 0. RLVB reward: the log of the teacher's probability for each action.</p>
   </div>
 </section>
 <section class="spare light" id="s33" data-sec="The method">
@@ -2886,7 +2896,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
-  [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher", "reward"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
+  [["s12", 0], ["s13", 1], ["s14", 2], ["s39", 2], ["s33", 3], ["s15", 3]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["belief", "teacher and reward"].map((t, n) => `<i class="${n === k ? "on" : ""}">${n === k ? (n + 1) + " · " + t : n + 1}</i>`).join("")}</div>`)));
   [["s24", 0], ["s25", 1], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
