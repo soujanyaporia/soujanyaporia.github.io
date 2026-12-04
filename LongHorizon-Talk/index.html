@@ -966,6 +966,9 @@ svg text { font-family: var(--sans); }
 .sc2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line2); }
 .sc2 span { display: block; font: 500 14px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink3); white-space: nowrap; } .sc2 b { display: block; margin-top: 8px; font: 500 42px/1.1 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
 .sc2 b.dn { color: var(--bad); } .sc2 b.up { color: var(--ink2); } .ac.dm .sc2 b.up { color: var(--dm); }
+.sc3h { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line2); font: 500 14px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+.sc2.three { grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; padding-top: 0; border-top: 0; } .sc2.three b { font-size: 30px; margin-top: 4px; } .sc2.three span { font-size: 13px; }
+#d1c { display: block; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1063,12 +1066,7 @@ svg text { font-family: var(--sans); }
   <div class="eb"><b class="c-dm nt">δ-mem</b> · The problem</div>
   <h2 class="ttl">Keeping the whole history in context does not scale</h2>
   <div class="body" style="--top:262px">
-    <svg id="d1c" viewBox="0 0 1728 500" width="1728" height="500" role="img" aria-label="Attention cost grows with the square of the history length when the history stays in context; a fixed-size state does not grow."></svg>
-    <div class="tags1">
-      <span><b>Longer context</b>costs more and is used less well</span>
-      <span><b>Text memory</b>retrieval and compression lose detail</span>
-      <span><b>Adapters</b>fixed once written</span>
-    </div>
+    <svg id="d1c" viewBox="0 0 1728 500" width="1728" height="640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Attention cost grows with the square of the history length when the history stays in context; a fixed-size state does not grow."></svg>
   </div>
 </section>
 
@@ -1077,10 +1075,10 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">δ-mem puts the memory inside attention</h2>
   <div class="body" style="--top:240px">
     <div class="arch4">
-      <div class="ac "><p class="lab">Text memory</p><p class="ex">BM25 · MemoryBank · LLMLingua-2</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd><dt class="lim">Drawback</dt><dd class="lim">retrieval noise, lost detail, a longer prompt</dd></dl><div class="sc2"><div><span>Memory benchmarks</span><b class="dn">▼ 4.6</b></div><div><span>General benchmarks</span><b class="dn">▼ 2.0</b></div></div></div>
-      <div class="ac "><p class="lab">Parametric memory</p><p class="ex">Context2LoRA · MemGen</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, or latent tokens</dd><dt class="lim">Drawback</dt><dd class="lim">generated in a separate pass, not updated at every token</dd></dl><div class="sc2"><div><span>Memory benchmarks</span><b class="up">▲ 5.2</b></div><div><span>General benchmarks</span><b class="dn">▼ 6.6</b></div></div></div>
-      <div class="ac "><p class="lab">Outside module</p><p class="ex">MLP Memory</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd><dt class="lim">Drawback</dt><dd class="lim">extra cost, and not aligned with the model</dd></dl><div class="sc2"><div><span>Memory benchmarks</span><b class="dn">▼ 7.3</b></div><div><span>General benchmarks</span><b class="dn">▼ 35.0</b></div></div></div>
-      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><p class="ex">this work</p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd><dt class="lim">In contrast</dt><dd class="lim">fixed size, no extra tokens, updated as the task goes on</dd></dl><div class="sc2"><div><span>Memory benchmarks</span><b class="up">▲ 8.8</b></div><div><span>General benchmarks</span><b class="up">▲ 0.7</b></div></div></div>
+      <div class="ac "><p class="lab">Text memory</p><p class="ex">BM25 · MemoryBank · LLMLingua-2</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd><dt class="lim">Drawback</dt><dd class="lim">retrieval noise, lost detail, a longer prompt</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">▼ 4.6</b></div><div><span>General</span><b class="dn">▼ 0.7</b></div><div><span>All five</span><b class="dn">▼ 2.2</b></div></div></div>
+      <div class="ac "><p class="lab">Parametric memory</p><p class="ex">Context2LoRA · MemGen</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, or latent tokens</dd><dt class="lim">Drawback</dt><dd class="lim">generated in a separate pass, not updated at every token</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">▲ 5.2</b></div><div><span>General</span><b class="dn">▼ 6.6</b></div><div><span>All five</span><b class="dn">▼ 1.9</b></div></div></div>
+      <div class="ac "><p class="lab">Outside module</p><p class="ex">MLP Memory</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd><dt class="lim">Drawback</dt><dd class="lim">extra cost, and not aligned with the model</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">▼ 7.3</b></div><div><span>General</span><b class="dn">▼ 35.0</b></div><div><span>All five</span><b class="dn">▼ 23.9</b></div></div></div>
+      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><p class="ex">this work</p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd><dt class="lim">In contrast</dt><dd class="lim">fixed size, no extra tokens, updated as the task goes on</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">▲ 8.8</b></div><div><span>General</span><b class="up">▲ 0.7</b></div><div><span>All five</span><b class="up">▲ 4.0</b></div></div></div>
     </div>
   </div>
 </section>
@@ -2173,14 +2171,14 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       const R4 = $("#tr4");
       if (R4) { defs(R4); sd = 909;
         const z1 = zone(R4, "z1"), zw = zone(R4, "zw"), z2 = zone(R4, "z2"), z3 = zone(R4, "z3");
-        const STEPS = [["Read", "r = S q", "what the state holds for this token"], ["Steer", "Δq, Δo = W r", "the reading shifts the LLM's attention"],
+        const STEPS = [["Read", "r = S q", "what the state holds for this token"], ["Steer", "Δq, Δo = W_Δ r", "the reading shifts the LLM's attention"],
           ["Compare", "e = v − S k", "the token's value against what the state stores for its key"], ["Write", "S ← λS + β e kᵀ", "only the error is stored"]];
         // rows 1-2 use the old state, rows 3-4 update it; within one layer the two pairs do not feed each other
         const YS = [310, 372, 462, 524];
         const rows = (g, x, w, full, off) => { T_(off ? x + w : x, 298, "USE THE OLD STATE", "gl" + (off ? " e" : ""), g); T_(off ? x + w : x, 452, off ? "UPDATE THE STATE · OFF IN THIS PASS" : "UPDATE THE STATE", "gl" + (off ? " r e" : ""), g);
           return STEPS.map(([nm, fx, mean], i) => { const y = YS[i], gg = svg("g", { class: "sr" }, g);
             svg("rect", { x, y, width: w, height: 56, rx: 12 }, gg); svg("circle", { cx: x + 30, cy: y + 28, r: 16, class: "rn" }, gg); T_(x + 30, y + 29, i + 1, "rnt", gg);
-            T_(x + 58, y + (full ? 20 : 29), nm, "rt", gg); T_(x + w - 18, y + (full ? 20 : 29), fx, "rf", gg); if (full) T_(x + 58, y + 42, mean, "rm", gg); return gg; }); };
+            T_(x + 58, y + (full ? 20 : 29), nm, "rt", gg); { const ft = T_(x + w - 18, y + (full ? 20 : 29), "", "rf", gg); ft.innerHTML = fx.replace(/_(\S)/, '<tspan dy="6" font-size="14">$1</tspan><tspan dy="-6"> </tspan>'); } if (full) T_(x + 58, y + 42, mean, "rm", gg); return gg; }); };
         // 1 · write pass
         hd(z1, 0, 24, "1", "Write pass: every token of the document runs four steps");
         const tk = toks(z1, 0, 62, ["The", "models", "train", "on", "SQuAD", "and", "TriviaQA", "…"]);
