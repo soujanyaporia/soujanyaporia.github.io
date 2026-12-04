@@ -995,6 +995,8 @@ svg text { font-family: var(--sans); }
 #hb8 .hb { grid-template-columns: 400px minmax(0, 1fr) 90px; } #hb8 .hb .nm { font-size: 23px; white-space: nowrap; }
 #d10 .key { flex-wrap: nowrap; white-space: nowrap; } #d10 .key span { font-size: 19px; }
 .cite { position: absolute; left: 96px; right: 96px; bottom: 86px; margin: 0; font: 400 19px/1.35 var(--sans); color: var(--ink3); } .cite i { font-style: italic; color: var(--ink2); }
+#cite16 .lane16 { stroke: var(--line2); stroke-width: 2; } #cite16 .start16 { stroke: var(--dm); stroke-width: 2.5; stroke-dasharray: 6 6; } #cite16 .ln16s { font: 400 20px var(--sans); fill: var(--ink3); }
+#cite16 .gl16 { stroke: var(--line); stroke-width: 1; } #cite16 .lt16 { font-size: 27px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -2099,7 +2101,8 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
-  const T = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+  let SPEED = 1, LOOP = true, part = 0; try { SPEED = +localStorage.getItem("kn-speed") || 1; LOOP = localStorage.getItem("kn-loop") !== "0"; } catch (e) { }
+  const T = (fn, ms) => { const id = setTimeout(fn, ms / SPEED); timers.push(id); return id; };
   const clearT = () => { timers.forEach(clearTimeout); timers = []; };
   const SC = {};
 
@@ -2212,9 +2215,12 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       const fillv = (cells, v, s) => cells.forEach((c, i) => setCell(c, v[i] * (s || 1.5)));
       const upd = (S, k, v) => { const p = S.map(r => r.reduce((s, x, n) => s + x * k[n], 0)); return S.map((r, a) => r.map((x, b) => .92 * x + .7 * (v[a] - p[a]) * k[b])); };
       const paint = (cells, S) => cells.forEach((r, a) => r.forEach((c, b) => setCell(c, S[a][b] * 1.3)));
-      const play = (root, zs, seq, total) => { const show = k => zs.forEach((z, i) => z.classList.toggle("on", i <= k));
-        const fin = () => { root.classList.remove("playing"); seq.forEach(([, f]) => f(true)); };
-        return { enter() { if (STILL || root.closest("section").classList.contains("static")) { fin(); return; } root.classList.add("playing"); show(-1); seq.forEach(([ms, f, k]) => T(() => { if (k != null) show(k); f(false); }, ms)); T(() => root.classList.remove("playing"), total); }, leave() { fin(); }, dur: total - 1500 }; };
+      // A scene is a list of parts. A part lights its zones, runs its steps (times in ms from its own start) and can be
+      // reset to "not yet" or jumped to "finished". The engine starts the next part when the presenter presses next.
+      const mkParts = (root, zs, defs) => defs.map((d, pi) => ({ dur: d.dur,
+        reset() { d.z.forEach(q => zs[q].classList.remove("on")); root.classList.add("playing"); d.reset && d.reset(); },
+        play() { this.reset(); d.seq.forEach(([ms, f, q]) => T(() => { if (q != null) zs[q].classList.add("on"); f(false); }, ms)); if (pi === defs.length - 1) T(() => root.classList.remove("playing"), d.dur); },
+        finish() { d.z.forEach(q => zs[q].classList.add("on")); d.seq.forEach(([, f]) => f(true)); if (pi === defs.length - 1) root.classList.remove("playing"); } }));
 
       // ================= training =================
       // Per token and layer (paper Sec. 3, delta_impl._memory_affine_scan_torch): from the hidden state x get q, k, v, beta;
@@ -2267,15 +2273,20 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         T_(1608, 137, "compare", "lbo", z3);
         ar(z3, "M1712 232 V624 H280 V584", "o"); ar(z3, "M1428 624 V584", "o");
         hd(z3, 0, 668, "C", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
-        // first token slowly (the four steps in order), the rest quickly
-        const seq = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
-        for (let i = 1; i < tk.length; i++) { const t0 = 4200 + (i - 1) * 640; seq.push([t0, f => { if (!f) { tokOn(i); stepOn(L, 0); } }], [t0 + 160, f => f || stepOn(L, 1)], [t0 + 320, f => f || stepOn(L, 2)], [t0 + 480, f => { f || stepOn(L, 3); write(i); }]); }
-        seq.push([9300, () => { tokOn(-1); stepOn(L, -1); paint(S2c, S1); }, 1]);
-        seq.push([10900, f => { if (!f) ans.classList.add("hide"); }, 2]);
-        qk.forEach((q, i) => seq.push([11300 + i * 800, f => { qk.forEach((t, n) => t.g.classList.toggle("on", !f && n === i)); stepOn(R, f ? -1 : 0); }], [11700 + i * 800, f => f || stepOn(R, 1)]));
-        seq.push([13900, () => { qk.forEach(t => t.g.classList.remove("on")); stepOn(R, -1); ans.classList.remove("hide"); }]);
-        seq.push([15400, () => {}, 3]);
-        SC.d2 = play(R4, [z1, zw, z2, z3], seq, 19000); SC.d2.leave(); }
+        // part A: the write pass. First token slowly (the four steps in order), the rest quickly.
+        const sA = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
+        for (let i = 1; i < tk.length; i++) { const t0 = 4200 + (i - 1) * 640; sA.push([t0, f => { if (!f) { tokOn(i); stepOn(L, 0); } }], [t0 + 160, f => f || stepOn(L, 1)], [t0 + 320, f => f || stepOn(L, 2)], [t0 + 480, f => { f || stepOn(L, 3); write(i); }]); }
+        sA.push([9100, () => { tokOn(-1); stepOn(L, -1); }]);
+        // part B: only S crosses, then the read pass
+        const sB = [[300, () => { tokOn(-1); stepOn(L, -1); paint(S2c, S1); }, 1], [1900, f => { if (!f) ans.classList.add("hide"); }, 2]];
+        qk.forEach((q, i) => sB.push([2300 + i * 800, f => { qk.forEach((t, n) => t.g.classList.toggle("on", !f && n === i)); stepOn(R, f ? -1 : 0); }], [2700 + i * 800, f => f || stepOn(R, 1)]));
+        sB.push([4900, () => { qk.forEach(t => t.g.classList.remove("on")); stepOn(R, -1); ans.classList.remove("hide"); }]);
+        // part C: grade
+        const sC = [[300, () => {}, 3]];
+        SC.d2 = { parts: mkParts(R4, [z1, zw, z2, z3], [
+          { z: [0], seq: sA, dur: 9600, reset() { S1 = S0; paint(S1c, S0); tokOn(-1); stepOn(L, -1); } },
+          { z: [1, 2], seq: sB, dur: 5900, reset() { paint(S2c, S0); qk.forEach(t => t.g.classList.remove("on")); stepOn(R, -1); ans.classList.add("hide"); } },
+          { z: [3], seq: sC, dur: 1600 }]) }; }
 
       // ================= test time =================
       const R5 = $("#te5");
@@ -2308,12 +2319,17 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const rD = svg("g", {}, z2); T_(1080, 432, "The cache is exact, but holds only what still fits.", "nt2", rD); T_(1080, 470, "S is compressed, but holds everything written to it.", "nt2", rD);
         // 3 · S alone
         hd(z3, 0, 640, "C", "With all of the history text dropped and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
-        const seq = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0); }, 0]];
-        for (let i = 1; i < all.length; i++) seq.push([400 + i * 620, () => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i); }]);
-        seq.push([7900, f => { all.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", `M${mid} 140 V178`); [rA, rB, rC, rD].forEach(r => r.classList.toggle("hide", !f)); }, 1]);
-        [rA, rB, rC, rD].forEach((r, i) => seq.push([8600 + i * 1100, () => r.classList.remove("hide")]));
-        seq.push([13600, () => {}, 2]);
-        SC.d2b = play(R5, [z1, z2, z3], seq, 16500); SC.d2b.leave(); } }
+        // part A: every token goes to both memories
+        const sA = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0); }, 0]];
+        for (let i = 1; i < all.length; i++) sA.push([400 + i * 620, () => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i); }]);
+        // part B: the text is cut or compressed, then the closing line
+        const rows5 = [rA, rB, rC, rD];
+        const sB = [[300, f => { all.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", `M${mid} 140 V178`); rows5.forEach(r => r.classList.toggle("hide", !f)); }, 1]];
+        rows5.forEach((r, i) => sB.push([1000 + i * 1100, () => r.classList.remove("hide")]));
+        sB.push([5600, () => {}, 2]);
+        SC.d2b = { parts: mkParts(R5, [z1, z2, z3], [
+          { z: [0], seq: sA, dur: 7400, reset() { S = S0; paint(Sc, S0); kc.forEach(c => c.classList.remove("on")); all.forEach(t => t.g.classList.remove("on")); a[0].g.classList.add("hide"); } },
+          { z: [1, 2], seq: sB, dur: 6400, reset() { rows5.forEach(r => r.classList.add("hide")); } }]) }; } }
 
     // ---- d3: the delta rule on two illustrative cases: a fact the state already holds (error near zero) and a new fact
     { const g = $("#d3v"); if (g) { const C = 28, GS = 224;
@@ -2428,31 +2444,28 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       T_(X(b) + 14, Y(1) + 8, "#1 for 3 h 40 min", "lb", g);
       [[1, "10:00"], [9, "18:00"], [17, "02:00"], [25, "10:00"]].forEach(([h, s]) => T_(X(h), 444, s, "t", g, { "text-anchor": "middle" })); } }
 
-    // ---- d16: works citing δ-mem (27 confirmed in their text; OpenAlex + Semantic Scholar + arXiv, checked 3 Dec 2026):
-    //      cumulative curve by date, each work a dot coloured by how it uses δ-mem; names in the legend on the right.
+    // ---- d16: works citing δ-mem (confirmed in their text; OpenAlex + Semantic Scholar + arXiv, checked 3 Dec 2026), drawn as
+    //      a timeline with one lane per kind of use. No counts on the slide (user, 5 Dec: "27 is not a big number").
     { const g = $("#cite16"); if (g) {
-      const W = [["09-11", 1, "LifeFuse-Mem"], ["09-23", 1, "MemBodied"], ["09-27", 1, "LSTMem"],
+      const W = [["09-11", 1, "LifeFuse-Mem", "BAAI · CAS"], ["09-23", 1, "MemBodied", "robot policies"], ["09-27", 1, "LSTMem", "USTC"],
         ["07-29", 2], ["07-31", 2], ["08-03", 2], ["09-26", 2], ["10-05", 2], ["10-08", 2], ["10-19", 2], ["11-20", 2],
-        ["05-28", 3], ["06-01", 3], ["07-02", 3], ["07-30", 3], ["08-10", 3], ["09-20", 3], ["09-28", 3], ["10-06", 3], ["10-15", 3], ["10-22", 3], ["10-26", 3], ["10-30", 3], ["11-11", 3], ["11-16", 3], ["11-26", 3], ["11-30", 3]]
-        .sort((p, q) => p[0] < q[0] ? -1 : 1);
-      const day = s => (Date.parse("2026-" + s) - Date.parse("2026-05-01")) / 864e5, X = s => 90 + day(s) * 1000 / 214, Y = n => 620 - n * 21;
-      // axes
-      P_("M90 620 H1110", "ax16", g); [0, 9, 18, 27].forEach(n => { P_(`M90 ${Y(n)} H1110`, "gl16", g); T_(76, Y(n) + 6, String(n), "tk16", g, { "text-anchor": "end" }); });
-      ["05-01", "06-01", "07-01", "08-01", "09-01", "10-01", "11-01", "12-01"].forEach((m, i) => { P_(`M${X(m)} 620 V630`, "ax16", g); T_(X(m) + (i < 7 ? 70 : 0), 658, ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i], "tk16", g, { "text-anchor": i < 7 ? "middle" : "start" }); });
-      T_(90, 30, "WORKS CITING δ-MEM, BY DATE", "hd16", g);
-      // cumulative step curve
-      let d = `M${X("05-12")} ${Y(0)}`, n = 0; W.forEach(([s]) => { d += ` H${X(s).toFixed(1)} V${Y(++n)}`; }); d += ` H${X("12-03")}`;
-      P_(d + ` V${Y(0)} H${X("05-12")} Z`, "area16", g); P_(d, "line16", g);
-      svg("circle", { cx: X("05-12"), cy: Y(0), r: 12, class: "o16" }, g); P_(`M${X("05-12")} ${Y(0) - 14} V${Y(0) - 76}`, "lead16", g); T_(X("05-12") - 6, Y(0) - 88, "δ-mem · 12 May", "o16t", g);
-      n = 0; W.forEach(([s, k, name]) => { n++; svg("circle", { cx: X(s), cy: Y(n), r: k === 1 ? 11 : k === 2 ? 8 : 6, class: "w" + k }, g);
-        if (name) { const ly = { "LSTMem": 196, "MemBodied": 246, "LifeFuse-Mem": 296 }[name]; P_(`M${X(s) - 12} ${Y(n) - 6} L650 ${ly - 8}`, "lead16", g); T_(642, ly, name, "nm16", g, { "text-anchor": "end" }); } });
-      T_(X("12-03") + 10, Y(27) + 8, "27", "end16", g);
-      // legend with names
-      const L = (y, k, title, sub, names) => { svg("circle", { cx: 1210, cy: y - 8, r: k === 1 ? 11 : k === 2 ? 8 : 7, class: "w" + k }, g); T_(1236, y, title, "lt16", g); T_(1236, y + 28, sub, "ls16", g);
-        (names || []).forEach((nm, i) => T_(1236 + (i % 2) * 230, y + 66 + (i / 2 | 0) * 32, nm, "ln16", g)); };
-      L(70, 1, "Build on its state", "3 WORKS", []); [["LifeFuse-Mem", "BAAI · CAS"], ["MemBodied", "robot policies"], ["LSTMem", "USTC"]].forEach(([nm, q], i) => { const t = svg("text", { x: 1236, y: 136 + i * 32, class: "ln16" }, g); t.innerHTML = `${nm} <tspan class="q16">${q}</tspan>`; });
-      L(240, 2, "Test against it", "8 WORKS", ["Metis", "TransMem", "LiveMem", "ProTTT", "Compacted context", "DPPM", "MemT-1.0", "MemOnce"]);
-      L(470, 3, "Discuss or cite it", "16 WORKS", []); T_(1236, 532, "LLM memory, agents, video,", "ln16", g); T_(1236, 564, "continual learning, two surveys", "ln16", g); } }
+        ["05-28", 3], ["06-01", 3], ["07-02", 3], ["07-30", 3], ["08-10", 3], ["09-20", 3], ["09-28", 3], ["10-06", 3], ["10-15", 3], ["10-22", 3], ["10-26", 3], ["10-30", 3], ["11-11", 3], ["11-16", 3], ["11-26", 3], ["11-30", 3]];
+      const X0 = 330, X1 = 1690, day = s => (Date.parse("2026-" + s) - Date.parse("2026-05-01")) / 864e5, X = s => X0 + day(s) * (X1 - X0) / 216;
+      const LY = { 1: 170, 2: 385, 3: 560 };
+      // months
+      ["05-01", "06-01", "07-01", "08-01", "09-01", "10-01", "11-01", "12-01"].forEach((m, i) => { P_(`M${X(m)} 60 V640`, "gl16", g); T_(X(m) + 8, 676, ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i], "tk16", g); });
+      // lanes
+      [[1, "Build on its state", "new memory designs"], [2, "Test against it", "as a baseline"], [3, "Discuss or cite it", "memory, agents, video, surveys"]].forEach(([q, t, sub]) => { const y = LY[q];
+        P_(`M${X0} ${y} H${X1}`, "lane16", g); T_(0, y - 4, t, "lt16", g); T_(0, y + 28, sub, "ln16s", g); });
+      // the paper itself
+      P_(`M${X("05-12")} 70 V640`, "start16", g); svg("circle", { cx: X("05-12"), cy: 70, r: 11, class: "o16" }, g); T_(X("05-12") + 20, 78, "δ-mem · 12 May", "o16t", g);
+      // works
+      W.forEach(([s, q]) => svg("circle", { cx: X(s), cy: LY[q], r: q === 1 ? 13 : q === 2 ? 10 : 8, class: "w" + q }, g));
+      // names of the three that build on the state (close together in September, so stepped)
+      [["LifeFuse-Mem", "09-11", -50], ["MemBodied", "09-23", -92], ["LSTMem", "09-27", -50]].forEach(([nm, s, dy], i) => { const y = LY[1] + dy; P_(`M${X(s)} ${LY[1] - 14} V${y + 8} H${X(s) + (i === 2 ? 26 : -26)}`, "lead16", g);
+        T_(X(s) + (i === 2 ? 34 : -34), y + 14, nm, "nm16", g, { "text-anchor": i === 2 ? "start" : "end" }); });
+      // names of the eight that test against it
+      T_(X("06-20"), LY[2] - 54, "Metis · TransMem · LiveMem · ProTTT · Compacted context · DPPM · MemT-1.0 · MemOnce", "ln16", g); } }
 
     // ---- d14: MemBodied (arXiv 2609.28256), one policy call drawn as four steps (its Sec. 3.5: read M(t-1) -> act -> next view
     //      -> write M(t); Sec. 3.3.1 memory token; Sec. 3.2 value = action chunk + next observation, gated delta rule; Sec. 3.4 anchor).
@@ -2479,7 +2492,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       h14($("#hb14a"), [["π0, no memory", 6.4, "var(--base2)"], ["π0 + δ-mem memory", 16.8, DM3, 1], ["MemBodied", 50.0, DMC, 1]], 60);
       h14($("#hb14b"), [["π0, no memory", 3.3, "var(--base2)"], ["MemBodied", 26.7, DMC, 1]], 60);
       const v = $("#v14"), lit = k => cards.forEach((c, i) => c.classList.toggle("on", i === k));
-      if (v) SC.d14 = { enter() { if (STILL) { v.poster = "img/membodied_robot_end.jpg"; lit(-1); return; } v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {});
+      if (v) SC.d14 = { enter() { if (STILL) { v.poster = "img/membodied_robot_end.jpg"; lit(-1); return; } v.currentTime = 0; try { v.playbackRate = Math.max(.25, Math.min(4, SPEED)); } catch (e) { } const p = v.play(); if (p && p.catch) p.catch(() => {});
           [0, 1, 2, 3].forEach(k => T(() => lit(k), 500 + k * 1500)); T(() => lit(-1), 6800); }, leave() { v.pause(); v.currentTime = 0; lit(-1); }, dur: 7400 }; }
   })();
 
@@ -2665,7 +2678,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
 
   /* ---------------- s3: the kitchen episodes ---------------- */
   function lane(id, run, ms, okEnd) { const el = $(id), dots = $(".dots", el), act = $(".act", el), fb = $(".fb", el), bl = $(".bl", el), tn = $(".tn", el), res = $(".res", el), n = run.a.length;
-    let lt = []; const LT = (f, ms) => { const id = setTimeout(f, ms); lt.push(id); return id; };
+    let lt = []; const LT = (f, ms) => { const id = setTimeout(f, ms / SPEED); lt.push(id); return id; };
     const ltype = (el2, text, ms2, done) => { el2.textContent = ""; let i = 0; (function t() { el2.textContent = text.slice(0, ++i); if (i < text.length) LT(t, ms2); else if (done) done(); })(); };
     const reset = () => { lt.forEach(clearTimeout); lt = []; dots.innerHTML = "<i></i>".repeat(n); act.textContent = "…"; act.className = "chip act ghost"; fb.textContent = ""; bl.textContent = ""; tn.textContent = "turn 0"; res.classList.remove("show"); };
     reset();
@@ -2678,7 +2691,8 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         if (last) { ds[i].classList.add("end", okEnd ? "okend" : "badend"); ltype(bl, run.b[i], 14, () => res.classList.add("show")); } else bl.textContent = run.b[i]; }, 500 + i * ms); } };
   }
   const kb = lane("#k-base", D.kitchen.base_b, 520, false), kr = lane("#k-rlvb", D.kitchen.rlvb_grpo, 400, true);
-  SC.s3 = { enter(dir) { kr.reset(); if (dir === 1) kb.play(); else kb.finish(); }, step(n, dir) { if (n === 1 && dir === 1) kr.play(); else if (n === 1) { kb.finish(); kr.finish(); } else if (dir < 0) { kr.reset(); } }, leave() { kb.reset(); kr.reset(); }, dur: () => 500 + D.kitchen.rlvb_grpo.a.length * 400 + 2600 };
+  const ldur = (run, ms) => 500 + run.a.length * ms + (run.b[run.a.length - 1] || "").length * 14 + 700;
+  SC.s3 = { parts: [{ play: kb.play, finish: kb.finish, reset: kb.reset, dur: ldur(D.kitchen.base_b, 520) }, { play: kr.play, finish: kr.finish, reset: kr.reset, dur: ldur(D.kitchen.rlvb_grpo, 400) }] };
 
   /* ---------------- s4: the Pro-Worlds board ---------------- */
   (() => { const run = D.candle.base_b, fog = $("#pw-board .fog"), win = $("#pw-board .win"), cands = $("#pw-cands");
@@ -2871,14 +2885,21 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       ring.classList.add("show"); el("e40-1").textContent = "✓ Right: cup 4, never lifted"; cancelAnimationFrame(raf);
       setBA(2, MU[4][0], MU[4][1], 5, MU.length, true); vEnd.style.opacity = 1; el("e40-2").textContent = "✓ Right: mug 5 inferred, never lifted";
       cards.forEach(c => { c.classList.remove("wait", "on"); c.classList.add("done"); }); };
-    SC.s40 = { enter() { if (STILL) { finalAll(); return; }
-        pwReset(); cuReset(); rqReset(); ["e40-0", "e40-1", "e40-2"].forEach(i => el(i).textContent = ""); cards.forEach(c => { c.classList.remove("on", "done"); c.classList.add("wait"); });
-        state(0, "on"); const MS = 270, CS = 1000; PW.turns.forEach((_, k) => T(() => pwTurn(k), 400 + k * MS));
-        const t1 = 400 + PW.turns.length * MS + 700; T(() => state(0, "done"), t1 - 400);
-        T(() => { state(1, "on"); CU.forEach((_, k) => T(() => cuTurn(k), 250 + k * CS)); }, t1);
-        const t2 = t1 + 250 + CU.length * CS + 800; T(() => state(1, "done"), t2 - 300);
-        T(() => { state(2, "on"); vEnd.style.opacity = 0; v.currentTime = 0; v.playbackRate = 1.75; const p = v.play(); if (p && p.catch) p.catch(() => rqEnd()); raf = requestAnimationFrame(rqTick); }, t2); },
-      leave() { rqReset(); }, dur() { const t1 = 400 + PW.turns.length * 270 + 700, t2 = t1 + 250 + CU.length * 1000 + 800; return t2 + (isFinite(v.duration) ? v.duration : 12) / 1.75 * 1000 + 900; } };
+    const e40 = i => el("e40-" + i);
+    SC.s40 = { parts: [
+      { dur: 400 + PW.turns.length * 270 + 700,
+        reset() { pwReset(); e40(0).textContent = ""; state(0, "wait"); },
+        play() { this.reset(); state(0, "on"); PW.turns.forEach((_, k) => T(() => pwTurn(k), 400 + k * 270)); T(() => state(0, "done"), 400 + PW.turns.length * 270 + 300); },
+        finish() { pwReset(); PW.turns.forEach((_, k) => pwTurn(k)); state(0, "done"); } },
+      { dur: 250 + CU.length * 1000 + 900,
+        reset() { cuReset(); e40(1).textContent = ""; state(1, "wait"); },
+        play() { this.reset(); state(1, "on"); CU.forEach((_, k) => T(() => cuTurn(k), 250 + k * 1000)); T(() => state(1, "done"), 250 + CU.length * 1000 + 500); },
+        finish() { cuReset(); CU.forEach(([b, a], k) => { setBA(1, b, a, k + 1, CU.length, /cup \d+$/.test(b)); const n = +a.match(/\d+/)[0] - 1; cupG[n].classList.add("up"); tls[n].classList.add("show"); });
+          ring.classList.add("show"); e40(1).textContent = "✓ Right: cup 4, never lifted"; state(1, "done"); } },
+      { dur: () => (isFinite(v.duration) ? v.duration : 16) / 1.75 * 1000 + 900,
+        reset() { rqReset(); e40(2).textContent = ""; state(2, "wait"); },
+        play() { this.reset(); state(2, "on"); vEnd.style.opacity = 0; v.currentTime = 0; v.playbackRate = Math.max(.25, Math.min(4, 1.75 * SPEED)); const p = v.play(); if (p && p.catch) p.catch(() => rqEnd()); raf = requestAnimationFrame(rqTick); },
+        finish() { cancelAnimationFrame(raf); try { v.pause(); } catch (e) { } setBA(2, MU[4][0], MU[4][1], 5, MU.length, true); vEnd.style.opacity = 1; e40(2).textContent = "✓ Right: mug 5 inferred, never lifted"; state(2, "done"); } }] };
   })();
 
   // step tracker on the four method slides, and the three research questions on the RQ slides
@@ -2886,31 +2907,40 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   [["s24", 0], ["s25", 1], ["s27", 2]].forEach(([id, k]) => $("#" + id).appendChild(h(`<div class="steps4" aria-hidden="true">${["reads better?", "better steps?", "acts on its belief?"].map((t, n) => `<span class="${n === k ? "on" : ""}">RQ${n + 1} · ${t}</span>`).join("")}</div>`)));
 
   /* ---------------- engine ---------------- */
+  Object.keys(SC).forEach(id => { const sc = SC[id]; if (!sc.parts) return; const P = sc.parts, s = document.getElementById(id);
+    sc.enter = dir => { if (STILL || dir !== 1) { P.forEach(p => p.finish()); part = P.length - 1; } else { for (let i = P.length - 1; i >= 0; i--) P[i].reset(); part = 0; P[0].play(); } apply(s, part); };
+    sc.leave = () => { for (let i = P.length - 1; i >= 0; i--) P[i].reset(); }; });
   const fullStep = s => Math.max(0, ...$$("[data-s]", s).map(e => +e.dataset.s));
   const focusN = s => Math.max(0, ...$$("[data-f]", s).map(e => +e.dataset.f));  // spotlight panels
-  const maxStep = s => focusN(s) || (s.classList.contains("static") ? 0 : fullStep(s));
+  const maxStep = s => focusN(s) || ((s.classList.contains("static") || (SC[s.id] && SC[s.id].parts)) ? 0 : fullStep(s));
   function count(el) { const to = +el.dataset.n, f = +(el.dataset.f || 0), t0 = performance.now(); { el.textContent = to.toFixed(f); return; } (function tick(t) { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(f); if (p < 1 && el.isConnected) requestAnimationFrame(tick); })(t0); }
   function apply(s, n) { if (focusN(s)) $$("[data-f]", s).forEach(e => e.classList.toggle("dimf", !STILL && n > 0 && +e.dataset.f !== n)); $$(".an", s).forEach(e => { let st = 0; for (let a = e; a && a !== s; a = a.parentElement) if (a.dataset && a.dataset.s) st = Math.max(st, +a.dataset.s); const on = s.classList.contains("static") || st <= n, was = e.classList.contains("shown"); e.classList.toggle("shown", on); if (on && !was) $$("[data-n]", e).concat(e.matches("[data-n]") ? [e] : []).forEach(count); }); }
   function dots() { const s = slides[cur], sd = $(".sd", s), m = maxStep(s); if (!sd) return; sd.innerHTML = m ? Array.from({ length: m + 1 }, (_, k) => `<i class="${k <= step ? "on" : ""}"></i>`).join("") : ""; }
   function arm() { clearTimeout(autoT); const s = slides[cur]; if (!auto || STILL || step >= maxStep(s) || focusN(s)) return; const hold = (s.dataset.hold || "").split(",")[step]; autoT = setTimeout(() => show(cur, step + 1, 1), +hold || 2300); }
   let loopT = 0; const LOOP_PAUSE = 2500;
-  function armLoop() { clearTimeout(loopT); if (STILL || cur < 0) return; const s = slides[cur], sc = SC[s.id];
-    if (!sc || !sc.dur || s.classList.contains("static") || step < maxStep(s)) return;
-    const d = typeof sc.dur === "function" ? sc.dur(step) : sc.dur;
-    loopT = setTimeout(() => { if (slides[cur] !== s) return; clearT(); sc.leave && sc.leave(); step = 0; apply(s, 0); sc.enter && sc.enter(1); sc.step && sc.step(0, 1); dots(); arm(); armLoop(); }, d + LOOP_PAUSE); }
+  const parts = () => { const sc = cur >= 0 && SC[slides[cur].id]; return sc && sc.parts && !STILL ? sc.parts : null; };
+  function replay() { if (STILL || cur < 0) return; const s = slides[cur], sc = SC[s.id]; if (!sc || s.classList.contains("static")) return; clearT();
+    if (sc.parts) sc.parts[part].play(); else { sc.leave && sc.leave(); step = 0; apply(s, 0); sc.enter && sc.enter(1); sc.step && sc.step(0, 1); dots(); arm(); } armLoop(); }
+  function armLoop() { clearTimeout(loopT); if (STILL || cur < 0 || !LOOP) return; const s = slides[cur], sc = SC[s.id]; if (!sc || s.classList.contains("static")) return;
+    let d; if (sc.parts) d = sc.parts[part].dur; else { if (!sc.dur || step < maxStep(s)) return; d = sc.dur; } if (typeof d === "function") d = d(step);
+    loopT = setTimeout(() => { if (slides[cur] === s) replay(); }, d / SPEED + LOOP_PAUSE); }
+  let hudT = 0; const hud = t => { let e = document.getElementById("hud"); if (!e) { e = document.createElement("div"); e.id = "hud"; e.style.cssText = "position:absolute;right:28px;bottom:26px;z-index:50;padding:10px 18px;border-radius:12px;background:rgba(13,14,18,.88);color:#f4f4f6;font:600 20px var(--mono);pointer-events:none;transition:opacity .25s"; document.getElementById("app").appendChild(e); }
+    e.textContent = t; e.style.opacity = 1; clearTimeout(hudT); hudT = setTimeout(() => e.style.opacity = 0, 1400); };
+  const SPEEDS = [.5, .75, 1, 1.5, 2];
+  const setSpeed = v => { SPEED = v; try { localStorage.setItem("kn-speed", String(v)); } catch (e) { } hud("Speed " + v + "×"); replay(); };
   function show(i, st = 0, dir = 1) {
     i = Math.max(0, Math.min(slides.length - 1, i)); pendDir = dir;
     if (i !== cur) { clearT(); if (cur >= 0) { const old = slides[cur]; old.classList.remove("on"); slides.forEach(x => { if (x !== old && x.classList.contains("out")) { clearTimeout(x._out); x.classList.remove("out"); $$(".an", x).forEach(e => e.classList.remove("shown")); const sx = SC[x.id]; sx && sx.leave && sx.leave(); } }); old.classList.add("out"); clearTimeout(old._out);
         old._out = setTimeout(() => { if (slides[cur] !== old) { old.classList.remove("out"); $$(".an", old).forEach(e => e.classList.remove("shown")); const sc = SC[old.id]; sc && sc.leave && sc.leave(); } }, STILL ? 0 : 520); }
-      cur = i; const s = slides[i]; clearTimeout(s._out); s.classList.remove("out"); s.classList.add("on"); step = st; entered = false; const g = ++gen; void s.offsetWidth;
+      cur = i; const s = slides[i]; part = (SC[s.id] && SC[s.id].parts && dir !== 1) ? SC[s.id].parts.length - 1 : 0; clearTimeout(s._out); s.classList.remove("out"); s.classList.add("on"); step = st; entered = false; const g = ++gen; void s.offsetWidth;
       requestAnimationFrame(() => requestAnimationFrame(() => { if (g !== gen || slides[cur] !== s) return; apply(s, step); entered = true; const sc = SC[s.id]; if (sc) { sc.enter && sc.enter(pendDir === 2 ? 0 : pendDir); sc.step && sc.step(s.classList.contains("static") ? fullStep(s) : step, pendDir); } }));
       $("#prog").style.width = (i / (slides.length - 1) * 100) + "%";
       try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) { }
     } else { step = st; if (entered) { apply(slides[i], step); const sc = SC[slides[i].id]; sc && sc.step && sc.step(step, dir); } }
     dots(); arm(); armLoop();
   }
-  const next = () => { const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
-  const prev = () => { if (step > 0 && (!auto || focusN(slides[cur]))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
+  const next = () => { const P = parts(); if (P && part < P.length - 1) { clearT(); P[part].finish(); part++; apply(slides[cur], part); P[part].play(); armLoop(); return; } const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
+  const prev = () => { const P = parts(); if (P && part > 0) { clearT(); P[part].reset(); part--; apply(slides[cur], part); P[part].finish(); armLoop(); return; } if (step > 0 && (!auto || focusN(slides[cur]))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
   slides.forEach((s, i) => { if (i === 0) return; s.appendChild(h(`<div class="ft"><span class="br">Long-horizon agents</span><span>${(s.dataset.sec || "").toUpperCase().replace(/Δ-MEM/g, "<span class=nt>δ-mem</span>")}</span><span class="sp"></span><span class="sd"></span><span class="pg">${i + 1} / ${slides.length}</span></div>`)); });
   function fit() { const w = app.clientWidth, hh = app.clientHeight, k = Math.min(w / 1920, hh / 1080); frame.style.width = 1920 * k + "px"; frame.style.height = 1080 * k + "px"; stage.style.transform = `scale(${k})`; }
   addEventListener("resize", fit); fit(); try { new ResizeObserver(fit).observe(app); } catch (e) { }
@@ -2927,6 +2957,11 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     if ((k === " " || k === "Enter") && e.target && e.target.closest && e.target.closest("button")) return;
     if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(k)) { e.preventDefault(); next(); }
     else if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === "[" || k === ",") setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(SPEED) < 0 ? 1 : SPEEDS.indexOf(SPEED) - 1)]);
+    else if (k === "]" || k === ".") setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(SPEED) < 0 ? 3 : SPEEDS.indexOf(SPEED) + 1)]);
+    else if (k === "0") setSpeed(1);
+    else if (k === "r" || k === "R") { hud("Replay"); replay(); }
+    else if (k === "l" || k === "L") { LOOP = !LOOP; try { localStorage.setItem("kn-loop", LOOP ? "1" : "0"); } catch (e) { } hud("Repeat " + (LOOP ? "on" : "off")); armLoop(); }
     else if (k === "Home") show(0); else if (k === "End") show(slides.length - 1);
     else if (k === "f" || k === "F") $("#fs").click(); else if (k === "a" || k === "A") $("#auto").click(); });
   try { auto = localStorage.getItem("rlvb-auto") !== "0"; } catch (e) { }
