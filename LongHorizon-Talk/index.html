@@ -969,6 +969,9 @@ svg text { font-family: var(--sans); }
 .sc3h { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line2); font: 500 14px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
 .sc2.three { grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; padding-top: 0; border-top: 0; } .sc2.three b { font-size: 30px; margin-top: 4px; } .sc2.three span { font-size: 13px; }
 #d1c { display: block; }
+.w5t.s { font-size: 16px; }
+#hb8 .hb { grid-template-columns: 400px minmax(0, 1fr) 90px; } #hb8 .hb .nm { font-size: 23px; white-space: nowrap; }
+#d10 .key { flex-wrap: nowrap; white-space: nowrap; } #d10 .key span { font-size: 19px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1196,7 +1199,7 @@ svg text { font-family: var(--sans); }
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Results</div>
   <h2 class="ttl">It carries over to other backbones</h2>
   <div class="body" style="--top:250px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Average score · gain of the best <span class="nt">δ-mem</span> variant</p><div class="key"><span><i style="--c:var(--base2)"></i>Frozen backbone</span><span><i style="--c:var(--base)"></i>Context2LoRA</span><span><i style="--c:var(--dm3)"></i>δ-mem SSW</span><span><i style="--c:var(--dm2)"></i>TSW</span><span><i style="--c:var(--dm)"></i>MSW</span></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Average score · gain of the best variant</p><div class="key"><span><i style="--c:var(--base2)"></i>Frozen backbone</span><span><i style="--c:var(--base)"></i>Context2LoRA</span><span><i style="--c:var(--dm3)"></i>δ-mem SSW · every message</span><span><i style="--c:var(--dm2)"></i>TSW · every token</span><span><i style="--c:var(--dm)"></i>MSW · four states</span></div></div>
     <svg id="g10" class="g9s" viewBox="0 0 1728 630" width="1728" height="630" role="img" aria-label="Average score on three backbones for the frozen model, Context2LoRA and three delta-mem variants, with the gain of the best delta-mem variant over the frozen model."></svg>
   </div>
 </section>
@@ -2180,7 +2183,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
             svg("rect", { x, y, width: w, height: 56, rx: 12 }, gg); svg("circle", { cx: x + 30, cy: y + 28, r: 16, class: "rn" }, gg); T_(x + 30, y + 29, i + 1, "rnt", gg);
             T_(x + 58, y + (full ? 20 : 29), nm, "rt", gg); { const ft = T_(x + w - 18, y + (full ? 20 : 29), "", "rf", gg); ft.innerHTML = fx.replace(/_(\S)/, '<tspan dy="6" font-size="14">$1</tspan><tspan dy="-6"> </tspan>'); } if (full) T_(x + 58, y + 42, mean, "rm", gg); return gg; }); };
         // 1 · write pass
-        hd(z1, 0, 24, "1", "Write pass: every token of the document runs four steps");
+        hd(z1, 0, 24, "A", "Write pass: every token of the document runs four steps");
         const tk = toks(z1, 0, 62, ["The", "models", "train", "on", "SQuAD", "and", "TriviaQA", "…"]);
         const feed = ar(z1, "M354 116 V156");
         box(z1, 0, 160, 708, 66, "llm", "❄  Frozen LLM");
@@ -2199,7 +2202,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         ar(zw, "M722 87 H832", "r"); T_(852, 88, "✕", "x", zw); T_(786, 136, "not passed on", "xr c", zw);
         ar(zw, "M808 432 H932", "m big"); T_(870, 594, "only S crosses", "lbm c b", zw);
         // 2 · read pass
-        hd(z2, 940, 24, "2", "Read pass: the question alone, writing off");
+        hd(z2, 940, 24, "B", "Read pass: the question alone, writing off");
         const qk = toks(z2, 1000, 62, ["Which", "datasets", "?"]);
         ar(z2, "M1141 116 V156");
         box(z2, 1000, 160, 400, 66, "llm", "❄  Frozen LLM");
@@ -2214,7 +2217,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const cmp = P_("M1592 120 V152", "a o", z3); cmp.setAttribute("marker-end", `url(#${R4.dataset.u}ho)`); cmp.setAttribute("marker-start", `url(#${R4.dataset.u}ho)`);
         T_(1608, 137, "compare", "lbo", z3);
         ar(z3, "M1712 232 V624 H280 V584", "o"); ar(z3, "M1428 624 V584", "o");
-        hd(z3, 0, 668, "3", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
+        hd(z3, 0, 668, "C", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
         // first token slowly (the four steps in order), the rest quickly
         const seq = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
         for (let i = 1; i < tk.length; i++) { const t0 = 4200 + (i - 1) * 640; seq.push([t0, f => { if (!f) { tokOn(i); stepOn(L, 0); } }], [t0 + 160, f => f || stepOn(L, 1)], [t0 + 320, f => f || stepOn(L, 2)], [t0 + 480, f => { f || stepOn(L, 3); write(i); }]); }
@@ -2230,7 +2233,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       if (R5) { defs(R5); sd = 1212;
         const z1 = zone(R5, "z1"), z2 = zone(R5, "z2"), z3 = zone(R5, "z3");
         // 1 · every token, twice
-        hd(z1, 0, 24, "1", "Every token is stored twice and runs all four steps");
+        hd(z1, 0, 24, "A", "Every token is stored twice and runs all four steps");
         const h = toks(z1, 0, 86, ["Ana:", "I", "moved", "to", "Seattle", "…"]), q = toks(z1, h[5].x1 + 30, 86, ["Where", "is", "Ana", "?"]), a = toks(z1, q[3].x1 + 30, 86, ["Seattle"], "ans");
         T_(0, 72, "HISTORY", "gl", z1); T_(q[0].x0, 72, "QUESTION", "gl", z1); T_(a[0].x0, 72, "ANSWER", "gl", z1);
         const all = [...h, ...q, ...a], W = a[0].x1, mid = Math.round(W / 2);
@@ -2247,7 +2250,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const VEC = all.map(() => ({ k: unit(rvec(8)), v: rvec(8, .9) }));
         const wr = i => { const { k, v } = VEC[i]; all.forEach((t, n) => { t.g.classList.toggle("on", n === i); }); feed.setAttribute("d", `M${all[i].cx} 140 V158 H${mid} V178`); kc.forEach((c, n) => c.classList.toggle("on", n <= i)); S = upd(S, k, v); paint(Sc, S); };
         // 2 · when the text has to be cut or compressed: the cache keeps what fits, S keeps what was written (paper Sec. 5.1)
-        hd(z2, 1080, 24, "2", "When the text must be cut or compressed");
+        hd(z2, 1080, 24, "B", "When the text must be cut or compressed");
         const band = (y, lab, parts) => { const g = svg("g", {}, z2); T_(1080, y - 12, lab, "gl", g); parts.forEach(([x, w, cls, t]) => { svg("rect", { x, y, width: w, height: 50, rx: 10, class: cls }, g); T_(x + w / 2, y + 26, t, "bdt " + cls.replace("bd ", "t-"), g); }); return g; };
         const rA = band(96, "TEXT SEEN SO FAR", [[1080, 340, "bd old", "old text: dropped"], [1428, 300, "bd kept", "recent text"]]);
         const rB = band(206, "KV CACHE · EXACT", [[1080, 340, "bd gone", "gone"], [1428, 300, "bd kept", "recent text"]]);
@@ -2255,7 +2258,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         P_("M1424 84 V268", "wall", z2);
         const rD = svg("g", {}, z2); T_(1080, 432, "The cache is exact, but holds only what still fits.", "nt2", rD); T_(1080, 470, "S is compressed, but holds everything written to it.", "nt2", rD);
         // 3 · S alone
-        hd(z3, 0, 640, "3", "With all of the history text dropped and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
+        hd(z3, 0, 640, "C", "With all of the history text dropped and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
         const seq = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0); }, 0]];
         for (let i = 1; i < all.length; i++) seq.push([400 + i * 620, () => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i); }]);
         seq.push([7900, f => { all.forEach(t => t.g.classList.remove("on")); feed.setAttribute("d", `M${mid} 140 V178`); [rA, rB, rC, rD].forEach(r => r.classList.toggle("hide", !f)); }, 1]);
@@ -2300,15 +2303,14 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       svg("rect", { x: 1010, y: 150, width: 300, height: 200, rx: 18, class: "m4" }, g); T_(1160, 238, "Frozen model", "m4t", g); T_(1160, 276, "SAME δ-MEM WEIGHTS", "m4s", g);
       T_(1160, 470, "“Where is the red can?”", "q4", g); P_("M1160 444 V356", "ar4", g); P_("M1153 364 l7 -10 l7 10", "ar4", g); } }
 
-    // ---- d5: write granularity
+    // ---- d5: write granularity, drawn with the running example ("Ana moved to Seattle")
     { const A = $("#d5a"); if (A) { const st = (gg, x, y, t) => { svg("rect", { x, y, width: 64, height: 46, rx: 9, class: "w5s" }, gg); T_(x + 32, y + 30, t, "w5t", gg, { "text-anchor": "middle" }); };
-      const tok = (gg, x, y, t) => { svg("rect", { x, y, width: 52, height: 38, rx: 8, class: "w5x" }, gg); T_(x + 26, y + 25, t, "w5t", gg, { "text-anchor": "middle" }); };
-      for (let k = 0; k < 4; k++) { tok(A, 30 + k * 108, 6, `x${k + 1}`); P_(`M${56 + k * 108} 46 V88`, "w5a", A); st(A, 24 + k * 108, 92, `S${k + 1}`); if (k) P_(`M${88 + (k - 1) * 108} 115 H${24 + k * 108}`, "w5a", A); }
-      const B = $("#d5b"); [[0, 2], [2, 3], [3, 6]].forEach(([s0, s1], m) => { const x0 = 10 + s0 * 72, w = (s1 - s0) * 72 - 10; svg("rect", { x: x0 - 4, y: 2, width: w + 8, height: 46, rx: 10, style: "fill:none;stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:5 5" }, B);
-        for (let k = s0; k < s1; k++) tok(B, 10 + k * 72, 6, `x${k + 1}`); const cx = x0 + w / 2; P_(`M${cx} 50 V88`, "w5a", B); st(B, cx - 32, 92, `S${m + 1}`); });
-      const Cc = $("#d5c"); tok(Cc, 6, 66, "xₜ"); for (let k = 0; k < 4; k++) { const y = 2 + k * 42; P_(`M60 85 C 110 85, 110 ${y + 18}, 150 ${y + 18}`, "w5a", Cc); svg("rect", { x: 150, y, width: 80, height: 36, rx: 8, class: "w5s" }, Cc); T_(190, y + 24, `S${k + 1}`, "w5t", Cc, { "text-anchor": "middle" });
-        P_(`M230 ${y + 18} C 280 ${y + 18}, 280 85, 320 85`, "w5a", Cc); }
-      svg("rect", { x: 320, y: 62, width: 130, height: 46, rx: 9, class: "w5x" }, Cc); T_(385, 92, "read all", "w5t", Cc, { "text-anchor": "middle" }); } }
+      const tok = (gg, cx, y, t, w) => { w = w || t.length * 10.5 + 20; svg("rect", { x: cx - w / 2, y, width: w, height: 38, rx: 8, class: "w5x" }, gg); T_(cx, y + 25, t, "w5t s", gg, { "text-anchor": "middle" }); };
+      ["Ana", "moved", "to", "Seattle"].forEach((w, k) => { const cx = 56 + k * 116; tok(A, cx, 6, w); P_(`M${cx} 46 V88`, "w5a", A); st(A, cx - 32, 92, `S${k + 1}`); if (k) P_(`M${cx - 84} 115 H${cx - 32}`, "w5a", A); });
+      const B = $("#d5b"); [["Ana: I moved", 78, 148], ["Bo: where?", 230, 128], ["Ana: Seattle", 384, 148]].forEach(([t, cx, w], m) => { tok(B, cx, 6, t, w); P_(`M${cx} 46 V88`, "w5a", B); st(B, cx - 32, 92, `S${m + 1}`); if (m) P_(`M${[110, 262][m - 1]} 115 H${cx - 32}`, "w5a", B); });
+      const Cc = $("#d5c"); tok(Cc, 44, 66, "Seattle", 88); for (let k = 0; k < 4; k++) { const y = 2 + k * 42; P_(`M90 85 C 130 85, 130 ${y + 18}, 166 ${y + 18}`, "w5a", Cc); svg("rect", { x: 166, y, width: 80, height: 36, rx: 8, class: "w5s" }, Cc); T_(206, y + 24, `S${k + 1}`, "w5t", Cc, { "text-anchor": "middle" });
+        P_(`M246 ${y + 18} C 290 ${y + 18}, 290 85, 326 85`, "w5a", Cc); }
+      svg("rect", { x: 326, y: 62, width: 128, height: 46, rx: 9, class: "w5x" }, Cc); T_(390, 92, "read all", "w5t", Cc, { "text-anchor": "middle" }); } }
 
     // ---- d6: training lanes
     { const g = $("#d6v"); if (g) {
@@ -2325,7 +2327,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       const ls = svg("g", { class: "loss" }, g); svg("rect", { x: 1260, y: 270, width: 300, height: 70, rx: 14 }, ls); T_(1290, 314, "loss on the answer", "", ls); } }
 
     // ---- d8: average score, Qwen3-4B-Instruct (Table 1, final average)
-    { const el = $("#hb8"); if (el) { const R8 = [["δ-mem TSW", 51.66, DMC, 1], ["δ-mem SSW", 51.44, DMC, 1], ["δ-mem MSW", 50.74, DMC, 1], ["Frozen backbone", 46.79, "var(--base2)", 0, 1], ["Context2LoRA", 44.90, BL, 0], ["BM25 retrieval", 44.56, BL, 0], ["MemoryBank", 43.88, BL, 0], ["LLMLingua-2", 42.96, BL, 0], ["MemGen", 30.66, BL, 0], ["MLP Memory", 22.85, BL, 0]];
+    { const el = $("#hb8"); if (el) { const R8 = [["δ-mem TSW · every token", 51.66, DMC, 1], ["δ-mem SSW · every message", 51.44, DMC, 1], ["δ-mem MSW · four states", 50.74, DMC, 1], ["Frozen backbone", 46.79, "var(--base2)", 0, 1], ["Context2LoRA", 44.90, BL, 0], ["BM25 retrieval", 44.56, BL, 0], ["MemoryBank", 43.88, BL, 0], ["LLMLingua-2", 42.96, BL, 0], ["MemGen", 30.66, BL, 0], ["MLP Memory", 22.85, BL, 0]];
       el.innerHTML = R8.map(([n, v, c, dm, sep]) => `<div class="hb${sep ? " sep" : ""}"><span class="nm${dm ? " dm" : ""}">${n}</span><div class="tk"><i style="width:${v / 60 * 100}%;background:${c}"></i></div><b style="color:${dm ? "var(--dm)" : "var(--ink2)"}">${v.toFixed(2)}</b></div>`).join(""); } }
     const vb = (el, panels, max, ticks) => { if (el) bars(el, panels, max, { ticks, tickLab: true }); };
     const grp = (name, vals, cols, lcs) => ({ name, bars: vals.map((v, k) => ({ v, c: cols[k], lc: lcs && lcs[k], lab: true, t: v.toFixed(1) })) });
