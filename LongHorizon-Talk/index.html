@@ -636,9 +636,17 @@ svg text { font-family: var(--sans); }
 .refs39 { display: grid; gap: 20px; } .refs39 .rt { font: 500 30px/1.2 var(--serif); color: var(--ink); margin: 4px 0 2px; }
 .lit3 { margin-top: 24px; padding: 22px 38px 24px; border-top: 5px solid var(--ok); display: grid; grid-template-columns: 430px minmax(0, 1fr) minmax(0, 1.25fr); gap: 44px; align-items: start; }
 .lit3 .lab { color: var(--ok); } .lit3 .hd3 .lab { font-size: 17px; white-space: nowrap; } .lit3 h3 { font: 500 36px/1.15 var(--serif); margin-top: 8px; } .lit3 .c3 { border-left: 1px solid var(--line2); padding-left: 30px; } .lit3 .c3 .lab { font-size: 17px; } .lit3 .c3 p:not(.lab) { font: 400 22px/1.38 var(--sans); color: var(--ink2); margin: 8px 0 0; }
-.nt.b { font-weight: 600; } .cite.c3l { font-size: 16px; line-height: 1.4; bottom: 78px; }
+.nt.b { font-weight: 600; } .cite.c3l { font-size: 17px; bottom: 80px; }
+.lit4 { margin-top: 22px; padding: 20px 38px 22px; border-top: 5px solid var(--ok); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 56px; }
+.lit4 .lab { color: var(--ok); } .lit4 .hd4 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 26px; } .lit4 .hd4 .lab { font-size: 17px; white-space: nowrap; } .lit4 h3 { font: 500 34px/1.15 var(--serif); margin: 0; }
+.lit4 .h4 { border-top: 1px solid var(--line2); padding-top: 14px; } .lit4 .h4 .lab { font-size: 17px; } .lit4 .h4 > p:not(.lab) { font: 400 22px/1.36 var(--sans); color: var(--ink2); margin: 12px 0 0; }
+.lit4 .lt2, .lit4 .rm2 { display: flex; align-items: center; gap: 10px; margin-top: 12px; } .lit4 .lt2 span { height: 42px; font-size: 19px; }
+.rm2 i { font: 500 22px var(--mono); color: var(--ink3); font-style: normal; } .rm2 .fb { height: 42px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed var(--ok); color: var(--ok); font: 600 19px var(--mono); display: inline-flex; align-items: center; white-space: nowrap; }
+.rm2 .ag { position: relative; height: 42px; padding: 0 14px 6px; border-radius: 10px; border: 1.5px solid var(--ok); background: var(--ok-soft); color: var(--ok); font: 600 19px var(--mono); display: inline-flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.rm2 .ag b { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--v); background: var(--ok); }
+#k2 .card.arm { padding: 24px 38px 22px; } #k2 .card.arm h3 { font-size: 42px; margin-top: 6px; } #k2 .k2b { margin-top: 18px; min-height: 0; gap: 10px 18px; } #k2 .tiles { margin-top: 16px; } #k2 .card.arm > p:not(.lab):not(.src) { margin-top: 12px; font-size: 23px; }
 .c-ok { color: var(--ok) !important; } .nx38 .wide { grid-column: 1 / -1; } .nx38 { gap: 34px 70px; } .lit2.s37 { margin-top: 24px; }
-#k37 .card.arm { padding: 30px 38px 28px; } #k37 .card.arm h3 { font-size: 42px; } #k37 .st37 { gap: 16px; margin-top: 22px; } #k37 .st37 b { font-size: 50px; }
+#k37 .card.arm { padding: 24px 38px 22px; } #k37 .card.arm h3 { font-size: 40px; margin-top: 6px; } #k37 .st37 { gap: 8px; margin-top: 14px; } #k37 .st37 b { font-size: 46px; } #k37 .lit4 { margin-top: 20px; }
 /* ---------- delta-mem section (dm.html) */
 .tags1 { display: flex; gap: 22px; margin-top: 26px; }
 .tags1 span { flex: 1; padding: 18px 22px; border-radius: 16px; background: var(--soft); border: 1px solid var(--line2); font: 400 22px/1.35 var(--sans); color: var(--ink2); }
@@ -1054,7 +1062,7 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="k2" data-sec="Long-horizon agents">
   <div class="eb">Long-horizon agents</div>
   <h2 class="ttl">What a long-horizon agent needs</h2>
-  <div class="body" style="--top:240px">
+  <div class="body" style="--top:232px">
     <div class="two2">
       <div class="card arm dm">
         <p class="lab c-dm">Within a task · Ability 1 · <span class="nt">δ-mem</span></p>
@@ -1071,13 +1079,21 @@ svg text { font-family: var(--sans); }
         <p>With 150 moves, agents still answer after a few steps, while their own belief names several answers.</p>
       </div>
     </div>
-    <div class="card lit3">
-      <div class="hd3"><p class="lab">Across tasks · continual learning</p><h3>Keep learning from one task to the next</h3></div>
-      <div class="c3"><p class="lab">In the weights · <span class="nt b">LiT</span></p><p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p></div>
-      <div class="c3"><p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p><p>A reliability memory records which other agents can be trusted. It is updated from feedback after each decision, with no retraining.</p></div>
+    <div class="card lit4">
+      <div class="hd4"><p class="lab">Across tasks · continual learning</p><h3>Keep learning from one task to the next</h3></div>
+      <div class="h4">
+        <p class="lab">In the weights · <span class="nt b">LiT</span></p>
+        <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
+        <p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p>
+      </div>
+      <div class="h4">
+        <p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p>
+        <div class="rm2"><span class="fb">✓ ✗ feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
+        <p>Record which other agents can be trusted, and update it from feedback after each decision. No retraining.</p>
+      </div>
     </div>
   </div>
-  <p class="cite c3l">Lei, Zhang, Zhang, Guo, Poria. <i>LiT: Towards Efficient Training for Continual Learning Intelligence.</i> arXiv:2611.41224 · Feng, Yang, Poria. <i>Σ-Mem: An Online Reliability Memory for LLM-based Multi-Agent Systems.</i> arXiv:2607.27958 · Feng, Huang, Poria. <i>BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation.</i> arXiv:2609.35551</p>
+  <p class="cite c3l">Lei et al., <i>LiT</i>, arXiv:2611.41224 · Feng, Yang, Poria, <i>Σ-Mem</i>, arXiv:2607.27958 · Feng, Huang, Poria, <i>BaRe-Mem</i>, arXiv:2609.35551</p>
 </section>
 
 <section class="slide dark" id="d1" data-sec="δ-mem · The problem">
@@ -1707,7 +1723,7 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="k37" data-sec="Summary">
   <div class="eb">Summary</div>
   <h2 class="ttl">Two abilities within a task, one direction across tasks</h2>
-  <div class="body" style="--top:250px">
+  <div class="body" style="--top:232px">
     <div class="two2">
       <div class="card arm dm">
         <p class="lab c-dm"><span class="nt">δ-mem</span> · remember</p>
@@ -1720,10 +1736,18 @@ svg text { font-family: var(--sans); }
         <div class="st37"><div><b class="c-acc">9 / 9</b><span>settings best with 150 moves</span></div><div><b class="c-acc">+21.4</b><span>points over the base model stating its belief</span></div><div><b class="c-acc"><span class="sym">≤</span>1.0%</b><span>answers while its belief is open</span></div></div>
       </div>
     </div>
-    <div class="card lit3 s37">
-      <div class="hd3"><p class="lab">Across tasks · continual learning</p><h3>Keep learning from one task to the next</h3></div>
-      <div class="c3"><p class="lab">In the weights · <span class="nt b">LiT</span></p><p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p></div>
-      <div class="c3"><p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p><p>A reliability memory records which other agents can be trusted. It is updated from feedback after each decision, with no retraining.</p></div>
+    <div class="card lit4 s37">
+      <div class="hd4"><p class="lab">Across tasks · continual learning</p><h3>Keep learning from one task to the next</h3></div>
+      <div class="h4">
+        <p class="lab">In the weights · <span class="nt b">LiT</span></p>
+        <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
+        <p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p>
+      </div>
+      <div class="h4">
+        <p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p>
+        <div class="rm2"><span class="fb">✓ ✗ feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
+        <p>Record which other agents can be trusted, and update it from feedback after each decision. No retraining.</p>
+      </div>
     </div>
   </div>
 </section>
