@@ -646,6 +646,17 @@ svg text { font-family: var(--sans); }
 .rm2 .ag b { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--v); background: var(--ok); }
 #k2 .card.arm { padding: 24px 38px 22px; } #k2 .card.arm h3 { font-size: 42px; margin-top: 6px; } #k2 .k2b { margin-top: 18px; min-height: 0; gap: 10px 18px; } #k2 .tiles { margin-top: 16px; } #k2 .card.arm > p:not(.lab):not(.src) { margin-top: 12px; font-size: 23px; }
 .c-ok { color: var(--ok) !important; }
+.kf2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+.kf .card { padding: 28px 36px 26px; } .kf .card > .lab { color: var(--open); font-size: 17px; } .kf .card h3 { font: 500 38px/1.15 var(--serif); margin-top: 10px; min-height: 88px; }
+.kf .ex { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding: 18px 20px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line2); }
+.kf .ex > div { display: grid; gap: 8px; justify-items: start; } .kf .ex > i { font: 500 24px var(--sans); color: var(--ink3); font-style: normal; align-self: center; }
+.kf .ex .lab { font-size: 14px; } .kf .ex b { font: 500 21px var(--sans); color: var(--ink); white-space: nowrap; } .kf .ex .bl { font-size: 21px; white-space: nowrap; } .kf .ex .chip { height: 38px; font-size: 18px; padding: 0 13px; }
+.kf .ex em { font: 600 17px var(--sans); font-style: normal; } .kf .ex em.ok { color: var(--ok); } .kf .ex em.bad { color: var(--bad); }
+.kf .what { font: 500 17px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-top: 22px; }
+.kf .st { display: grid; grid-template-columns: 170px 250px 50px 1fr; align-items: baseline; margin-top: 8px; } .kf .st .bn { font: 600 24px var(--sans); color: var(--ink); }
+.kf .st b { font: 500 60px/1.05 var(--serif); letter-spacing: -.02em; white-space: nowrap; } .kf .st b.base { color: var(--base2); } .kf .st b.rl { color: var(--acc); } .kf .st i { font: 400 34px var(--sans); color: var(--ink3); font-style: normal; }
+.kf .st.sm { margin-top: 2px; } .kf .st.sm .bn { font-size: 20px; font-weight: 500; color: var(--ink2); } .kf .st.sm b { font-size: 34px; } .kf .st.sm i { font-size: 22px; }
+.kf .fix { display: flex; align-items: center; gap: 40px; margin-top: 22px; padding: 18px 30px; border-radius: 16px; background: var(--acc-soft); } .kf .fix p { font: 500 27px/1.35 var(--sans); color: var(--ink); margin: 0; } .kf .fix .key { flex: none; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 18px; }
 #s13 .body.m13 .hrow, #s13 .body.m13 .vrow { display: grid; grid-template-columns: 300px minmax(0, 1fr) 210px 200px 210px; column-gap: 26px; }
 #s13 .body.m13 .hrow { align-items: end; padding-bottom: 12px; border-bottom: 2px solid var(--line2); } #s13 .body.m13 .hrow .lab { text-align: center; font-size: 17px; } #s13 .body.m13 .hrow .oc { color: #2c8a85; }
 #s13 .body.m13 .vrow { padding: 26px 0 30px; margin-top: 0; align-items: stretch; } #s13 .body.m13 .vrow .eqr { font-size: 42px !important; align-self: start; } #s13 .body.m13 .vrow .eqr .tm .wd { font-size: 20px !important; max-width: 190px; min-width: 110px; } #s13 .body.m13 .vrow .eqr .tm .vl { font-size: 25px !important; } #s13 .body.m13 .vrow .eqr .cl { margin-left: -40px; }
@@ -1711,16 +1722,30 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="s26" data-sec="RLVB · Why it works">
-  <div class="eb"><b>RLVB</b> · Why it works</div>
-  <h2 class="ttl">Does it act on its belief?</h2>
-  <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns with insufficient evidence and several answers on its belief, where it answers (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
-    <div class="pairs an fade" id="act26"></div>
-    <div class="vrow fix">
-      <span class="verdict c-ok an" data-s="1"><span class="dot"></span>Yes</span>
-      <p class="cap an" data-s="1" style="--d:200;max-width:1400px">When its belief lists several answers and the evidence is insufficient, RLVB answers on <b class="c-acc">at most 1.0%</b> of turns. The base model stating its belief answers on 3–79%.</p>
+<section class="slide light" id="kf" data-sec="RLVB · Why it works">
+  <div class="eb"><b>RLVB</b> · Why it works · The failure and the fix</div>
+  <h2 class="ttl">Two ways to commit before the evidence is enough</h2>
+  <div class="body kf" style="--top:240px">
+    <div class="kf2">
+      <div class="card">
+        <p class="lab">Way 1 · the belief is right, the agent does not follow it</p>
+        <h3>Its belief still lists several answers, and it answers</h3>
+        <div class="ex"><div><span class="lab">Evidence</span><b>cups 2 and 4 remain</b></div><i>→</i><div><span class="lab">Belief</span><span class="bl">Possible: cups 2, 4</span><em class="ok">right</em></div><i>→</i><div><span class="lab">Action</span><span class="chip bad">SUBMIT 4</span><em class="bad">not followed</em></div></div>
+        <p class="what">Answers given against an open belief</p>
+        <div class="st"><span class="bn">Pro-Worlds</span><b class="base">59–94%</b><i>→</i><b class="rl">1–2%</b></div>
+        <div class="st sm"><span class="bn">Tabletop</span><b class="base">15–61%</b><i>→</i><b class="rl">0.2–2.3%</b></div>
+      </div>
+      <div class="card">
+        <p class="lab">Way 2 · the belief is wrong, the agent follows it</p>
+        <h3>Its belief names one answer too early, and it answers</h3>
+        <div class="ex"><div><span class="lab">Evidence</span><b>cups 2 and 4 remain</b></div><i>→</i><div><span class="lab">Belief</span><span class="bl">Possible: cup 4</span><em class="bad">too early</em></div><i>→</i><div><span class="lab">Action</span><span class="chip bad">SUBMIT 4</span><em class="bad">followed</em></div></div>
+        <p class="what">Commits at once on such a belief</p>
+        <div class="st"><span class="bn">Pro-Worlds</span><b class="base">71–81%</b><i>→</i><b class="rl">25–28%</b></div>
+        <div class="st sm"><span class="bn">Tabletop</span><b class="base">97–100%</b><i>→</i><b class="rl">56–81%</b></div>
+      </div>
     </div>
+    <div class="fix"><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
+      <p>RLVB is trained to judge whether the evidence is enough. It follows its belief when the belief is right, and keeps working when it is not.</p></div>
   </div>
 </section>
 
@@ -1956,6 +1981,18 @@ svg text { font-family: var(--sans); }
     <p class="lab" style="margin-bottom:26px">Evidence added by the first step, from the same states (%) · 150 moves · each panel on its own scale</p>
     <div class="t25" id="t25"></div>
     <div class="vrow fix"><span class="verdict c-bad an" data-s="1"><span class="dot"></span>No</span><p class="cap an" data-s="1" style="--d:200">RLVB takes <b>more</b> steps. Each step adds about as much evidence as a step of the base model stating its belief.</p></div>
+  </div>
+</section>
+<section class="spare light" id="s26" data-sec="Why it works">
+  <div class="eb">Why it works</div>
+  <h2 class="ttl">Does it act on its belief?</h2>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Turns with insufficient evidence and several answers on its belief, where it answers (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
+    <div class="pairs an fade" id="act26"></div>
+    <div class="vrow fix">
+      <span class="verdict c-ok an" data-s="1"><span class="dot"></span>Yes</span>
+      <p class="cap an" data-s="1" style="--d:200;max-width:1400px">When its belief lists several answers and the evidence is insufficient, RLVB answers on <b class="c-acc">at most 1.0%</b> of turns. The base model stating its belief answers on 3–79%.</p>
+    </div>
   </div>
 </section>
 <section class="spare light" id="s27" data-sec="Why it works">
