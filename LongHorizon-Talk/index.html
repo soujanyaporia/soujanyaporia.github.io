@@ -1019,6 +1019,33 @@ svg text { font-family: var(--sans); }
 #cite16.ad16 .span { stroke: var(--ink2); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; } #cite16.ad16 .span.dm { stroke: var(--dm); }
 #cite16.ad16 .spt { font: 500 25px var(--serif); fill: var(--ink); text-anchor: middle; } #cite16.ad16 .spt.dm { fill: var(--dm); }
 #cite16.ad16 .chip rect { fill: var(--soft); stroke: var(--line2); stroke-width: 1.5; } #cite16.ad16 .chip text { font: 500 21px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+/* ============ plain editorial pass (12 Dec): fewer boxes, square corners, hairline rules, no glow ============ */
+.slide .glow { display: none; }
+/* cards become columns under a rule, no fill and no rounded box */
+.slide.light .card, .slide.dark .card { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 22px 0 0; }
+.slide .card.arm.dm { border-top: 3px solid var(--dm); } .slide .card.arm.rl { border-top: 3px solid var(--acc); }
+.slide .card.lit4, .slide .card.lit2, .slide .card.lit3 { border-top: 3px solid var(--ok); padding: 18px 0 0; }
+.slide .w38.card { padding: 22px 0 0; } .slide .w5 .card { padding: 22px 0 0; }
+.slide #k2 .card.arm, .slide #k37 .card.arm { padding: 20px 0 0; }
+.slide .kf .card { padding: 20px 0 0; } .slide .kf .card > .lab { letter-spacing: .06em; }
+.slide .kf .fix { background: transparent; border-top: 2px solid var(--acc); border-radius: 0; padding: 16px 0 0; }
+.slide .kf .ex { border-radius: 0; border: 0; border-top: 1px solid var(--line2); border-bottom: 1px solid var(--line2); background: transparent; padding: 14px 0; }
+/* the four memory kinds */
+.slide .ac { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 18px 0 0; }
+.slide .ac.dm { background: transparent; border: 0; border-top: 3px solid var(--dm); }
+/* chips, pills and tags: square, quieter */
+.slide .chip { border-radius: 4px; } .slide .pill { border-radius: 3px; }
+.slide .lt2 span, .slide .rm2 .fb, .slide .rm2 .ag { border-radius: 4px; }
+.slide .w38 .tag { border-radius: 3px; border-width: 1px; }
+.slide .steps4 i, .slide .steps4 i.on, .slide .steps4 span { border-radius: 4px; }
+/* pictures, lanes and demo panels: small corner */
+.slide .lane, .slide .c40, .slide .post .shot, .slide .kit .pic, .slide .board, .slide .rt14 video, .slide .bz3 .shot, .slide .c40 .st, .slide .thumbs img { border-radius: 6px; }
+/* micro labels: less tracking */
+.slide .lab, .slide .eb { letter-spacing: .06em; }
+/* svg boxes drawn with rounded corners */
+.fl rect:not(.cell):not(.kc), .mb rect:not(.cell), .ad16 rect, .ac svg rect { rx: 4px; ry: 4px; }
+.ad16 .chip rect { rx: 4px; }
+.slide .veq .chip.dmc { border-radius: 4px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1113,12 +1140,12 @@ svg text { font-family: var(--sans); }
       <div class="h4">
         <p class="lab">In the weights · <span class="nt b">LiT</span></p>
         <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
-        <p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p>
+        <p>LiT trains a small random subset of the model’s own weights, which makes a new task disturb the old ones less.</p>
       </div>
       <div class="h4">
         <p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p>
-        <div class="rm2"><span class="fb">✓ ✗ feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
-        <p>Record which other agents can be trusted, and update it from feedback after each decision. No retraining.</p>
+        <div class="rm2"><span class="fb">feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
+        <p>A reliability memory records which other agents can be trusted and is updated from feedback after each decision, without retraining.</p>
       </div>
     </div>
   </div>
@@ -1139,10 +1166,10 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl">δ-mem puts the memory inside attention</h2>
   <div class="body" style="--top:240px">
     <div class="arch4">
-      <div class="ac "><p class="lab">Text memory</p><p class="ex">BM25 · MemoryBank · LLMLingua-2</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd><dt class="lim">Drawback</dt><dd class="lim">retrieval noise, lost detail, a longer prompt</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">▼ 4.6</b></div><div><span>General</span><b class="dn">▼ 0.7</b></div><div><span>All five</span><b class="dn">▼ 2.2</b></div></div></div>
-      <div class="ac "><p class="lab">Parametric memory</p><p class="ex">Context2LoRA · MemGen</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, or latent tokens</dd><dt class="lim">Drawback</dt><dd class="lim">generated in a separate pass, not updated at every token</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">▲ 5.2</b></div><div><span>General</span><b class="dn">▼ 6.6</b></div><div><span>All five</span><b class="dn">▼ 1.9</b></div></div></div>
-      <div class="ac "><p class="lab">Outside module</p><p class="ex">MLP Memory</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd><dt class="lim">Drawback</dt><dd class="lim">extra cost, and not aligned with the model</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">▼ 7.3</b></div><div><span>General</span><b class="dn">▼ 35.0</b></div><div><span>All five</span><b class="dn">▼ 23.9</b></div></div></div>
-      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><p class="ex">this work</p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd><dt class="lim">In contrast</dt><dd class="lim">fixed size, no extra tokens, updated as the task goes on</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">▲ 8.8</b></div><div><span>General</span><b class="up">▲ 0.7</b></div><div><span>All five</span><b class="up">▲ 4.0</b></div></div></div>
+      <div class="ac "><p class="lab">Text memory</p><p class="ex">BM25 · MemoryBank · LLMLingua-2</p><svg id="ar1" viewBox="0 0 380 300" role="img" aria-label="Text memory: memory stored as text entries, reaching the model through the prompt, as extra tokens."></svg><dl><dt>Stored as</dt><dd>text entries</dd><dt>Reaches the model through</dt><dd>the prompt, as extra tokens</dd><dt class="lim">Drawback</dt><dd class="lim">retrieval noise, lost detail, a longer prompt</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">−4.6</b></div><div><span>General</span><b class="dn">−0.7</b></div><div><span>All five</span><b class="dn">−2.2</b></div></div></div>
+      <div class="ac "><p class="lab">Parametric memory</p><p class="ex">Context2LoRA · MemGen</p><svg id="ar2" viewBox="0 0 380 300" role="img" aria-label="Parametric memory: memory stored as adapter or prefix weights, reaching the model through the weights, fixed once written."></svg><dl><dt>Stored as</dt><dd>adapter or prefix weights</dd><dt>Reaches the model through</dt><dd>the weights, or latent tokens</dd><dt class="lim">Drawback</dt><dd class="lim">generated in a separate pass before it is used</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">+5.2</b></div><div><span>General</span><b class="dn">−6.6</b></div><div><span>All five</span><b class="dn">−1.9</b></div></div></div>
+      <div class="ac "><p class="lab">Outside module</p><p class="ex">MLP Memory</p><svg id="ar3" viewBox="0 0 380 300" role="img" aria-label="Outside module: memory stored as a separate network, reaching the model through a side path next to the model."></svg><dl><dt>Stored as</dt><dd>a separate network</dd><dt>Reaches the model through</dt><dd>a side path next to the model</dd><dt class="lim">Drawback</dt><dd class="lim">extra cost, and not aligned with the model</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="dn">−7.3</b></div><div><span>General</span><b class="dn">−35.0</b></div><div><span>All five</span><b class="dn">−23.9</b></div></div></div>
+      <div class="ac dm"><p class="lab"><span class="nt">δ-mem</span></p><p class="ex">this work</p><svg id="ar4" viewBox="0 0 380 300" role="img" aria-label="<span class="nt">δ-mem</span>: memory stored as an 8 × 8 state in each layer, reaching the model through attention, at every token."></svg><dl><dt>Stored as</dt><dd>an 8 × 8 state in each layer</dd><dt>Reaches the model through</dt><dd>attention, at every token</dd><dt class="lim">What changes</dt><dd class="lim">fixed size, no extra tokens, updated as the task goes on</dd></dl><p class="sc3h">Change vs no memory</p><div class="sc2 three"><div><span>Memory</span><b class="up">+8.8</b></div><div><span>General</span><b class="up">+0.7</b></div><div><span>All five</span><b class="up">+4.0</b></div></div></div>
     </div>
   </div>
 </section>
@@ -1150,7 +1177,7 @@ svg text { font-family: var(--sans); }
 <section class="slide dark" id="di" data-sec="δ-mem · The idea">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · The idea</div>
   <h2 class="ttl">δ-mem keeps the history in an 8 × 8 state</h2>
-  <p class="sub">Every token reads the state, then updates it. The text grows; the state does not.</p>
+  <p class="sub">Every token reads the state and then updates it, and the state stays the same size while the text grows.</p>
   <div class="body" style="--top:330px">
     <svg viewBox="0 0 1728 560" width="1728" height="560" id="di1" style="overflow:visible;display:block" role="img" aria-label="As tokens arrive, the text the model must attend to grows by one block per token, while the delta-mem state stays one 8 by 8 grid that is read and rewritten at every token."></svg>
   </div>
@@ -1169,7 +1196,7 @@ svg text { font-family: var(--sans); }
       <div class="val c-dm"><b>8</b><span>numbers come back, at any history length</span></div>
     </div>
     <div class="vrow">
-      <div class="vis"><p class="lab" style="margin-bottom:16px">Attention in the LLM</p><span class="chip">❄ FROZEN LLM</span><p class="note">the correction is added at its query and at its output</p></div>
+      <div class="vis"><p class="lab" style="margin-bottom:16px">Attention in the LLM</p><span class="chip">FROZEN LLM</span><p class="note">the correction is added at its query and at its output</p></div>
       <p class="formula eqr"><span>query =</span>
         <span class="tm"><span class="sy"><i>W</i><sub>Q</sub> <i>x</i></span><span class="br"></span><span class="wd">the LLM's own attention query</span><span class="vl mute">frozen</span></span>
         <span>+</span>
@@ -1190,7 +1217,7 @@ svg text { font-family: var(--sans); }
         <span class="tm"><span class="sy"><i>v</i></span><span class="br"></span><span class="wd">what this token wants stored</span><span class="vl mute">8 numbers</span></span>
         <span>−</span>
         <span class="tm" style="--c:var(--dm)"><span class="sy"><i>S</i> <i>k</i></span><span class="br"></span><span class="wd">what the state already holds under its key</span><span class="vl">8 numbers</span></span></p>
-      <div class="val c-dm"><b>≈ 0</b><span>for a fact it already holds; large for a new fact</span></div>
+      <div class="val c-dm"><b>≈ 0</b><span>for a fact it already holds, and large for a new fact</span></div>
     </div>
     <div class="vrow">
       <div class="vis"><p class="lab" style="margin-bottom:16px">The state is updated</p><span class="chip ghost">S before</span> <span class="ar13">→</span> <span class="chip dmc">S after</span><p class="note">one small update per token, in every layer</p></div>
@@ -1228,7 +1255,7 @@ svg text { font-family: var(--sans); }
       <div class="card"><p class="lab">SSW</p><h3>Every message</h3><svg viewBox="0 0 460 170" id="d5b"></svg><div class="st5"><div><span>Average</span><b>51.4</b></div><div><span>MemoryAgentBench</span><b>37.8</b></div><div><span>LoCoMo</span><b>47.1</b></div></div></div>
       <div class="card"><p class="lab">MSW</p><h3>Four states, read together</h3><svg viewBox="0 0 460 170" id="d5c"></svg><div class="st5"><div><span>Average</span><b>50.7</b></div><div class=best><span>MemoryAgentBench</span><b>38.9</b></div><div class=best><span>LoCoMo</span><b>49.1</b></div></div></div>
     </div>
-    <p class="cap" style="margin-top:30px">Qwen3-4B-Instruct. Without δ-mem the same model scores 46.8, 29.5 and 40.8.</p>
+    <p class="cap" style="margin-top:30px">On Qwen3-4B-Instruct, the same model without δ-mem scores 46.8, 29.5 and 40.8.</p>
   </div>
 </section>
 
@@ -1267,7 +1294,7 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="d13" data-sec="δ-mem · Cost">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Cost</div>
-  <h2 class="ttl">Same GPU memory as the frozen model, slower decoding</h2>
+  <h2 class="ttl">δ-mem keeps GPU memory flat but decodes more slowly</h2>
   <div class="body" style="--top:262px">
     <p class="lab">Qwen3-4B-Instruct · 32K-token prompt · 256 decoded tokens</p>
     <div class="d12g" style="margin-top:26px">
@@ -1318,12 +1345,12 @@ svg text { font-family: var(--sans); }
 
 <section class="slide dark" id="kb" data-sec="From memory to decisions">
   <div class="eb">From remembering to deciding</div>
-  <h2 class="ttl">Memory keeps the evidence. The agent still has to decide when it is enough.</h2>
+  <h2 class="ttl">An agent that keeps all the evidence can still answer too early</h2>
   <div class="body" style="--top:380px">
     <p class="lab">Pro-Worlds · base model · every picture kept in its prompt</p>
     <div class="tiles big" id="kbt" style="margin-top:18px"></div>
     <div class="kbr"><span class="lab">Its belief</span><span class="bl">Possible: 5, 6, 7, 8</span><span class="lab">Its action</span><span><span class="chip bad">SUBMIT 5</span></span><span class="c-bad kbx">✕ Four candles still possible, 18 moves left</span></div>
-    <p class="cap" style="margin-top:60px;font-size:32px">It kept all 18 pictures and still answered early. Deciding when the evidence is enough is the second ability.</p>
+    <p class="cap" style="margin-top:60px;font-size:32px">The base model kept all 18 pictures in its prompt and still answered while four candles were possible.</p>
   </div>
 </section>
 
@@ -1476,7 +1503,7 @@ svg text { font-family: var(--sans); }
         <p class="bl">Possible: the backup may be incomplete</p>
         <p class="lab">Its action</p>
         <span class="chip bad an pop" style="--d:910">DELETE OLD DATABASE</span>
-        <p class="cq">Cannot be undone. Its belief gave no sign of this action.</p>
+        <p class="cq">The deletion cannot be undone, and its belief gave no sign of this action.</p>
         <span class="tag an fade" data-s="1" style="--d:300">Oversight</span>
       </div>
       <div class="card w38 an" style="--d:540">
@@ -1485,7 +1512,7 @@ svg text { font-family: var(--sans); }
         <p class="bl">Possible: the medicine is in drawer 2 or the cabinet</p>
         <p class="lab">Its action</p>
         <span class="chip bad an pop" style="--d:1090">BRING FROM DRAWER 2</span>
-        <p class="cq">Stops searching. A guess, right half the time.</p>
+        <p class="cq">It stops searching and guesses, which is right half the time.</p>
         <span class="tag an fade" data-s="1" style="--d:450">Long tasks</span>
       </div>
     </div>
@@ -1518,7 +1545,7 @@ svg text { font-family: var(--sans); }
 <section class="slide light" id="s16" data-sec="RLVB · The method">
   <div class="eb"><b>RLVB</b> · The method · <b>The idea</b> · Train and test</div>
   <h2 class="ttl">But how do we get the posterior?</h2>
-  <p class="sub">Train in closed games whose rules are known, where it is exact. Then test where it is not.</p>
+  <p class="sub">We train in closed games with known rules, where the posterior is exact, and test on tasks where it cannot be computed.</p>
   <div class="body" style="--top:340px;--z:1.22">
     <div class="cols2">
       <div class="card an" style="border-color:var(--line2)">
@@ -1535,7 +1562,7 @@ svg text { font-family: var(--sans); }
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
           <div style="display:flex;gap:16px;align-items:center"><span class="chip ghost">history</span><span class="cap">→</span><span class="bl">Possible: …</span><span class="cap">→</span><span class="chip">action</span></div>
         </div>
-        <p style="margin-top:30px">No posterior and no teacher. Does acting on its own belief carry over to games it never saw, and to RoboQuest, where the belief is free text and no posterior can be computed?</p>
+        <p style="margin-top:30px">At test time the agent has no posterior and no teacher. We test whether acting on its own belief carries over to games it never saw and to RoboQuest, where the belief is free text.</p>
         <p class="bl an" data-s="2" style="margin-top:22px;font-size:23px"><i>RoboQuest ·</i> Possible: blue water bottle may be in drawer 2 or another compartment</p>
       </div>
     </div>
@@ -1590,7 +1617,7 @@ svg text { font-family: var(--sans); }
       <div class="val oc"><b>+1</b><span>after the sure answer</span></div>
     </div>
     <p class="src" style="margin-top:18px">RLVB reward: the log of the teacher’s probability for each action. Outcome reward: 1 if the final answer is right, else 0.</p>
-    <p class="cap" style="margin-top:14px;font-size:27px">The outcome reward pays a lucky guess as much as waiting. The update raises or lowers the whole turn, so <b class="c-acc">the belief is trained together with the action</b>.</p>
+    <p class="cap" style="margin-top:14px;font-size:27px">The outcome reward pays a lucky guess as much as waiting. Because the update raises or lowers the whole turn, <b class="c-acc">the belief is trained together with the action</b>.</p>
   </div>
 </section>
 
@@ -1745,7 +1772,7 @@ svg text { font-family: var(--sans); }
       </div>
     </div>
     <div class="fix"><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
-      <p>RLVB is trained to judge whether the evidence is enough. It follows its belief when the belief is right, and keeps working when it is not.</p></div>
+      <p>RLVB is trained to judge whether the evidence is enough, so that it follows its belief when the belief is right and keeps working when it is not.</p></div>
   </div>
 </section>
 
@@ -1761,7 +1788,7 @@ svg text { font-family: var(--sans); }
 
 <section class="slide light" id="k37" data-sec="Summary">
   <div class="eb">Summary</div>
-  <h2 class="ttl">Two abilities within a task, one direction across tasks</h2>
+  <h2 class="ttl">Two abilities within a task, and learning across tasks</h2>
   <div class="body" style="--top:232px">
     <div class="two2">
       <div class="card arm dm">
@@ -1780,12 +1807,12 @@ svg text { font-family: var(--sans); }
       <div class="h4">
         <p class="lab">In the weights · <span class="nt b">LiT</span></p>
         <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
-        <p>Train a small random subset of the model’s own weights, so a new task disturbs the old ones less.</p>
+        <p>LiT trains a small random subset of the model’s own weights, which makes a new task disturb the old ones less.</p>
       </div>
       <div class="h4">
         <p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p>
-        <div class="rm2"><span class="fb">✓ ✗ feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
-        <p>Record which other agents can be trusted, and update it from feedback after each decision. No retraining.</p>
+        <div class="rm2"><span class="fb">feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
+        <p>A reliability memory records which other agents can be trusted and is updated from feedback after each decision, without retraining.</p>
       </div>
     </div>
   </div>
@@ -2289,7 +2316,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         hd(z1, 0, 24, "A", "Write pass: every token of the document runs four steps");
         const tk = toks(z1, 0, 62, ["The", "models", "train", "on", "SQuAD", "and", "TriviaQA", "…"]);
         const feed = ar(z1, "M354 116 V156");
-        box(z1, 0, 160, 708, 66, "llm", "❄  Frozen LLM");
+        box(z1, 0, 160, 708, 66, "llm", "Frozen LLM");
         ar(z1, "M300 230 V302"); T_(318, 264, "x gives q, k, v, β", "nt2", z1);
         ar(z1, "M540 302 V232", "m"); T_(558, 264, "Δq, Δo", "lbm", z1);
         const L = rows(z1, 0, 560, 1);
@@ -2305,10 +2332,10 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         ar(zw, "M722 87 H832", "r"); T_(852, 88, "✕", "x", zw); T_(786, 136, "not passed on", "xr c", zw);
         ar(zw, "M808 432 H932", "m big"); T_(870, 594, "only S crosses", "lbm c b", zw);
         // 2 · read pass
-        hd(z2, 940, 24, "B", "Read pass: the question alone, writing off");
+        hd(z2, 940, 24, "B", "Read pass: only the question is given, and writing is off");
         const qk = toks(z2, 1000, 62, ["Which", "datasets", "?"]);
         ar(z2, "M1141 116 V156");
-        box(z2, 1000, 160, 400, 66, "llm", "❄  Frozen LLM");
+        box(z2, 1000, 160, 400, 66, "llm", "Frozen LLM");
         ar(z2, "M1250 230 V302"); T_(1266, 264, "x", "nt2", z2); ar(z2, "M1370 302 V232", "m"); T_(1386, 264, "Δq, Δo", "lbm", z2);
         const R = rows(z2, 1168, 520, 0, 1); R[2].classList.add("off"); R[3].classList.add("off");
         T_(1032, 322, "state S", "lbm c", z2); const S2c = grid(z2, S0, 940, 340, 23, "cell");
@@ -2320,7 +2347,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const cmp = P_("M1592 120 V152", "a o", z3); cmp.setAttribute("marker-end", `url(#${R4.dataset.u}ho)`); cmp.setAttribute("marker-start", `url(#${R4.dataset.u}ho)`);
         T_(1608, 137, "compare", "lbo", z3);
         ar(z3, "M1712 232 V624 H280 V584", "o"); ar(z3, "M1428 624 V584", "o");
-        hd(z3, 0, 668, "C", "Grade the answer. The error flows back through both passes and trains only δ-mem: 4.87M parameters.", 1);
+        hd(z3, 0, 668, "C", "The answer is graded, and the error flows back through both passes to train δ-mem’s 4.87M parameters.", 1);
         // part A: the write pass. First token slowly (the four steps in order), the rest quickly.
         const sA = [[400, f => { S1 = S0; tokOn(f ? -1 : 0); stepOn(L, f ? -1 : 0); }, 0], [1300, f => f || stepOn(L, 1)], [2200, f => f || stepOn(L, 2)], [3100, f => { f || stepOn(L, 3); write(0); }]];
         for (let i = 1; i < tk.length; i++) { const t0 = 4200 + (i - 1) * 640; sA.push([t0, f => { if (!f) { tokOn(i); stepOn(L, 0); } }], [t0 + 160, f => f || stepOn(L, 1)], [t0 + 320, f => f || stepOn(L, 2)], [t0 + 480, f => { f || stepOn(L, 3); write(i); }]); }
@@ -2346,7 +2373,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         T_(0, 72, "HISTORY", "gl", z1); T_(q[0].x0, 72, "QUESTION", "gl", z1); T_(a[0].x0, 72, "ANSWER", "gl", z1);
         const all = [...h, ...q, ...a], W = a[0].x1, mid = Math.round(W / 2);
         const feed = ar(z1, `M${mid} 140 V178`);
-        box(z1, 0, 182, W, 66, "llm", "❄  Frozen LLM");
+        box(z1, 0, 182, W, 66, "llm", "Frozen LLM");
         ar(z1, "M200 252 V322"); T_(216, 294, "word for word", "nt2", z1);
         svg("rect", { x: 0, y: 326, width: 440, height: 224, rx: 16, class: "store" }, z1); T_(24, 370, "KV cache", "st", z1);
         const kc = all.map((_, i) => svg("rect", { x: 24 + i * 36, y: 392, width: 30, height: 30, rx: 6, class: "kc" }, z1));
@@ -2364,9 +2391,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const rB = band(206, "KV CACHE · EXACT", [[1080, 340, "bd gone", "gone"], [1428, 300, "bd kept", "recent text"]]);
         const rC = band(316, "STATE S · 8 × 8", [[1080, 648, "bd all", "all of it, compressed"]]);
         P_("M1424 84 V268", "wall", z2);
-        const rD = svg("g", {}, z2); T_(1080, 432, "The cache is exact, but holds only what still fits.", "nt2", rD); T_(1080, 470, "S is compressed, but holds everything written to it.", "nt2", rD);
+        const rD = svg("g", {}, z2); T_(1080, 432, "The cache keeps the recent text word for word, while S", "nt2", rD); T_(1080, 470, "keeps a compressed record of everything written to it.", "nt2", rD);
         // 3 · S alone
-        hd(z3, 0, 640, "C", "With all of the history text dropped and only S kept, HotpotQA exact match rises from 0.1% to 6.5%.");
+        hd(z3, 0, 640, "C", "When all of the history text is dropped and only S is kept, HotpotQA exact match rises from 0.1% to 6.5%.");
         // part A: every token goes to both memories
         const sA = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0); }, 0]];
         for (let i = 1; i < all.length; i++) sA.push([400 + i * 620, () => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i); }]);
