@@ -1046,6 +1046,8 @@ svg text { font-family: var(--sans); }
 .fl rect:not(.cell):not(.kc), .mb rect:not(.cell), .ad16 rect, .ac svg rect { rx: 4px; ry: 4px; }
 .ad16 .chip rect { rx: 4px; }
 .slide .veq .chip.dmc { border-radius: 4px; }
+.slide .veq .vrow { grid-template-columns: 380px minmax(0, 1fr) 400px; align-items: center; } .slide .veq .vrow .vis, .slide .veq .vrow .eqr { align-self: start; }
+.slide .veq .say { margin: 0; padding-left: 26px; border-left: 2px solid var(--line2); font: 400 26px/1.42 var(--sans); color: var(--ink2); }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1193,7 +1195,7 @@ svg text { font-family: var(--sans); }
       <p class="formula eqr"><span><i>r</i> =</span>
         <span class="tm" style="--c:var(--dm)"><span class="sy"><i>S</i></span><span class="br"></span><span class="wd">the state so far</span><span class="vl">8 × 8</span></span>
         <span class="tm"><span class="sy"><i>q</i></span><span class="br"></span><span class="wd">what this token asks</span><span class="vl mute">8 numbers, from <i>x</i></span></span></p>
-      <div class="val c-dm"><b>8</b><span>numbers come back, at any history length</span></div>
+      <p class="say">The reading is a vector of 8 numbers, whatever the length of the history.</p>
     </div>
     <div class="vrow">
       <div class="vis"><p class="lab" style="margin-bottom:16px">Attention in the LLM</p><span class="chip">FROZEN LLM</span><p class="note">the correction is added at its query and at its output</p></div>
@@ -1201,7 +1203,7 @@ svg text { font-family: var(--sans); }
         <span class="tm"><span class="sy"><i>W</i><sub>Q</sub> <i>x</i></span><span class="br"></span><span class="wd">the LLM's own attention query</span><span class="vl mute">frozen</span></span>
         <span>+</span>
         <span class="tm" style="--c:var(--dm)"><span class="sy"><i>W</i><sub>Δ</sub> <i>r</i></span><span class="br"></span><span class="wd">a correction made from the reading</span><span class="vl">trained</span></span></p>
-      <div class="val"><b>0</b><span>weights of the LLM change</span></div>
+      <p class="say">The weights of the LLM stay as they are, and only the small correction is trained.</p>
     </div>
   </div>
 </section>
@@ -1217,7 +1219,7 @@ svg text { font-family: var(--sans); }
         <span class="tm"><span class="sy"><i>v</i></span><span class="br"></span><span class="wd">what this token wants stored</span><span class="vl mute">8 numbers</span></span>
         <span>−</span>
         <span class="tm" style="--c:var(--dm)"><span class="sy"><i>S</i> <i>k</i></span><span class="br"></span><span class="wd">what the state already holds under its key</span><span class="vl">8 numbers</span></span></p>
-      <div class="val c-dm"><b>≈ 0</b><span>for a fact it already holds, and large for a new fact</span></div>
+      <p class="say">The error is close to zero for a fact the state already holds, and large for a new fact.</p>
     </div>
     <div class="vrow">
       <div class="vis"><p class="lab" style="margin-bottom:16px">The state is updated</p><span class="chip ghost">S before</span> <span class="ar13">→</span> <span class="chip dmc">S after</span><p class="note">one small update per token, in every layer</p></div>
@@ -1225,7 +1227,7 @@ svg text { font-family: var(--sans); }
         <span class="tm"><span class="sy"><i>λ</i> <i>S</i></span><span class="br"></span><span class="wd">keep the old state, with some forgetting</span><span class="vl mute">gate <i>λ</i> = 1 − <i>β</i></span></span>
         <span>+</span>
         <span class="tm" style="--c:var(--dm)"><span class="sy"><i>β</i> <i>e</i> <i>k</i><sup>⊤</sup></span><span class="br"></span><span class="wd">add only the error, under the key</span><span class="vl">write gate <i>β</i></span></span></p>
-      <div class="val"><b>64</b><span>numbers per layer, before and after</span></div>
+      <p class="say">The state stays 8 × 8 in every layer, before and after the write.</p>
     </div>
   </div>
 </section>
