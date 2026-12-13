@@ -1075,6 +1075,19 @@ svg text { font-family: var(--sans); }
 .kq td { font: 600 24px var(--mono); text-align: right; padding: 10px 10px; border-top: 1px solid var(--line2); color: var(--base2); } .kq td.r { color: var(--acc); } .kq td:first-child { text-align: left; font: 500 19px var(--mono); color: var(--ink2); } .kq td.sp, .kq th.sp { width: 18px; padding: 0; border: 0; }
 .kq .note { font: 400 22px/1.4 var(--sans); color: var(--ink2); margin: 16px 0 0; } .kq .note b { color: var(--ink); font-weight: 600; }
 .kq .fix { display: flex; align-items: center; gap: 40px; margin-top: 22px; border-top: 2px solid var(--acc); padding-top: 16px; } .kq .fix p { font: 500 26px/1.35 var(--sans); color: var(--ink); margin: 0; } .kq .fix .key { flex: none; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+/* 27B slide and where-it-helps slide (13 Dec) */
+.k27 .g27 { display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 80px; }
+.k27 .bars .gn .sh { display: block; font: 600 22px var(--mono); color: var(--acc); margin-top: 6px; }
+.k27 .side { border-top: 2px solid var(--ink); padding-top: 18px; align-self: start; } .k27 .m41 { grid-template-columns: 84px 1fr 60px; }
+.k27 .note { font: 400 22px/1.4 var(--sans); color: var(--ink2); margin: 26px 0 0; }
+.kw .hdw, .kw .pairs { display: grid; grid-template-columns: 400px 400px minmax(0, 1fr) 170px; column-gap: 20px; }
+.kw .hdw { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 6px; } .kw .hdw .lab { padding-left: 90px; } .kw .hdw .lab:last-child { padding-left: 0; text-align: right; }
+.kw .pairs .gl { font: 600 24px/1.25 var(--sans); color: var(--ink); grid-row: auto; } .kw .pairs .gl small { display: block; font: 400 19px/1.3 var(--sans); color: var(--ink2); margin-top: 4px; } .kw .pairs .gl.hot { color: var(--acc); }
+.kw .pairs .ml, .kw .pairs .pr { height: 44px; } .kw .pairs .ml { font-size: 18px; } .kw .pairs .pr { padding: 0 90px; } .kw .pairs .v { font-size: 18px; white-space: nowrap; }
+.kw .pairs .sep { height: 0; border-top: 1px solid var(--line2); margin: 8px 0; } .kw .pairs .ax { padding: 4px 90px 0; font-size: 16px; }
+.kw .pairs .gn { font: 600 24px var(--mono); color: var(--ink2); text-align: right; } .kw .pairs .gn.hot { color: var(--acc); }
+.kw .fix { display: flex; align-items: center; gap: 40px; margin-top: 16px; border-top: 2px solid var(--acc); padding-top: 14px; } .kw .fix p { font: 500 25px/1.35 var(--sans); color: var(--ink); margin: 0; } .kw .fix .key { flex: none; flex-direction: column; align-items: flex-start; gap: 6px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1771,6 +1784,24 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide light" id="k27" data-sec="RLVB · Results">
+  <div class="eb"><b>RLVB</b> · Results · A larger model</div>
+  <h2 class="ttl">The gain carries over to a 27B model</h2>
+  <div class="body k27" style="--top:246px">
+    <div class="g27">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><p class="lab">Accuracy (%) · Qwen3.8-27B · 150 moves · three seeds</p><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div></div>
+        <div class="bars" id="bars27" style="--h:470px;--w:92px;padding-left:44px;margin-top:26px"></div>
+      </div>
+      <div class="side">
+        <p class="lab">Answers before the evidence is enough (% of games)</p>
+        <div id="mini27"></div>
+        <p class="note">The untrained 27B already waits longer than the small models, which answer early in 95 to 100% of Pro-Worlds games. RLVB still halves its early answers on Pro-Worlds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide light" id="kq" data-sec="RLVB · Why it works">
   <div class="eb"><b>RLVB</b> · Why it works · RQ1 and RQ2</div>
   <h2 class="ttl">Does RLVB read better or choose better steps?</h2>
@@ -1837,6 +1868,17 @@ svg text { font-family: var(--sans); }
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><p class="lab">Answers given before the evidence is sufficient (%) · 150 moves</p><div class="key"><span><i class="o" style="--c:var(--base2)"></i>Base, stating its belief</span><span><i class="o" style="--c:var(--ppo)"></i>PPO, judged belief reward</span><span><i class="o" style="--c:var(--acc)"></i>RLVB</span></div></div>
     <div class="pairs an fade" id="prem21"></div>
     <p class="cap an" data-s="1" style="margin-top:18px">RLVB gives the fewest early answers (lower is better) and takes the most steps in all nine settings.</p>
+  </div>
+</section>
+
+<section class="slide light" id="kw" data-sec="RLVB · Why it works">
+  <div class="eb"><b>RLVB</b> · Why it works · Where it helps</div>
+  <h2 class="ttl">RLVB helps where more steps can bring the evidence</h2>
+  <div class="body kw" style="--top:240px">
+    <div class="hdw"><span></span><span></span><span class="lab">Games that reach sufficient evidence (%)</span><span class="lab">Gain in accuracy</span></div>
+    <div class="pairs an fade" id="kw1"></div>
+    <div class="fix"><div class="key"><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div>
+      <p>RLVB teaches the agent when it has enough evidence to stop. It gains where the evidence comes with more steps, and it leaves the result unchanged where every agent already reaches it or where no agent can.</p></div>
   </div>
 </section>
 
@@ -2463,6 +2505,27 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         bars(el, Object.keys(D).map(bn => ({ name: bn, groups: MODELS.map((m, i) => ({ name: m.replace("Qwen", "Q"), bars: D[bn][i].map((v, k) => ({ v, c: C[k], lc: LC[k], lab: true, t: v.toFixed(1) })) })) })), 72, { stagger: 40, ticks: [0, 20, 40, 60], tickLab: true });
         const M = [[2.7, 0.2], [16.6, 0.3], [17.2, 0.0]];
         $("#mini41k").innerHTML = MODELS.map((m, i) => `<div><p class="mg41">${m}</p>` + M[i].map((x, k) => `<div class="m41"><span class="rn">${k ? "RLVB" : "DAgger"}</span><div class="tk"><i style="width:${x / 20 * 100}%;background:${k ? "var(--acc)" : "#8ea2ff"}"></i></div><b style="color:${k ? "var(--acc)" : "var(--ink)"}">${x.toFixed(1)}</b></div>`).join("") + "</div>").join(""); } }
+    // ---- k27 (keynote): Qwen3.8-27B, 150 moves, seeds 0-2, Base (w/ belief) against RLVB (analysis/bigmodels_06dec/rlvb27b:
+    //      when_rlvb_helps.txt, HiddenGames pooled over its 756 games per seed; compare_s012.txt; RoboQuest simulator rq_sim_all_compare.txt)
+    { const el = $("#bars27"); if (el) {
+        const D = [["HiddenGames", 71.9, 75.1], ["Pro-Worlds", 79.1, 85.7], ["RoboQuest simulator", 65.9, 70.8]];
+        bars(el, [{ name: "", groups: D.map(([n, a, b]) => ({ name: `${n}<span class="sh">+${(b - a).toFixed(1)} points</span>`, bars: [{ v: a, c: "var(--base2)", lab: true, t: a.toFixed(1) }, { v: b, c: "var(--acc)", lab: true, t: b.toFixed(1) }] })) }], 100, { stagger: 70, ticks: [0, 25, 50, 75, 100], tickLab: true });
+        const M = [["Pro-Worlds", [28.7, 14.3]], ["RoboQuest simulator", [14.1, 11.1]]];
+        $("#mini27").innerHTML = M.map(([g, v]) => `<p class="mg41">${g}</p>` + v.map((x, k) => `<div class="m41"><span class="rn">${k ? "RLVB" : "Base"}</span><div class="tk"><i style="width:${x / 40 * 100}%;background:${k ? "var(--acc)" : "var(--base2)"}"></i></div><b style="color:${k ? "var(--acc)" : "var(--ink2)"}">${x.toFixed(1)}</b></div>`).join("")).join(""); } }
+    // ---- kw (keynote): where RLVB helps. Share of games that reach sufficient evidence, Base (w/ belief) -> RLVB, and the accuracy gain.
+    //      27B rows: when_rlvb_helps.txt (seeds 0-2; extended board seed 0). Small models on Pro-Worlds: tab:same_evidence (Reached) and Table 1 at 150 moves.
+    { const el = $("#kw1"); if (el) {
+        const G = [["Evidence is a few steps away", "every agent reaches it", [["Lamps · Q3.8-27B", 100, 100, 0.0], ["Blocks · Q3.8-27B", 99.3, 99.3, 2.7], ["Cups · Q3.8-27B", 90.0, 93.7, 4.7]]],
+          ["Evidence comes with more steps", "the agent must judge when it has enough", [["MineSweeper · Q3.8-27B", 51.3, 58.3, 9.7], ["Pro-Worlds · Q3.8-27B", 71.3, 85.7, 6.6], ["Pro-Worlds · Q3.5-4B", 5.3, 52.2, 27.9], ["Pro-Worlds · Q3-VL-4B", 0.0, 43.1, 26.3], ["Pro-Worlds · Q3-VL-8B", 0.0, 50.6, 35.4]]],
+          ["Evidence is out of reach", "no agent gets it within the budget", [["MiniGrid · Q3.8-27B", 7.7, 6.3, -1.3], ["Pro-Worlds, larger board · Q3.8-27B", 6.4, 9.3, 4.3]]]];
+        let out = "", k = 0;
+        G.forEach(([t, sub, rows], gi) => { if (gi) out += `<div class="sep"></div>`;
+          out += `<div class="gl${gi === 1 ? " hot" : ""}" style="grid-row:span ${rows.length}">${t}<small>${sub}</small></div>`;
+          rows.forEach(([m, a, b, gain]) => { const lo = Math.min(a, b), hi = Math.max(a, b), d = 80 * (k++), same = Math.abs(a - b) < 3;
+            out += `<div class="ml">${m}</div><div class="pr" style="--d:${d}"><div class="in"><i class="ln" style="left:${lo}%;width:${hi - lo}%"></i><i class="pt a" style="left:${a}%"></i><i class="pt b" style="--a:${a}%;--b:${b}%"></i>
+              ${same ? `<span class="v b" style="left:calc(${hi}% + 20px)">${a.toFixed(1)} and ${b.toFixed(1)}</span>` : `<span class="v a" style="right:calc(${100 - a}% + 20px)">${a.toFixed(1)}</span><span class="v b" style="left:calc(${b}% + 20px)">${b.toFixed(1)}</span>`}</div></div>
+              <div class="gn${gi === 1 ? " hot" : ""}">${gain > 0 ? "+" : gain < 0 ? "−" : ""}${Math.abs(gain).toFixed(1)}</div>`; }); });
+        el.innerHTML = out + `<div class="ax"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>`; } }
     // ---- kq (keynote): RQ1 and RQ2. One answer too early at the same states (tab:reading); steps at the same states (tab:same_state)
     { const el = $("#kq1"); if (el) pairs(el, [["Tabletop", [[13.8, 2.2], [30.2, 3.2], [41.4, 15.6]]], ["Pro-Worlds", [[7.3, 1.6], [2.5, 2.3], [2.9, 0.8]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) }))); }
 
