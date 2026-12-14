@@ -1282,7 +1282,7 @@ svg text { font-family: var(--sans); }
 
 <section class="slide dark" id="d2b" data-sec="δ-mem · Test time">
   <div class="eb"><b class="c-dm nt">δ-mem</b> · Test time</div>
-  <h2 class="ttl">At test time, the state keeps what the context drops</h2>
+  <h2 class="ttl">The state still holds text that the context has dropped</h2>
   <div class="body" style="--top:244px">
     <svg id="te5" class="fl" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="Test time in three steps. 1, every token of the history, the question and the answer runs the four steps and is written to the state S. 2, the KV cache holds the text word for word and grows, and S holds all of it compressed at a fixed size. 3, when the text is cut or compressed, the cache loses the earlier text and S still holds its record. With all history text dropped and only S kept, HotpotQA exact match rises from 0.1 to 6.5 percent."></svg>
   </div>
@@ -2396,7 +2396,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       // Both slides use the same column: text -> frozen LLM -> delta-mem (four steps) -> state S, read top to bottom.
       // Per token and layer (paper Sec. 3, delta_impl._memory_affine_scan_torch): 1 read r = S q, 2 steer (dq, do),
       // 3 compare e = v - S k, 4 write. Write pass and test time: all four. Read pass: writing is off, so only 1 and 2.
-      const colhd = (g, x, w, n, t, sub, o) => { P_(`M${x} 2 H${x + w}`, "rule", g); T_(x, 48, n, "cn" + (o ? " o" : ""), g); T_(x + 40, 48, t, "ct", g); T_(x, 82, sub, "cs", g); };
+      const colhd = (g, x, w, n, t, sub, o) => { P_(`M${x} 2 H${x + w}`, "rule", g); T_(x, 48, n, "cn" + (o ? " o" : ""), g); T_(x + 40, 48, t, "ct", g); [].concat(sub).forEach((t, i) => T_(x, 82 + i * 27, t, "cs", g)); };
       const NAMES = ["Read", "Steer", "Compare", "Write"];
       const pipe = (g, x, w, S0, off) => { const cx = x + w / 2, cw = (w - 32 - 24) / 4;
         box(g, x, 212, w, 62, "llm", "Frozen LLM");
@@ -2464,9 +2464,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       // earlier part and S still holds its record (paper Sec. 5.1; Figure 2: HotpotQA EM 0.08 -> 6.48 with S alone).
       const R5 = $("#te5");
       if (R5) { defs(R5); sd = 1212;
-        const z1 = zone(R5, "z1"), z2 = zone(R5, "z2"), z3 = zone(R5, "z3"), z4 = zone(R5, "z4");
+        const z1 = zone(R5, "z1"), z2 = svg("g", {}, R5), z3 = svg("g", {}, R5), z4 = svg("g", {}, R5);   // only column 1 is a sequence; columns 2 and 3 are static
         const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S = S0;
-        colhd(z1, 0, 640, "1", "Every token is written", "History, question and answer all run the four steps.");
+        colhd(z1, 0, 640, "1", "Writing at test time", "The history, the question and the answer are all written to S.");
         const h = toks(z1, 0, 124, ["Ana", "moved", "to", "Seattle"], "", 22, 6), q = toks(z1, h[3].x1 + 16, 124, ["Where", "?"], "", 22, 6), a = toks(z1, q[1].x1 + 16, 124, ["Seattle"], "ans", 22, 6);
         T_(0, 112, "HISTORY", "gl", z1); T_(q[0].x0, 112, "QUESTION", "gl", z1); T_(a[0].x0, 112, "ANSWER", "gl", z1);
         const all = [...h, ...q, ...a];
@@ -2477,26 +2477,21 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const wr = (i, f) => { if (!f) { all.forEach((t, n) => t.g.classList.toggle("on", n === i)); feed.setAttribute("d", `M${all[i].cx} 178 V193 H320 V208`); stepOn(A.ch, 9); } S = upd(S, VEC[i].k, VEC[i].v); paint(A.cells, S); };
         // 2 and 3 · the same three rows before and after the text is cut
         const band = (g, x, y, lab, parts, note) => { const gg = svg("g", {}, g); T_(x, y - 12, lab, "gl", gg); let xx = x; parts.forEach(([w, cls, t]) => { svg("rect", { x: xx, y, width: w, height: 56, class: cls }, gg); T_(xx + w / 2, y + 29, t, "bdt " + cls.replace("bd ", "t-"), gg); xx += w + 6; }); T_(x, y + 86, note, "sm", gg); return gg; };
-        colhd(z2, 688, 496, "2", "Two memories hold it", "The cache is exact. S is compressed.");
-        const r2 = [band(z2, 688, 152, "TEXT SEEN SO FAR", [[290, "bd kept", "earlier text"], [200, "bd kept", "recent text"]], "all of it is in the prompt"),
-          band(z2, 688, 300, "KV CACHE", [[290, "bd kept", "earlier text"], [200, "bd kept", "recent text"]], "word for word, and it grows with the text"),
-          band(z2, 688, 448, "STATE S · 8 × 8", [[496, "bd all", "all of it, compressed"]], "a fixed size")];
-        colhd(z3, 1232, 496, "3", "The text is cut or compressed", "The cache loses the earlier text. S keeps it.");
-        const r3 = [band(z3, 1232, 152, "TEXT SEEN SO FAR", [[290, "bd old", "earlier text: dropped"], [200, "bd kept", "recent text"]], "cut or compressed to fit the window"),
-          band(z3, 1232, 300, "KV CACHE", [[290, "bd gone", "gone"], [200, "bd kept", "recent text"]], "only the recent text, word for word"),
-          band(z3, 1232, 448, "STATE S · 8 × 8", [[496, "bd all", "all of it, compressed"]], "still holds its record of the earlier text")];
-        P_("M688 606 H1728", "rule", z4); T_(688, 650, "With all of the history text dropped and only S kept,", "ls", z4); T_(688, 688, "HotpotQA exact match rises from 0.1% to 6.5%.", "ls", z4);
+        colhd(z2, 688, 496, "2", "While the text fits", ["The KV cache stores every token, and S", "stores a compressed copy of the same text."]);
+        band(z2, 688, 172, "TEXT SEEN SO FAR", [[290, "bd kept", "earlier text"], [200, "bd kept", "recent text"]], "the whole text is in the prompt");
+        band(z2, 688, 318, "KV CACHE", [[290, "bd kept", "earlier text"], [200, "bd kept", "recent text"]], "its size grows with the text");
+        band(z2, 688, 464, "STATE S", [[496, "bd all", "earlier and recent text, compressed"]], "its size stays 8 × 8");
+        colhd(z3, 1232, 496, "3", "After the text is cut", ["The KV cache has only the recent text,", "and S still has the earlier text."]);
+        band(z3, 1232, 172, "TEXT SEEN SO FAR", [[290, "bd old", "earlier text: dropped"], [200, "bd kept", "recent text"]], "cut or compressed to fit the context window");
+        band(z3, 1232, 318, "KV CACHE", [[290, "bd gone", "removed"], [200, "bd kept", "recent text"]], "the entries of the earlier text are removed");
+        band(z3, 1232, 464, "STATE S", [[496, "bd all", "earlier and recent text, compressed"]], "written before the cut, so it is unchanged");
+        P_("M688 606 H1728", "rule", z4); T_(688, 650, "On HotpotQA, with the history text removed and only S kept,", "ls", z4); T_(688, 688, "exact match rises from 0.1% to 6.5%.", "ls", z4);
         // part 1: every token is written
         const sA = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0, f); }, 0]];
         for (let i = 1; i < all.length; i++) sA.push([400 + i * 760, f => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i, f); }]);
         sA.push([400 + all.length * 760, () => clear()]);
-        // parts 2 and 3: the rows come in one by one
-        const rowsIn = (rs, z) => { const q = [[300, f => { clear(); rs.forEach(r => r.classList.toggle("hide", !f)); }, z]]; rs.forEach((r, i) => q.push([900 + i * 1000, () => r.classList.remove("hide")])); return q; };
-        const sC = rowsIn(r3, 2); sC.push([4300, () => {}, 3]);
-        SC.d2b = { parts: mkParts(R5, [z1, z2, z3, z4], [
-          { z: [0], seq: sA, dur: 6600, reset() { S = S0; paint(A.cells, S0); clear(); a[0].g.classList.add("hide"); } },
-          { z: [1], seq: rowsIn(r2, 1), dur: 4200, reset() { r2.forEach(r => r.classList.add("hide")); } },
-          { z: [2, 3], seq: sC, dur: 5400, reset() { r3.forEach(r => r.classList.add("hide")); } }]) }; } }
+        SC.d2b = { parts: mkParts(R5, [z1], [
+          { z: [0], seq: sA, dur: 6600, reset() { S = S0; paint(A.cells, S0); clear(); a[0].g.classList.add("hide"); } }]) }; } }
 
     // ---- s41 (keynote): On-policy DAgger against RLVB on the three models, 150 moves, seeds 0-2 (Table 1 rows; analysis/dagger/
     //      dagger_tables3.txt and dagger_tables3_models.txt); answers the own line rules out, Tabletop (dagger_play3_models.txt)
