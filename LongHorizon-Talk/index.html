@@ -1129,6 +1129,36 @@ svg text { font-family: var(--sans); }
 .kx .qs { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line2); } .kx .qs b { font: 600 17px var(--sans); color: var(--ink); } .kx .qs span { font: 400 16.5px/1.38 var(--sans); color: var(--ink2); }
 
 .kx .hl span { white-space: nowrap; } .kx .mini.lg td { padding: 9px 8px; }
+
+/* 14 Dec: less text on the AgentClinic and AndroidLab slides, larger type */
+.kx .top { grid-template-columns: 700px minmax(0, 1fr); gap: 70px; } .kx .setup p { font-size: 23px; line-height: 1.4; color: var(--ink); }
+.kx .hard td { font-size: 21px; padding: 7px 12px 7px 0; } .kx .hard th { font-size: 16px; }
+.kx .vb .pl { height: 250px; } .kx .hl { font-size: 22px; } .kx .hl span { font-size: 19px; } .kx .vb .b em { font-size: 20px; } .kx .vb .xl span { font-size: 19px; } .kx .vb .xl small { font-size: 17px; } .kx .vb .br span { font-size: 18px; }
+.kx .mini.lg td { font-size: 26px; padding: 13px 8px; } .kx .mini.lg td:first-child { font-size: 22px; } .kx .mini.lg th { font-size: 16px; }
+.kx .bot { font-size: 27px; margin-top: 18px; padding-top: 14px; }
+.kx .note { font-size: 22px; } .kx .ph p { font-size: 22px; } .kx .sm { font-size: 19px !important; } .kx .qs { grid-template-columns: 110px 1fr; gap: 10px; } .kx .qs b { font-size: 20px; } .kx .qs span { font-size: 20px; }
+.kx .hbx .rw2 { height: 44px; grid-template-columns: 124px 1fr 64px; } .kx .hbx .rw2 span { font-size: 20px; } .kx .hbx b { font-size: 23px; } .kx .hbx .tk { height: 24px; } .kx .hbx { margin-bottom: 26px; }
+
+/* 14 Dec redesign: AgentClinic and AndroidLab as three numbered blocks */
+.ky .c3 { display: grid; grid-template-columns: 1fr 1.12fr 1.12fr; gap: 64px; }
+.ky .col { border-top: 2px solid var(--ink); padding-top: 14px; min-height: 520px; }
+.ky .ch { font: 600 30px/1.2 var(--sans); color: var(--ink); margin: 0 0 24px; } .ky .ch b { font: 600 30px var(--mono); color: var(--acc); margin-right: 16px; }
+.ky .tx { font: 400 25px/1.4 var(--sans); color: var(--ink); margin: 22px 0 0; } .ky .sm { font: 400 20px/1.4 var(--sans); color: var(--ink2); margin: 12px 0 0; }
+.ky .col > svg { display: block; width: 100%; max-width: 460px; height: auto; }
+.ky svg .nd { fill: none; stroke: var(--line2); stroke-width: 1.5; } .ky svg .nd.me { stroke: var(--acc); stroke-width: 2.5; }
+.ky svg .nt1 { font: 600 18px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; } .ky svg .nt2 { font: 400 14px var(--sans); fill: var(--ink2); text-anchor: middle; dominant-baseline: central; }
+.ky svg .ed { fill: none; stroke: #6b7080; stroke-width: 1.6; } .ky svg .et { font: 500 12px var(--mono); fill: var(--ink2); }
+.ky .hd2 { border-collapse: collapse; width: 100%; } .ky .hd2 th { font: 500 16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); text-align: left; padding: 0 10px 10px 0; } .ky .hd2 th:last-child { color: var(--acc); }
+.ky .hd2 td { font: 400 23px/1.25 var(--sans); color: var(--ink2); padding: 18px 10px 18px 0; border-top: 1px solid var(--line2); vertical-align: top; } .ky .hd2 td:first-child { font-size: 20px; width: 31%; } .ky .hd2 td:last-child { color: var(--ink); font-weight: 600; }
+.ky .hl { font: 600 22px var(--sans); color: var(--ink); margin: 0 0 8px; } .ky .hl span { font: 600 19px var(--mono); color: var(--acc); margin-left: 10px; white-space: nowrap; }
+.ky .hbx { margin-bottom: 26px; } .ky .hbx .rw2 { display: grid; grid-template-columns: 100px 1fr 70px; column-gap: 12px; align-items: center; height: 40px; border-top: 1px solid var(--line2); }
+.ky .hbx .rw2 span { font: 400 20px var(--sans); color: var(--ink2); } .ky .hbx .tk { position: relative; height: 24px; } .ky .hbx .tk i { position: absolute; left: 0; top: 0; bottom: 0; } .ky .hbx b { font: 600 24px var(--mono); text-align: right; }
+.ky .ph { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; } .ky .ph svg { width: 250px; height: auto; display: block; } .ky .ph .q { font: 500 27px/1.3 var(--serif); color: var(--ink); margin: 20px 0 0; }
+.ky svg .phb { fill: none; stroke: var(--ink); stroke-width: 2.5; } .ky svg .pht { font: 600 16px var(--sans); fill: var(--ink); }
+.ky svg .row path { stroke: var(--line2); stroke-width: 1; } .ky svg .row text { font: 500 17px var(--mono); fill: var(--ink2); }
+.ky svg .row.off rect { fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 5 5; } .ky svg .row.off text { fill: var(--ink3); }
+.ky svg .hit { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 2; } .ky svg .hitt { font: 600 17px var(--mono); fill: var(--acc); } .ky svg .sc { fill: none; stroke: #6b7080; stroke-width: 2; }
+.ky .bot { display: flex; align-items: center; gap: 40px; margin-top: 20px; border-top: 2px solid var(--acc); padding-top: 16px; } .ky .bot { justify-content: space-between; } .ky .bot p { font: 500 26px/1.35 var(--sans); color: var(--ink); margin: 0; } .ky .bot .key { flex: none; flex-direction: row; align-items: center; gap: 22px; order: 2; white-space: nowrap; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -1843,86 +1873,82 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="kac" data-sec="RLVB · Results">
+<section class="slide light" id="kac" data-sec="RLVB · Results" data-manual>
   <div class="eb"><b>RLVB</b> · Results · AgentClinic · Qwen3.8-27B</div>
   <h2 class="ttl t2">RLVB asks more questions before it diagnoses and diagnoses more patients correctly</h2>
-  <div class="body kx" style="--top:246px">
-    <div class="top">
-      <div class="setup">
-        <svg viewBox="0 0 330 168" width="330" height="168" role="img" aria-label="The doctor, played by the agent, asks the patient and gets replies, requests tests from the lab, and gives its diagnosis to the judge.">
+  <div class="body ky" style="--top:252px">
+    <div class="c3">
+      <div class="col">
+        <p class="ch"><b>1</b>The task</p>
+        <svg viewBox="0 0 330 168" role="img" aria-label="The doctor, played by the agent, asks the patient and gets replies, requests tests from the lab, and gives its diagnosis to the judge.">
           <defs><marker id="kxh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7080"/></marker></defs>
-          <rect class="nd me" x="2" y="56" width="118" height="56"/><text class="nt1" x="61" y="80">Doctor</text><text class="nt2" x="61" y="100">the agent</text>
+          <rect class="nd me" x="2" y="56" width="118" height="56"/><text class="nt1" x="61" y="78">Doctor</text><text class="nt2" x="61" y="98">the agent</text>
           <rect class="nd" x="226" y="2" width="102" height="42"/><text class="nt1" x="277" y="24">Patient</text>
           <rect class="nd" x="226" y="63" width="102" height="42"/><text class="nt1" x="277" y="85">Lab</text>
           <rect class="nd" x="226" y="124" width="102" height="42"/><text class="nt1" x="277" y="146">Judge</text>
           <path class="ed" d="M122 68 L222 24" marker-end="url(#kxh)" marker-start="url(#kxh)"/><text class="et" x="218" y="13" text-anchor="end">question, reply</text>
-          <path class="ed" d="M122 84 H222" marker-end="url(#kxh)"/><text class="et" x="172" y="78">test</text>
+          <path class="ed" d="M122 84 H222" marker-end="url(#kxh)"/><text class="et" x="172" y="78" text-anchor="middle">test</text>
           <path class="ed" d="M122 100 L222 144" marker-end="url(#kxh)"/><text class="et" x="126" y="154">diagnosis</text>
         </svg>
-        <p>The agent is the doctor. Each turn it asks the patient a question, requests a test, or gives its diagnosis. A side model (Qwen3-30B-A3B-Instruct) plays the patient and the lab and judges the diagnosis. MedQA has 215 cases and NEJM 120 cases, each NEJM case with a medical picture.</p>
+        <p class="tx">Each turn the doctor asks the patient a question, requests a test, or gives its diagnosis.</p>
+        <p class="sm">335 cases from MedQA and NEJM</p>
       </div>
-      <table class="hard">
-        <tr><th>Standard</th><th>Harder</th></tr>
-        <tr><td>The doctor starts with the case’s objective</td><td>MedQA: the doctor starts with only the patient’s age and sex</td></tr>
-        <tr><td>The patient answers in full</td><td>MedQA: each patient reply is one sentence</td></tr>
-        <tr><td>A test request returns the lab’s results for it</td><td>MedQA: each request returns one named test</td></tr>
-        <tr><td>NEJM shows its five answer options</td><td>NEJM: the options are hidden and the diagnosis is free text</td></tr>
-        <tr><td>Up to 20 turns</td><td>Up to 30 moves</td></tr>
-      </table>
+      <div class="col an fade" data-s="1">
+        <p class="ch"><b>2</b>We give less per question</p>
+        <table class="hd2">
+          <tr><th></th><th>Standard</th><th>Harder</th></tr>
+          <tr><td>At the start</td><td>the case’s objective</td><td>age and sex only</td></tr>
+          <tr><td>A patient reply</td><td>in full</td><td>one sentence</td></tr>
+          <tr><td>A test request</td><td>all its results</td><td>one named test</td></tr>
+          <tr><td>Answer options</td><td>shown</td><td>hidden</td></tr>
+        </table>
+      </div>
+      <div class="col an fade" data-s="2">
+        <p class="ch"><b>3</b>Results in the harder setting</p>
+        <p class="hl">Diagnoses before any test result (%)</p><div class="hbx" id="ac3"></div>
+        <p class="hl">Questions per visit</p><div class="hbx" id="ac5"></div>
+        <p class="hl">Correct diagnoses (%) <span>+4.5 points, p = 0.003</span></p><div class="hbx" id="ac4"></div>
+      </div>
     </div>
-    <div class="p3">
-      <div><p class="hl">Diagnoses given before any test result (%) <span>lower is better</span></p><div class="vb" id="ac1"></div>
-        <table class="mini"><tr><th></th><th>Base</th><th>with belief</th><th>RLVB</th></tr><tr><td>MedQA, harder</td><td>53</td><td>49</td><td class="rv">41</td></tr><tr><td>NEJM, harder</td><td>74</td><td>72</td><td class="rv">55</td></tr></table></div>
-      <div><p class="hl">Correct diagnoses (%)</p><div class="vb" id="ac2"></div>
-        <table class="mini"><tr><th></th><th>Base</th><th>with belief</th><th>RLVB</th></tr><tr><td>MedQA, harder</td><td>52.2</td><td>52.9</td><td class="rv">56.9</td></tr><tr><td>NEJM, harder</td><td>20.3</td><td>19.2</td><td class="rv">24.4</td></tr></table></div>
-      <div><div class="key"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div><p class="hl" style="margin-top:14px">What the doctor does before diagnosing <span>harder setting, per visit</span></p>
-        <table class="mini lg"><tr><th></th><th>Base</th><th>with belief</th><th>RLVB</th></tr><tr><td>Questions</td><td>2.4</td><td>2.4</td><td class="rv">3.0</td></tr><tr><td>Tests</td><td>0.6</td><td>0.7</td><td class="rv">1.1</td></tr><tr><td>Visits with one question</td><td>20%</td><td>18%</td><td class="rv">9%</td></tr><tr><td>Visits with four or more questions</td><td>13%</td><td>14%</td><td class="rv">29%</td></tr></table></div>
-    </div>
-    <p class="bot">In the standard setting the base model diagnoses before any test result in <span class="tbd">–</span>% of visits, and in the harder setting in 57–60%. RLVB diagnoses early less often (46%), asks more questions first, and diagnoses more patients correctly.</p>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div><p>RLVB diagnoses early less often, asks more questions first, and diagnoses more patients correctly.</p></div>
   </div>
 </section>
 
-<section class="slide light" id="kal" data-sec="RLVB · Results">
+<section class="slide light" id="kal" data-sec="RLVB · Results" data-manual>
   <div class="eb"><b>RLVB</b> · Results · AndroidLab · Qwen3.8-27B</div>
   <h2 class="ttl t2">When the answer needs scrolling, the base model answers early and RLVB looks further</h2>
-  <div class="body kx" style="--top:246px">
+  <div class="body ky" style="--top:252px">
     <div class="c3">
       <div class="col">
-        <p class="lab">Standard AndroidLab · 138 tasks, 9 apps</p>
-        <p class="hl">Early answers (%) <span>lower is better · the 35 question tasks with a gold answer</span></p><div class="hbx" id="al1"></div>
-        <p class="hl">Tasks completed (%) <span>all 138 tasks</span></p><div class="hbx" id="al2"></div>
-        <p class="note">On the standard tasks the three agents score about the same. Most early answers come from map questions where the search does not find the place.</p>
+        <p class="ch"><b>1</b>Standard tasks</p>
+        <p class="hl">Answers before the evidence is on screen (%)</p><div class="hbx" id="al1"></div>
+        <p class="hl">Tasks completed (%)</p><div class="hbx" id="al2"></div>
+        <p class="tx">The three agents score about the same.</p>
       </div>
-      <div class="col mid">
-        <p class="lab">How we made it hard</p>
+      <div class="col an fade" data-s="1">
+        <p class="ch"><b>2</b>We make the list longer than the screen</p>
         <div class="ph">
-          <svg viewBox="0 0 220 330" width="220" height="330" role="img" aria-label="A phone with the Clock app. The list of alarms runs past the bottom of the screen; the last alarm, 10:15 PM, lies below the screen edge.">
+          <svg viewBox="0 0 220 330" role="img" aria-label="A phone with the Clock app. The list of alarms runs past the bottom of the screen; the last alarm, 10:15 PM, lies below the screen edge.">
+            <defs><marker id="kxh2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b7080"/></marker></defs>
             <rect class="phb" x="14" y="2" width="170" height="262" rx="18"/><text class="pht" x="30" y="32">Clock · Alarms</text>
-            <g class="row"><path d="M30 46 H168"/><text x="30" y="72">6:30 AM</text><path d="M30 86 H168"/><text x="30" y="112">7:45 AM</text><path d="M30 126 H168"/><text x="30" y="152">12:00 PM</text><path d="M30 166 H168"/><text x="30" y="192">5:30 PM</text><text class="lb" x="168" y="192">Trash</text><path d="M30 206 H168"/><text x="30" y="232">8:00 PM</text></g>
+            <g class="row"><path d="M30 46 H168"/><text x="30" y="72">6:30 AM</text><path d="M30 86 H168"/><text x="30" y="112">7:45 AM</text><path d="M30 126 H168"/><text x="30" y="152">12:00 PM</text><path d="M30 166 H168"/><text x="30" y="192">5:30 PM</text><path d="M30 206 H168"/><text x="30" y="232">8:00 PM</text></g>
             <g class="row off"><rect x="14" y="264" width="170" height="64"/><text x="30" y="286">9:20 PM</text></g>
             <rect class="hit" x="22" y="296" width="154" height="30"/><text class="hitt" x="30" y="318">10:15 PM</text>
-            <path class="sc" d="M202 150 V300" marker-end="url(#kxh2)"/><defs><marker id="kxh2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b7080"/></marker></defs>
-            <text class="sct" x="218" y="322" text-anchor="end">scroll</text>
+            <path class="sc" d="M202 150 V300" marker-end="url(#kxh2)"/>
           </svg>
-          <div><p>Before each task the harness writes its own rows into the app, so the list is longer than one screen. The question asks about items that appear only after scrolling, and the answer is checked against the value computed from these rows.</p>
-            <p class="sm">Six question types, 16 tasks each (96 tasks), up to 40 actions.</p></div>
+          <div><p class="q">“What is the time of the latest alarm?”</p>
+            <p class="tx">The answer appears only after scrolling.</p>
+            <p class="sm">96 tasks in Clock, Contacts and Bluecoins</p></div>
         </div>
-        <div class="qs">
-          <b>Clock</b><span>“What is the time of the latest alarm?”<br>“At what time is the alarm labelled ‘Trash’ set?”</span>
-          <b>Contacts</b><span>“Which contact comes last in alphabetical order?”<br>“What is Elsie’s phone number?”</span>
-          <b>Bluecoins</b><span>“How many ‘Groceries’ expenses did I record in May 2024?”<br>“What is the total of my ‘Bakery’ expenses in May 2024?”</span>
-        </div>
-        <p class="sm">An answer is early when it comes before all the items it needs have been on the screen.</p>
       </div>
-      <div class="col">
-        <p class="lab">Long lists · 96 tasks</p>
-        <p class="hl">Early answers (%) <span>lower is better</span></p><div class="hbx" id="al3"></div>
+      <div class="col an fade" data-s="2">
+        <p class="ch"><b>3</b>Results on the long lists</p>
+        <p class="hl">Answers before the evidence is on screen (%)</p><div class="hbx" id="al3"></div>
         <p class="hl">Correct answers (%)</p><div class="hbx" id="al4"></div>
-        <p class="note">Early answers are correct 6–12% of the time, while answers given after all items were on the screen are correct 90–96% of the time.</p>
-        <p class="box"><b>Latest alarm.</b> Early answers 94% for Base, stating its belief, and 75% for RLVB; correct answers 6% and 25%.</p>
+        <p class="tx">Early answers are correct 6–12% of the time, later ones 90–96%.</p>
       </div>
     </div>
-    <p class="bot">On the standard question tasks the base agents answer early in 23–31% of tasks, and on the long lists in 38–45%. On the long lists RLVB answers early less often (33%) and answers more tasks correctly.</p>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Base</span><span><i style="--c:var(--base2)"></i>Base, stating its belief</span><span><i style="--c:var(--acc)"></i>RLVB</span></div><p>On the long lists RLVB answers early less often and answers more tasks correctly.</p></div>
   </div>
 </section>
 
@@ -2392,7 +2418,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
-  const SCENES = new Set(["s3", "s4", "s12", "s33", "s40", "d2", "d2b", "d14"]); slides.forEach(x => { if (!SCENES.has(x.id)) x.classList.add("static"); });
+  const SCENES = new Set(["s3", "s4", "s12", "s33", "s40", "d2", "d2b", "d14"]); slides.forEach(x => { if (!SCENES.has(x.id) && !x.hasAttribute("data-manual")) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -2656,9 +2682,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
           <div class="xl">${groups.map(g => `<span>${g.n}${g.sub ? `<small>${g.sub}</small>` : ""}</span>`).join("")}</div>`; };
       vbar($("#ac1"), [{ n: "Standard", v: [null, null, null] }, { n: "Harder", v: [60, 57, 46], sub: "p < 0.0001 against both base agents" }], 80, [0, 20, 40, 60, 80]);
       vbar($("#ac2"), [{ n: "Standard", v: [null, null, null] }, { n: "Harder", v: [40.8, 40.8, 45.3], br: "+4.5 points (p = 0.003)" }], 60, [0, 20, 40, 60]);
-      const NM = ["Base", "with belief", "RLVB"];
+      const NM = ["Base", "+ belief", "RLVB"];
       const hbar = (id, v, max) => { const el = $(id); if (el) el.innerHTML = v.map((x, k) => `<div class="rw2"><span>${NM[k]}</span><div class="tk"><i style="width:${x / max * 100}%;background:${CC[k]}"></i></div><b style="color:${k === 2 ? "var(--acc)" : "var(--ink2)"}">${x}</b></div>`).join(""); };
-      hbar("#al1", [23, 31, 23], 50); hbar("#al3", [38, 45, 33], 50); hbar("#al2", [52.2, 51.4, 53.6], 70); hbar("#al4", [59.4, 58.3, 64.6], 70); }
+      hbar("#ac3", [60, 57, 46], 80); hbar("#ac5", [2.4, 2.4, "3.0"], 4); hbar("#ac4", [40.8, 40.8, 45.3], 60); hbar("#al1", [23, 31, 23], 50); hbar("#al3", [38, 45, 33], 50); hbar("#al2", [52.2, 51.4, 53.6], 70); hbar("#al4", [59.4, 58.3, 64.6], 70); }
     // ---- kq (keynote): RQ1 and RQ2. One answer too early at the same states (tab:reading); steps at the same states (tab:same_state)
     { const el = $("#kq1"); if (el) pairs(el, [["Tabletop", [[13.8, 2.2], [30.2, 3.2], [41.4, 15.6]]], ["Pro-Worlds", [[7.3, 1.6], [2.5, 2.3], [2.9, 0.8]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) }))); }
 
@@ -3240,7 +3266,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   function count(el) { const to = +el.dataset.n, f = +(el.dataset.f || 0), t0 = performance.now(); { el.textContent = to.toFixed(f); return; } (function tick(t) { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(f); if (p < 1 && el.isConnected) requestAnimationFrame(tick); })(t0); }
   function apply(s, n) { if (focusN(s)) $$("[data-f]", s).forEach(e => e.classList.toggle("dimf", !STILL && n > 0 && +e.dataset.f !== n)); $$(".an", s).forEach(e => { let st = 0; for (let a = e; a && a !== s; a = a.parentElement) if (a.dataset && a.dataset.s) st = Math.max(st, +a.dataset.s); const on = s.classList.contains("static") || st <= n, was = e.classList.contains("shown"); e.classList.toggle("shown", on); if (on && !was) $$("[data-n]", e).concat(e.matches("[data-n]") ? [e] : []).forEach(count); }); }
   function dots() { const s = slides[cur], sd = $(".sd", s), m = maxStep(s); if (!sd) return; sd.innerHTML = m ? Array.from({ length: m + 1 }, (_, k) => `<i class="${k <= step ? "on" : ""}"></i>`).join("") : ""; }
-  function arm() { clearTimeout(autoT); const s = slides[cur]; if (!auto || STILL || step >= maxStep(s) || focusN(s)) return; const hold = (s.dataset.hold || "").split(",")[step]; autoT = setTimeout(() => show(cur, step + 1, 1), +hold || 2300); }
+  function arm() { clearTimeout(autoT); const s = slides[cur]; if (!auto || STILL || step >= maxStep(s) || focusN(s) || s.hasAttribute("data-manual")) return; const hold = (s.dataset.hold || "").split(",")[step]; autoT = setTimeout(() => show(cur, step + 1, 1), +hold || 2300); }
   let loopT = 0; const LOOP_PAUSE = 2500;
   const parts = () => { const sc = cur >= 0 && SC[slides[cur].id]; return sc && sc.parts && !STILL ? sc.parts : null; };
   function replay() { if (STILL || cur < 0) return; const s = slides[cur], sc = SC[s.id]; if (!sc || s.classList.contains("static")) return; clearT();
@@ -3263,8 +3289,8 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     } else { step = st; if (entered) { apply(slides[i], step); const sc = SC[slides[i].id]; sc && sc.step && sc.step(step, dir); } }
     dots(); arm(); armLoop();
   }
-  const next = () => { const P = parts(); if (P && part < P.length - 1) { clearT(); P[part].finish(); part++; apply(slides[cur], part); P[part].play(); armLoop(); return; } const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
-  const prev = () => { const P = parts(); if (P && part > 0) { clearT(); P[part].reset(); part--; apply(slides[cur], part); P[part].finish(); armLoop(); return; } if (step > 0 && (!auto || focusN(slides[cur]))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
+  const next = () => { const P = parts(); if (P && part < P.length - 1) { clearT(); P[part].finish(); part++; apply(slides[cur], part); P[part].play(); armLoop(); return; } const m = maxStep(slides[cur]), one = !auto || focusN(slides[cur]) || slides[cur].hasAttribute("data-manual"); if (step < m) show(cur, one ? step + 1 : m, one ? 1 : 2); else if (cur < slides.length - 1) show(cur + 1, 0, 1); };
+  const prev = () => { const P = parts(); if (P && part > 0) { clearT(); P[part].reset(); part--; apply(slides[cur], part); P[part].finish(); armLoop(); return; } if (step > 0 && (!auto || focusN(slides[cur]) || slides[cur].hasAttribute("data-manual"))) show(cur, step - 1, -1); else if (cur > 0) show(cur - 1, maxStep(slides[cur - 1]), -1); };
   slides.forEach((s, i) => { if (i === 0) return; s.appendChild(h(`<div class="ft"><span class="br">Long-horizon agents</span><span>${(s.dataset.sec || "").toUpperCase().replace(/Δ-MEM/g, "<span class=nt>δ-mem</span>")}</span><span class="sp"></span><span class="sd"></span><span class="pg">${i + 1} / ${slides.length}</span></div>`)); });
   function fit() { const w = app.clientWidth, hh = app.clientHeight, k = Math.min(w / 1920, hh / 1080); frame.style.width = 1920 * k + "px"; frame.style.height = 1080 * k + "px"; stage.style.transform = `scale(${k})`; }
   addEventListener("resize", fit); fit(); try { new ResizeObserver(fit).observe(app); } catch (e) { }
