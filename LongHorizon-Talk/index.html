@@ -1088,6 +1088,8 @@ svg text { font-family: var(--sans); }
 .kw .pairs .sep { height: 0; border-top: 1px solid var(--line2); margin: 8px 0; } .kw .pairs .ax { padding: 4px 90px 0; font-size: 16px; }
 .kw .pairs .gn { font: 600 24px var(--mono); color: var(--ink2); text-align: right; } .kw .pairs .gn.hot { color: var(--acc); }
 .kw .fix { display: flex; align-items: center; gap: 40px; margin-top: 16px; border-top: 2px solid var(--acc); padding-top: 14px; } .kw .fix p { font: 500 25px/1.35 var(--sans); color: var(--ink); margin: 0; } .kw .fix .key { flex: none; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+.fl.playing .z.hid:not(.on) { opacity: 0; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -2456,7 +2458,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         SC.d2 = { parts: mkParts(R4, [z1, zw, z2, z3], [
           { z: [0], seq: sA, dur: 9100, reset() { S1 = S0; paint(A.cells, S0); tokOn(-1); stepOn(L, -1); } },
           { z: [1, 2], seq: sB, dur: 6200, reset() { paint(B.cells, S0); qk.forEach(t => t.g.classList.remove("on")); stepOn(R, -1); ans.classList.add("hide"); } },
-          { z: [3], seq: sC, dur: 1600 }]) }; }
+          { z: [3], seq: sC, dur: 0 }]) }; }
 
       // ================= test time =================
       // One prompt with full attention, every token written (history, question and generated answer). The KV cache keeps
@@ -2464,7 +2466,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       // earlier part and S still holds its record (paper Sec. 5.1; Figure 2: HotpotQA EM 0.08 -> 6.48 with S alone).
       const R5 = $("#te5");
       if (R5) { defs(R5); sd = 1212;
-        const z1 = zone(R5, "z1"), z2 = svg("g", {}, R5), z3 = svg("g", {}, R5), z4 = svg("g", {}, R5);   // only column 1 is a sequence; columns 2 and 3 are static
+        const z1 = zone(R5, "z1"), zr = zone(R5, "zr hid"), z2 = zr, z3 = zr, z4 = zr;   // column 1 is a sequence; columns 2 and 3 come in together after it, with no motion inside them
         const S0 = Array.from({ length: 8 }, () => rvec(8, .05)); let S = S0;
         colhd(z1, 0, 640, "1", "Writing at test time", "The history, the question and the answer are all written to S.");
         const h = toks(z1, 0, 124, ["Ana", "moved", "to", "Seattle"], "", 22, 6), q = toks(z1, h[3].x1 + 16, 124, ["Where", "?"], "", 22, 6), a = toks(z1, q[1].x1 + 16, 124, ["Seattle"], "ans", 22, 6);
@@ -2490,8 +2492,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const sA = [[400, f => { S = S0; if (!f) a[0].g.classList.add("hide"); wr(0, f); }, 0]];
         for (let i = 1; i < all.length; i++) sA.push([400 + i * 760, f => { if (i === all.length - 1) a[0].g.classList.remove("hide"); wr(i, f); }]);
         sA.push([400 + all.length * 760, () => clear()]);
-        SC.d2b = { parts: mkParts(R5, [z1], [
-          { z: [0], seq: sA, dur: 6600, reset() { S = S0; paint(A.cells, S0); clear(); a[0].g.classList.add("hide"); } }]) }; } }
+        SC.d2b = { parts: mkParts(R5, [z1, zr], [
+          { z: [0], seq: sA, dur: 6600, reset() { S = S0; paint(A.cells, S0); clear(); a[0].g.classList.add("hide"); } },
+          { z: [1], seq: [[0, () => clear(), 1]], dur: 0 }]) }; } }
 
     // ---- s41 (keynote): On-policy DAgger against RLVB on the three models, 150 moves, seeds 0-2 (Table 1 rows; analysis/dagger/
     //      dagger_tables3.txt and dagger_tables3_models.txt); answers the own line rules out, Tabletop (dagger_play3_models.txt)
@@ -3109,7 +3112,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   function replay() { if (STILL || cur < 0) return; const s = slides[cur], sc = SC[s.id]; if (!sc || s.classList.contains("static")) return; clearT();
     if (sc.parts) sc.parts[part].play(); else { sc.leave && sc.leave(); step = 0; apply(s, 0); sc.enter && sc.enter(1); sc.step && sc.step(0, 1); dots(); arm(); } armLoop(); }
   function armLoop() { clearTimeout(loopT); if (STILL || cur < 0 || !LOOP) return; const s = slides[cur], sc = SC[s.id]; if (!sc || s.classList.contains("static")) return;
-    let d; if (sc.parts) d = sc.parts[part].dur; else { if (!sc.dur || step < maxStep(s)) return; d = sc.dur; } if (typeof d === "function") d = d(step);
+    let d; if (sc.parts) { d = sc.parts[part].dur; if (!d) return; } else { if (!sc.dur || step < maxStep(s)) return; d = sc.dur; } if (typeof d === "function") d = d(step);
     loopT = setTimeout(() => { if (slides[cur] === s) replay(); }, d / SPEED + LOOP_PAUSE); }
   let hudT = 0; const hud = t => { let e = document.getElementById("hud"); if (!e) { e = document.createElement("div"); e.id = "hud"; e.style.cssText = "position:absolute;right:28px;bottom:26px;z-index:50;padding:10px 18px;border-radius:12px;background:rgba(13,14,18,.88);color:#f4f4f6;font:600 20px var(--mono);pointer-events:none;transition:opacity .25s"; document.getElementById("app").appendChild(e); }
     e.textContent = t; e.style.opacity = 1; clearTimeout(hudT); hudT = setTimeout(() => e.style.opacity = 0, 1400); };
