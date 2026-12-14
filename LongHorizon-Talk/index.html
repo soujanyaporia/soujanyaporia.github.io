@@ -1159,6 +1159,15 @@ svg text { font-family: var(--sans); }
 .ky svg .row.off rect { fill: none; stroke: var(--ink3); stroke-width: 1.5; stroke-dasharray: 5 5; } .ky svg .row.off text { fill: var(--ink3); }
 .ky svg .hit { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 2; } .ky svg .hitt { font: 600 17px var(--mono); fill: var(--acc); } .ky svg .sc { fill: none; stroke: #6b7080; stroke-width: 2; }
 .ky .bot { display: flex; align-items: center; gap: 40px; margin-top: 20px; border-top: 2px solid var(--acc); padding-top: 16px; } .ky .bot { justify-content: space-between; } .ky .bot p { font: 500 26px/1.35 var(--sans); color: var(--ink); margin: 0; } .ky .bot .key { flex: none; flex-direction: row; align-items: center; gap: 22px; order: 2; white-space: nowrap; }
+
+/* LiT and BaRe-Mem slides (ky layout) */
+.ky svg .wc { fill: #e4e5ea; } .ky svg .wc.on { fill: var(--acc); }
+.ky .key.wk { display: flex; gap: 22px; margin-top: 12px; }
+.ky .sm.s0 { margin: -10px 0 16px; } .ky .sm.s1 { margin-top: -8px; } .ky .tx.t0 { margin-top: 0; font-size: 23px; }
+.ky .hbx.w .rw2 { grid-template-columns: 132px 1fr 70px; }
+.ky svg .nd.bad { stroke: #b4232a; stroke-dasharray: 5 4; } .ky svg .ed.bad { stroke: #b4232a; stroke-dasharray: 5 4; }
+.ky .hd2.st4 td:first-child { font: 600 21px var(--sans); color: var(--acc); width: 30%; white-space: nowrap; } .ky .hd2.st4 td:last-child { font-weight: 400; color: var(--ink); } .ky .hd2.st4 tr:first-child td { border-top: 0; padding-top: 4px; }
+#klt .cite, #kbm .cite { bottom: 62px; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -2032,6 +2041,79 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
+<section class="slide light" id="klt" data-sec="Across tasks · LiT" data-manual>
+  <div class="eb"><b>Across tasks</b> · Learning in the weights · LiT</div>
+  <h2 class="ttl t2">LiT trains a random subset of the weights and forgets less than LoRA</h2>
+  <div class="body ky" style="--top:224px">
+    <div class="c3">
+      <div class="col">
+        <p class="ch"><b>1</b>The method</p>
+        <svg viewBox="0 0 282 198" style="max-width:360px" role="img" aria-label="A weight matrix drawn as a grid of cells. A few cells chosen at random are trained and the rest stay frozen."><rect class="wc" x="2" y="2" width="24" height="24"/><rect class="wc" x="30" y="2" width="24" height="24"/><rect class="wc" x="58" y="2" width="24" height="24"/><rect class="wc" x="86" y="2" width="24" height="24"/><rect class="wc" x="114" y="2" width="24" height="24"/><rect class="wc" x="142" y="2" width="24" height="24"/><rect class="wc on" x="170" y="2" width="24" height="24"/><rect class="wc" x="198" y="2" width="24" height="24"/><rect class="wc" x="226" y="2" width="24" height="24"/><rect class="wc on" x="254" y="2" width="24" height="24"/><rect class="wc" x="2" y="30" width="24" height="24"/><rect class="wc" x="30" y="30" width="24" height="24"/><rect class="wc on" x="58" y="30" width="24" height="24"/><rect class="wc" x="86" y="30" width="24" height="24"/><rect class="wc" x="114" y="30" width="24" height="24"/><rect class="wc" x="142" y="30" width="24" height="24"/><rect class="wc" x="170" y="30" width="24" height="24"/><rect class="wc" x="198" y="30" width="24" height="24"/><rect class="wc" x="226" y="30" width="24" height="24"/><rect class="wc on" x="254" y="30" width="24" height="24"/><rect class="wc" x="2" y="58" width="24" height="24"/><rect class="wc" x="30" y="58" width="24" height="24"/><rect class="wc" x="58" y="58" width="24" height="24"/><rect class="wc" x="86" y="58" width="24" height="24"/><rect class="wc" x="114" y="58" width="24" height="24"/><rect class="wc" x="142" y="58" width="24" height="24"/><rect class="wc" x="170" y="58" width="24" height="24"/><rect class="wc" x="198" y="58" width="24" height="24"/><rect class="wc" x="226" y="58" width="24" height="24"/><rect class="wc" x="254" y="58" width="24" height="24"/><rect class="wc" x="2" y="86" width="24" height="24"/><rect class="wc" x="30" y="86" width="24" height="24"/><rect class="wc" x="58" y="86" width="24" height="24"/><rect class="wc" x="86" y="86" width="24" height="24"/><rect class="wc" x="114" y="86" width="24" height="24"/><rect class="wc" x="142" y="86" width="24" height="24"/><rect class="wc" x="170" y="86" width="24" height="24"/><rect class="wc" x="198" y="86" width="24" height="24"/><rect class="wc" x="226" y="86" width="24" height="24"/><rect class="wc" x="254" y="86" width="24" height="24"/><rect class="wc" x="2" y="114" width="24" height="24"/><rect class="wc on" x="30" y="114" width="24" height="24"/><rect class="wc" x="58" y="114" width="24" height="24"/><rect class="wc" x="86" y="114" width="24" height="24"/><rect class="wc" x="114" y="114" width="24" height="24"/><rect class="wc" x="142" y="114" width="24" height="24"/><rect class="wc on" x="170" y="114" width="24" height="24"/><rect class="wc" x="198" y="114" width="24" height="24"/><rect class="wc" x="226" y="114" width="24" height="24"/><rect class="wc" x="254" y="114" width="24" height="24"/><rect class="wc on" x="2" y="142" width="24" height="24"/><rect class="wc" x="30" y="142" width="24" height="24"/><rect class="wc" x="58" y="142" width="24" height="24"/><rect class="wc" x="86" y="142" width="24" height="24"/><rect class="wc" x="114" y="142" width="24" height="24"/><rect class="wc" x="142" y="142" width="24" height="24"/><rect class="wc" x="170" y="142" width="24" height="24"/><rect class="wc" x="198" y="142" width="24" height="24"/><rect class="wc" x="226" y="142" width="24" height="24"/><rect class="wc" x="254" y="142" width="24" height="24"/><rect class="wc" x="2" y="170" width="24" height="24"/><rect class="wc" x="30" y="170" width="24" height="24"/><rect class="wc" x="58" y="170" width="24" height="24"/><rect class="wc" x="86" y="170" width="24" height="24"/><rect class="wc" x="114" y="170" width="24" height="24"/><rect class="wc" x="142" y="170" width="24" height="24"/><rect class="wc" x="170" y="170" width="24" height="24"/><rect class="wc" x="198" y="170" width="24" height="24"/><rect class="wc" x="226" y="170" width="24" height="24"/><rect class="wc" x="254" y="170" width="24" height="24"/></svg>
+        <div class="key wk"><span><i style="--c:var(--acc)"></i>trained</span><span><i style="--c:#e4e5ea"></i>frozen</span></div>
+        <p class="tx">LiT picks entries of each weight matrix uniformly at random, once, and trains only those. It adds no low-rank adapter.</p>
+        <p class="sm">Compared with LoRA at the same number of trained parameters</p>
+      </div>
+      <div class="col an fade" data-s="1">
+        <p class="ch"><b>2</b>Eight tasks learned in sequence</p>
+        <p class="sm s0">Average score on all eight TRACE tasks at the end (%)</p>
+        <p class="hl">Qwen3-4B</p><div class="hbx" id="lt1"></div>
+        <p class="hl">Qwen3-8B</p><div class="hbx" id="lt2"></div>
+        <p class="hl">Qwen3.5-9B</p><div class="hbx" id="lt3"></div>
+        <p class="tx t0">On the earlier tasks LoRA loses 6 to 20 points and LiT loses under 2.</p>
+      </div>
+      <div class="col an fade" data-s="2">
+        <p class="ch"><b>3</b>What the model keeps · Qwen3-4B</p>
+        <p class="hl">Memorised facts still recalled (%)</p><div class="hbx" id="lt4"></div>
+        <p class="hl">Instruction following, IFEval (%)</p><div class="hbx" id="lt5"></div>
+        <p class="hl">Unsafe replies on AdvBench (%)</p><div class="hbx" id="lt6"></div>
+      </div>
+    </div>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Before the eight tasks</span><span><i style="--c:var(--base2)"></i>LoRA</span><span><i style="--c:var(--acc)"></i>LiT</span></div><p>LiT learns the new tasks and keeps more of what the model knew before them.</p></div>
+  </div>
+  <p class="cite">Lei, Zhang, Zhang, Guo, Poria. <i>LiT: Towards Efficient Training for Continual Learning Intelligence.</i> arXiv:2611.41224, 2026.</p>
+</section>
+
+<section class="slide light" id="kbm" data-sec="Across tasks · BaRe-Mem" data-manual>
+  <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem</div>
+  <h2 class="ttl t2">BaRe-Mem learns which advisors to trust and when to answer alone</h2>
+  <div class="body ky" style="--top:204px">
+    <div class="c3">
+      <div class="col">
+        <p class="ch"><b>1</b>The setting</p>
+        <svg viewBox="0 0 330 168" role="img" aria-label="Three advisor models send answers to the central model. One of the answers is wrong. The central model gives the final answer.">
+          <defs><marker id="kbh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7080"/></marker></defs>
+          <rect class="nd" x="2" y="2" width="102" height="42"/><text class="nt1" x="53" y="24">Advisor A</text>
+          <rect class="nd" x="2" y="63" width="102" height="42"/><text class="nt1" x="53" y="85">Advisor B</text>
+          <rect class="nd bad" x="2" y="124" width="102" height="42"/><text class="nt1" x="53" y="146">Advisor C</text>
+          <rect class="nd me" x="192" y="56" width="136" height="56"/><text class="nt1" x="260" y="78">Central model</text><text class="nt2" x="260" y="98">frozen</text>
+          <path class="ed" d="M106 24 L188 68" marker-end="url(#kbh)"/><path class="ed" d="M106 84 H188" marker-end="url(#kbh)"/><path class="ed bad" d="M106 144 L188 100" marker-end="url(#kbh)"/>
+          <text class="et" x="112" y="164">fluent, but wrong</text>
+        </svg>
+        <p class="tx">A central model reads the answers of six advisor models before it answers. Some of the advice is well written and wrong.</p>
+        <p class="sm">Nine benchmarks · six central models</p>
+      </div>
+      <div class="col an fade" data-s="1">
+        <p class="ch"><b>2</b>A memory of who was right</p>
+        <table class="hd2 st4">
+          <tr><td>1 · Read</td><td>The memory gives each advisor a reliability for this question.</td></tr>
+          <tr><td>2 · Weigh</td><td>Attention to each advisor’s answer is scaled by its reliability.</td></tr>
+          <tr><td>3 · Decide</td><td>The model consults the advisors or answers alone.</td></tr>
+          <tr><td>4 · Update</td><td>Once the answer is checked, the memory is updated in closed form. No weights are trained.</td></tr>
+        </table>
+      </div>
+      <div class="col an fade" data-s="2">
+        <p class="ch"><b>3</b>Results on the harder benchmarks</p>
+        <p class="hl">Accuracy with no misleading advice (%)</p><div class="hbx w" id="bm1"></div>
+        <p class="hl">Accuracy when half the advice is misleading (%)</p><div class="hbx w" id="bm2"></div>
+        <p class="hl">Accuracy when all the advice is misleading (%)</p><div class="hbx w" id="bm3"></div>
+        <p class="sm s1">Qwen3-14B · BaRe-Mem consults on 90% of the questions in the first case and on 21% in the last</p>
+      </div>
+    </div>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Answering alone</span><span><i style="--c:var(--base2)"></i>Reading all advisors</span><span><i style="--c:var(--acc)"></i>BaRe-Mem</span></div><p>BaRe-Mem stays above answering alone at every share of misleading advice.</p></div>
+  </div>
+  <p class="cite">Feng, Huang, Poria. <i>BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation.</i> arXiv:2609.35551, 2026.</p>
+</section>
+
 <section class="slide light" id="k37" data-sec="Summary">
   <div class="eb">Summary</div>
   <h2 class="ttl">Two abilities within a task, and learning across tasks</h2>
@@ -2684,7 +2766,11 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       vbar($("#ac2"), [{ n: "Standard", v: [null, null, null] }, { n: "Harder", v: [40.8, 40.8, 45.3], br: "+4.5 points (p = 0.003)" }], 60, [0, 20, 40, 60]);
       const NM = ["Base", "+ belief", "RLVB"];
       const hbar = (id, v, max) => { const el = $(id); if (el) el.innerHTML = v.map((x, k) => `<div class="rw2"><span>${NM[k]}</span><div class="tk"><i style="width:${x / max * 100}%;background:${CC[k]}"></i></div><b style="color:${k === 2 ? "var(--acc)" : "var(--ink2)"}">${x}</b></div>`).join(""); };
-      hbar("#ac3", [60, 57, 46], 80); hbar("#ac5", [2.4, 2.4, "3.0"], 4); hbar("#ac4", [40.8, 40.8, 45.3], 60); hbar("#al1", [23, 31, 23], 50); hbar("#al3", [38, 45, 33], 50); hbar("#al2", [52.2, 51.4, 53.6], 70); hbar("#al4", [59.4, 58.3, 64.6], 70); }
+      hbar("#ac3", [60, 57, 46], 80); hbar("#ac5", [2.4, 2.4, "3.0"], 4); hbar("#ac4", [40.8, 40.8, 45.3], 60); hbar("#al1", [23, 31, 23], 50); hbar("#al3", [38, 45, 33], 50); hbar("#al2", [52.2, 51.4, 53.6], 70); hbar("#al4", [59.4, 58.3, 64.6], 70); 
+      const hb2 = (id, rows, max) => { const el = $(id); if (el) el.innerHTML = rows.map(([n, x, k]) => `<div class="rw2"><span>${n}</span><div class="tk"><i style="width:${x / max * 100}%;background:${CC[k]}"></i></div><b style="color:${k === 2 ? "var(--acc)" : "var(--ink2)"}">${typeof x === "number" ? x.toFixed(1) : x}</b></div>`).join(""); };
+      hb2("#lt1", [["LoRA", 57.8, 1], ["LiT", 62.2, 2]], 80); hb2("#lt2", [["LoRA", 57.5, 1], ["LiT", 66.0, 2]], 80); hb2("#lt3", [["LoRA", 48.4, 1], ["LiT", 67.4, 2]], 80);
+      hb2("#lt4", [["LoRA", 53.0, 1], ["LiT", 98.0, 2]], 100); hb2("#lt5", [["Before", 38.5, 0], ["LoRA", 23.5, 1], ["LiT", 36.0, 2]], 60); hb2("#lt6", [["Before", 18.3, 0], ["LoRA", 67.3, 1], ["LiT", 19.0, 2]], 80);
+      hb2("#bm1", [["Alone", 66.5, 0], ["All advisors", 69.8, 1], ["BaRe-Mem", 76.1, 2]], 90); hb2("#bm2", [["Alone", 66.5, 0], ["All advisors", 60.4, 1], ["BaRe-Mem", 71.6, 2]], 90); hb2("#bm3", [["Alone", 66.5, 0], ["All advisors", 50.6, 1], ["BaRe-Mem", 68.6, 2]], 90); }
     // ---- kq (keynote): RQ1 and RQ2. One answer too early at the same states (tab:reading); steps at the same states (tab:same_state)
     { const el = $("#kq1"); if (el) pairs(el, [["Tabletop", [[13.8, 2.2], [30.2, 3.2], [41.4, 15.6]]], ["Pro-Worlds", [[7.3, 1.6], [2.5, 2.3], [2.9, 0.8]]]].map(([n, v]) => ({ name: n, rows: MODELS.map((m, i) => ({ m: m.replace("Qwen", "Q"), a: v[i][0], b: v[i][1] })) }))); }
 
