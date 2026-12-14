@@ -2106,10 +2106,24 @@ svg text { font-family: var(--sans); }
   <div class="body ky" style="--top:224px">
     <div class="c3">
       <div class="col"><p class="ch"><b>1</b>Eight tasks learned in sequence</p><p class="sm s0">Average score on all eight TRACE tasks at the end (%)</p><p class="hl">Qwen3-4B</p><div class="hbx" id="lt1"></div><p class="hl">Qwen3-8B</p><div class="hbx" id="lt2"></div><p class="hl">Qwen3.5-9B</p><div class="hbx" id="lt3"></div><p class="tx t0">On the earlier tasks LoRA loses 6 to 20 points and LiT loses under 2.</p></div>
-      <div class="col an fade" data-s="1"><p class="ch"><b>2</b>What the model keeps · Qwen3-4B</p><p class="hl">Memorised facts still recalled (%)</p><div class="hbx" id="lt4"></div><p class="hl">Instruction following, IFEval (%)</p><div class="hbx" id="lt5"></div><p class="hl">Unsafe replies on AdvBench (%)</p><div class="hbx" id="lt6"></div></div>
-      <div class="col an fade" data-s="2"><p class="ch"><b>3</b>Reinforcement learning</p><p class="sm s0">Average over six maths benchmarks after DAPO (%)</p><p class="hl">Qwen3-8B</p><div class="hbx" id="lt7"></div><p class="hl">Qwen3.5-9B</p><div class="hbx" id="lt8"></div><p class="tx t0">Across GRPO and DAPO on three models, LiT has the best average in five of six settings.</p></div>
+      <div class="col an fade" data-s="1"><p class="ch"><b>2</b>Trained apart, then summed</p><p class="sm s0">Average score of the one merged model on the eight tasks (%)</p><p class="hl">Qwen3-4B</p><div class="hbx" id="lm1"></div><p class="hl">Qwen3-8B</p><div class="hbx" id="lm2"></div><p class="hl">Qwen3.5-9B</p><div class="hbx" id="lm3"></div><p class="tx t0">Merging costs LoRA 3.6 to 10.6 points and LiT 2.0 to 4.4.</p></div>
+      <div class="col an fade" data-s="2"><p class="ch"><b>3</b>What the model keeps · Qwen3-4B</p><p class="sm s0">After the eight tasks in sequence</p><p class="hl">Memorised facts still recalled (%)</p><div class="hbx" id="lt4"></div><p class="hl">Instruction following, IFEval (%)</p><div class="hbx" id="lt5"></div><p class="hl">Unsafe replies on AdvBench (%)</p><div class="hbx" id="lt6"></div></div>
     </div>
-    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Before training, or full fine-tuning</span><span><i style="--c:var(--base2)"></i>LoRA</span><span><i style="--c:var(--acc)"></i>LiT</span></div><p>LiT learns the new tasks and keeps more of what the model knew before them.</p></div>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Before the eight tasks</span><span><i style="--c:var(--base2)"></i>LoRA</span><span><i style="--c:var(--acc)"></i>LiT</span></div><p>LiT learns the new tasks and keeps more of what the model knew before them.</p></div>
+  </div>
+  <p class="cite">Lei, Zhang, Zhang, Guo, Poria. <i>LiT: Towards Efficient Training for Continual Learning Intelligence.</i> arXiv:2611.41224, 2026.</p>
+</section>
+
+<section class="slide light" id="kl4r" data-sec="Across tasks · LiT" data-manual>
+  <div class="eb"><b>Across tasks</b> · Learning in the weights · LiT · Results</div>
+  <h2 class="ttl t2">LiT also trains a model with reinforcement learning</h2>
+  <div class="body ky" style="--top:224px">
+    <div class="c3">
+      <div class="col"><p class="ch"><b>1</b>GRPO</p><p class="sm s0">Average over six maths benchmarks (%)</p><p class="hl">Qwen3-4B</p><div class="hbx" id="lr1"></div><p class="hl">Qwen3-8B</p><div class="hbx" id="lr2"></div><p class="hl">Qwen3.5-9B</p><div class="hbx" id="lr3"></div></div>
+      <div class="col an fade" data-s="1"><p class="ch"><b>2</b>DAPO</p><p class="sm s0">Average over six maths benchmarks (%)</p><p class="hl">Qwen3-4B</p><div class="hbx" id="lr4"></div><p class="hl">Qwen3-8B</p><div class="hbx" id="lr5"></div><p class="hl">Qwen3.5-9B</p><div class="hbx" id="lr6"></div></div>
+      <div class="col an fade" data-s="2"><p class="ch"><b>3</b>On one 24 GB GPU</p><p class="sm s0">Qwen3-4B with GRPO on a single RTX 4090 (%)</p><p class="hl">Average over the six benchmarks</p><div class="hbx w" id="lr7"></div><p class="hl">MATH500</p><div class="hbx w" id="lr8"></div><p class="tx t0">LiT trains 1.8M values here, 0.05% of the target weights.</p></div>
+    </div>
+    <div class="bot an fade" data-s="3"><div class="key"><span><i style="--c:var(--base)"></i>Full fine-tuning, or before training</span><span><i style="--c:var(--base2)"></i>LoRA</span><span><i style="--c:var(--acc)"></i>LiT</span></div><p>LiT has the best average in five of the six settings, ahead of LoRA and of full fine-tuning.</p></div>
   </div>
   <p class="cite">Lei, Zhang, Zhang, Guo, Poria. <i>LiT: Towards Efficient Training for Continual Learning Intelligence.</i> arXiv:2611.41224, 2026.</p>
 </section>
@@ -2857,7 +2871,10 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
       hb2("#p1d", [["Each alone", 68.7, 0], ["Summed", 58.1, 1]], 80);
       hb2("#lt1", L(57.8, 62.2), 80); hb2("#lt2", L(57.5, 66.0), 80); hb2("#lt3", L(48.4, 67.4), 80);
       hb2("#lt4", L(53.0, 98.0), 100); hb2("#lt5", [["Before", 38.5, 0], ["LoRA", 23.5, 1], ["LiT", 36.0, 2]], 60); hb2("#lt6", [["Before", 18.3, 0], ["LoRA", 67.3, 1], ["LiT", 19.0, 2]], 80);
-      hb2("#lt7", F3(49.9, 46.4, 51.2), 80); hb2("#lt8", F3(67.9, 64.0, 69.3), 80);
+      hb2("#lm1", L(60.0, 61.0), 80); hb2("#lm2", L(58.1, 63.1), 80); hb2("#lm3", L(65.1, 66.5), 80);
+      hb2("#lr1", F3(45.3, 42.0, 46.1), 80); hb2("#lr2", F3(48.2, 47.3, 46.2), 80); hb2("#lr3", F3(64.3, 64.8, 65.4), 80);
+      hb2("#lr4", F3(48.0, 11.3, 48.5), 80); hb2("#lr5", F3(49.9, 46.4, 51.2), 80); hb2("#lr6", F3(67.9, 64.0, 69.3), 80);
+      hb2("#lr7", [["Before", 26.0, 0], ["LiT", 42.1, 2]], 80); hb2("#lr8", [["Before", 50.0, 0], ["LiT", 78.2, 2]], 80);
       hb2("#la1", L(99.9, 2.2), 100); hb2("#la2", [["LoRA", "4.87", 1, 4.87], ["LiT", "1.18", 2, 1.18]], 6); hb2("#la3", [["Full", "1.16", 0, 1.16], ["LoRA", "0.61", 1, 0.61], ["LiT", "0.07", 2, 0.07]], 1.4);
       hb2("#b1a", [["Alone", 66.5, 0], ["None misleading", 69.8, 1], ["Half misleading", 60.4, 1], ["All misleading", 50.6, 1]], 90);
       hb2("#b3a", [["Start", "0.50", 2, .5], ["Right", "0.62", 2, .62], ["Right", "0.68", 2, .68], ["Wrong", "0.58", 2, .58]], 1); hb2("#b3b", [["1st outcome", "0.36", 1, .36], ["2nd outcome", "0.26", 1, .26], ["3rd outcome", "0.21", 1, .21]], 1);
