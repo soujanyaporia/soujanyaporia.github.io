@@ -2888,9 +2888,9 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         fb.textContent = last ? "" : run.fb[i].replace(/\.$/, ""); if (/blue mug|red can/.test(run.fb[i] || "") && !/start/.test(run.fb[i])) ds[i].classList.add("hit");
         if (last) { ds[i].classList.add("end", okEnd ? "okend" : "badend"); ltype(bl, run.b[i], 14, () => res.classList.add("show")); } else bl.textContent = run.b[i]; }, 500 + i * ms); } };
   }
-  const kb = lane("#k-base", D.kitchen.base_b, 520, false), kr = lane("#k-rlvb", D.kitchen.rlvb_grpo, 400, true);
+  const KB_MS = 1100, KR_MS = 900, kb = lane("#k-base", D.kitchen.base_b, KB_MS, false), kr = lane("#k-rlvb", D.kitchen.rlvb_grpo, KR_MS, true);
   const ldur = (run, ms) => 500 + run.a.length * ms + (run.b[run.a.length - 1] || "").length * 14 + 700;
-  SC.s3 = { parts: [{ play: kb.play, finish: kb.finish, reset: kb.reset, dur: ldur(D.kitchen.base_b, 520) }, { play: kr.play, finish: kr.finish, reset: kr.reset, dur: ldur(D.kitchen.rlvb_grpo, 400) }] };
+  SC.s3 = { parts: [{ play: kb.play, finish: kb.finish, reset: kb.reset, dur: ldur(D.kitchen.base_b, KB_MS) }, { play: kr.play, finish: kr.finish, reset: kr.reset, dur: ldur(D.kitchen.rlvb_grpo, KR_MS) }] };
 
   /* ---------------- s4: the Pro-Worlds board ---------------- */
   (() => { const run = D.candle.base_b, fog = $("#pw-board .fog"), win = $("#pw-board .win"), cands = $("#pw-cands");
@@ -2906,7 +2906,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
     const clear = () => { cells.forEach(c => c.classList.remove("seen")); cs.forEach(c => c.className = ""); $("#pw-end").classList.remove("show"); const act = $("#pw-act"); act.className = "chip ghost"; act.textContent = "…"; $("#pw-bl").textContent = ""; $("#pw-fill").style.width = 0; $("#pw-mv").textContent = "MOVE 0"; at(0); hist.innerHTML = ""; };
     SC.s4 = { enter(dir) { clear(); const n = run.sites.length;
       if (dir !== 1) { for (let i = 0; i < n; i++) paint(i, i === n - 1); verdict(); return; }
-      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 300); }, 400 + i * 170)); }, leave() { clear(); }, dur: () => 400 + run.sites.length * 170 + 1800 };
+      run.sites.forEach((s, i) => T(() => { paint(i, i === n - 1); if (i === n - 1) T(verdict, 900); }, 600 + i * 700)); }, leave() { clear(); }, dur: () => 600 + run.sites.length * 700 + 2400 };
   })();
 
   /* ---------------- s33: one sequence against several turns at one state ---------------- */
