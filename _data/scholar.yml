@@ -1,11 +1,26 @@
 ---
 profile_url: https://scholar.google.com/citations?user=oS6gRc4AAAAJ&hl=en
-profile_citations: 55026
-last_verified: '2026-10-29'
-publication_count: 216
-matched_publications: 213
-coverage: 0.9861
+profile_citations: 56944
+last_verified: '2026-12-14'
+publication_count: 219
+matched_publications: 216
+coverage: 0.9863
 papers:
+  'BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation':
+    citations: 0
+    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:1xBWf43XMUgC
+    scholar_title: 'BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive
+      Agent Consultation'
+  'MemBodied: Recurrent Associative Memory for Vision-Language-Action Models':
+    citations: 9
+    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:xa5BkEQK8BgC
+    scholar_title: 'MemBodied: Recurrent associative memory for vision-language-action
+      models'
+  'RoboQuest: Generalist Physical Agents that Search, Inspect and Test':
+    citations: 9
+    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:VjBpw8Hezy4C
+    scholar_title: 'Roboquest: Generalist physical agents that search, inspect and
+      test'
   'Not All Tokens Are Equal: Intrinsic Loss Reweighting for Verifiable Reinforcement Learning':
     citations: 0
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:rqnDXT1GswoC
@@ -17,11 +32,11 @@ papers:
     scholar_title: Wildmix dataset and spectro-temporal transformer model for monoaural
       audio source separation
   Variational Fusion for Multimodal Sentiment Analysis:
-    citations: 5
+    citations: 6
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:uVUOdF_882EC
     scholar_title: Variational fusion for multimodal sentiment analysis
   'ScrambleToolBench: Agents Search Exhaustively Even When Their Own Map Points to the Next Step':
-    citations: 0
+    citations: 2
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Vztgr1qGG8IC
     scholar_title: 'ScrambleToolBench: Agents Search Exhaustively Even When Their
       Own Map Points to the Next Step'
@@ -31,19 +46,19 @@ papers:
     scholar_title: 'MNIST-PRO: MNIST is Back as a Partially Observable World for AI
       Agents'
   'Σ-Mem: An Online Reliability Memory for LLM-based Multi-Agent Systems':
-    citations: 1
+    citations: 2
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:hefNtdE4IMkC
     scholar_title: "-Mem: An Online Reliability Memory for LLM-based Multi-Agent Systems"
   'IDEAgent: Agentic Quality-Diversity Search for Research Idea Generation':
-    citations: 1
-    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:c1AJUTjuCtUC
-    scholar_title: 'IDEAgent: Agentic Quality-Diversity Search for Research Idea Generation'
-  On the Limits of LLM-as-Judge for Scientific Novelty Assessment:
     citations: 5
+    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:c1AJUTjuCtUC
+    scholar_title: 'IDEAgent: Agentic quality-diversity search for research idea generation'
+  On the Limits of LLM-as-Judge for Scientific Novelty Assessment:
+    citations: 8
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:AFmTUeZ1pmEC
     scholar_title: On the Limits of LLM-as-Judge for Scientific Novelty Assessment
   'GRAIL: Gradient-Reweighted Advantages for Reinforcement Learning with Verifiable Rewards':
-    citations: 1
+    citations: 2
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:qCpRzq7zkD8C
     scholar_title: 'GRAIL: Gradient-Reweighted Advantages for Reinforcement Learning
       with Verifiable Rewards'
@@ -53,7 +68,7 @@ papers:
     scholar_title: 'Beyond What to Select: A Plug-and-play Oscillatory Data-Volume
       Scheduling for Efficient Model Training'
   'δ-mem: Efficient Online Memory for Large Language Models':
-    citations: 16
+    citations: 24
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:j5aT6aphRxQC
     scholar_title: "-mem: Efficient Online Memory for Large Language Models"
   'Post Reasoning: Improving the Performance of Non-Thinking Models at No Cost':
@@ -62,12 +77,12 @@ papers:
     scholar_title: 'Post Reasoning: Improving the Performance of Non-Thinking Models
       at No Cost'
   Tracking the Evolution of Multimodal Reasoning on Visual Puzzles:
-    citations: 14
+    citations: 15
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:J3LtWjKFLicC
     scholar_title: The jumping reasoning curve? tracking the evolution of reasoning
       performance in gpt-[n] and o-[n] models on multimodal puzzles
   'Tangoflux: Super fast and faithful text to audio generation with flow matching and clap-ranked preference optimization':
-    citations: 110
+    citations: 131
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:BAanoTsO0WEC
     scholar_title: 'Tangoflux: Super fast and faithful text to audio generation with
       flow matching and clap-ranked preference optimization'
@@ -77,17 +92,17 @@ papers:
     scholar_title: 'Stacked from One: Multi-Scale Self-Injection for Context Window
       Extension'
   'OffTopicEval: When Large Language Models Enter the Wrong Chat, Almost Always!':
-    citations: 2
+    citations: 3
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:X4-KO54GjGYC
     scholar_title: 'OffTopicEval: When Large Language Models Enter the Wrong Chat,
       Almost Always!'
   Measuring and Mitigating Rapport Bias of Large Language Models under Multi-Agent Social Interactions:
-    citations: 19
+    citations: 21
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:BJtnxTr0fRcC
     scholar_title: 'LLMs Can''t Handle Peer Pressure: Crumbling under Multi-Agent
       Social Interactions'
   LLM Alignment should go beyond Harmlessness–Helpfulness and incorporate Human Agency:
-    citations: 7
+    citations: 9
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:bXQfdp6S9ecC
     scholar_title: LLM Alignment should go beyond Harmlessness–Helpfulness and incorporate
       Human Agency
@@ -97,17 +112,17 @@ papers:
     scholar_title: 'From Perception to Action: An Interactive Benchmark for Vision
       Reasoning'
   'Epistemic Context Learning: Building Trust the Right Way in LLM-Based Multi-Agent Systems':
-    citations: 10
+    citations: 13
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:MDX3w3dAD3YC
     scholar_title: 'Epistemic context learning: Building trust the right way in llm-based
       multi-agent systems'
   'Demystifying deep search: a holistic evaluation with hint-free multi-hop questions and factorised metrics':
-    citations: 5
+    citations: 8
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:SpPTWFSNUtQC
     scholar_title: 'Demystifying deep search: a holistic evaluation with hint-free
       multi-hop questions and factorised metrics'
   'Data Agent: Learning to Select Data via End-to-End Dynamic Optimization':
-    citations: 0
+    citations: 1
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:oqD4_j7ulsYC
     scholar_title: 'Data Agent: Learning to Select Data via End-to-End Dynamic Optimization'
   'Chain-of-Glimpse: Search-Guided Progressive Object-Grounded Reasoning for Video Understanding':
@@ -116,27 +131,27 @@ papers:
     scholar_title: 'Chain-of-Glimpse: Search-Guided Progressive Object-Grounded Reasoning
       for Video Understanding'
   10 Open Challenges Steering the Future of Vision-Language-Action Models:
-    citations: 6
+    citations: 9
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:RfUwGJFMQ-0C
     scholar_title: 10 Open Challenges Steering the Future of Vision-Language-Action
       Models
   'Why AI is weird and should not be this way: Towards AI for everyone, with everyone, by everyone':
-    citations: 88
+    citations: 98
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:lbI08cpqPnQC
     scholar_title: 'Why ai is weird and should not be this way: Towards ai for everyone,
       with everyone, by everyone'
   'Training vision-language process reward models for test-time scaling in multimodal reasoning: Key insights and lessons learned':
-    citations: 16
+    citations: 22
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:hHIA4WEVY-EC
     scholar_title: 'Training vision-language process reward models for test-time scaling
       in multimodal reasoning: Key insights and lessons learned'
   Toward robust multimodal sentiment analysis using multimodal foundational models:
-    citations: 41
+    citations: 47
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:cBPnxVikjH8C
     scholar_title: Toward robust multimodal sentiment analysis using multimodal foundational
       models
   The jumping reasoning curve? Tracking the evolution of reasoning performance in GPT-[n] and o-[n] models on multimodal puzzles:
-    citations: 14
+    citations: 15
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:J3LtWjKFLicC
     scholar_title: The jumping reasoning curve? tracking the evolution of reasoning
       performance in gpt-[n] and o-[n] models on multimodal puzzles
@@ -146,40 +161,40 @@ papers:
     scholar_title: The acm multimedia 2025 grand challenge of multimodal conversational
       aspect-based sentiment analysis
   Reward-Guided Tree Search for Inference Time Alignment of Large Language Models:
-    citations: 11
+    citations: 13
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:60iIaj97TE0C
     scholar_title: Reward-guided tree search for inference time alignment of large
       language models
   'PromptDistill: Query-based Selective Token Retention in Intermediate Layers for Efficient Large Language Model Inference':
-    citations: 2
+    citations: 3
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:3lUAU8Oskd0C
-    scholar_title: 'PromptDistill: Query-based Selective Token Retention in Intermediate
-      Layers for Efficient Large Language Model Inference'
+    scholar_title: 'PromptDistill: Query-based selective token retention in intermediate
+      layers for efficient large language model inference'
   'PROEMO: Prompt-driven text-to-speech synthesis based on emotion and intensity control':
-    citations: 10
+    citations: 12
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:PuOEWVtPfzwC
     scholar_title: 'Proemo: Prompt-driven text-to-speech synthesis based on emotion
       and intensity control'
   'PREMISE: Matching-based Prediction for Accurate Review Recommendation':
-    citations: 0
+    citations: 1
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:E7VqQtBCVmcC
     scholar_title: 'PREMISE: Matching-based Prediction for Accurate Review Recommendation'
   Pixel-level reasoning segmentation via multi-turn conversations:
-    citations: 9
+    citations: 11
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:aDl3D7KC1E4C
     scholar_title: Pixel-level reasoning segmentation via multi-turn conversations
   Not all votes count! Translated program for verification improves self-consistency of language models for math reasoning:
-    citations: 11
+    citations: 15
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Kqc1aDSOPooC
     scholar_title: Not all votes count! translated program for verification improves
       self-consistency of language models for math reasoning
   'Nora: A small open-sourced generalist vision language action model for embodied tasks':
-    citations: 145
+    citations: 186
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:QaSi33NTfwYC
     scholar_title: 'Nora: A small open-sourced generalist vision language action model
       for embodied tasks'
   'Nora-1.5: A vision-language-action model trained using world model-and action-based preference rewards':
-    citations: 32
+    citations: 36
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:qsWQJNntlusC
     scholar_title: 'Nora-1.5: A vision-language-action model trained using world model-and
       action-based preference rewards'
@@ -189,27 +204,27 @@ papers:
     scholar_title: Multimodal analysis combining monitoring modalities to elicit cognitive
       states and perform screening for mental disorders
   'MOOSE-Chem: Large Language Models for Rediscovering Unseen Chemistry Scientific Hypotheses':
-    citations: 130
+    citations: 144
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:U0iAMwwPxtsC
     scholar_title: 'MOOSE-Chem: Large Language Models for Rediscovering Unseen Chemistry
       Scientific Hypotheses'
   'MM-InstructEval: Zero-shot evaluation of (Multimodal) Large Language Models on multimodal reasoning tasks':
-    citations: 69
+    citations: 73
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Y0-TYkg6YM4C
     scholar_title: 'MM-InstructEval: Zero-shot evaluation of (Multimodal) Large Language
       Models on multimodal reasoning tasks'
   Measuring and Enhancing Trustworthiness of LLMs in RAG through Grounded Attributions and Learning to Refuse:
-    citations: 57
+    citations: 71
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:VRfTbSk87rEC
     scholar_title: Measuring and Enhancing Trustworthiness of LLMs in RAG through
       Grounded Attributions and Learning to Refuse
   'M-longdoc: A benchmark for multimodal super-long document understanding and a retrieval-aware tuning framework':
-    citations: 66
+    citations: 71
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:6ZzL7HXColQC
     scholar_title: 'M-longdoc: A benchmark for multimodal super-long document understanding
       and a retrieval-aware tuning framework'
   'Libra-leaderboard: Towards responsible AI through a balanced leaderboard of safety and capability':
-    citations: 10
+    citations: 11
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:eH23hyXCXa4C
     scholar_title: 'Libra-leaderboard: Towards responsible ai through a balanced leaderboard
       of safety and capability'
@@ -218,12 +233,12 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:NtCmTCuxid4C
     scholar_title: Lessons from Training Grounded LLMs with Verifiable Rewards
   'JAM: A Tiny Flow-based Song Generator with Fine-grained Controllability and Aesthetic Alignment':
-    citations: 14
+    citations: 15
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:rbGdIwl2e6cC
     scholar_title: 'Jam: A tiny flow-based song generator with fine-grained controllability
       and aesthetic alignment'
   Harnessing large language models for scientific novelty detection:
-    citations: 10
+    citations: 12
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:q0uBw5dMOAkC
     scholar_title: Harnessing large language models for scientific novelty detection
   'From grounding to manipulation: Case studies of foundation model integration in embodied robotic systems':
@@ -232,17 +247,17 @@ papers:
     scholar_title: 'From grounding to manipulation: Case studies of foundation model
       integration in embodied robotic systems'
   'Ferret: Faster and effective automated red teaming with reward-based scoring technique':
-    citations: 19
+    citations: 21
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:8uzoZH4hB9AC
     scholar_title: 'Ferret: Faster and Effective Automated Red Teaming with Reward-Based
       Scoring Technique.'
   Evaluating LLMs' Mathematical and Coding Competency through Ontology-guided Interventions:
-    citations: 42
+    citations: 43
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:DXE8ND7PrJAC
     scholar_title: Evaluating LLMs’ Mathematical and Coding Competency through Ontology-guided
       Interventions
   'Evaluating AI for Finance: Is AI Credible at Assessing Investment Risk Appetite?':
-    citations: 2
+    citations: 3
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:V_vSwabWVtYC
     scholar_title: 'Evaluating AI for Finance: Is AI Credible at Assessing Investment
       Risk Appetite?'
@@ -252,12 +267,12 @@ papers:
     scholar_title: 'Exact Flow Linear Attention: Exact Solution from Continuous-Time
       Dynamics'
   'Error Typing for Smarter Rewards: Improving Process Reward Models with Error-Aware Hierarchical Supervision':
-    citations: 14
+    citations: 18
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:h168fVGZblEC
     scholar_title: 'Error Typing for Smarter Rewards: Improving Process Reward Models
       with Error-Aware Hierarchical Supervision'
   'Emma-x: An embodied multimodal action model with grounded chain of thought and look-ahead spatial reasoning':
-    citations: 61
+    citations: 70
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:XDrR66g3YHsC
     scholar_title: 'Emma-x: An embodied multimodal action model with grounded chain
       of thought and look-ahead spatial reasoning'
@@ -268,7 +283,7 @@ papers:
       time alignment of large language models'
   ? 'DialogXpert: Driving Intelligent and Emotion-Aware Conversations through Online
     Value-Based Reinforcement Learning with LLM Priors'
-  : citations: 9
+  : citations: 11
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:v_tt_AnqfNMC
     scholar_title: 'DialogXpert: Driving Intelligent and Emotion-Aware Conversations
       through Online Value-Based Reinforcement Learning with LLM Priors'
@@ -277,21 +292,21 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:9NZAP19TdFAC
     scholar_title: Content extraction based on hop distance within a graph model
   Are Language Models Puzzle Prodigies? Algorithmic Puzzles Unveil Serious Challenges in Multimodal Reasoning:
-    citations: 50
+    citations: 54
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:QoJ_w57xiyAC
     scholar_title: Are Language Models Puzzle Prodigies? Algorithmic Puzzles Unveil
       Serious Challenges in Multimodal Reasoning
   Action-guided prompt tuning for video grounding:
-    citations: 6
+    citations: 7
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:PlWzFYVEG4EC
     scholar_title: Action-guided prompt tuning for video grounding
   'Walledeval: A comprehensive safety evaluation toolkit for large language models':
-    citations: 37
+    citations: 39
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:aEW5N-EHWIMC
     scholar_title: 'Walledeval: A comprehensive safety evaluation toolkit for large
       language models'
   'Video2music: Suitable music generation from videos using an affective multimodal transformer model':
-    citations: 120
+    citations: 127
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:PQEM9vzQD9gC
     scholar_title: 'Video2music: Suitable music generation from videos using an affective
       multimodal transformer model'
@@ -300,12 +315,12 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:In6cVmBjs0IC
     scholar_title: Understanding, Leveraging, and Improving Large Language Models
   Understanding the Capabilities and Limitations of Large Language Models for Cultural Commonsense:
-    citations: 107
+    citations: 114
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:L24QuVWYgZ0C
     scholar_title: Understanding the Capabilities and Limitations of Large Language
       Models for Cultural Commonsense
   'Two are better than one: Context window extension with multi-grained self-injection':
-    citations: 1
+    citations: 2
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:g8uWPOAv7ggC
     scholar_title: 'Two are better than one: Context window extension with multi-grained
       self-injection'
@@ -315,27 +330,27 @@ papers:
     scholar_title: Towards robust instruction tuning on multimodal large language
       models
   'Tango 2: Aligning diffusion-based text-to-audio generations through direct preference optimization':
-    citations: 218
+    citations: 232
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:7H_jS4BsgvYC
     scholar_title: 'Tango 2: Aligning diffusion-based text-to-audio generations through
       direct preference optimization'
   'Sowing the wind, reaping the whirlwind: The impact of editing language models':
-    citations: 21
+    citations: 22
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:orDZ08hpP44C
     scholar_title: 'Sowing the wind, reaping the whirlwind: The impact of editing
       language models'
   Self-adaptive sampling for accurate video question answering on image text models:
-    citations: 17
+    citations: 18
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:TesyEGJKHF4C
     scholar_title: Self-adaptive sampling for accurate video question answering on
       image text models
   'Safety Arithmetic: A Framework for Test-time Safety Alignment of Language Models by Steering Parameters and Activations':
-    citations: 38
+    citations: 40
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:rOcdG6UcVlcC
     scholar_title: 'Safety Arithmetic: A Framework for Test-time Safety Alignment
       of Language Models by Steering Parameters and Activations'
   'Ruby teaming: Improving quality diversity search with memory for automated red teaming':
-    citations: 13
+    citations: 15
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:xGWFX6Gbr9MC
     scholar_title: 'Ruby teaming: Improving quality diversity search with memory for
       automated red teaming'
@@ -345,12 +360,12 @@ papers:
     scholar_title: 'Reasoning Paths Optimization: Learning to Reason and Explore From
       Diverse Paths'
   'PuzzleVQA: Diagnosing Multimodal Reasoning Challenges of Language Models with Abstract Visual Patterns':
-    citations: 97
+    citations: 106
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:x21FZCSn4ZoC
     scholar_title: 'PuzzleVQA: Diagnosing Multimodal Reasoning Challenges of Language
       Models with Abstract Visual Patterns'
   'PanoSent: A Panoptic Sextuple Extraction Benchmark for Multimodal Conversational Aspect-based Sentiment Analysis':
-    citations: 69
+    citations: 74
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:9shLKfS_uJEC
     scholar_title: 'PanoSent: A Panoptic Sextuple Extraction Benchmark for Multimodal
       Conversational Aspect-based Sentiment Analysis'
@@ -365,17 +380,17 @@ papers:
     scholar_title: Leveraging Parameter-Efficient Transfer Learning for Multi-Lingual
       Text-to-Speech Adaptation
   Large language models for automated open-domain scientific hypotheses discovery:
-    citations: 171
+    citations: 180
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:nPTYJWkExTIC
     scholar_title: Large language models for automated open-domain scientific hypotheses
       discovery
   Language Models are Homer Simpson! Safety Re-Alignment of Fine-tuned Language Models through Task Arithmetic:
-    citations: 162
+    citations: 181
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:xm0LlTxljI0C
     scholar_title: Language Models are Homer Simpson! Safety Re-Alignment of Fine-tuned
       Language Models through Task Arithmetic
   'InstructEval: Towards holistic evaluation of instruction-tuned large language models':
-    citations: 171
+    citations: 175
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:m4fbC6XIj1kC
     scholar_title: 'Instructeval: Towards holistic evaluation of instruction-tuned
       large language models'
@@ -394,7 +409,7 @@ papers:
     scholar_title: 'HyperTTS: Parameter Efficient Adaptation in Text to Speech using
       Hypernetworks'
   'Hate speech detection: A comprehensive review of recent works':
-    citations: 111
+    citations: 120
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Azgs6IHzeyYC
     scholar_title: 'Hate speech detection: A comprehensive review of recent works'
   'Domain-expanded ASTE: Rethinking generalization in aspect sentiment triplet extraction':
@@ -403,22 +418,22 @@ papers:
     scholar_title: 'Domain-expanded aste: Rethinking generalization in aspect sentiment
       triplet extraction'
   'DELLA-Merging: Reducing interference in model merging through magnitude-based sampling':
-    citations: 90
+    citations: 98
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:YPNY0knpFBYC
     scholar_title: 'Della-merging: Reducing interference in model merging through
       magnitude-based sampling'
   Consistency Guided Knowledge Retrieval and Denoising in LLMs for Zero-shot Document-level Relation Triplet Extraction:
-    citations: 78
+    citations: 81
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:_tF6a-HnqWAC
     scholar_title: Consistency Guided Knowledge Retrieval and Denoising in LLMs for
       Zero-shot Document-level Relation Triplet Extraction
   'CM-TTS: Enhancing Real Time Text-to-Speech Synthesis Efficiency through Weighted Samplers and Consistency Models':
-    citations: 19
+    citations: 20
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:FsLZdJ3BAzkC
     scholar_title: 'CM-TTS: Enhancing Real Time Text-to-Speech Synthesis Efficiency
       through Weighted Samplers and Consistency Models'
   'Chain-of-Knowledge: Grounding large language models via dynamic knowledge adapting over heterogeneous sources':
-    citations: 346
+    citations: 359
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:KS-xo-ZNxMsC
     scholar_title: 'Chain-of-knowledge: Grounding large language models via dynamic
       knowledge adapting over heterogeneous sources'
@@ -433,16 +448,16 @@ papers:
     scholar_title: 'WikiDes: A Wikipedia-based dataset for generating short descriptions
       from paragraphs'
   Uncertainty Guided Label Denoising for Document-level Distant Relation Extraction:
-    citations: 26
+    citations: 27
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:yY3RG6sOEgwC
     scholar_title: Uncertainty Guided Label Denoising for Document-level Distant Relation
       Extraction
   'UDApter: Efficient Domain Adaptation Using Adapters':
-    citations: 36
+    citations: 39
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:37UQlXuwjP4C
     scholar_title: UDApter--Efficient Domain Adaptation Using Adapters
   Text-to-Audio Generation using Instruction-Tuned LLM and Latent Diffusion Model:
-    citations: 399
+    citations: 410
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:jmjb1lOE9QIC
     scholar_title: Text-to-Audio Generation using Instruction-Tuned LLM and Latent
       Diffusion Model
@@ -452,27 +467,27 @@ papers:
     scholar_title: Sentence Embedder Guided Utterance Encoder (SEGUE) for Spoken Language
       Understanding
   Red-teaming large language models using chain of utterances for safety-alignment:
-    citations: 307
+    citations: 322
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:1r-w4gtu6w8C
     scholar_title: Red-teaming large language models using chain of utterances for
       safety-alignment
   'Mustango: Toward controllable text-to-music generation':
-    citations: 216
+    citations: 232
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:WwIwg2wKZ0QC
     scholar_title: 'Mustango: Toward controllable text-to-music generation'
   ? 'Multimodal sentiment analysis: A systematic review of history, datasets, multimodal
     fusion methods, applications, challenges and future directions'
-  : citations: 1072
+  : citations: 1119
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:hGdtkIFZdKAC
     scholar_title: 'Multimodal sentiment analysis: A systematic review of history,
       datasets, multimodal fusion methods, applications, challenges and future directions'
   'LLM-Adapters: An Adapter Family for Parameter-Efficient Fine-Tuning of Large Language Models':
-    citations: 931
+    citations: 976
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:pQTOvowfQioC
     scholar_title: 'LLM-Adapters: An Adapter Family for Parameter-Efficient Fine-Tuning
       of Large Language Models'
   'Language model unalignment: Parametric red-teaming to expose hidden harms and biases':
-    citations: 39
+    citations: 41
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:M0leSnx2MbUC
     scholar_title: 'Language model unalignment: Parametric red-teaming to expose hidden
       harms and biases'
@@ -492,12 +507,12 @@ papers:
     scholar_title: 'Flacuna: Unleashing the problem solving power of vicuna using
       flan fine-tuning'
   Few-shot multimodal sentiment analysis based on multimodal probabilistic fusion prompts:
-    citations: 66
+    citations: 70
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:s85pQhAUCrAC
     scholar_title: Few-shot multimodal sentiment analysis based on multimodal probabilistic
       fusion prompts
   Few-shot joint multimodal aspect-sentiment analysis based on generative multimodal prompt:
-    citations: 62
+    citations: 67
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:sJPMR1oEGYQC
     scholar_title: Few-shot joint multimodal aspect-sentiment analysis based on generative
       multimodal prompt
@@ -512,7 +527,7 @@ papers:
     scholar_title: Dialogue relation extraction with document-level heterogeneous
       graph attention networks
   Contrastive chain-of-thought prompting:
-    citations: 137
+    citations: 141
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:lg2tdxc6qMwC
     scholar_title: Contrastive chain-of-thought prompting
   'ADAPTERMIX: Exploring the Efficacy of Mixture of Adapters for Low-Resource TTS Adaptation':
@@ -530,11 +545,11 @@ papers:
     scholar_title: A robust information-masking approach for domain counterfactual
       generation
   A Review of Deep Learning Techniques for Speech Processing:
-    citations: 613
+    citations: 631
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:dAp6zn-oMfAC
     scholar_title: A Review of Deep Learning Techniques for Speech Processing
   'A Comprehensive Survey of Sentence Representations: From the BERT Epoch to the ChatGPT Era and Beyond':
-    citations: 44
+    citations: 46
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:AZju0d2GQJ0C
     scholar_title: 'A Comprehensive Survey of Sentence Representations: From the BERT
       Epoch to the ChatGPT Era and Beyond'
@@ -544,7 +559,7 @@ papers:
     scholar_title: Vector-Quantized Input-Contextualized Soft Prompts for Natural
       Language Understanding
   Two is Better than Many? Binary Classification as an Effective Approach to Multi-Choice Question Answering:
-    citations: 21
+    citations: 22
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:nPT8s1NX_-sC
     scholar_title: Two is Better than Many? Binary Classification as an Effective
       Approach to Multi-Choice Question Answering
@@ -558,17 +573,17 @@ papers:
     scholar_title: So Different Yet So Alike! Constrained Unsupervised Text Style
       Transfer
   'SAT: Improving Semi-Supervised Text Classification with Simple Instance-Adaptive Self-Training':
-    citations: 33
+    citations: 34
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:oPLKW5k6eA4C
     scholar_title: 'SAT: Improving Semi-Supervised Text Classification with Simple
       Instance-Adaptive Self-Training'
   'SANCL: Multimodal Review Helpfulness Prediction with Selective Attention and Natural Contrastive Learning':
-    citations: 30
+    citations: 31
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:mel-f30kHHgC
     scholar_title: 'SANCL: Multimodal Review Helpfulness Prediction with Selective
       Attention and Natural Contrastive Learning'
   'RelationPrompt: Leveraging Prompts to Generate Synthetic Data for Zero-Shot Relation Triplet Extraction':
-    citations: 194
+    citations: 199
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:AzKEL7Gb_04C
     scholar_title: 'RelationPrompt: Leveraging Prompts to Generate Synthetic Data
       for Zero-Shot Relation Triplet Extraction'
@@ -578,27 +593,27 @@ papers:
     scholar_title: Proceedings of the 3rd Workshop on Figurative Language Processing
       (FLP)
   'PIP: Physical Interaction Prediction via mental simulation with span selection':
-    citations: 17
+    citations: 18
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:LGlY6t8CeOMC
     scholar_title: 'Pip: Physical interaction prediction via mental simulation with
       span selection'
   'Multiview contextual commonsense inference: A new dataset and task':
-    citations: 19
+    citations: 20
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:YTuZlYwrTOUC
     scholar_title: 'Multiview contextual commonsense inference: A new dataset and
       task'
   'Multimodal Research in Vision and Language: A Review of Current and Emerging Trends':
-    citations: 178
+    citations: 179
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:DrR-2ekChdkC
     scholar_title: 'Multimodal Research in Vision and Language: A Review of Current
       and Emerging Trends'
   'MM-Align: Learning Optimal Transport-based Alignment Dynamics for Fast and Accurate Inference on Missing Modality Sequences':
-    citations: 28
+    citations: 30
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:hQUaER0FWQ4C
     scholar_title: 'MM-Align: Learning Optimal Transport-based Alignment Dynamics
       for Fast and Accurate Inference on Missing Modality Sequences'
   Knowledge enhanced reflection generation for counseling dialogues:
-    citations: 48
+    citations: 49
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:-uzm3Y7AvW0C
     scholar_title: Knowledge enhanced reflection generation for counseling dialogues
   'KNOT: Knowledge Distillation using Optimal Transport for Solving NLP Tasks':
@@ -625,16 +640,16 @@ papers:
     scholar_title: 'DoubleMix: Simple Interpolation-Based Data Augmentation for Text
       Classification'
   'CICERO: A Dataset for Contextualized Commonsense Inference in Dialogues':
-    citations: 76
+    citations: 77
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:H_jBuBxbQIAC
     scholar_title: 'CICERO: A Dataset for Contextualized Commonsense Inference in
       Dialogues'
   Analyzing Modality Robustness in Multimodal Sentiment Analysis:
-    citations: 101
+    citations: 110
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:4aZ_i-5WJEQC
     scholar_title: Analyzing Modality Robustness in Multimodal Sentiment Analysis
   A dataset for hyper-relational extraction and a cube-filling approach:
-    citations: 30
+    citations: 31
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:_AeoHAGD03cC
     scholar_title: A dataset for hyper-relational extraction and a cube-filling approach
   'STACK: Sentence ordering with temporal commonsense knowledge':
@@ -642,16 +657,16 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:unp9ATQDT5gC
     scholar_title: 'Stack: Sentence ordering with temporal commonsense knowledge'
   'Retrieving and reading: A comprehensive survey on open-domain question answering':
-    citations: 464
+    citations: 469
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:jSAVyFp_754C
     scholar_title: 'Retrieving and reading: A comprehensive survey on open-domain
       question answering'
   Recognizing emotion cause in conversations:
-    citations: 214
+    citations: 220
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:IsPWOBWtZBwC
     scholar_title: Recognizing emotion cause in conversations
   Phonetic-enriched text representation for Chinese sentiment analysis with reinforcement learning:
-    citations: 69
+    citations: 70
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Ade32sEp0pkC
     scholar_title: Phonetic-enriched text representation for Chinese sentiment analysis
       with reinforcement learning
@@ -666,20 +681,20 @@ papers:
     scholar_title: More identifiable yet equally performant transformers for text
       classification
   'M2H2: A multimodal multiparty hindi dataset for humor recognition in conversations':
-    citations: 38
+    citations: 40
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:T_ojBgVMvoEC
     scholar_title: 'M2h2: A multimodal multiparty hindi dataset for humor recognition
       in conversations'
   Investigating gender bias in BERT:
-    citations: 176
+    citations: 178
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:pS0ncopqnHgC
     scholar_title: Investigating gender bias in bert
   Information fusion for affective computing and sentiment analysis:
-    citations: 33
+    citations: 35
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:RJOyoaXV5v8C
     scholar_title: Information fusion for affective computing and sentiment analysis
   Improving multimodal fusion with hierarchical mutual information maximization for multimodal sentiment analysis:
-    citations: 911
+    citations: 973
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:c1e4I3QdEKYC
     scholar_title: Improving multimodal fusion with hierarchical mutual information
       maximization for multimodal sentiment analysis
@@ -689,7 +704,7 @@ papers:
     scholar_title: Improving distantly supervised relation extraction with self-ensemble
       noise filtering
   'Exploring the role of context in utterance-level emotion, act and intent classification in conversations: An empirical study':
-    citations: 29
+    citations: 30
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:L_l9e5I586QC
     scholar_title: 'Exploring the role of context in utterance-level emotion, act
       and intent classification in conversations: An empirical study'
@@ -704,7 +719,7 @@ papers:
     scholar_title: Discriminative dictionary design for action classification in still
       images and videos
   'Deep neural approaches to relation triplets extraction: a comprehensive survey':
-    citations: 83
+    citations: 87
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:isU91gLudPYC
     scholar_title: 'Deep neural approaches to relation triplets extraction: A comprehensive
       survey'
@@ -717,12 +732,12 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:zwpXiJ37cpgC
     scholar_title: Causal augmentation for causal sentence classification
   Bi-bimodal modality fusion for correlation-controlled multimodal sentiment analysis:
-    citations: 374
+    citations: 387
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:SAZ1SQo2q1kC
     scholar_title: Bi-bimodal modality fusion for correlation-controlled multimodal
       sentiment analysis
   Aspect sentiment triplet extraction using reinforcement learning:
-    citations: 55
+    citations: 57
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:z6xuaG2dYH0C
     scholar_title: Aspect sentiment triplet extraction using reinforcement learning
   Affect recognition for multimodal natural language processing:
@@ -730,7 +745,7 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:DkZNVXde3BIC
     scholar_title: Affect recognition for multimodal natural language processing
   'Utterance-level dialogue understanding: An empirical study':
-    citations: 26
+    citations: 27
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:QUX0mv85b1cC
     scholar_title: 'Utterance-level dialogue understanding: An empirical study'
   Social media marketing and financial forecasting:
@@ -738,22 +753,22 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:An6A6Jpfc1oC
     scholar_title: Social media marketing and financial forecasting
   'SenticNet 6: Ensemble application of symbolic and subsymbolic AI for sentiment analysis':
-    citations: 640
+    citations: 646
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:eO3_k5sD8BwC
     scholar_title: 'SenticNet 6: Ensemble application of symbolic and subsymbolic
       AI for sentiment analysis'
   'MTAG: Modal-temporal attention graph for unaligned human multimodal language sequences':
-    citations: 200
+    citations: 206
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:CNPyR2KL9-0C
     scholar_title: 'Mtag: Modal-temporal attention graph for unaligned human multimodal
       language sequences'
   'MISA: Modality-Invariant and -Specific Representations for Multimodal Sentiment Analysis':
-    citations: 1937
+    citations: 2109
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:5bg8sr1QxYwC
     scholar_title: 'Misa: Modality-invariant and-specific representations for multimodal
       sentiment analysis'
   'MIME: MIMicking emotions for empathetic response generation':
-    citations: 356
+    citations: 365
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:69ZgNCALVd0C
     scholar_title: 'MIME: MIMicking emotions for empathetic response generation'
   'KinGDOM: Knowledge-Guided DOMain adaptation for sentiment analysis':
@@ -761,69 +776,69 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:kF1pexMAQbMC
     scholar_title: 'KinGDOM: Knowledge-Guided DOMain adaptation for sentiment analysis'
   Dialogue systems with audio context:
-    citations: 47
+    citations: 48
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:ziOE8S1-AIUC
     scholar_title: Dialogue systems with audio context
   'COSMIC: Commonsense knowledge for emotion identification in conversations':
-    citations: 588
+    citations: 606
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:SnGPuo6Feq8C
     scholar_title: 'Cosmic: Commonsense knowledge for emotion identification in conversations'
   Conversational Transfer Learning for Emotion Recognition:
-    citations: 153
+    citations: 154
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:HhcuHIWmDEUC
     scholar_title: Conversational Transfer Learning for Emotion Recognition
   'CMU-MOSEAS: A multimodal language dataset for Spanish, Portuguese, German and French':
-    citations: 111
+    citations: 114
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:JTqpx9DYBaYC
     scholar_title: 'CMU-MOSEAS: A multimodal language dataset for Spanish, Portuguese,
       German and French'
   'Beneath the tip of the iceberg: Current challenges and new directions in sentiment analysis research':
-    citations: 488
+    citations: 502
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:kzcSZmkxUKAC
     scholar_title: 'Beneath the tip of the iceberg: Current challenges and new directions
       in sentiment analysis research'
   'Anaphora and coreference resolution: A review':
-    citations: 311
+    citations: 313
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:fFSKOagxvKUC
     scholar_title: 'Anaphora and coreference resolution: A review'
   Towards Multimodal Sarcasm Detection (An Obviously Perfect Paper):
-    citations: 577
+    citations: 601
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:-95Q15plzcUC
     scholar_title: Towards Multimodal Sarcasm Detection (An _Obviously_ Perfect Paper)
   'The Nitty-GRITties of Success: Computational Analysis of Grit From Language':
-    citations: 0
+    citations: 1
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:oi2SiIJ9l4AC
     scholar_title: 'The Nitty–GRITties of Success: Computational Analysis of Grit
       From Language'
   Sentiment and Sarcasm Classification with Multitask Learning:
-    citations: 286
+    citations: 290
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:SjuI4pbJlxcC
     scholar_title: Sentiment and Sarcasm Classification with Multitask Learning
   Multi-task Learning for Multi-Modal Emotion Recognition and Sentiment Analysis:
-    citations: 321
+    citations: 329
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:1DsIQWDZLl8C
     scholar_title: Multi-task Learning for Multi-modal Emotion Recognition and Sentiment
       Analysis
   'MELD: A multimodal multi-party dataset for emotion recognition in conversations':
-    citations: 2664
+    citations: 2791
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:MhiOAD_qIWkC
     scholar_title: 'Meld: A multimodal multi-party dataset for emotion recognition
       in conversations'
   Factorized multimodal transformer for multimodal sequential learning:
-    citations: 71
+    citations: 73
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:-nhnvRiOwuoC
     scholar_title: Factorized multimodal transformer for multimodal sequential learning
   'Emotion Recognition in Conversation: Research Challenges, Datasets, and Recent Advances':
-    citations: 770
+    citations: 792
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:kWvqk_afx_IC
     scholar_title: 'Emotion Recognition in Conversation: Research Challenges, Datasets,
       and Recent Advances'
   'DialogueRNN: An attentive RNN for emotion detection in conversations':
-    citations: 1387
+    citations: 1436
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:L1USKYWJimsC
     scholar_title: 'Dialoguernn: An attentive rnn for emotion detection in conversations'
   'DialogueGCN: A Graph Convolutional Neural Network for Emotion Recognition in Conversation':
-    citations: 1169
+    citations: 1219
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:KNjnJ3z-R6IC
     scholar_title: 'DialogueGCN: A Graph Convolutional Neural Network for Emotion
       Recognition in Conversation'
@@ -832,16 +847,16 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:3bvyWxjaHKcC
     scholar_title: An Attention-Based Model for Learning Dynamic Interaction Networks
   Sentiment analysis is a big suitcase:
-    citations: 619
+    citations: 635
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:48xauSegjOkC
     scholar_title: Sentiment analysis is a big suitcase
   'SenticNet 5: Discovering conceptual primitives for sentiment analysis by means of context embeddings':
-    citations: 579
+    citations: 582
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:nZcligLrVowC
     scholar_title: 'SenticNet 5: discovering conceptual primitives for sentiment analysis
       by means of context embeddings'
   Recent trends in deep learning based natural language processing:
-    citations: 4990
+    citations: 5036
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:BJbdYPG6LGMC
     scholar_title: Recent trends in deep learning based natural language processing
   'OntoSenticNet: A commonsense ontology for sentiment analysis':
@@ -849,70 +864,70 @@ papers:
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:5icHVeHT4IsC
     scholar_title: 'OntoSenticNet: A commonsense ontology for sentiment analysis'
   'Multimodal Sentiment Analysis: Addressing Key Issues and Setting Up the Baselines':
-    citations: 351
+    citations: 363
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:LgRImbQfgY4C
     scholar_title: 'Multimodal Sentiment Analysis: Addressing Key Issues and Setting
       Up the Baselines'
   Multimodal sentiment analysis using hierarchical fusion with context modeling:
-    citations: 502
+    citations: 511
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:tH6gc1N1XXoC
     scholar_title: Multimodal sentiment analysis using hierarchical fusion with context
       modeling
   'Multimodal language analysis in the wild: CMU-MOSEI dataset and interpretable dynamic fusion graph':
-    citations: 2666
+    citations: 2831
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:RoXSNcbkSzsC
     scholar_title: 'Multimodal language analysis in the wild: Cmu-mosei dataset and
       interpretable dynamic fusion graph'
   Multi-attention recurrent network for human communication comprehension:
-    citations: 765
+    citations: 778
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:sJsF-0ZLhtgC
     scholar_title: Multi-attention recurrent network for human communication comprehension
   Modeling inter-aspect dependencies for aspect-based sentiment analysis:
-    citations: 95
+    citations: 97
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:5MTHONV0fEkC
     scholar_title: Modeling inter-aspect dependencies for aspect-based sentiment analysis
   Memory fusion network for multi-view sequential learning:
-    citations: 1326
+    citations: 1364
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:_OXeSy2IsFwC
     scholar_title: Memory fusion network for multi-view sequential learning
   'CASCADE: Contextual sarcasm detection in online discussion forums':
-    citations: 283
+    citations: 287
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:LdasjJ6CEcoC
     scholar_title: 'Cascade: Contextual sarcasm detection in online discussion forums'
   A deep learning approach for multimodal deception detection:
-    citations: 180
+    citations: 185
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:8xutWZnSdmoC
     scholar_title: A deep learning approach for multimodal deception detection
   Tensor fusion network for multimodal sentiment analysis:
-    citations: 3200
+    citations: 3381
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:ybfzIt2tCtgC
     scholar_title: Tensor Fusion Network for Multimodal Sentiment Analysis
   Multi-level multiple attentions for contextual multimodal sentiment analysis:
-    citations: 277
+    citations: 279
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:zCSUwVk65WsC
     scholar_title: Multi-level multiple attentions for contextual multimodal sentiment
       analysis
   Ensemble application of convolutional neural networks and multiple kernel learning for multimodal sentiment analysis:
-    citations: 259
+    citations: 261
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Aul-kAQHnToC
     scholar_title: Ensemble application of convolutional neural networks and multiple
       kernel learning for multimodal sentiment analysis
   Deep learning-based document modeling for personality detection from text:
-    citations: 777
+    citations: 781
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:jgBuDB5drN8C
     scholar_title: Deep learning-based document modeling for personality detection
       from text
   Context-dependent sentiment analysis in user-generated videos:
-    citations: 1297
+    citations: 1329
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:43bX7VzcjpAC
     scholar_title: Context-dependent sentiment analysis in user-generated videos
   'A review of affective computing: From unimodal analysis to multimodal fusion':
-    citations: 2468
+    citations: 2576
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:MpfHP-DdYjUC
     scholar_title: 'A review of affective computing: From unimodal analysis to multimodal
       fusion'
   'SenticNet 4: A semantic resource for sentiment analysis based on conceptual primitives':
-    citations: 452
+    citations: 456
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:IaI1MmNe2tcC
     scholar_title: 'SenticNet 4: A semantic resource for sentiment analysis based
       on conceptual primitives'
@@ -922,65 +937,65 @@ papers:
     scholar_title: 'Sentic LDA: Improving on LDA with semantic similarity for aspect-based
       sentiment analysis'
   'Multilingual sentiment analysis: state of the art and independent comparison of techniques':
-    citations: 396
+    citations: 399
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:r_AWSJRzSzQC
     scholar_title: 'Multilingual sentiment analysis: state of the art and independent
       comparison of techniques'
   Fusing audio, visual and textual clues for sentiment analysis from multimodal content:
-    citations: 724
+    citations: 728
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:1lhNe0rCu4AC
     scholar_title: Fusing audio, visual and textual clues for sentiment analysis from
       multimodal content
   Convolutional MKL based multimodal emotion recognition and sentiment analysis:
-    citations: 800
+    citations: 806
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:gVv57TyPmFsC
     scholar_title: Convolutional MKL based multimodal emotion recognition and sentiment
       analysis
   Aspect extraction for opinion mining with a deep convolutional neural network:
-    citations: 1098
+    citations: 1103
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:uDGL6kOW6j0C
     scholar_title: Aspect extraction for opinion mining with a deep convolutional
       neural network
   A deeper look into sarcastic tweets using deep convolutional neural networks:
-    citations: 521
+    citations: 525
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:wMgC3FpKEyYC
     scholar_title: A deeper look into sarcastic tweets using deep convolutional neural
       networks
   Towards an intelligent framework for multimodal affective data analysis:
-    citations: 309
+    citations: 312
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:jL-93Qbq4QoC
     scholar_title: Towards an intelligent framework for multimodal affective data
       analysis
   Sentiment data flow analysis by means of dynamic linguistic patterns:
-    citations: 183
+    citations: 184
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:nVrZBo8bIpAC
     scholar_title: Sentiment data flow analysis by means of dynamic linguistic patterns
   ? Deep convolutional neural network textual features and multiple kernel learning
     for utterance-level multimodal sentiment analysis
-  : citations: 710
+  : citations: 715
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:Ak0FvsSvgGUC
     scholar_title: Deep convolutional neural network textual features and multiple
       kernel learning for utterance-level multimodal sentiment analysis
   'Sentic patterns: Dependency-based rules for concept-level sentiment analysis':
-    citations: 480
-    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=200&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:vDZJ-YLwNdEC
+    citations: 483
+    scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:vDZJ-YLwNdEC
     scholar_title: 'Sentic patterns: Dependency-based rules for concept-level sentiment
       analysis'
   'EmoSenticSpace: A novel framework for affective common-sense reasoning':
-    citations: 226
+    citations: 227
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:OP4eGU-M3BUC
     scholar_title: 'EmoSenticSpace: A novel framework for affective common-sense reasoning'
   Enhanced SenticNet with affective labels for concept-based opinion mining:
-    citations: 285
+    citations: 288
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:v1_lew4L6wgC
     scholar_title: Enhanced SenticNet with affective labels for concept-based opinion
       mining
   'SMSFR: SMS-Based FAQ Retrieval System':
-    citations: 6
+    citations: 7
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:bVQMTfhMCi4C
     scholar_title: 'Smsfr: Sms-based faq retrieval system'
   Merging SenticNet and WordNet-Affect emotion lists for sentiment analysis:
-    citations: 131
+    citations: 132
     scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=oS6gRc4AAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=oS6gRc4AAAAJ:gKiMpY-AVTkC
     scholar_title: Merging SenticNet and WordNet-Affect emotion lists for sentiment
       analysis
