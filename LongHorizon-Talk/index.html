@@ -1223,6 +1223,14 @@ svg text { font-family: var(--sans); }
 .bmx .mem { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 1.5; } .bmx .mem.fl3 { animation: bmfl3 1.2s ease-out; } @keyframes bmfl3 { 0% { fill: var(--acc); } 100% { fill: var(--acc-soft); } }
 .bmx .arw { fill: none; stroke: var(--ink2); stroke-width: 2; } .bmx .arw.w { stroke: var(--acc); stroke-dasharray: 7 5; } .bmx .arw.by { stroke: #b4232a; stroke-dasharray: 7 5; }
 .bmx .ah { fill: var(--ink2); } .bmx .ah.w { fill: var(--acc); } .bmx .ah.by { fill: #b4232a; } .bmx .ex.by { fill: #b4232a; }
+
+/* kbi scene */
+.bmx .ec { fill: #f1f2f5; stroke: #fff; stroke-width: 2.5; transition: fill .5s, fill-opacity .5s; } .bmx .br { stroke: var(--acc); stroke-width: 2.5; fill: none; }
+
+/* k37 summary: second row */
+#k37 .card.arm.ct { border-top: 3px solid var(--ok); } #k37 .ct2 { margin-top: 18px; } #k37 .c-ok { color: var(--ok); } #k37 .ct .st37 div { grid-template-columns: 230px minmax(0, 1fr); }
+#k37 .card.arm h3 { font-size: 36px; } #k37 .st37 b { font-size: 42px; } #k37 .st37 span { font-size: 22px; } #k37 .card.arm { padding: 18px 38px 14px; }
+.bmx .ph { font: 500 16px var(--mono); letter-spacing: .1em; fill: var(--ink3); opacity: .55; transition: fill .3s, opacity .3s; } .bmx .ph.on { fill: var(--acc); font-weight: 700; opacity: 1; } .bmx .ph.q.on { font-weight: 600; }
 /* ---------- controls */
 .ctl { position: absolute; right: 22px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; z-index: 10; }
 .app:hover .ctl, .ctl:focus-within { opacity: 1; }
@@ -2194,6 +2202,14 @@ svg text { font-family: var(--sans); }
   <p class="cite">Feng, Huang, Poria. <i>BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation.</i> arXiv:2609.35551, 2026.</p>
 </section>
 
+<section class="slide light" id="kbe" data-sec="Across tasks · BaRe-Mem">
+  <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · Overview</div>
+  <h2 class="ttl t2">One question passes through BaRe-Mem in six steps</h2>
+  <div class="body" style="--top:196px">
+    <svg id="bme" class="fl bmx" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="A question arrives. The central model and three advisors answer. The reliability memory scores each answer. The consult rule compares 0.66 with 0.55 and the model consults. Attention weights are 1.00, 0.42 and 0.13. A check marks each answer and both memories update."></svg>
+  </div>
+</section>
+
 <section class="slide light" id="kb2" data-sec="Across tasks · BaRe-Mem" data-manual>
   <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · The method</div>
   <h2 class="ttl t2">BaRe-Mem scores every candidate answer with uncertain weights</h2>
@@ -2208,11 +2224,19 @@ svg text { font-family: var(--sans); }
   <p class="cite">Feng, Huang, Poria. <i>BaRe-Mem: Bayesian Reliability Memory for Robust and Adaptive Agent Consultation.</i> arXiv:2609.35551, 2026.</p>
 </section>
 
+<section class="slide light" id="kbi" data-sec="Across tasks · BaRe-Mem">
+  <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · What the memory sees</div>
+  <h2 class="ttl t2">Each advisor has own weights and every answer uses the shared weights</h2>
+  <div class="body" style="--top:196px">
+    <svg id="bmi" class="fl bmx" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="The central model embeds the question and the answer. The question embedding goes into the block of the answering advisor and the answer embedding goes into a shared block. The score adds the advisor part, the answer part and a constant."></svg>
+  </div>
+</section>
+
 <section class="slide light" id="kbs" data-sec="Across tasks · BaRe-Mem">
   <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · One cycle</div>
   <h2 class="ttl t2">The memory reads a reliability, checks the answer and writes the outcome</h2>
   <div class="body" style="--top:196px">
-    <svg id="bms" class="fl bmx" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="One cycle of BaRe-Mem on a memory with three weights. Read: the features x of advisor A’s answer give an expected score of 0 and an uncertainty of 2 from the mean m and the covariance S, and a reliability of 0.50. Check: the answer is right, the surprise is 1 and the gain is one third for the weight of advisor A and for the shared weight. Write: the mean becomes one third for those two weights and the covariance shrinks. Read again: advisor A has reliability 0.70 and advisor B, with no check, has 0.58 through the shared weight."></svg>
+    <svg id="bms" class="fl bmx" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="One cycle of BaRe-Mem on a memory with three weights. Read: the features x of advisor A’s answer give an expected score of 0 and an uncertainty of 2 from the mean m and the covariance S, and a reliability of 0.50. Check: the answer is right, the surprise is 1 and the gain is one third for the weight of advisor A and for the shared weight. Write: the mean becomes one third for those two weights and the covariance shrinks. The check then finds advisor B wrong. At question 2 advisor A has reliability 0.65 and advisor B has 0.35."></svg>
   </div>
 </section>
 
@@ -2221,8 +2245,8 @@ svg text { font-family: var(--sans); }
   <h2 class="ttl t2">The update is exact and needs no training</h2>
   <div class="body ky" style="--top:224px">
     <div class="c3">
-      <div class="col"><p class="ch"><b>1</b>The same update for one score</p><p class="fm">μ′ = (1 − K) μ + K s</p><p class="fm f2">K = v / (1 + v)</p><table class="hd2 st4"><tr><td>K</td><td>the weight on the new outcome. K is large under high uncertainty and shrinks with every check.</td></tr><tr><td>Before</td><td>v = 2 gives K = 0.67 and μ moves from 0 to 0.67.</td></tr></table></div>
-      <div class="col an fade" data-s="1"><p class="ch"><b>2</b>One advisor over three checks</p><p class="hl">Reliability p</p><div class="hbx w2" id="b3a"></div><p class="hl">Weight K on each outcome</p><div class="hbx w2" id="b3b"></div><p class="sm s1">The example from the paper’s Figure 1</p></div>
+      <div class="col"><p class="ch"><b>1</b>One answer after the write</p><p class="sm s1" style="margin:0 0 10px">The previous slide gave μ = x<sup>T</sup>m, the answer’s expected score, and v = x<sup>T</sup>S x, its uncertainty. Read the same answer again after the write:</p><p class="fm f2">μ′ = x<sup>T</sup>( m + g (s − μ) )</p><p class="fm f2" style="padding-left:1.45em">= μ + K (s − μ)</p><p class="fm f2">with K = x<sup>T</sup>g = v / (1 + v)</p><table class="hd2 st4"><tr><td>K</td><td>the share of the surprise s − μ in the new score</td></tr><tr><td>Question 1</td><td>Advisor A reads v = 2.00. K = 2 / 3 = 0.67 and μ moves from 0 to 0.67.</td></tr><tr><td>Question 2</td><td>Advisor A reads v = 0.63. The next K is 0.63 / 1.63 = 0.38.</td></tr></table></div>
+      <div class="col an fade" data-s="1"><p class="ch"><b>2</b>One advisor over three checks</p><p class="hl">Reliability p</p><div class="hbx w2" id="b3a"></div><p class="hl">Weight K on each outcome</p><div class="hbx w2" id="b3b"></div><p class="sm s1">A separate example from the paper’s Figure 1: one advisor with a single weight of its own</p></div>
       <div class="col an fade" data-s="2"><p class="ch"><b>3</b>What this gives</p><table class="hd2 st4"><tr><td>No training</td><td>The central model and the advisors stay frozen.</td></tr><tr><td>Exact</td><td>The result equals a full fit on all checks so far.</td></tr><tr><td>Any order</td><td>The same evidence gives the same memory in any order.</td></tr><tr><td>No leak</td><td>The model reads a reliability before it writes that question’s outcome.</td></tr></table></div>
     </div>
     <div class="bot an fade" data-s="3"><div class="key"></div><p>The memory learns fast from the first few outcomes and settles as evidence builds up.</p></div>
@@ -2260,14 +2284,6 @@ svg text { font-family: var(--sans); }
   </div>
 </section>
 
-<section class="slide light" id="kbe" data-sec="Across tasks · BaRe-Mem">
-  <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · End to end</div>
-  <h2 class="ttl t2">One question passes through BaRe-Mem in six steps</h2>
-  <div class="body" style="--top:196px">
-    <svg id="bme" class="fl bmx" viewBox="0 0 1728 704" width="1728" height="704" role="img" aria-label="A question arrives. The central model and three advisors answer. The reliability memory scores each answer. The consult rule compares 0.66 with 0.55 and the model consults. Attention weights are 1.00, 0.42 and 0.13. A check marks each answer and both memories update."></svg>
-  </div>
-</section>
-
 <section class="slide light" id="kb5" data-sec="Across tasks · BaRe-Mem" data-manual>
   <div class="eb"><b>Across tasks</b> · Learning in a memory · BaRe-Mem · Results</div>
   <h2 class="ttl t2">BaRe-Mem beats answering alone even when all the advice is misleading</h2>
@@ -2298,17 +2314,16 @@ svg text { font-family: var(--sans); }
         <div class="st37"><div><b class="c-acc">9 / 9</b><span>settings best with 150 moves</span></div><div><b class="c-acc">+21.4</b><span>points over the base model stating its belief</span></div><div><b class="c-acc"><span class="sym">≤</span>1.0%</b><span>answers while its belief is open</span></div></div>
       </div>
     </div>
-    <div class="card lit4 s37">
-      <div class="hd4"><p class="lab">Across tasks · continual learning</p><h3>Keep learning from one task to the next</h3></div>
-      <div class="h4">
-        <p class="lab">In the weights · <span class="nt b">LiT</span></p>
-        <div class="lt2"><span>task 1</span><i>→</i><span>task 2</span><i>→</i><span>task 3</span><i>→</i><span class="g">…</span></div>
-        <p>LiT trains a small random subset of the model’s own weights, which makes a new task disturb the old ones less.</p>
+    <div class="two2 ct2">
+      <div class="card arm ct">
+        <p class="lab c-ok"><span class="nt">LiT</span> · keep learning in the weights</p>
+        <h3>Training random entries of the model’s own weights keeps the earlier tasks</h3>
+        <div class="st37"><div><b class="c-ok">66.0</b><span>after eight tasks in sequence on Qwen3-8B. LoRA scores 57.5</span></div><div><b class="c-ok">−1.3</b><span>points of forgetting. LoRA loses 10.8</span></div><div><b class="c-ok">5 / 6</b><span>RL settings ahead of LoRA and full fine-tuning</span></div></div>
       </div>
-      <div class="h4">
-        <p class="lab">In a memory, updated online · <span class="nt b">Σ-Mem</span> · <span class="nt b">BaRe-Mem</span></p>
-        <div class="rm2"><span class="fb">feedback</span><i>→</i><span class="ag">agent A<b style="--v:88%"></b></span><span class="ag">agent B<b style="--v:34%"></b></span><span class="ag">agent C<b style="--v:62%"></b></span></div>
-        <p>A reliability memory records which other agents can be trusted and is updated from feedback after each decision, without retraining.</p>
+      <div class="card arm ct">
+        <p class="lab c-ok"><span class="nt">BaRe-Mem</span> · keep learning in a memory</p>
+        <h3>A reliability memory learns from every checked answer with no training</h3>
+        <div class="st37"><div><b class="c-ok">+9.6</b><span>points over answering alone with clean advice</span></div><div><b class="c-ok">68.6</b><span>with all advice misleading. Reading all advisors scores 50.6</span></div><div><b class="c-ok">90 → 21</b><span>% of questions with consultation as advice worsens</span></div></div>
       </div>
     </div>
   </div>
@@ -2668,7 +2683,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
   const D = window.RLVB_DATA;
   const slides = $$(".slide"), frame = $("#frame"), stage = $("#stage"), app = $("#app");
   // Demo scenes keep their motion; every other slide is static: shown complete, with no builds.
-  const SCENES = new Set(["s3", "s4", "s12", "s33", "s40", "d2", "d2b", "d14", "kbs", "kba", "kbr", "kbe"]); slides.forEach(x => { if (!SCENES.has(x.id) && !x.hasAttribute("data-manual")) x.classList.add("static"); });
+  const SCENES = new Set(["s3", "s4", "s12", "s33", "s40", "d2", "d2b", "d14", "kbs", "kba", "kbr", "kbe", "kbi"]); slides.forEach(x => { if (!SCENES.has(x.id) && !x.hasAttribute("data-manual")) x.classList.add("static"); });
   const MODELS = ["Qwen3.5-4B", "Qwen3-VL-4B", "Qwen3-VL-8B"];
   let cur = -1, step = 0, timers = [], auto = true, autoT = 0, gen = 0, entered = false, pendDir = 1;
   const STILL = /^#s\d+e$/.test(location.hash);
@@ -2894,6 +2909,45 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
           { z: [0], seq: sA, dur: 6600, reset() { S = S0; paint(A.cells, S0); clear(); a[0].g.classList.add("hide"); } },
           { z: [1], seq: [[0, () => clear(), 1]], dur: 0 }]) }; } }
 
+    // ---- kbi (keynote): BaRe-Mem, anatomy of a candidate (lab note Part 1): x = [e_k (x) psi_q ; psi_c ; 1], score = w_k' psi_q + w_c' psi_c + w_0.
+    //      The cell shades are illustrative, not data.
+    { const R = $("#bmi"); if (R) {
+        const sub = (x, y, parts, cls, g) => { const t = T_(x, y, "", cls, g); const fill = ps => { while (t.firstChild) t.removeChild(t.firstChild); let dn = 0; ps.forEach(q => { const a = Array.isArray(q), ts = svg("tspan", a ? { dy: 6, "font-size": "72%" } : (dn ? { dy: -6 } : {}), t); dn = a; ts.textContent = a ? q[0] : q; }); }; fill(parts); t.fill = fill; return t; };
+        const g0 = svg("g", { class: "op" }, R), gx = svg("g", { class: "op" }, R), gw = svg("g", { class: "op" }, R), bo = svg("g", { class: "op" }, R), bs = svg("g", { class: "op" }, R);
+        // what the central model reads, and the two embeddings
+        svg("rect", { x: 0, y: 20, width: 300, height: 56, class: "sg" }, g0); T_(150, 49, "Question", "sgt", g0); svg("rect", { x: 0, y: 96, width: 300, height: 56, class: "sg" }, g0); const aT = T_(150, 125, "", "sgt", g0);
+        const arr = (x1, x2, y) => { P_(`M${x1} ${y} H${x2 - 10}`, "arw", g0); P_(`M${x2 - 12} ${y - 8} L${x2} ${y} L${x2 - 12} ${y + 8} Z`, "ah", g0); };
+        arr(304, 372, 48); arr(304, 372, 124); svg("rect", { x: 376, y: 20, width: 260, height: 132, class: "oc" }, g0); T_(396, 80, "frozen central model", "ot", g0); T_(396, 110, "its hidden states", "gs", g0); arr(640, 706, 48); arr(640, 706, 124);
+        const QO = [.95, .35, .7, .2], CO = [[.85, .25, .5, .7], [.3, .8, .6, .15]], sq = (g, x, y, n) => Array.from({ length: n }, (_, i) => svg("rect", { x: x + i * 46, y, width: 46, height: 46, class: "ec" }, g));
+        const paint = (cs, col, op) => cs.forEach((c, i) => { c.style.fill = op ? col : ""; c.style.fillOpacity = op ? op[i] : 1; });
+        const eq = sq(g0, 716, 25, 4), ec = sq(g0, 716, 101, 4); paint(eq, "var(--acc)", QO);
+        sub(924, 56, ["ψ", ["q"], "   the question’s embedding"], "fr", g0); sub(924, 132, ["ψ", ["c"], "   this answer’s embedding"], "fr", g0);
+        // x: one block per advisor, the shared content block, the constant
+        const BX = [70, 284, 498, 760, 1000], BN = [4, 4, 4, 4, 1], BL = ["BLOCK A", "BLOCK B", "BLOCK C", "ANSWER CONTENT", "1"];
+        T_(0, 264, "x", "vn", gx); const xc = BX.map((x, i) => { T_(x, 218, BL[i], "gl", gx); return sq(gx, x, 230, BN[i]); }); const xn = T_(1090, 260, "", "gs", gx);
+        T_(0, 374, "w", "vn", gw); const wc = BX.map((x, i) => { const g = svg("g", { class: "c" }, gw), w = BN[i] * 46; svg("rect", { x, y: 340, width: w, height: 46 }, g); sub(x + w / 2, 364, i < 3 ? ["w", ["ABC"[i]]] : i === 3 ? ["w", ["c"]] : ["w", ["0"]], "n", g); return g; });
+        [["advisor A on", "this kind of question"], ["advisor B on", "this kind of question"], ["advisor C on", "this kind of question"], ["this kind of answer", "from any advisor"], ["constant", ""]].forEach((l, i) => l.forEach((t, j) => T_(BX[i], 414 + j * 24, t, "gs", gw)));
+        T_(1090, 370, "the memory keeps a mean and a covariance for w", "gs", gw);
+        const fm = sub(0, 556, [""], "fm", gw);
+        P_("M70 462 H682", "br", bo); T_(70, 490, "OWN WEIGHTS · ONE BLOCK FOR EACH ADVISOR", "gl ac", bo); P_("M760 462 H1046", "br", bs); T_(760, 490, "SHARED WEIGHTS", "gl ac", bs);
+        let adv = 0, mode = 0;
+        const draw = () => { aT.textContent = "Advisor " + "AB"[adv] + "’s answer"; paint(ec, "var(--ink)", CO[adv]); xc.forEach((cs, i) => paint(cs, i < 3 ? "var(--acc)" : "var(--ink)", i < 3 ? (i === adv ? QO : null) : i === 3 ? CO[adv] : [.5]));
+          xn.textContent = "the question’s embedding sits in block " + "AB"[adv] + " and the other blocks stay at zero";
+          fm.fill(["score   wᵀx  =  w", ["AB"[adv]], "ᵀψ", ["q"], "  +  w", ["c"], "ᵀψ", ["c"], "  +  w", ["0"]]);
+          const on = mode === 1 ? [1, 1, 1, 0, 0] : mode === 2 ? [0, 0, 0, 1, 1] : [adv === 0, adv === 1, 0, 1, 1]; wc.forEach((g, i) => g.classList.toggle("hl", !!on[i])); bo.classList.toggle("on", mode >= 1); bs.classList.toggle("on", mode === 2); };
+        const set = (a, m) => { adv = a; mode = m; draw(); };
+        const CAP = [["The frozen central model reads the question with advisor A’s answer.", "Its hidden states give one embedding of the question and one of the answer."], ["x places the question’s embedding in advisor A’s block.", "The answer’s embedding goes into a block every advisor uses."], ["The memory holds a weight for each entry of x. The score adds three parts:", "the advisor on this kind of question, this kind of answer and a constant."], ["With advisor B’s answer the same question embedding lands in block B.", "A different set of weights scores it."], ["Own weights make reliability depend on the advisor and on the kind of question.", "One advisor can rank first on arithmetic and last on reading."], ["Shared weights learn which kinds of answer turn out wrong, whoever wrote them.", "Every check teaches them, so the lesson reaches advisors with few checks."]];
+        const c1 = T_(0, 630, "", "cap", R), c2 = T_(0, 668, "", "cap", R), cap = i => { c1.textContent = i < 0 ? "" : CAP[i][0]; c2.textContent = i < 0 ? "" : CAP[i][1]; };
+        const mk = defs => defs.map(([go, back]) => ({ dur: 0, reset() { back(); }, play() { back(); T(() => go(), 100); }, finish() { go(); } }));
+        set(0, 0);
+        SC.kbi = { parts: mk([
+          [() => { g0.classList.add("on"); set(0, 0); cap(0); }, () => { g0.classList.remove("on"); cap(-1); }],
+          [() => { gx.classList.add("on"); cap(1); }, () => { gx.classList.remove("on"); cap(0); }],
+          [() => { gw.classList.add("on"); cap(2); }, () => { gw.classList.remove("on"); cap(1); }],
+          [() => { set(1, 0); cap(3); }, () => { set(0, 0); cap(2); }],
+          [() => { set(1, 1); cap(4); }, () => { set(1, 0); cap(3); }],
+          [() => { set(1, 2); cap(5); }, () => { set(1, 1); cap(4); }]]) }; } }
+
     // ---- kbs (keynote): BaRe-Mem, one read -> check -> write -> read cycle with real numbers. Toy memory with three weights
     //      (advisor A, advisor B, one shared weight), prior m = 0, S = I (lambda = 1). Formulas: lab note Parts 2 and 3
     //      (mu = x'm, v = x'Sx, p = Phi(mu / sqrt(1 + v)), g = Sx / (1 + v), m += g (s - mu), S -= g (Sx)').
@@ -2904,7 +2958,7 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const put = (c, v, flash) => { const s = typeof v === "number" ? fmt(v) : v; if (c.t.textContent !== s && flash) { c.g.classList.remove("fl2"); void c.g.getBBox(); c.g.classList.add("fl2"); } c.t.textContent = s; };
         // a copy of some cells travels to a target and fades there
         const fly = (cells, dx, dy) => cells.forEach((c, i) => { const n = c.g.cloneNode(true); n.setAttribute("class", "c fly"); top.appendChild(n); const mv = typeof dx === "function" ? dx(c, i) : [dx, dy]; requestAnimationFrame(() => requestAnimationFrame(() => { n.style.transform = `translate(${mv[0]}px,${mv[1]}px)`; n.style.opacity = .15; })); setTimeout(() => n.remove(), 1000 / SPEED); });
-        const RY = [112, 172, 232], M0 = [0, 0, 0], S0 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], M1 = [1 / 3, 0, 1 / 3], S1 = [[2 / 3, 0, -1 / 3], [0, 1, 0], [-1 / 3, 0, 2 / 3]], XV = [[1, 0, 1], [0, 1, 1]];
+        const RY = [112, 172, 232], M0 = [0, 0, 0], S0 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], M1 = [1 / 3, 0, 1 / 3], S1 = [[2 / 3, 0, -1 / 3], [0, 1, 0], [-1 / 3, 0, 2 / 3]], M2 = [.5, -.5, 0], S2 = [[.625, .125, -.25], [.125, .625, -.25], [-.25, -.25, .5]], XV = [[1, 0, 1], [0, 1, 1]];
         // memory: m and S
         svg("rect", { x: 300, y: 34, width: 500, height: 268, class: "mb" }, zm); T_(318, 62, "MEMORY", "gl", zm);
         T_(372, 96, "m", "vn", zm); T_(424, 96, "mean", "vs", zm); T_(520, 96, "S", "vn", zm); T_(566, 96, "covariance", "vs", zm);
@@ -2912,24 +2966,28 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const setM = (m, fl) => m.forEach((v, i) => put(mC[i], v, fl)), setS = (S, fl) => S.forEach((r, i) => r.forEach((v, j) => put(sC[i][j], v, fl)));
         // candidate x
         const xT = T_(0, 62, "", "gl", zx); T_(196, 96, "x", "vn", zx);
-        ["advisor A", "advisor B", "shared"].forEach((t, i) => T_(0, RY[i] + 28, t, "rl", zx)); T_(0, RY[2] + 76, "shared: a feature every answer has", "gs", zx);
+        const sub = (x, y, parts, cls) => { const t = T_(x, y, "", cls, zx); parts.forEach(q => { const ts = svg("tspan", Array.isArray(q) ? { dy: 6, "font-size": "72%" } : (t.lastChild && t.lastChild.getAttribute("dy") ? { dy: -6 } : {}), t); ts.textContent = Array.isArray(q) ? q[0] : q; }); return t; };
+        [["ψ", ["q"], " · block A"], ["ψ", ["q"], " · block B"], ["ψ", ["c"], " · shared"]].forEach((q, i) => sub(0, RY[i] + 28, q, "rl"));
+        sub(0, RY[2] + 96, ["x = [ e", ["k"], " ⊗ ψ", ["q"], " ; ψ", ["c"], " ]  ·  ψ", ["q"], " embeds the question in advisor k’s block  ·  ψ", ["c"], " embeds the answer"], "gs");
         const xC = RY.map(y => cell(zx, 160, y, 76, "0"));
         const setX = k => { xT.textContent = "ADVISOR " + "AB"[k] + "’S ANSWER"; XV[k].forEach((v, i) => { put(xC[i], String(v)); xC[i].g.classList.toggle("zero", !v); }); };
         // read-out: mu, v, p (each with the numbers that went into it) and the curve
         T_(860, 62, "READ", "gl ac", zx);
         const line = (y, f, gloss, vx) => { T_(860, y, f, "fm", zx); const v = T_(vx, y, "", "fv", zx), e = T_(vx, y + 32, "", "ex", zx); T_(860, y + 32, gloss, "gs", zx); return (val, ex) => { v.textContent = val == null ? "" : "= " + fmt(val); e.textContent = val == null ? "" : ex; }; };
         const sMu = line(124, "μ = xᵀm", "expected score", 1130), sV = line(206, "v = xᵀS x", "its uncertainty", 1130), sP = line(288, "p = Φ( μ / √(1 + v) )", "reliability", 1250);
-        const RD = [[[0, "0.00 + 0.00"], [2, "1.00 + 0.00 + 0.00 + 1.00"], [.5, "Φ( 0.00 / √3.00 )"]], [[2 / 3, "0.33 + 0.33"], [2 / 3, "0.67 − 0.33 − 0.33 + 0.67"], [.70, "Φ( 0.67 / √1.67 )"]], [[1 / 3, "0.00 + 0.33"], [5 / 3, "1.00 + 0.00 + 0.00 + 0.67"], [.58, "Φ( 0.33 / √2.67 )"]]];
+        const P0 = [[0, "0.00 + 0.00"], [2, "1.00 + 0.00 + 0.00 + 1.00"], [.5, "Φ( 0.00 / √3.00 )"]], RD = [P0, P0, [[.5, "0.50 + 0.00"], [.625, "0.63 − 0.25 − 0.25 + 0.50"], [.65, "Φ( 0.50 / √1.63 )"]], [[-.5, "−0.50 + 0.00"], [.625, "0.63 − 0.25 − 0.25 + 0.50"], [.35, "Φ( −0.50 / √1.63 )"]]];
         const setRead = (r, n) => [sMu, sV, sP].forEach((f, i) => i < n ? f(RD[r][i][0], RD[r][i][1]) : f(null));
         const CX = 1470, CW = 258, CB = 250, px = s => CX + (s + 4) / 9 * CW;
         const shade = svg("path", { class: "sh" }, zx), crv = svg("path", { class: "cv" }, zx); P_(`M${CX} ${CB} H${CX + CW}`, "ax", zx); P_(`M${px(0)} ${CB + 8} V${CB - 196}`, "ax0", zx); T_(px(0), CB + 30, "0", "at", zx); T_(px(0) + 10, CB - 204, "right", "at l", zx); T_(px(0) - 10, CB - 204, "wrong", "at r", zx);
         const pl = T_(px(0) + 14, CB + 30, "shaded share = p", "at l", zx);
         let cur = null, raf = 0;
-        const draw = (mu, s2) => { const sd = Math.sqrt(s2), H = 190 * 1.29 / sd, f = s => CB - H * Math.exp(-((s - mu) ** 2) / (2 * s2)); let d = "", a = `M${px(0)} ${CB}`; for (let s = -4; s <= 5.001; s += .1) { d += (d ? "L" : "M") + px(s).toFixed(1) + " " + f(s).toFixed(1); if (s >= -.001) a += "L" + px(s).toFixed(1) + " " + f(s).toFixed(1); } crv.setAttribute("d", d); shade.setAttribute("d", a + `L${px(5)} ${CB}Z`); };
+        const draw = (mu, s2) => { const sd = Math.sqrt(s2), H = Math.min(200, 190 * 1.29 / sd), f = s => CB - H * Math.exp(-((s - mu) ** 2) / (2 * s2)); let d = "", a = `M${px(0)} ${CB}`; for (let s = -4; s <= 5.001; s += .1) { d += (d ? "L" : "M") + px(s).toFixed(1) + " " + f(s).toFixed(1); if (s >= -.001) a += "L" + px(s).toFixed(1) + " " + f(s).toFixed(1); } crv.setAttribute("d", d); shade.setAttribute("d", a + `L${px(5)} ${CB}Z`); };
         const curve = (mu, s2, now) => { cancelAnimationFrame(raf); pl.style.opacity = mu == null ? 0 : 1; if (mu == null) { cur = null; crv.setAttribute("d", ""); shade.setAttribute("d", ""); return; } if (now || !cur) { cur = [mu, s2]; draw(mu, s2); return; } const from = cur.slice(), t0 = performance.now(); cur = [mu, s2]; (function tick(t) { const k = Math.min(1, (t - t0) / 900), e = 1 - (1 - k) ** 3; draw(from[0] + (mu - from[0]) * e, from[1] + (s2 - from[1]) * e); if (k < 1) raf = requestAnimationFrame(tick); })(t0); };
         // check: outcome, surprise, gain
         P_("M0 346 H1728", "rule", zc); T_(0, 388, "CHECK", "gl ac", zc);
-        svg("rect", { x: 0, y: 410, width: 300, height: 84, class: "oc" }, zc); T_(18, 444, "Advisor A’s answer is right", "ot", zc); T_(18, 476, "s = +1", "os", zc);
+        svg("rect", { x: 0, y: 410, width: 300, height: 84, class: "oc" }, zc); const oT = T_(18, 444, "", "ot", zc), oS = T_(18, 476, "", "os", zc), setOut = k => { oT.textContent = k ? "Advisor B’s answer: wrong" : "Advisor A’s answer: right"; oS.textContent = k ? "s = −1" : "s = +1"; }; setOut(0);
+        const setQ = () => {}, PHT = [["QUESTION 1", 0, 1], ["READ", 150, 1], ["→  ANSWER", 222, 1], ["→  CHECK", 350, 1], ["→  WRITE", 466, 1], ["QUESTION 2", 640, 2], ["READ", 790, 2]].map(([t, x, q], i) => ({ el: T_(x, 22, t, "ph" + (i % 5 ? "" : " q"), top), q, k: i < 5 ? i - 1 : 0 }));
+        const setPh = v => { [zc, zw].forEach(z => { z.style.transition = "opacity .4s"; z.style.opacity = v && v[0] === 2 ? .22 : ""; }); PHT.forEach(o => o.el.classList.toggle("on", !!v && o.q === v[0] && (o.el.classList.contains("q") || o.k === v[1]))); };
         T_(340, 444, "s − μ", "fm", zc); const vE = T_(440, 444, "", "fv", zc), eE = T_(340, 508, "", "ex", zc); T_(340, 476, "the surprise", "gs", zc);
         T_(620, 444, "g = S x / (1 + v)", "fm", zc); T_(620, 476, "the gain: the move for each weight", "gs", zc);
         const gC = [0, 1, 2].map(i => cell(zc, 620 + i * 100, 500, 92, "")), eG = T_(620, 588, "", "ex", zc);
@@ -2946,8 +3004,8 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         // highlights and caption
         let lit = []; const hl = cs => { lit.forEach(c => c.g.classList.remove("hl")); lit = cs; cs.forEach(c => c.g.classList.add("hl")); };
         const muC = k => XV[k].flatMap((v, i) => v ? [xC[i], mC[i]] : []), vC = k => XV[k].flatMap((v, i) => v ? [xC[i], ...XV[k].flatMap((w, j) => w ? [sC[i][j]] : [])] : []);
-        const CAP = [["The memory is a mean m and a covariance S for the weights.", "It holds no model weights."], ["Read. The features x select the candidate’s expected score μ", "and its uncertainty v from m and S. Both give the reliability p."], ["Check. The answer is right. The gain g sets the move", "for each weight from S and x."], ["Write. The gain moves the mean toward the outcome.", "It also takes g (S x)ᵀ out of the covariance."], ["Read again. Advisor A rises from 0.50 to 0.70.", ""], ["Advisor B has no check yet. It rises to 0.58", "through the weight it shares with A."]];
-        const c1 = T_(0, 652, "", "cap", top), c2 = T_(0, 690, "", "cap", top), cap = i => { c1.textContent = i < 0 ? "" : CAP[i][0]; c2.textContent = i < 0 ? "" : CAP[i][1]; const w = i >= 4 ? 620 : 0; c1.setAttribute("x", w); c2.setAttribute("x", w); };
+        const CAP = [["The memory is a mean m and a covariance S for the weights.", "It holds no model weights."], ["Read. The features x select the candidate’s expected score μ", "and its uncertainty v from m and S. Both give the reliability p."], ["The model has answered. A check finds advisor A’s answer right.", "The gain g sets the move for each weight from S and x."], ["Write. The gain moves the mean toward the outcome.", "It also takes g (S x)ᵀ out of the covariance."], ["The check finds advisor B’s answer wrong. The same rule writes it.", "The order of the two writes does not change the result."], ["Question 2. The memory reads both advisors before any new check.", "Advisor A stands at 0.65."], ["Advisor B stands at 0.35. The shared weight rose after A’s check and", "returned to 0 after B’s. It keeps only what holds for both advisors."], ["The memory reads advisor B in the same way before any check.", "Both advisors stand at 0.50."], ["The central model answers question 1 with these reliabilities.", "The checks come after the answer."]];
+        const c1 = T_(0, 652, "", "cap", top), c2 = T_(0, 690, "", "cap", top), cap = i => { c1.textContent = i < 0 ? "" : CAP[i][0]; c2.textContent = i < 0 ? "" : CAP[i][1]; const w = i >= 2 ? 620 : 0; c1.setAttribute("x", w); c2.setAttribute("x", w); };
         const mk = (zs, defs) => defs.map((d, pi) => ({ dur: d.dur,
           reset() { d.z.forEach(q => zs[q].classList.remove("on")); R.classList.add("playing"); d.reset && d.reset(); },
           play() { this.reset(); d.seq.forEach(([ms, f, q]) => T(() => { if (q != null) zs[q].classList.add("on"); f(false); }, ms)); },
@@ -2960,18 +3018,19 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
           { z: [1], dur: 0, seq: [[100, f => { cap(1); setX(0); setRead(0, 1); curve(null); hl(f ? [] : muC(0)); }, 1]], reset() { setRead(0, 0); curve(null); hl([]); cap(0); } },
           { z: [], dur: 0, seq: [[100, f => { setRead(0, 2); hl(f ? [] : vC(0)); }]], reset() { setRead(0, 1); hl([]); } },
           { z: [], dur: 0, seq: [[100, f => { hl([]); setRead(0, 3); curve(0, 3, f); }]], reset() { setRead(0, 2); curve(null); } },
-          { z: [2], dur: 0, seq: [[100, () => { cap(2); setErr(0); setG(0); hl([]); }, 2]], reset() { cap(1); } },
+          { z: [4], dur: 0, seq: [[100, f => { cap(7); setX(1); setRead(1, 3); curve(0, 3, true); bars(.5, .5); }, 4]], reset() { cap(1); setX(0); setRead(0, 3); curve(0, 3, true); } },
+          { z: [], dur: 0, seq: [[100, () => cap(8)]], reset() { cap(7); } },
+          { z: [2], dur: 0, seq: [[100, () => { cap(2); setOut(0); setX(0); setRead(0, 3); setErr(0); setG(0); hl([]); }, 2]], reset() { cap(8); setX(1); setRead(1, 3); } },
           { z: [], dur: 0, seq: [[100, () => setErr(1)]], reset() { setErr(0); } },
           { z: [], dur: 0, seq: [[100, f => { hl(f ? [] : vC(0)); setG(1, !f); }]], reset() { setG(0); hl([]); } },
           { z: [3], dur: 0, seq: [[100, f => { cap(3); setOp(0); hl(f ? [] : mC); f || toM(); }, 3], [1000, f => setM(M1, !f)]], reset() { setM(M0); hl([]); cap(2); } },
           { z: [], dur: 0, seq: [[100, () => { hl([]); setOp(1); }]], reset() { setOp(0); } },
           { z: [], dur: 0, seq: [[100, f => { hl(f ? [] : sC.flat()); f || toS(); }], [1000, f => setS(S1, !f)], [2300, () => hl([])]], reset() { setS(S0); hl([]); } },
-          { z: [4], dur: 0, seq: [[100, f => { cap(4); setX(0); bars(.5, .5); setRead(1, 1); hl(f ? [] : muC(0)); }, 4]], reset() { setRead(0, 3); curve(0, 3, true); hl([]); cap(3); } },
-          { z: [], dur: 0, seq: [[100, f => { setRead(1, 2); hl(f ? [] : vC(0)); }]], reset() { setRead(1, 1); hl([]); } },
-          { z: [], dur: 0, seq: [[100, f => { hl([]); setRead(1, 3); curve(2 / 3, 5 / 3, f); bars(.70, .5); }]], reset() { setRead(1, 2); curve(0, 3, true); bars(.5, .5); } },
-          { z: [], dur: 0, seq: [[100, f => { setX(1); cap(5); setRead(2, 1); hl(f ? [] : muC(1)); }]], reset() { setX(0); setRead(1, 3); hl([]); cap(4); } },
-          { z: [], dur: 0, seq: [[100, f => { setRead(2, 2); hl(f ? [] : vC(1)); }]], reset() { setRead(2, 1); hl([]); } },
-          { z: [], dur: 0, seq: [[100, f => { hl([]); setRead(2, 3); curve(1 / 3, 8 / 3, f); bars(.70, .58); }]], reset() { setRead(2, 2); curve(2 / 3, 5 / 3, true); bars(.70, .5); } }]) }; } }
+          { z: [], dur: 0, seq: [[100, f => { cap(4); setOut(1); setX(1); setRead(0, 0); curve(null); setErr(0); setG(0); setOp(0); hl(f ? [] : [...mC, ...sC.flat()]); }], [500, f => { setM(M2, !f); setS(S2, !f); }], [1900, () => hl([])]], reset() { setOut(0); setX(0); setRead(0, 3); curve(0, 3, true); setErr(1); setG(1); setOp(1); setM(M1); setS(S1); hl([]); cap(3); } },
+          { z: [], dur: 0, seq: [[100, f => { setQ(2); cap(5); setX(0); setRead(2, 3); curve(.5, .625, f); bars(.65, .5); }]], reset() { setQ(1); cap(4); setX(1); setRead(0, 0); curve(null); bars(.5, .5); } },
+          { z: [], dur: 0, seq: [[100, f => { cap(6); setX(1); setRead(3, 3); curve(-.5, .625, f); bars(.65, .35); }]], reset() { cap(5); setX(0); setRead(2, 3); curve(.5, .625, true); bars(.65, .5); } }]) };
+        const PH = [[1, -1], [1, 0], [1, 0], [1, 0], [1, 0], [1, 1], [1, 2], [1, 2], [1, 2], [1, 3], [1, 3], [1, 3], [1, 3], [2, 0], [2, 0]];
+        SC.kbs.parts.forEach((p, i) => { const r = p.reset, f = p.finish, pl = p.play; p.reset = function () { r.call(p); setPh(i ? PH[i - 1] : null); }; p.finish = function () { f.call(p); setPh(PH[i]); }; p.play = function () { pl.call(p); setPh(PH[i]); }; }); } }
 
     // ---- kba (keynote): BaRe-Mem, reliability-guided attention on a toy prompt (lab note Part 4): beta_k = gamma log(p_k / max p),
     //      gamma = 3, added to the attention logits of advisor k's tokens; the softmax turns it into the weight (p_k / max p)^gamma.
@@ -3064,18 +3123,18 @@ window.RLVB_DATA={"candle": {"members": ["boreas", "eurus", "notus", "zephyr", "
         const row = (i, r, a, b, cls) => { const y = 106 + r * 40; T_(SX(i) + 6, y, a, "rt", sg[i]); if (b != null) T_(SX(i) + SW - 6, y, b, "rv " + (cls ? "hi" : ""), sg[i]); P_(`M${SX(i)} ${y + 13} H${SX(i) + SW}`, "rule", sg[i]); };
         row(0, 0, "a new question q");
         row(1, 0, "own answer", "a₀"); row(1, 1, "Advisor A", "a₁"); row(1, 2, "Advisor B", "a₂"); row(1, 3, "Advisor C", "a₃"); T_(SX(1) + 6, 264, "the prompt omits a₀", "ex", sg[1]);
-        row(2, 0, "own answer", "κ = 0.55", "a"); row(2, 1, "Advisor A", "T = 0.80", "a"); row(2, 2, "Advisor B", "0.60"); row(2, 3, "Advisor C", "0.40");
-        row(3, 0, "Tρ + (1 − T)(κ − δ)"); row(3, 1, "0.60 + 0.06", "= 0.66"); row(3, 2, "0.66 ≥ κ = 0.55"); row(3, 3, "decision", "consult", "a");
+        row(2, 0, "own answer", "0.55", "a"); row(2, 1, "Advisor A", "0.80", "a"); row(2, 2, "Advisor B", "0.60"); row(2, 3, "Advisor C", "0.40");
+        row(3, 0, "accuracy with advice", "0.66"); row(3, 1, "accuracy alone", "0.55"); row(3, 2, "0.66 ≥ 0.55"); row(3, 3, "decision", "consult", "a");
         row(4, 0, "weight on A", "1.00"); row(4, 1, "weight on B", "0.42"); row(4, 2, "weight on C", "0.13"); row(4, 3, "final answer", "a", "a");
         row(5, 0, "own answer", "✗"); row(5, 1, "Advisor A", "✓", "a"); row(5, 2, "Advisor B", "✗"); row(5, 3, "Advisor C", "✗"); row(5, 4, "final answer", "✓", "a");
         // the two memories and the read, write and bypass paths
         const mem = (x, w, t, s) => { const g = svg("g", { class: "op" }, R), r = svg("rect", { x, y: 372, width: w, height: 92, class: "mem" }, g); T_(x + 18, 404, t, "gl ac", g); T_(x + 18, 442, s, "fr", g); return { g, r }; };
-        const m1 = mem(SX(1), SX(2) + SW - SX(1), "RELIABILITY MEMORY", "w ~ N( m, S ) · one memory for every candidate"), m2 = mem(SX(3), SW, "CONSULT MEMORY", "ρ̂ = 0.75 · δ̂ = 0.25");
+        const m1 = mem(SX(1), SX(2) + SW - SX(1), "RELIABILITY MEMORY", "one memory for every candidate answer"), m2 = mem(SX(3), SW, "CONSULT MEMORY", "the value of advice");
         const rd = (x, y, g) => { P_(`M${x} 372 V${y + 12}`, "arw", g); ah(x, y, "u", "", g); T_(x + 14, 340, "read", "ex", g); }; rd(SX(2) + SW / 2, 284, m1.g); rd(SX(3) + SW / 2 - 60, 284, m2.g);
         const wg = svg("g", { class: "op" }, R), WX = SX(5) + SW / 2 + 40; P_(`M${WX} 296 V520 H${SX(1) + 200} V476`, "arw w", wg); P_(`M${SX(3) + SW / 2} 520 V476`, "arw w", wg); ah(SX(1) + 200, 464, "u", "w", wg); ah(SX(3) + SW / 2, 464, "u", "w", wg);
-        T_(SX(1) + 220, 508, "each checked candidate updates m and S", "ex", wg); T_(SX(3) + SW / 2 + 20, 508, "the checked final answer updates ρ̂ and δ̂", "ex", wg);
-        const bg = svg("g", { class: "op" }, R), BX = SX(5) + SW / 2 - 40; P_(`M${SX(3) + SW - 30} 284 V322 H${BX} V306`, "arw by", bg); ah(BX, 294, "u", "by", bg); T_(SX(4) + 4, 346, "below κ: keep the own answer", "ex by", bg);
-        const CAP = [["A new question arrives.", ""], ["The central model answers alone and three advisors answer too.", "The own answer never enters the prompt as advice."], ["The reliability memory scores every candidate answer.", "κ scores the own answer and T scores the best advisor."], ["The consult memory supplies ρ and δ. Consultation promises 0.66 and a solo answer promises 0.55.", "The model consults."], ["The central model reads the three advisor answers. The reliabilities bias its attention toward advisor A.", "It writes the final answer."], ["A check marks every candidate answer and the final answer right or wrong.", ""], ["The check results update both memories in closed form.", "The next question reads the updated memories."], ["A consultation value below κ sends the model down the red path.", "It keeps its own answer and skips step 5."]];
+        T_(SX(1) + 220, 508, "each checked answer updates this memory", "ex", wg); T_(SX(3) + SW / 2 + 20, 508, "the checked final answer updates this memory", "ex", wg);
+        const bg = svg("g", { class: "op" }, R), BX = SX(5) + SW / 2 - 40; P_(`M${SX(3) + SW - 30} 284 V322 H${BX} V306`, "arw by", bg); ah(BX, 294, "u", "by", bg); T_(SX(4) + 4, 346, "lower with advice: keep the own answer", "ex by", bg);
+        const CAP = [["A new question arrives.", ""], ["The central model answers alone and three advisors answer too.", "The own answer never enters the prompt as advice."], ["The reliability memory scores every candidate answer.", "The own answer scores 0.55 and the best advisor scores 0.80."], ["The consult memory estimates the accuracy with advice: 0.66. A solo answer promises 0.55.", "The model consults."], ["The central model reads the three advisor answers. The reliabilities bias its attention toward advisor A.", "It writes the final answer."], ["A check marks every candidate answer and the final answer right or wrong.", ""], ["The check results update both memories in closed form.", "The next question reads the updated memories."], ["An estimate with advice below the solo value sends the model down the red path.", "It keeps its own answer and skips step 5."]];
         const c1 = T_(0, 600, "", "cap", R), c2 = T_(0, 638, "", "cap", R), cap = i => { c1.textContent = i < 0 ? "" : CAP[i][0]; c2.textContent = i < 0 ? "" : CAP[i][1]; };
         const cur = i => hd.forEach((h, j) => h.setAttribute("class", "stn" + (j === i ? " cur" : "")));
         const fl = () => [m1.r, m2.r].forEach(r => { r.classList.remove("fl3"); void getComputedStyle(r).opacity; r.classList.add("fl3"); });
