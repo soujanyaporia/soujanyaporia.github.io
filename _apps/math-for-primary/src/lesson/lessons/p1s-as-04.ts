@@ -6,7 +6,7 @@ import {say} from './shared-early';
 /** The idea: = means both sides are worth the same, like a balanced seesaw. What children get wrong: 3 + 4 = □ + 2 filled with 7. */
 /** A balance: cubes on the left (blue, pink) and right. tip below 0 dips left. */
 const stack=(id:string,cx:number,y:number,a:number,c:number,f:'blue'|'orange',g:'pink'|'yellow'):Picture=>Array.from({length:a+c},(_,i)=>box(`${id}${i}`,cx-17+(i%5)*8.6,y-4.4-Math.floor(i/5)*8.6,8,8,i<a?f:g));
-const bal=(a:number,c:number,d:number,e:number,o:{words?:boolean;q?:boolean;eq?:boolean}={}):Picture=>{const L=a+c,R=d+e,t=L>R?-1:L<R?1:0,ly=62-t*-6,ry=62+t*-6;
+const bal=(a:number,c:number,d:number,e:number,o:{words?:boolean;q?:boolean;eq?:boolean}={}):Picture=>{const L=a+c,R=d+e,t=L>R?-1:L<R?1:0,ly=62-t*6,ry=62+t*6;
  return [{id:'foot',k:'poly',x:80,y:66,pts:[[-10,18],[10,18],[0,0]],fill:'grey'},line('beam',34,ly+4,126,ry+4,'ink',{w:2.2}),box('lp',36,ly+2,46,3.4,'brown'),box('rp',124,ry+2,46,3.4,'brown'),...stack('a',36,ly,a,c,'blue','pink'),...stack('z',124,ry,d,e,'orange','yellow'),
  ...(o.words===false?[]:say('s',[c?`${a} + ${c}`:`${a}`],14,12,36)),...(o.words===false?[]:[text('r',124,14,o.q?(d?`${d} + ?`:'?'):e?`${d} + ${e}`:String(d),12)]),text('eq',80,14,t===0?'=':t<0?'>':'<',15,t===0?'green':'red')];};
 const lesson:FlowLesson={
@@ -19,7 +19,7 @@ const lesson:FlowLesson={
   {k:'tap',say:'Tap every true sentence.',pic:[box('p',44,26,56,20,'white','6 = 6',{size:11,line:true}),box('q',116,26,56,20,'white','4 + 1 = 5 + 1',{size:8,line:true}),box('r',44,64,56,20,'white','8 = 5 + 3',{size:10,line:true}),box('s',116,64,56,20,'white','2 + 7 = 9',{size:10,line:true})],hit:['p','q','r','s'],ok:['p','r','s'],wrong:'One side has 5, the other has 6.',after:'6 = 6 is true. Both sides are the same.',hint:'Work out each side.'},
   {k:'type',say:'4 + 4 = 6 + □',pic:bal(4,4,6,0,{q:true}),answer:'2',wrong:{'8':'8 on the right would make 14.','14':'That is not the same as 8.'},then:bal(4,4,6,2),after:'8 on each side. 6 + 2 = 8.',hint:'What makes 6 into 8?'},
   {k:'type',say:'□ + 3 = 9 + 1',pic:bal(0,3,9,1,{words:false}),answer:'7',wrong:{'9':'9 and 3 make 12. The other side has 10.','10':'10 and 3 make 13.','6':'6 and 3 make 9, but the right side is 10.'},then:bal(7,3,9,1),after:'7 + 3 and 9 + 1 are both 10.',hint:'The right side is 10.'},
-  {k:'drag',say:'Put = or not = between them.',pic:[text('a',34,30,'2 + 5',13),text('b',126,30,'4 + 3',13),box('z',80,28,26,22,'pale','',{flat:true,line:true}),box('p',56,70,24,18,'white','=',{size:13,line:true}),box('q',104,70,24,18,'white','≠',{size:13,line:true})],move:['p','q'],into:{z:['p']},wrong:'Both sides are 7.',then:bal(2,5,4,3),after:'7 = 7, so the equals sign fits.',hint:'Count each side.'},
+  {k:'drag',say:'Which sign goes in the middle?',pic:[text('a',34,30,'2 + 5',13),text('b',126,30,'4 + 3',13),box('z',80,28,26,22,'pale','',{flat:true,line:true}),box('p',56,70,24,18,'white','=',{size:13,line:true}),box('q',104,70,24,18,'white','+',{size:13,line:true})],move:['p','q'],into:{z:['p']},wrong:'Both sides are 7.',then:bal(2,5,4,3),after:'7 = 7, so the equals sign fits.',hint:'Count each side.'},
   {k:'choose',story:'Aisha has 5 red and 3 blue beads. Jun has 6 beads and some more.',say:'How many more so they match?',pic:bal(5,3,6,0),options:[{t:'2',ok:true},{t:'8',why:'Jun would then have 14. Aisha has 8.'},{t:'3',why:'6 and 3 is 9, one too many.'}],then:bal(5,3,6,2),after:'5 + 3 = 6 + 2.',hint:'Aisha has 8.'},
  ],
  film:{scenes:[

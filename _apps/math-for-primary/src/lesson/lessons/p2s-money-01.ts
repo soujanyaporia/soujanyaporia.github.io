@@ -33,7 +33,7 @@ const lesson:FlowLesson={
   {say:'Ravi has five cents. What goes in the two places?',pic:[...money(2,5,18),...tag('2',' ',' ',54)],ask:{options:['0 then 5','5 then 0','Just 5'],ok:0,no:{1:'That would be fifty cents.',2:'One place would look like fifty cents. Cents always take two.'}}},
   {say:'Zero, five. Two dollars and five cents.',pic:[...money(2,5,18),...tag('2',' ',' ',54)],then:[...money(2,5,18),...tag('2','0','5',54)]},
   {say:'Now fifty cents instead. The five moves to the first place.',pic:[...money(2,5,18),...tag('2','0','5',54)],then:[...money(2,50,18),...tag('2','5','0',54)]},
-  {say:'So how much is five dollars seventy?',pic:tag('5','7','0',44),ask:{options:['Five dollars and seventy cents','Five dollars and seven cents'],ok:0,no:{1:'Read both cent places together.'}}},
+  {say:'So how much money is this?',pic:tag('5','7','0',44),ask:{options:['Five dollars and seventy cents','Five dollars and seven cents'],ok:0,no:{1:'Read both cent places together.'}}},
   {say:'Seventy cents. The two places are read together.',pic:tag('5','7','0',44),then:[...money(5,70,18),...tag('5','7','0',54)]},
   {say:'Remember. Dollars, point, then two places for cents.',pic:tag('2','0','5',44)},
  ]},

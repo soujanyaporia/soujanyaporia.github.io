@@ -17,8 +17,8 @@ const open=(b:number,x:number,y:number)=>(v:number):Picture=>[...checker('c',x,y
 const three=(extra:Picture=[]):Picture=>[box('za',29,46,46,66,'pale','',{flat:true}),box('zb',80,46,46,66,'pale','',{flat:true}),box('zc',131,46,46,66,'pale','',{flat:true}),
  ...extra,...corner('a',20,60,0,70,30,false),...corner('b',80,62,45,90,28,false),...corner('c',130,60,0,115,23,false),text('ta',29,88,'A'),text('tb',80,88,'B'),text('tc',131,88,'C')];
 const four=(on:boolean):Picture=>[...(on?[...checker('k1',10,54,0,14),...checker('k3',86,50,30,14)]:[]),...corner('a',10,54,0,90,28,false),...corner('b',42,54,0,60,26,false),...corner('c',86,50,30,90,22,false),...corner('d',132,54,0,130,24,false),text('ta',20,70,'A'),text('tb',52,70,'B'),text('tc',86,70,'C'),text('td',134,70,'D')];
-const house:P[]=[[45,82],[115,82],[115,42],[80,12],[45,42]];
-const win=(on:boolean):Picture=>[...shape('w',[[40,18],[120,18],[120,74],[40,74]],'sky',2),seg('wv',[80,18],[80,74],'ink',1),...(on?[sq('q1',40,74,0),sq('q2',120,74,90),sq('q3',120,18,180),sq('q4',40,18,270)]:[])];
+const house:P[]=[[45,82],[115,82],[115,42],[80,20],[45,42]];
+const win=(on:boolean):Picture=>[...shape('w',[[40,18],[120,18],[120,74],[40,74]],'sky',2),...(on?[sq('q1',40,74,0),sq('q2',120,74,90),sq('q3',120,18,180),sq('q4',40,18,270)]:[])];
 const clockFace=(id:string,x:number,h:number,on=false):Picture=>{const a=90-30*h;return [{id:`${id}f`,k:'pie',x,y:40,r:22,from:0,to:360,fill:'white'},...(on?[sq(`${id}q`,x,40,0,6)]:[]),ray(`${id}m`,x,40,18,90,'red',1.2),ray(`${id}h`,x,40,13,a,'ink',2),{id:`${id}c`,k:'dot',x,y:40,r:1.5,fill:'ink'},text(`${id}t`,x,76,`${h} o’clock`)];};
 const flat=(on:boolean):Picture=>[...(on?checker('c',80,46,45,24):[]),...corner('k',80,46,45,90,40,on),text('m',80,70,'Is this one square?')];
 const lesson:FlowLesson={

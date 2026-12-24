@@ -10,7 +10,7 @@ const heap=(a:number,b:number,joined:boolean):Picture=>{const n=a+b;return [...A
 const lesson:FlowLesson={
  can:'add in columns, and carry a ten when the ones reach ten',
  beats:[
-  {k:'slide',say:'Add ones to 7. When do ten ones join?',min:0,max:8,start:0,goal:5,pic:v=>[...heap(7,v,v>=3),text('s',80,82,`7 + ${v} = ${7+v}`,12)],off:v=>`${7+v} ones. Add 5 to make 12.`,after:'12 ones are 1 ten and 2 ones.',hint:'Slide to 12.'},
+  {k:'slide',say:'Slide to add 5 ones to 7.',min:0,max:8,start:0,goal:5,pic:v=>[...heap(7,v,v>=3),text('s',80,82,`7 + ${v} = ${7+v}`,12)],off:v=>`You added ${v}. Add 5.`,after:'12 ones are 1 ten and 2 ones.',hint:'Stop when it says 5.'},
   {k:'tap',say:'Tap the two digits we add first.',pic:col(45,32),hit:['cat','cao','cbt','cbo'],ok:['cao','cbo'],wrong:'Start with the ones, on the right.',then:col(45,32,{o:'7',hot:'o'}),after:'Ones first: 5 + 2 = 7.',hint:'The ones are on the right.'},
   {k:'type',say:'45 + 32. Now add the tens.',pic:col(45,32,{o:'7',hot:'t'}),answer:'7',wrong:{'3':'Add the two tens digits, 4 and 3.','9':'That mixes tens and ones. Add 4 and 3.'},then:col(45,32,{o:'7',t:'7'}),after:'4 tens + 3 tens = 7 tens. 77.',hint:'4 and 3.'},
   {k:'choose',say:'47 + 25. The ones make 12. Write?',pic:col(47,25,{hot:'o'}),options:[{t:'2, and carry 1 ten',ok:true},{t:'12 in the box',why:'Each box takes one digit only. 12 is a ten and 2.'},{t:'1, and carry 2',why:'12 is 1 ten and 2 ones, not the other way.'}],then:col(47,25,{o:'2',carry:'1',hot:'o'}),after:'Write 2. The new ten goes above the tens.',hint:'12 is 1 ten and 2 ones.'},

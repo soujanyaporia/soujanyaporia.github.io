@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+/** List every sentence the new lessons say aloud: node scripts/export-films.mjs. Films for every year; lesson screens too for P1 to P3, who may not read yet. */
+import {createServer} from 'vite';import {mkdirSync,writeFileSync} from 'node:fs';import {dirname,resolve} from 'node:path';import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),s=await createServer({root,configFile:false,server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true,include:[]}}),L=p=>s.ssrLoadModule(p);
+const {speechText,narrationKey}=await L('/src/lib/speechText.ts'),{FLOW_IDS,loadFlow}=await L('/src/lesson/index.ts'),{lessonById}=await L('/src/teach/catalog.ts'),out=new Map();
+for(const id of FLOW_IDS){const f=await loadFlow(id),add=t=>{const k=narrationKey(t),x=speechText(t).replace(/___+/g,' what ').replace(/\s+/g,' ').trim();if(out.has(k)&&out.get(k)!==x)throw Error('Two sentences share a name: '+t);out.set(k,x);};f.film?.scenes.forEach(x=>add(x.say));if(lessonById(id).level<=3)f.beats.forEach(b=>add(b.say));}
+mkdirSync(`${root}/.generated`,{recursive:true});writeFileSync(`${root}/.generated/film-voice.json`,JSON.stringify([...out].map(([id,text])=>({id,text}))));console.log(out.size,'sentences,',[...out.values()].join(' ').split(' ').length,'words');await s.close();

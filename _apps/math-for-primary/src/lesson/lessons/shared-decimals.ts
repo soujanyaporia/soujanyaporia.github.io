@@ -55,4 +55,6 @@ export const boxed=(t:string,hot=-1):Picture=>[...t].map((d,i)=>{const x=80+(i-(
 /** A number on a chart from hundreds to thousandths, after its digits move `k` places bigger. A grey 0 holds any empty place. */
 export const moved=(n:string,k=0,label=''):Picture=>{const c:Chart={from:2,to:-3,w:25},[a,b='']=n.split('.'),top=a.length-1+k,low=k-b.length,zeros:number[]=[];
  for(let p=0;p>top;p--)zeros.push(p);for(let p=0;p<low;p++)zeros.push(p);
- return [...heads(c),...digits(c,n,k),...zeros.map(p=>text(`z${p}`,col(c,p),58,'0',16,'grey')),...(label?[text('lab',80,82,label,11,'blue')]:[])];};
+ /* A 0 that lands left of the first real digit, above the ones, is not written. */
+ const lead=(a+b).search(/[1-9]/),extra=(p:number)=>p>0&&p>top-lead,shown=digits(c,n,k).filter((_,i)=>!extra([...a+b].map((__,j)=>top-j).filter(p=>p<=c.from&&p>=c.to)[i]));
+ return [...heads(c),...shown,...zeros.map(p=>text(`z${p}`,col(c,p),58,'0',16,'grey')),...(label?[text('lab',80,82,label,11,'blue')]:[])];};

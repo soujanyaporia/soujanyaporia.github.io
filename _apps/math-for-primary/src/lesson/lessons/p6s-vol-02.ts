@@ -8,7 +8,8 @@ import {poly,seg,tank,type Pt} from './shared-solids';
  * What children get wrong: they multiply when they should divide, or use an edge instead of the base area.
  */
 /** A solid standing straight on an L shaped or rectangle base, `h` tall. The base is drawn leaning back. */
-const L:[number,number][]=[[0,0],[40,0],[40,9],[22,9],[22,22],[0,22]],R:[number,number][]=[[0,0],[40,0],[40,22],[0,22]];
+const L:[number,number][]=[[0,0],[40,0],[40,9],[22,9],[22,22],[0,22]],/** Twice the floor of the narrow block beside it. */
+W:[number,number][]=[[0,0],[36,0],[36,22],[0,22]];
 function stand(shape:[number,number][],h:number,cx=80,base=78):Picture{
  const at=([x,y]:[number,number],z:number):Pt=>[cx-32+(x+y*.45)*1.3,base-y*.65-z],out:{far:number;s:ReturnType<typeof poly>}[]=[];
  shape.forEach((p,i)=>{const q=shape[(i+1)%shape.length],side=p[0]===q[0];out.push({far:(p[1]+q[1])/2-(p[0]+q[0])/8,s:poly('w'+i,[at(p,0),at(q,0),at(q,h),at(p,h)],side?'blue':'sky',{o:h>0?1:0})});});
@@ -16,7 +17,7 @@ function stand(shape:[number,number][],h:number,cx=80,base=78):Picture{
 const tall=(h:number,area:string,vol:string,hl:string,shape=L):Picture=>[...stand(shape,h,68),...(h?[seg('h1',[113,78],[113,78-h],'red',1.6),text('hl',117,78-h/2+3,hl,9,'red',{at:'start'})]:[]),text('al',68,86,area,9),text('vl',126,18,vol,10,'blue')];
 const tri=(v:string,a:string,h:string):Picture=>[box('v',80,20,74,22,'sky',v,{size:10}),box('a',42,62,62,22,'yellow',a,{size:10}),text('x',80,66,'×',14),box('h',118,62,62,22,'pink',h,{size:10})];
 const growth=(v:number):Picture=>tall(v*6,'base 20 cm²',`${20*v} cm³`,`${v} cm`);
-const spread=(v:number):Picture=>[...tank('t',44,72,v*3,36,20,14,36),text('a',80,85,`base area ${v*5} cm²`,9),text('h',41,56,'6 cm',9,'ink',{at:'end'}),text('v',80,12,`${v*30} cm³`,11,'blue')];
+const spread=(v:number):Picture=>[...tank('t',38,72,v*4,24,20,14,24),text('a',80,85,`base area ${v*5} cm²`,9),text('h',35,62,'6 cm',9,'ink',{at:'end'}),text('v',80,12,`${v*30} cm³`,11,'blue')];
 
 const lesson:FlowLesson={
  can:'find any one of volume, base area and height from the other two',
@@ -28,7 +29,7 @@ const lesson:FlowLesson={
   {k:'type',say:'Volume 280 cm³, base area 35 cm². Height?',pic:tall(48,'35 cm²','280 cm³','?'),answer:'8',unit:'cm',wrong:{'9800':'Multiplying makes it huge. Divide.','245':'Do not take away. How many 35s are in 280?'},then:tall(48,'35 cm²','280 cm³','8 cm'),after:'280 ÷ 35 = 8 cm.',hint:'How many bases stack to 280?'},
   {k:'type',say:'Volume 432 cm³, height 9 cm. Base area?',pic:tall(54,'? cm²','432 cm³','9 cm'),answer:'48',unit:'cm²',wrong:{'3888':'Divide the volume by the height.','423':'Do not take away. Share 432 into 9 layers.'},then:tall(54,'48 cm²','432 cm³','9 cm'),after:'432 ÷ 9 = 48 cm².',hint:'Share the volume into 9 layers.'},
   {k:'choose',story:'A box has volume 600 cm³ and base 12 cm by 10 cm.',say:'Ravi writes 600 ÷ 12 = 50 cm. Why is that wrong?',pic:tank('t',40,76,60,26,30,22,26),options:[{t:'He must divide by the base area',ok:true},{t:'He must multiply by 12',why:'7200 cm tall? Far too big.'},{t:'It is right',why:'Check: 12 × 10 × 50 is 6000, not 600.'}],after:'Base area 120. 600 ÷ 120 = 5 cm.',hint:'The base has two edges.'},
-  {k:'choose',say:'Same volume, base area doubled. What happens to height?',pic:[...stand([[0,0],[18,0],[18,22],[0,22]],44,50),...stand(R,0,116).map(s=>({...s,id:'z'+s.id})),text('q',116,48,'height?',10,'red')],options:[{t:'It halves',ok:true},{t:'It doubles',why:'A bigger base holds more per centimetre, so you need less height.'},{t:'It stays the same',why:'Then the volume would double too.'}],after:'Base × 2 means height ÷ 2.',hint:'Each centimetre now holds twice as much.'},
+  {k:'choose',say:'Same volume, base area doubled. What happens to height?',pic:[...stand([[0,0],[18,0],[18,22],[0,22]],44,50),...stand(W,0,116).map(s=>({...s,id:'z'+s.id})),text('q',116,48,'height?',10,'red')],then:[...stand([[0,0],[18,0],[18,22],[0,22]],44,50),...stand(W,22,116).map(s=>({...s,id:'z'+s.id}))],options:[{t:'It halves',ok:true},{t:'It doubles',why:'A bigger base holds more per centimetre, so you need less height.'},{t:'It stays the same',why:'Then the volume would double too.'}],after:'Base × 2 means height ÷ 2.',hint:'Each centimetre now holds twice as much.'},
   {k:'many',say:'Tap every solid with volume 240 cm³.',cards:['base 30, height 8','base 40, height 6','base 24, height 100','base 48, height 5','base 60, height 3'],ok:[0,1,3],wrong:{2:'24 × 100 is 2400.',4:'60 × 3 is 180.'},after:'Many bases and heights give the same volume.',hint:'Multiply base by height.'},
   {k:'type',story:'A tank with base area 800 cm² holds 12 litres of water.',say:'How high is the water?',pic:tank('t',40,76,60,48,30,22,22),answer:'15',unit:'cm',wrong:{'1.5':'12 ℓ is 12 000 cm³.','0.015':'Change litres to cm³ first.'},after:'12 000 ÷ 800 = 15 cm.',hint:'1 litre is 1000 cm³.'},
   {k:'type',story:'A solid has volume 1.5 ℓ and height 25 cm.',say:'What is its base area?',pic:tall(52,'? cm²','1.5 ℓ','25 cm'),answer:'60',unit:'cm²',wrong:{'0.06':'Change 1.5 ℓ to 1500 cm³ first.','600':'1500 ÷ 25 is smaller than that.'},after:'1500 ÷ 25 = 60 cm².',hint:'1.5 ℓ = 1500 cm³.'},

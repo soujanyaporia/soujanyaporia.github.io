@@ -28,10 +28,10 @@ const lesson:FlowLesson={
  film:{scenes:[
   {say:'Mei’s friend comes at three twenty. But how do we read a clock?',pic:[...clock('c',56,45,36,3,20),pic('g','girl',130,48,30)]},
   {say:'The short hand is slow. It tells the hour.',pic:clock('c',80,45,35,2,0,{hourOnly:true}),then:clock('c',80,45,35,3,0,{hourOnly:true})},
-  {say:'The long hand goes round. Each big number is five more minutes.',pic:big(3,0,true),then:big(3,20,true)},
+  {say:'The long hand goes round. Each big number is five more minutes.',pic:big(3,0,true),then:big(3,10,true)},
   {say:'So the long hand on the four is not four minutes. How many is it?',pic:big(3,20),ask:{options:['20 minutes','4 minutes','40 minutes'],ok:0,no:{1:'Each big step is five minutes.',2:'Each step is five, not ten.'}}},
   {say:'Five, ten, fifteen, twenty. It is three twenty.',pic:big(3,20,true),then:side(3,20)},
-  {say:'Watch. The long hand goes on, and the short hand creeps along too.',pic:side(3,20),then:side(3,50)},
+  {say:'Watch. The long hand goes on, and the short hand creeps along too.',pic:big(3,20),then:big(3,50)},
   {say:'The short hand is very near four. What time is it?',pic:big(3,50),ask:{options:['Three fifty','Four fifty'],ok:0,no:{1:'Has the short hand got to four yet?'}}},
   {say:'Three fifty. It is not four o’clock until the long hand is at the top.',pic:side(3,50),then:side(4,0)},
   {say:'Remember. Short hand, the hour it passed. Long hand, count in fives.',pic:big(4,0,true),then:big(4,35,true)},

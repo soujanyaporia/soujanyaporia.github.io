@@ -23,8 +23,8 @@ const lesson:FlowLesson={
   {k:'type',say:'Lift buttons: 9, 8, 7, then?',pic:stones([9,8,7,'?'],2),answer:'6',wrong:{'8':'The numbers are going down.','5':'That jumps over one. Just take away 1.'},then:stones([9,8,7,6],3,'−1'),after:'Going down by 1: 9, 8, 7, 6.',hint:'One less each time.'},
  ],
  film:{scenes:[
-  {say:'Birdie is on the stones. Hop! Hop! Hop!',pic:stones([5,10,15,20],0),then:stones([5,10,15,20],2)},
-  {say:'Look. Five, ten, fifteen. What is Birdie doing each time?',pic:stones([5,10,15,20],2),then:stones([5,10,15,20],2,'+5')},
+  {say:'Birdie is on the stones. Hop! Hop! Hop!',pic:stones([5,10,15,20],0),then:stones([5,10,15,20],3)},
+  {say:'Look. Five, ten, fifteen, twenty. Each hop adds five.',pic:stones([5,10,15,20],3),then:stones([5,10,15,20],3,'+5')},
   {say:'The same jump every time! Now where is the next stone?',pic:stones([10,15,20,'?'],2,'+5'),ask:{options:['25','21','30'],ok:0,no:{1:'That is a tiny jump of one. Birdie jumps five.',2:'That is two big jumps in one go.'}}},
   {say:'Twenty, and five more. Twenty-five!',pic:stones([10,15,20,'?'],2,'+5'),then:stones([10,15,20,25],3,'+5')},
   {say:'Now Birdie turns around. Ten, eight, six.',pic:stones([10,8,6,'?'],0),then:stones([10,8,6,'?'],2)},

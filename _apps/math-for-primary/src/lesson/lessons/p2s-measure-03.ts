@@ -1,4 +1,4 @@
-import {box,line,text} from '../../stage/kit';
+import {box,centre,line,text} from '../../stage/kit';
 import type {Picture,Shape} from '../../stage/types';
 import type {FlowLesson} from '../types';
 
@@ -16,16 +16,16 @@ const word=(id:string,x:number,t:string,fill:'blue'|'ink'='ink'):Shape=>text(id,
 const fill=(v:number):Picture=>[...pot('a',80,30,12,v,true),word('t',80,v===1?'1 litre':`${v} litres`,'blue')];
 const pair=(a:number,b:number,show=false,ca=8,cb=8,wa=20,wb=44):Picture=>[...pot('a',48,wa,ca,a),...pot('b',112,wb,cb,b),word('ta',48,show?`${a} L`:'tall','blue'),word('tb',112,show?`${b} L`:'wide','blue')];
 /** Litre jugs, one for each litre. */
-const jugs=(n:number,y:number,id='j',x=80):Picture=>Array.from({length:n},(_,i)=>box(`${id}${i}`,x+(i-(n-1)/2)*13.4,y,11.4,18,'sky','1 L',{size:6,d:i*150}));
+const jugs=(n:number,y:number,id='j',x=80,c:'sky'|'pink'='sky'):Picture=>Array.from({length:n},(_,i)=>box(`${id}${i}`,x+(i-(n-1)/2)*13.4,y,11.4,18,c,'1 L',{size:6,d:i*150}));
 const lesson:FlowLesson={
  can:'compare how much containers hold, in litres',
  beats:[
   {k:'slide',say:'Pour in water, 1 litre at a time. Make 6.',min:0,max:8,start:1,goal:6,pic:fill,off:v=>`That is ${v} litres. We want 6.`,after:'6 litres. Each mark is 1 litre.',hint:'Watch the water rise.'},
   {k:'slide',say:'Put 6 litres in the wide pot too.',min:0,max:8,start:0,goal:6,pic:v=>[...pot('a',44,20,8,6),...pot('b',112,48,8,v,true),word('ta',44,'6 L','blue'),word('tb',112,`${v} L`,'blue')],off:v=>`The wide pot has ${v} litres. We want 6.`,after:'The same 6 litres, but the water sits lower in the wide pot.',hint:'Count to 6 again.'},
-  {k:'choose',story:'Priya says the tall vase holds more than the basin.',say:'The vase has 3 L, the basin 5 L. Who holds more?',pic:pair(3,5,true,3,5,10,60),options:[{t:'The basin',ok:true},{t:'The vase',why:'It is taller, but count the litres.'},{t:'They are the same',why:'3 litres and 5 litres are not the same.'}],then:[...jugs(3,26,'a'),...jugs(5,60,'b'),text('va',24,29,'vase',8),text('vb',24,63,'basin',8)],after:'5 litres is more than 3, even in a short basin.',hint:'Litres, not height.'},
-  {k:'type',say:'How many litres more does the blue jug hold?',pic:[...jugs(9,26,'a'),...jugs(4,62,'b'),text('t',80,46,'blue: 9 L',9,'blue'),text('u',80,83,'red: 4 L',9,'red')],answer:'5',unit:'L',wrong:{'13':'Find the extra, not the total.','9':'That is all of the blue jug.','4':'That is the red jug.'},after:'9 take away 4 is 5 litres.',hint:'Match the jugs one to one.'},
+  {k:'choose',story:'Priya says the tall vase holds more than the basin.',say:'The vase has 3 L, the basin 5 L. Which holds more?',pic:pair(3,5,true,3,5,10,60),options:[{t:'The basin',ok:true},{t:'The vase',why:'It is taller, but count the litres.'},{t:'They are the same',why:'3 litres and 5 litres are not the same.'}],then:[...jugs(3,26,'a'),...jugs(5,60,'b'),text('va',24,29,'vase',8),text('vb',24,63,'basin',8)],after:'5 litres is more than 3, even in a short basin.',hint:'Litres, not height.'},
+  {k:'type',say:'How many more litres does blue have?',pic:[...jugs(9,26,'a'),...jugs(4,62,'b',80,'pink'),text('t',80,46,'blue: 9 L',9,'blue'),text('u',80,83,'red: 4 L',9,'red')],answer:'5',unit:'L',wrong:{'13':'Find the extra, not the total.','9':'That is all of the blue water.','4':'That is the red water.'},after:'9 take away 4 is 5 litres.',hint:'Match the jugs one to one.'},
   {k:'tap',say:'Which holds more water now? Tap it.',pic:[...pot('a',44,18,8,4),...pot('b',112,48,8,6),word('ta',44,'4 L'),word('tb',112,'6 L')],hit:['aw','bw'],ok:['bw'],wrong:'The water is higher, but read the litres.',after:'6 litres beats 4 litres.',hint:'Read the litres.'},
-  {k:'choose',say:'Is a cup of water more or less than 1 litre?',pic:[...pot('a',48,30,1,1,false,900),...pot('b',112,17,1,.25,false,900),word('ta',48,'1 litre'),word('tb',112,'cup')],options:[{t:'Less',ok:true},{t:'More',why:'Look at the water. The cup holds much less.'},{t:'Exactly 1 litre',why:'A litre fills about 4 cups.'}],after:'A cup holds less than 1 litre.',hint:'Compare the water.'},
+  {k:'choose',say:'Is a cup of water more or less than 1 litre?',pic:centre([...pot('a',48,30,1,1,false,900),...pot('b',112,17,.25,.25,false,900),word('ta',48,'1 litre'),word('tb',112,'cup')]),options:[{t:'Less',ok:true},{t:'More',why:'Look at the water. The cup holds much less.'},{t:'Exactly 1 litre',why:'A litre fills about 4 cups.'}],after:'A cup holds less than 1 litre.',hint:'Compare the water.'},
   {k:'type',say:'A tank has 7 L. Add 4 L. How much now?',pic:[...jugs(7,30,'a'),...jugs(4,64,'b')],answer:'11',unit:'L',wrong:{'3':'Adding more water makes it bigger.','74':'Add 7 and 4.'},then:[...jugs(11,45)],after:'7 and 4 make 11 litres.',hint:'Count on from 7.'},
   {k:'many',say:'Tap what holds more than 1 litre.',cards:['a bathtub','a spoon','a pail','a cup','a fish tank'],ok:[0,2,4],wrong:{1:'A spoon holds a tiny sip.',3:'A cup holds less than a litre.'},after:'Big containers hold many litres.',hint:'Which are big?'},
  ],

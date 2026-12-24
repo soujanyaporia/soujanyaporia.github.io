@@ -1,4 +1,4 @@
-import {cuboid,text} from '../../stage/kit';
+import {blocks,cuboid,line,text} from '../../stage/kit';
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
 import {board,names,of,opened} from './shared-numbers';
@@ -10,6 +10,9 @@ import {board,names,of,opened} from './shared-numbers';
 const ones=(v:number):Picture=>v<10?board({o:names('t0_',v)},String(v)):board({t:['t0'],o:names('o',v-10)},String(v));
 const tens=(v:number):Picture=>v<10?board({t:opened('h0').slice(0,v)},String(v*10)):board({h:['h0']},'100');
 const thousand:Picture=[...board({},'1000'),...cuboid('big',55,68,36,36,18,'purple'),text('bt',73,54,'1000',11,'white')];
+/** One of each block in a row, each ten times the one before. */
+const ladder=(all:boolean):Picture=>[...blocks('a',9,56,0,0,1,3),line('r1',16,54,26,54,'ink',{arrow:true,w:1}),...blocks('b',31,56,0,1,0,3),line('r2',40,54,52,54,'ink',{arrow:true,w:1}),...blocks('c',57,56,1,0,0,3),line('r3',92,54,104,54,'ink',{arrow:true,w:1}),
+ ...cuboid('big',110,56,32,32,16,'purple'),text('n1',10.5,70,'1',9),text('n2',33,70,'10',9),text('n3',72,70,'100',9),text('n4',127,70,'1000',9),...(all?[text('k',80,12,'10 of one make 1 of the next',9)]:[])];
 const lesson:FlowLesson={
  can:'count blocks up to 1000 and write the number',
  beats:[
@@ -33,7 +36,7 @@ const lesson:FlowLesson={
   {say:'Keep going. Ten hundreds make one thousand.',pic:board({h:names('h',10)},'1000'),then:thousand},
   {say:'Now a puzzle. Three hundreds and eight ones. Which number is it?',pic:board(of(308)),ask:{options:['Thirty-eight','Three hundred and eight'],ok:1,no:{0:'Thirty-eight has tens. Those big squares are hundreds.'}}},
   {say:'Three hundreds, no tens, eight ones. The zero keeps the empty place.',pic:board(of(308)),then:board(of(308),'308')},
-  {say:'Remember: ten of one kind make one of the next.',pic:board(of(111),'111'),then:board({h:['h0'],t:opened('k').slice(0,1),o:['o0']},'111')},
+  {say:'Remember: ten of one kind make one of the next.',pic:ladder(false),then:ladder(true)},
  ]},
 };
 export default lesson;

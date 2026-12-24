@@ -1,7 +1,7 @@
 import {box} from '../../stage/kit';
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
-import {adding,sum} from './shared-numbers';
+import {adding,sum,taking} from './shared-numbers';
 
 /**
  * Add three-digit numbers in columns. The idea: the little 1 is a real block, the ten ones that moved house.
@@ -21,7 +21,7 @@ const lesson:FlowLesson={
   {k:'slide',say:'Slide through 576 + 287. Watch the swaps.',min:0,max:3,start:0,goal:3,pic:run(576,287,H),off:()=>'Keep going until all columns are done.',after:'6 + 7 = 13, 7 + 8 + 1 = 16, 5 + 2 + 1 = 8. 863.',hint:'Slide to the end.'},
   {k:'choose',say:'Which sum makes a new hundred?',options:[{t:'153 + 264',ok:true},{t:'153 + 236',why:'5 tens and 3 tens make 8 tens. Not ten.'},{t:'147 + 228',why:'Ones make a new ten, but the tens stay under ten.'}],pic:[box('q',80,45,120,30,'pale','10 tens → 1 hundred',{size:11,flat:true})],after:'5 tens and 6 tens make 11 tens: one new hundred.',hint:'Add the tens digits.'},
   {k:'tap',say:'164 + 253. Tap the top digit where ten tens happen.',pic:sum(164,253,'+',adding(164,253)[0]),hit:['ca2','ca1','ca0'],ok:['ca1'],wrong:{ca0:'4 and 3 make 7 ones. No new ten.',ca2:'1 and 2 are small. Something comes in from the tens.'},then:sum(164,253,'+',adding(164,253)[3]),after:'6 tens and 5 tens make 11 tens: a new hundred. 417.',hint:'Which pair makes ten or more?'},
-  {k:'type',say:'Check 422 by taking away: 422 − 164 = ?',pic:sum(258,164,'+',A[3]),answer:'258',wrong:{'268':'A ten was opened for the ones.','586':'Checking means take away.'},after:'We are back at 258, so 422 is right.',hint:'You should get the other number.'},
+  {k:'type',say:'Check 422 by taking away: 422 − 164 = ?',pic:sum(422,164,'−',taking(422,164)[0]),then:sum(422,164,'−',taking(422,164).at(-1)!),answer:'258',wrong:{'268':'A ten was opened for the ones.','586':'Checking means take away.'},after:'We are back at 258, so 422 is right.',hint:'You should get the other number.'},
   {k:'type',story:'The hawker sold 276 bowls on Saturday and 348 on Sunday.',say:'How many bowls altogether?',pic:sum(276,348,'+',adding(276,348)[0]),answer:'624',wrong:{'514':'Both carried 1s are missing.','524':'The tens made a new hundred. Add it.','614':'The ones made a new ten. Add it.'},then:sum(276,348,'+',adding(276,348)[3]),after:'624 bowls of noodles.',hint:'Ones first, then tens, then hundreds.'},
  ],
  film:{scenes:[

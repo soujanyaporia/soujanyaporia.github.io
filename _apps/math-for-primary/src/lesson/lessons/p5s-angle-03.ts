@@ -17,7 +17,7 @@ const chalk=(a:string,b:string,c:string,d:string):Picture=>cross(80,45,10,70,[a,
 const lesson:FlowLesson={
  can:'find the angles where two straight lines cross',
  beats:[
-  {k:'slide',say:'Open the scissors. Watch the two orange angles.',min:20,max:160,step:10,start:30,goal:80,pic:v=>scissors(v),off:v=>`The right angle reads ${v}°. Open to 80°.`,after:'The two angles facing each other always match.',hint:'Keep sliding until orange reads 80°.'},
+  {k:'slide',say:'Open the scissors. Watch the two orange angles.',min:20,max:160,step:10,start:30,goal:80,pic:v=>scissors(v),off:v=>`The orange angle reads ${v}°. Open to 80°.`,after:'The two angles facing each other always match.',hint:'Keep sliding until orange reads 80°.'},
   {k:'slide',say:'Now make all four angles equal.',min:20,max:160,step:10,start:140,goal:90,pic:v=>scissors(v),off:v=>v>90?'Orange is bigger than blue. Close a little.':'Blue is bigger. Open a little.',after:'At 90° the lines are perpendicular and all four match.',hint:'Four equal angles share 360°.'},
   {k:'watch',say:'Why do they match? Look at one straight line.',pic:pair(1),then:pair(2),after:'Both 50° and ? fill a line with 130°. So ? is 50°.'},
   {k:'choose',story:'Ravi says the angle opposite 40° is 140°, because opposite angles add to 180°.',say:'What should Ravi know?',pic:only(40,['40°','','x','']),options:[{t:'Opposite angles are equal',ok:true},{t:'He is right',why:'Look at the picture. Is x wide, like 140°, or narrow like 40°?'},{t:'Opposite angles make 90°',why:'At a crossing the opposite ones are the same size.'}],then:only(40,['40°','140°','40°','']),after:'x = 40°. It is the neighbour that is 140°.',hint:'Opposite or neighbour?'},

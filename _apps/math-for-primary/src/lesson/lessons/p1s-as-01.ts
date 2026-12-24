@@ -5,7 +5,7 @@ import {row,say,zone} from './shared-early';
 
 /** The idea: adding joins two groups; hold the bigger number and count on. What children get wrong: 9 + 3 = 11, counting the 9 as the first step. */
 const groups=(a:number,b:number,gap=0):Picture=>[...Array.from({length:a},(_,i)=>pic(`r${i}`,'apple',16+i%4*14-gap,28+Math.floor(i/4)*15,13)),...Array.from({length:b},(_,i)=>pic(`g${i}`,'orange',102+i%4*14+gap,28+Math.floor(i/4)*15,13))];
-const joined=(a:number,b:number):Picture=>Array.from({length:a+b},(_,i)=>pic(i<a?`r${i}`:`g${i-a}`,i<a?'apple':'orange',24+i%7*19,30+Math.floor(i/7)*17,15));
+const joined=(a:number,b:number):Picture=>Array.from({length:a+b},(_,i)=>{const top=i<a,k=top?i:i-a;return pic(top?`r${k}`:`g${k}`,top?'apple':'orange',80+(k-((top?a:b)-1)/2)*17,top?28:48,15);});
 const line=(a:number,v:number,min=5,max=15):Picture=>{const at=axis(12,148,min,max);return [...numberLine('n',12,148,58,min,max,1,{size:8}),box('s',at(a),29,18,15,'blue',String(a),{size:10}),...Array.from({length:v},(_,i)=>hop(`h${i}`,at(a+i),at(a+i+1),54,'',14)).flat(),...(v?[text('e',at(a+v),82,'▲',7,'orange')]:[])];};
 const lesson:FlowLesson={
  can:'add two groups by counting on from the bigger one',
@@ -22,9 +22,9 @@ const lesson:FlowLesson={
  ],
  film:{scenes:[
   {say:'Aisha has six apples. Her grandma brings three oranges.',pic:[...groups(6,0),pic('k','girl',130,46,30)],then:[...groups(6,3),pic('k','girl',80,70,26)]},
-  {say:'Into one big basket they go. How many fruit now?',pic:groups(6,3),then:joined(6,3)},
-  {say:'We know there are six apples. So hold six, and count on.',pic:joined(6,3),then:[...joined(6,3),text('a',119,68,'7  8  9',10,'orange'),text('b',50,68,'6 ...',12,'red')]},
-  {say:'Next, two sweets and nine sweets. Where should we start counting?',pic:say('s',['2','+','9'],50,22),ask:{options:['At 9','At 2'],ok:0,no:{1:'That means nine little jumps. There is a shorter way.'}}},
+  {say:'She puts all the fruit together. How many now?',pic:groups(6,3),then:joined(6,3)},
+  {say:'We know there are six apples. So hold six, and count on.',pic:joined(6,3),then:[...joined(6,3),text('a',63,68,'7',11,'orange'),text('c',80,68,'8',11,'orange'),text('e',97,68,'9',11,'orange'),text('b',140,32,'6',12,'red')]},
+  {say:'Next, two add nine. Where should we start counting?',pic:say('s',['2','+','9'],50,22),ask:{options:['At 9','At 2'],ok:0,no:{1:'That means nine little jumps. There is a shorter way.'}}},
   {say:'At nine! Then just two jumps: ten, eleven.',pic:line(9,0),then:line(9,2)},
   {say:'Now eight and three. Which number do we land on?',pic:line(8,0),ask:{options:['11','10'],ok:0,no:{1:'Do not count eight itself. The first jump lands on nine.'}}},
   {say:'Nine, ten, eleven. Three jumps.',pic:line(8,0),then:line(8,3)},

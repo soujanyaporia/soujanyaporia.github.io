@@ -13,7 +13,7 @@ const lesson:FlowLesson={
  can:'work out a times or divide fact from one you know',
  beats:[
   {k:'slide',say:'You know 5 × 6 = 30. Slide to get 7 rows.',min:4,max:8,start:5,goal:7,pic:v=>arr(v,6,5,v===5?'5 × 6 = 30':`${v} rows of 6`),off:v=>`That is ${v} rows. We want 7.`,then:arr(7,6,5,'30 + 12 = 42'),after:'2 more rows of 6 is 12 more, so 7 × 6 = 42.',hint:'2 rows more than 5.'},
-  {k:'tap',say:'Tap a dot in the part we add to 5 × 8.',pic:arr(6,8,5),hit:['g0_0','g5_0','g2_3','g4_7'],ok:['g5_0'],wrong:'That dot is in the 5 rows you already know.',then:arr(6,8,5,'40 + 8 = 48'),after:'6 × 8 is 5 × 8 and one more 8.',hint:'Find the orange row.'},
+  {k:'tap',say:'Tap every dot we add to 5 × 8.',pic:arr(6,8,5),hit:arr(6,8,5).map(s=>s.id),ok:Array.from({length:8},(_,i)=>`g5_${i}`),wrong:'A blue dot is in the 5 rows you already know.',then:arr(6,8,5,'40 + 8 = 48'),after:'6 × 8 is 5 × 8 and one more 8.',hint:'Find the orange row.'},
   {k:'type',say:'So 6 × 8 is…',pic:arr(6,8,5,'5 × 8 = 40'),answer:'48',wrong:{'46':'Add one whole row of 8.','45':'The extra row has 8.','56':'That is 7 × 8.'},then:arr(6,8,5,'40 + 8 = 48'),after:'40 + 8 = 48.',hint:'40 and one more 8.'},
   {k:'choose',say:'9 × 7: which known fact helps most?',pic:arr(9,7,9),options:[{t:'10 × 7, take away one 7',ok:true},{t:'9 + 7',why:'That only adds 9 and 7.'},{t:'9 × 9',why:'That does not give rows of 7.'}],then:work(['10 × 7 = 70','70 − 7 = 63']),after:'9 × 7 = 63.',hint:'9 rows is one row less than 10.'},
   {k:'type',say:'Work out 9 × 6.',pic:arr(9,6,9),answer:'54',wrong:{'60':'Take away one 6 from 60.','66':'That adds a row instead.','56':'60 − 6 = 54.'},then:work(['10 × 6 = 60','60 − 6 = 54']),after:'54.',hint:'10 sixes, then one fewer.'},

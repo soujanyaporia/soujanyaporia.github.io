@@ -7,7 +7,7 @@ import {array,plates,say} from './shared-numbers';
  * From groups to times. The idea: when every group is the same size, "4 groups of 3" is written 4 × 3.
  * What children miss: 4 × 3 is not 4 + 3, and unequal groups cannot be multiplied.
  */
-const grp=(n:number,each:number,label='',y=40):Picture=>[...plates({n,each,y,w:Math.min(156,n*44),cols:Math.min(each,each>3?3:2),r:Math.min(6.5,n>3?5.6:6.5)}),...(label?say(label,77,12):[])];
+const grp=(n:number,each:number,label='',y=40):Picture=>[...plates({n,each,y,w:Math.min(156,n*44),cols:Math.min(each,each>3?3:2),r:each>3?5:n>3?5.6:6.5}),...(label?say(label,77,12):[])];
 const adds=(n:number,each:number)=>Array(n).fill(each).join(' + ');
 /** Unequal plates: 3, 3, 2, 3. */
 const uneven:Picture=grp(4,3).filter(s=>s.id!=='c8');

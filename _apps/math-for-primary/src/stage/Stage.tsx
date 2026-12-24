@@ -50,6 +50,28 @@ function Draw({s}:{s:Live}){
   case 'brace':{const l=s.x2-s.x,q=s.over?-1:1,z=s.size??7.5,m=l/2,c=WORD[s.fill??'ink'];return <><path d={`M0 0Q0 ${2.6*q} 2.6 ${2.6*q}L${m-2.6} ${2.6*q}Q${m} ${2.6*q} ${m} ${5.2*q}Q${m} ${2.6*q} ${m+2.6} ${2.6*q}L${l-2.6} ${2.6*q}Q${l} ${2.6*q} ${l} 0`} fill="none" stroke={c} strokeWidth=".9" strokeLinecap="round"/><Words x={m} y={s.over?-7.4:6.8+z*.74} t={s.t} size={z} fill={c}/></>;}
   case 'pic':return <g transform={`scale(${s.w/20}) translate(-10 -10)`}>{PICS[s.n]}</g>;
  }}
+const fan=(s:{r:number;from:number;to:number},r:number)=>{const p=(d:number)=>`${(Math.cos(d*Math.PI/180)*r).toFixed(2)} ${(-Math.sin(d*Math.PI/180)*r).toFixed(2)}`;return `M0 0L${p(s.from)}A${r} ${r} 0 ${Math.abs(s.to-s.from)>180?1:0} 0 ${p(s.to)}Z`;},corners=(s:{pts:[number,number][]})=>`M${s.pts.map(p=>p.join(' ')).join('L')}Z`;
+/** Where a finger can touch a shape: a little bigger than the shape, and in the same place. */
+function Touch({s}:{s:Live}){const no={fill:'transparent'};switch(s.k){
+ case 'box':return <rect x={-Math.max(s.w,8)/2} y={-Math.max(s.h,8)/2} width={Math.max(s.w,8)} height={Math.max(s.h,8)} {...no}/>;
+ // Short of its ends, so that lines which meet do not steal each other’s taps.
+ case 'line':case 'hop':{const x=s.x2-s.x,y=s.y2-s.y,e=Math.min(.2,5/(Math.hypot(x,y)||1));return <line x1={x*e} y1={y*e} x2={x*(1-e)} y2={y*(1-e)} stroke="transparent" strokeWidth="9" strokeLinecap="butt"/>;}
+ case 'brace':return <rect x={0} y={s.over?-14:0} width={s.x2-s.x} height={14} {...no}/>;
+ case 'arc':return <path d={fan(s,Math.max(s.r*1.45,11))} {...no}/>;
+ case 'pie':return <path d={wedge(s.r,s.from,s.to)} {...no}/>;
+ case 'poly':return <path d={corners(s)} fill="transparent" stroke="transparent" strokeWidth="3"/>;
+ case 'text':{const z=s.size??8,l=Math.max(9,s.t.length*z*.62);return <rect x={s.at==='start'?-1:s.at==='end'?1-l:-l/2} y={-z*.95} width={l} height={z*1.35} {...no}/>;}
+ default:return <circle r={s.k==='dot'?Math.max(6,s.r):s.k==='pic'?Math.max(6,s.w*.55):9} {...no}/>;}}
+/** The dark outline round a chosen shape. */
+function Ring({s}:{s:Live}){switch(s.k){
+ case 'box':return <rect x={-s.w/2-1.4} y={-s.h/2-1.8} width={s.w+2.8} height={s.h+3.6} rx="3" className="ring"/>;
+ case 'line':case 'hop':return <line x1={0} y1={0} x2={s.x2-s.x} y2={s.y2-s.y} className="ring on-line" strokeLinecap="round"/>;
+ case 'arc':return <path d={fan(s,s.r)} className="ring" strokeLinejoin="round"/>;
+ case 'pie':return <path d={wedge(s.r,s.from,s.to)} className="ring" strokeLinejoin="round"/>;
+ case 'poly':return <path d={corners(s)} className="ring" strokeLinejoin="round"/>;
+ case 'text':{const z=s.size??8,l=s.t.length*z*.62+3;return <rect x={s.at==='start'?-1.5:s.at==='end'?1.5-l:-l/2} y={-z*.95} width={l} height={z*1.35} rx="2.4" className="ring"/>;}
+ case 'brace':return null;
+ default:return <circle r={s.k==='dot'?s.r+1.6:s.k==='pic'?s.w*.55+1.6:9} className="ring"/>;}}
 /** `hit` makes the named shapes tappable; `hot` rings the chosen ones. */
 export function Stage({pic,label,span,hit,hot,good,onTap,drag,onDrop,onMove,children}:{pic:Picture;label?:string;span?:number;hit?:string[];hot?:string[];good?:string[];onTap?:(id:string)=>void;/** Shapes that can be dragged. */drag?:string[];onDrop?:(id:string,x:number,y:number)=>void;onMove?:(x:number,y:number,end:boolean)=>void;children?:ReactNode}){
  const now=useGlide(pic,span),svg=useRef<SVGSVGElement>(null),[held,setHeld]=useState<{id:string;dx:number;dy:number;x:number;y:number}|null>(null);
@@ -60,10 +82,10 @@ export function Stage({pic,label,span,hit,hot,good,onTap,drag,onDrop,onMove,chil
   onPointerMove={onMove?e=>{if(sliding.current)onMove(...spot(e),false);}:held?e=>{const [x,y]=spot(e);setHeld(h=>h&&{...h,x:x-h.dx,y:y-h.dy});}:undefined}
   onPointerUp={onMove?e=>{if(sliding.current){sliding.current=false;onMove(...spot(e),true);}}:held?()=>{const h=held;setHeld(null);onDrop?.(h.id,h.x,h.y);}:undefined}
   onPointerCancel={()=>{sliding.current=false;setHeld(null);}}>
-  {[...now.filter(s=>s.id!==held?.id),...now.filter(s=>s.id===held?.id)].map(s=>{const up=held?.id===s.id,x=up?held!.x:s.x,y=up?held!.y:s.y,tap=hit?.includes(s.id),can=drag?.includes(s.id),wide=s.k==='box'?Math.max(s.w,s.h)*.62:s.k==='dot'?s.r:s.k==='pic'?s.w*.55:s.k==='pie'?0:8;
-   return <g key={s.id} transform={`translate(${x} ${y}) rotate(${s.rot??0}) scale(${(s._s??1)*(up?1.12:1)})`} opacity={s.o??1} className={`${tap?'is-tap':''} ${can?'is-drag':''} ${hot?.includes(s.id)?'is-hot':''} ${good?.includes(s.id)?'is-good':''}`} {...(tap?{role:'button',tabIndex:0,'aria-pressed':!!hot?.includes(s.id),'aria-label':`${'t' in s&&s.t?s.t:s.k==='pic'?s.n:s.id}`,onClick:()=>onTap?.(s.id),onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();onTap?.(s.id);}}}:{})}
+  {[...now.filter(s=>s.id!==held?.id),...now.filter(s=>s.id===held?.id)].map(s=>{const up=held?.id===s.id,x=up?held!.x:s.x,y=up?held!.y:s.y,tap=hit?.includes(s.id),can=drag?.includes(s.id);
+   return <g key={s.id} transform={`translate(${x} ${y}) rotate(${s.rot??0}) scale(${(s._s??1)*(up?1.12:1)})`} opacity={s.o??1} pointerEvents={(hit||drag)&&!tap&&!can?'none':undefined} className={`${tap?'is-tap':''} ${can?'is-drag':''} ${hot?.includes(s.id)?'is-hot':''} ${good?.includes(s.id)?'is-good':''}`} {...(tap?{role:'button',tabIndex:0,'aria-pressed':!!hot?.includes(s.id),'aria-label':`${'t' in s&&s.t?s.t:s.k==='pic'?s.n:s.id}`,onClick:()=>onTap?.(s.id),onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();onTap?.(s.id);}}}:{})}
     onPointerDown={can?e=>{const [px,py]=spot(e);svg.current!.setPointerCapture(e.pointerId);setHeld({id:s.id,dx:px-s.x,dy:py-s.y,x:s.x,y:s.y});}:undefined}>
-    {(tap||can)&&(s.k==='box'?<rect x={-Math.max(s.w,8)/2} y={-Math.max(s.h,8)/2} width={Math.max(s.w,8)} height={Math.max(s.h,8)} fill="transparent"/>:<circle r={Math.max(6,wide)} fill="transparent"/>)}<Draw s={s}/>{hot?.includes(s.id)&&(s.k==='box'?<rect x={-s.w/2-1.4} y={-s.h/2-1.8} width={s.w+2.8} height={s.h+3.6} rx="3" className="ring"/>:<circle r={Math.max(5,wide+1.6)} className="ring"/>)}</g>;})}
+    {(tap||can)&&<Touch s={s}/>}{tap||can?<g pointerEvents="none"><Draw s={s}/></g>:<Draw s={s}/>}{hot?.includes(s.id)&&<Ring s={s}/>}</g>;})}
   {children}
  </svg>;
 }

@@ -11,7 +11,7 @@ const fam=(a:number,b:number,n:number):Picture=>[...say('p',[a,'+',b,'=',n],16,1
 const lesson:FlowLesson={
  can:'use one fact you know to find its whole family',
  beats:[
-  {k:'slide',say:'Fill the ten. How many orange?',min:0,max:6,start:0,goal:4,pic:v=>one(6,v,[6,'+',v,'=',6+v]),off:v=>`That is ${6+v}. Fill all 10.`,after:'6 and 4 are friends of ten.',hint:'Fill every square.'},
+  {k:'slide',say:'Fill the ten with orange.',min:0,max:4,start:0,goal:4,pic:v=>one(6,v,[6,'+',v,'=',6+v]),off:v=>`That is ${6+v}. Fill all 10.`,after:'6 and 4 are friends of ten.',hint:'Fill every square.'},
   {k:'choose',say:'You know 6 + 4 = 10. So 4 + 6?',pic:one(6,4,[6,'+',4,'=',10]),options:[{t:'10',ok:true},{t:'2',why:'We are still adding. Swapping does not make it smaller.'},{t:'46',why:'Add them, do not put the digits side by side.'}],then:one(4,6,[4,'+',6,'=',10]),after:'Swap the parts, same total.',hint:'The same counters, in a new order.'},
   {k:'type',say:'And 10 − 6 = ?',pic:one(6,4,[10,'−',6]),answer:'4',wrong:{'16':'Take away, not add.','6':'6 go. Which colour is left?'},then:one(6,4,[10,'−',6,'=',4]),after:'The friend of 6 is left: 4.',hint:'Cover the blue counters.'},
   {k:'slide',say:'Make a double: the same in both rows.',min:2,max:10,start:3,goal:7,pic:v=>[...Array.from({length:7},(_,i)=>({id:`a${i}`,k:'dot' as const,x:44+i*12,y:30,r:5,fill:'blue' as Paint})),...Array.from({length:v},(_,i)=>({id:`b${i}`,k:'dot' as const,x:44+i*12-(v>7?(v-7)*4:0),y:48,r:5,fill:'orange' as Paint}))],off:v=>`${v} and 7 are not a double.`,after:'7 + 7 = 14. That is double 7.',hint:'Both rows need 7.'},

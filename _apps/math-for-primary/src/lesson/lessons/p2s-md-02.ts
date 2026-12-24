@@ -1,7 +1,7 @@
 import {box,text} from '../../stage/kit';
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
-import {array,deal,pile,say} from './shared-numbers';
+import {array,deal,say} from './shared-numbers';
 
 /**
  * Times and divide belong together. The idea: times builds the total from equal groups; divide takes the total apart again.
@@ -22,7 +22,7 @@ const lesson:FlowLesson={
   {k:'tap',say:'Tap the number sentence that undoes 2 × 6 = 12.',pic:[box('a',43,30,62,22,'sky','12 ÷ 2 = 6',{size:9}),box('b',117,30,62,22,'sky','12 + 2 = 14',{size:9}),box('c',80,64,62,22,'sky','6 − 2 = 4',{size:9})],hit:['a','b','c'],ok:['a'],wrong:{b:'Adding is not the opposite of times.',c:'This does not start from 12.'},after:'12 ÷ 2 = 6 takes apart what 2 × 6 built.',hint:'Start from the total, 12.'},
   {k:'drag',say:'Times or divide? Drag each story.',pic:[box('a',41,18,72,18,'sky','4 bags of 5',{size:9}),box('b',119,18,72,18,'lime','18 among 3',{size:9}),box('z0',41,58,66,36,'pale','',{flat:true,line:true}),box('z1',119,58,66,36,'pale','',{flat:true,line:true}),text('t',41,85,'×',14),text('d',119,85,'÷',14)],move:['a','b'],into:{z0:['a'],z1:['b']},wrong:'Do you know the total? If so, divide.',after:'4 bags of 5 builds a total. 18 among 3 splits one.',hint:'Where is the total?'},
   {k:'many',say:'Tap every sentence that goes with 3 × 5 = 15.',cards:['15 ÷ 3 = 5','15 ÷ 5 = 3','15 × 3 = 5','5 × 3 = 15','15 − 3 = 12'],ok:[0,1,3],wrong:{2:'Times never makes 15 into 5.',4:'True, but it does not use 3 and 5 as groups.'},after:'Times and divide use the same three numbers.',hint:'Use 3, 5 and 15.'},
-  {k:'type',story:'A void deck has 24 chairs in rows of 4.',say:'How many rows?',pic:pile(24,8,80,45,5.4,'brown'),answer:'6',wrong:{'96':'The 24 chairs are all there. Split them.','20':'That takes away one row only.','28':'Do not add. Make groups of 4.'},then:[...array('a',6,4,62,12,12,'brown')],after:'6 × 4 = 24, so 24 ÷ 4 = 6.',hint:'What times 4 makes 24?'},
+  {k:'type',story:'A void deck has 24 chairs in rows of 4.',say:'How many rows?',pic:[...array('a',1,4,59,34,14,'brown'),text('one',80,54,'one row',9),text('all',80,76,'24 chairs altogether',10)],answer:'6',wrong:{'96':'The 24 chairs are all there. Split them.','20':'That takes away one row only.','28':'Do not add. Make groups of 4.'},then:[...array('a',6,4,62,12,12,'brown')],after:'6 × 4 = 24, so 24 ÷ 4 = 6.',hint:'What times 4 makes 24?'},
  ],
  film:{scenes:[
   {say:'Ravi has some empty bags. He puts three marbles into each.',pic:build(1,'1 × 3 = 3')},
@@ -31,8 +31,8 @@ const lesson:FlowLesson={
   {say:'He tips them all out. Where did they come from?',pic:back(15,'5 × 3 = 15'),then:back(0)},
   {say:'He shares fifteen back into five bags. How many in each?',pic:back(0),ask:{options:['Three','Fifteen','Ten'],ok:0,no:{1:'That is all of them in one bag.',2:'Ten is fifteen take five. Share them out instead.'}}},
   {say:'Three each. Dividing puts it back how it was.',pic:back(0),then:back(15,'15 ÷ 5 = 3')},
-  {say:'Uncle Tan has twenty-four eggs in boxes of six. Times or divide?',pic:say('24 eggs, 6 a box',48,13),ask:{options:['Divide','Times'],ok:0,no:{1:'We already have all twenty-four eggs.'}}},
-  {say:'Divide, because the total is known. Four boxes.',pic:say('24 ÷ 6',48,20),then:[...deal(24,4,24,'group',6,{w:156,r:2.8,y:48}),...say('24 ÷ 6 = 4',72,11)]},
+  {say:'Uncle Tan has twenty-four eggs in boxes of four. Times or divide?',pic:say('24 eggs, 4 a box',48,13),ask:{options:['Divide','Times'],ok:0,no:{1:'We already have all twenty-four eggs.'}}},
+  {say:'Divide, because the total is known. Six boxes.',pic:say('24 ÷ 4',48,20),then:[...deal(24,6,24,'group',4,{w:156,r:2.8,y:48}),...say('24 ÷ 4 = 6',72,11)]},
   {say:'Remember: times builds the total, divide takes it apart.',pic:rows(3,4,'3 × 4 = 12'),then:rows(3,4,'12 ÷ 3 = 4')},
  ]},
 };

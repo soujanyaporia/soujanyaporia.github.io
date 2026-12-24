@@ -8,8 +8,9 @@ import type {FlowLesson} from '../types';
  */
 const W=16,END=80+2*W;
 const P=[[1000,4,34,'purple'],[100,3,94,'green'],[10,2,134,'sky'],[1,1,151,'yellow']] as const;
-/** Arrow cards for a number, apart (s=0) or stacked (s=1). */
-const cards=(n:number,s=0):Picture=>{const d=[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10];const on=P.filter((_,i)=>d[i]),shift=80-(Math.min(...on.map(p=>p[2]-p[1]*W/2))+Math.max(...on.map(p=>p[2]+p[1]*W/2)))/2;return P.flatMap(([v,len,x,fill],i)=>{if(!d[i])return [];const w=len*W,from=x+shift;return [box('c'+i,from+(END-w/2-from)*s,46,w-.6,26,fill,String(d[i]*v),{size:22,flat:true,line:true,r:2})];});};
+/** Arrow cards for a number, apart (s=0) or stacked (s=1). Each digit has its own slot, so stacked cards line up exactly. */
+const cards=(n:number,s=0):Picture=>{const d=[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10];const on=P.filter((_,i)=>d[i]),shift=80-(Math.min(...on.map(p=>p[2]-p[1]*W/2))+Math.max(...on.map(p=>p[2]+p[1]*W/2)))/2;return P.flatMap(([v,len,x,fill],i)=>{if(!d[i])return [];const w=len*W,from=x+shift,cx=from+(END-w/2-from)*s,digits=String(d[i]*v);return [box('c'+i,cx,46,w-.6,26,fill,undefined,{flat:true,line:true,r:2}),
+ ...[...digits].map((c,j)=>text(`c${i}_${j}`,cx-w/2+W*(j+.5),54,c,22,fill==='purple'||fill==='green'?'white':'ink',{o:s>.9&&d.some((q,k)=>k>i&&q&&4-k>=len-j)?0:1}))];});};
 const say=(t:string,y=20,z=10,id='say'):Picture=>[text(id,80,y,t,z)];
 /** Words may be long, so they go on two lines. */
 const two=(a:string,b:string,y=40):Picture=>[text('s1',80,y,a,10),text('s2',80,y+15,b,10)];

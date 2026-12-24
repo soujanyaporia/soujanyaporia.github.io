@@ -31,7 +31,7 @@ const lesson:FlowLesson={
   {say:'Does Mei have more cake now?',pic:recut('b',14,45,132,28,2,1,2),ask:{options:['The same amount','More cake'],ok:0,no:{1:'She has more pieces. But did the orange get any longer?'}}},
   {say:'The same amount! One half and two quarters are the same cake.',pic:recut('b',14,45,132,28,2,1,2),then:[...cut(2,1,2),...sum('m',80,72,[[1,2],'=',[2,4]],11,18)].filter(s=>s.id!=='f')},
   {say:'Cut each half into five. Now we count five orange pieces out of ten.',pic:cut(2,1,2),then:cut(2,1,5)},
-  {say:'Every part was cut into five, so top and bottom are both five times as big.',pic:cut(2,1,5),then:[...recut('b',14,32,132,28,2,1,5),line('edge',80,10,80,52,'red',{dash:true,w:.8}),...sum('m',80,72,[[1,2],'=',[5,10]],11,18),text('x',80,88,'top × 5, bottom × 5',7)]},
+  {say:'Every part was cut into five, so top and bottom are both five times as big.',pic:cut(2,1,5),then:[...recut('b',14,32,132,28,2,1,5),line('edge',80,10,80,52,'red',{dash:true,w:.8}),...sum('m',80,66,[[1,2],'=',[5,10]],11,18),text('x',80,88,'top × 5, bottom × 5',7)]},
   {say:'Now two thirds. Cut every third into two. What is the new name?',pic:cut(3,2,1),ask:{options:['Four sixths','Three quarters','Two sixths'],ok:0,no:{1:'That adds one to each number. Count the small pieces.',2:'The orange pieces were cut too. Count them.'}}},
   {say:'Four sixths. Two thirds and four sixths end at the very same place.',pic:cut(3,2,1),then:cut(3,2,2)},
   {say:'Cut every part the same way. New name, same amount.',pic:stack([3,2,1],[3,2,2]),then:stack([3,2,1],[3,2,4])},

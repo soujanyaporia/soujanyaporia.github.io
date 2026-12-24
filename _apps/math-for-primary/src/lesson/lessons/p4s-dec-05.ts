@@ -29,7 +29,7 @@ const lesson:FlowLesson={
  film:{scenes:[
   {say:'Jun adds four point five and zero point three two. He gets zero point seven seven.',pic:kai(true),then:kai(true,'0.77')},
   {say:'But he started with more than four. Can the total be less than one?',pic:kai(true,'0.77'),ask:{options:['No, it must be more than 4','Yes, it can'],ok:0,no:{1:'Adding never makes a number smaller here. You start with over four.'}}},
-  {say:'He lined up the ends. So the three tenths sat under the four ones.',pic:push(-1),then:push(-1)},
+  {say:'He lined up the ends. So point is not under point, and places are mixed up.',pic:push(-1),then:push(-1)},
   {say:'Slide the bottom number along, until point sits under point.',pic:push(-1),then:push(0)},
   {say:'Now there is a gap after the five. What can we put there?',pic:push(0),ask:{options:['A zero','A one','Nothing can go there'],ok:0,no:{1:'A one would add a hundredth that is not there.',2:'Something can hold the place without changing the value.'}}},
   {say:'A zero! Four point five and four point five zero are the same amount.',pic:push(0),then:kai(false)},

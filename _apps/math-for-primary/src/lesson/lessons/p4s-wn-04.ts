@@ -33,7 +33,7 @@ const lesson:FlowLesson={
   {say:'Read the front group, say thousand, then read the rest: forty two thousand and six.',pic:split('42006',2),then:groups('42','006',['forty-two thousand','and six'])},
   {say:'Now write seventeen thousand and thirty. What goes after the comma?',pic:groups('17','?',['seventeen thousand','and thirty']),ask:{options:['0 3 0','3 0','3 0 0'],ok:0,no:{1:'The group after the comma always holds three digits.',2:'That would be three hundred. Thirty has no hundreds.'}}},
   {say:'Zero three zero. The zeros save the empty places.',pic:groups('17','?',['seventeen thousand','and thirty']),then:groups('17','030',['seventeen thousand','and thirty'])},
-  {say:'Try one more. Ben writes eight thousand and five as eight, comma, five.',pic:groups('8','5',['eight thousand','and five']),ask:{options:['He needs two zeros','He is right'],ok:0,no:{1:'Only one digit is after the comma. How many places should be there?'}}},
+  {say:'Try one more. Ben writes eight thousand and five as eight, comma, five. Is he right?',pic:groups('8','5',['eight thousand','and five']),ask:{options:['He needs two zeros','He is right'],ok:0,no:{1:'Only one digit is after the comma. How many places should be there?'}}},
   {say:'He needs zero zero five. Three places after the comma, every time.',pic:groups('8','5',['eight thousand','and five']),then:groups('8','005',['eight thousand','and five'])},
   {say:'Remember: thousands, comma, then three digits.',pic:split('63518',2,false),then:split('63518',2)},
  ]},

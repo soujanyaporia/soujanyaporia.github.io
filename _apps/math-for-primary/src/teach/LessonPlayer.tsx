@@ -77,7 +77,7 @@ function learnByDoing(lesson:Lesson,all:Stage[]):Stage[]{
 export function LessonPlayer({id,mode='learn'}:{id:string;mode?:LessonMode}){
  const lesson=lessonById(id);
  if(!lesson)return <main className="school-page"><p className="school-eyebrow">Learn</p><h1>We could not find that lesson.</h1><a href="#/teach">See all lessons →</a></main>;
- if(mode==='learn'&&hasFlow(id))return <Flow key={id} lesson={lesson}/>;
+ if(hasFlow(id))return <Flow key={`${id}:${mode}`} lesson={lesson} mode={mode}/>;
  return <Player key={`${id}:${mode}`} lesson={lesson} mode={mode}/>;
 }
 function Player({lesson,mode}:{lesson:Lesson;mode:LessonMode}){

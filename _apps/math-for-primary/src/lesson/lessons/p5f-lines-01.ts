@@ -13,7 +13,7 @@ const perp=(v:number,done=false):Picture=>[seg('a',at(80,45,42,25),at(80,45,42,2
 const Q:P[]=[[30,75],[130,75],[130,25],[66,25]];
 const trap=(on:boolean):Picture=>[...shape('t',Q,'sky'),...[['A',24,82],['B',137,82],['C',137,20],['D',60,20]].map(([t,x,y])=>text(`l${t}`,x as number,y as number,t as string)),...(on?[...chev('p',Q[0],Q[1],1),...chev('q',Q[3],Q[2],1),sq('s1',130,75,90),sq('s2',130,25,180)]:[])];
 const chips:Picture=[box('AB',80,84,22,11,'white','AB',{line:true,size:7}),box('AD',34,46,22,11,'white','AD',{line:true,size:7})];
-const grid=(on:boolean):Picture=>[seg('a',[30,70],[110,30],'blue',2),seg('b',[42,82],[122,42],on?'green':'blue',2),seg('c',[64,28],[88,76],on?'red':'blue',2),text('ta',24,74,'p'),text('tb',130,42,'q'),text('tc',60,24,'r'),...(on?[sq('s',76,47,333.435,7)]:[])];
+const grid=(on:boolean):Picture=>[seg('a',[30,70],[110,30],'blue',2),seg('b',[42,82],[122,42],on?'green':'blue',2),seg('c',[64,28],[88,76],on?'red':'blue',2),text('ta',24,74,'p'),text('tb',130,42,'q'),text('tc',60,24,'r'),...(on?[sq('s',74,48,26.565,7)]:[])];
 const lesson:FlowLesson={
  ...base,
  can:'spot parallel and perpendicular lines in any direction',

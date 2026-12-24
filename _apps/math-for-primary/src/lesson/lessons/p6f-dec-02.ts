@@ -7,7 +7,7 @@ import base from './p4s-dec-07';
 /** Keep on sharing, for Primary 6: leftover ones become tenths, then hundredths; go one place past what you need. */
 /** `n` ones shared out as tenths: a bar of equal parts, `got` of them taken. */
 const tenths=(v:number):Picture=>{const out:Picture=[];for(let p=0;p<5;p++){const x=20+p*30;out.push(box('f'+p,x,52,24,44,'pale',undefined,{flat:true,line:true}),text('n'+p,x,84,String((v/10).toFixed(1)),10,'blue'));for(let k=0;k<v;k++)out.push(box(`c${p}_${k}`,x,71-k*4.2,20,3.4,'teal',undefined,{flat:true,r:.5}));}
- const left=30-5*v;out.push(text('left',80,17,left?`${left} tenths of 3 ones left`:'all shared',10));return out;};
+ const left=30-5*v;out.push(text('left',80,17,left?`${left} tenths left`:'all shared',10));return out;};
 const near=(v:number,lo:number,hi:number,label:string):Picture=>[...ruler('r',lo,hi,2,{y:52,show:'ends'}),line('half',80,36,80,56,'grey',{dash:true,w:.8}),dot('d',on(v,lo,hi),52,4.6,'orange'),text('v',80,22,label,13,'orange')];
 const lesson:FlowLesson={...base,
  can:'keep dividing past the point, and round once to the places asked',

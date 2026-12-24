@@ -22,7 +22,7 @@ const lesson:FlowLesson={
   {k:'slide',say:'You have 7 ninths. Slide to eat 4 of them.',min:0,max:7,start:0,goal:4,pic:v=>taking(9,7,v),off:v=>`You have eaten ${v}. Eat 4.`,after:'7 ninths take away 4 ninths leaves 3 ninths.',hint:'Watch the slices turn pale.'},
   {k:'type',say:'3/7 + 2/7. Key in the top number.',pic:[...two(7,0,0,30),...sum('m',80,68,[[3,7],'+',[2,7],'=',['?',7]],11,18)],answer:'5',wrong:{'14':'Keep 7 at the bottom. Add only the tops.','1':'This is adding, not taking away.'},then:adding(7,3,2),after:'3 sevenths and 2 sevenths are 5 sevenths.',hint:'3 slices and 2 slices.'},
   {k:'choose',say:'5/10 + 2/10 = ?',pic:two(10,5,2,45),options:[{t:'7/10',ok:true},{t:'7/20',why:'The bar is still cut into 10.'},{t:'3/10',why:'That is taking away. Here we add.'}],after:'Tenths stay tenths.',hint:'Count the coloured slices out of 10.'},
-  {k:'slide',say:'Slide to add slices until the bar is 1 whole.',min:0,max:5,start:0,goal:4,pic:v=>[...two(6,2,v),frac('f',80,68,2+v,6,14)],off:v=>`${2+v} sixths so far. Not full yet.`,then:[...two(6,2,4),...sum('m',80,68,[[6,6],'=','1 whole'],12,28)],after:'6 sixths is the same as 1 whole.',hint:'Fill every slice.'},
+  {k:'slide',say:'Slide to add slices until the bar is 1 whole.',min:0,max:4,start:0,goal:4,pic:v=>[...two(6,2,v),frac('f',80,68,2+v,6,14)],off:v=>`${2+v} sixths so far. Not full yet.`,then:[...two(6,2,4),...sum('m',80,68,[[6,6],'=','1 whole'],12,28)],after:'6 sixths is the same as 1 whole.',hint:'Fill every slice.'},
   {k:'type',say:'1 whole take away 3/5. Key in the top number.',pic:[...strip('s',14,30,132,26,5,5,'orange'),...sum('m',80,68,['1','−',[3,5],'=',['?',5]],11,18)],answer:'2',wrong:{'3':'3 fifths is the part taken away.','4':'Take away 3 slices, not 1.'},then:taking(5,5,3),after:'1 whole is 5 fifths. Take 3 and 2 fifths are left.',hint:'1 whole is 5 fifths.'},
   {k:'type',story:'Siti cuts a pandan cake into 10 equal slices. Her family eats 3/10, then 4/10.',say:'What fraction is left? Key it in.',pic:[...strip('s',14,45,132,26,10,0),pic('c','cake',80,15,18)],answer:'3/10',wrong:{'7/10':'That is what they ate. What is left?','7/20':'The slices are still tenths.','3/20':'The cake is still cut into 10.'},then:[...two(10,3,4),frac('f',123,68,3,10,12),text('t',80,70,'left:',9)],after:'They ate 7 tenths, so 3 tenths are left.',hint:'The whole cake is 10 tenths.'},
  ],
@@ -33,7 +33,7 @@ const lesson:FlowLesson={
   {say:'Five eighths. We add the slices. The slices stay the same size.',pic:two(8,2,3,45),then:adding(8,2,3)},
   {say:'Now there are seven ninths on the plate.',pic:strip('s',14,45,132,26,9,7,'orange')},
   {say:'Jun takes four of the ninths away.',pic:strip('s',14,45,132,26,9,7,'orange'),then:taking(9,7,4).slice(0,9).map(s=>({...s,y:45}))},
-  {say:'How much is left?',pic:taking(9,7,4).slice(0,9).map(s=>({...s,y:45})),ask:{options:['Three ninths','Three of nothing'],ok:0,no:{1:'The plate is still cut into nine parts.'}}},
+  {say:'How much is left?',pic:taking(9,7,4).slice(0,9).map(s=>({...s,y:45})),ask:{options:['Three ninths','Three fifths'],ok:0,no:{1:'The plate was cut into nine parts. It still is.'}}},
   {say:'Three ninths. Add or take away the tops. Keep the bottom.',pic:taking(9,7,4).slice(0,9).map(s=>({...s,y:45})),then:taking(9,7,4)},
  ]},
 };

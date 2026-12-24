@@ -10,8 +10,8 @@ import {GOLD,dims,solid,seg} from './shared-solids';
 /** A box L by H by D units (s board units each), with words on its edges. */
 const boxed=(L:number,H:number,D:number,s:number,l:[string,string,string],cx=80,cy=45):Picture=>{const w=L*s,h=H*s,dx=D*s*.55,dy=D*s*.4,x=cx-(w+dx)/2,y=cy+(h+dy)/2-3;return [...solid('s',x,y,w,h,dx,dy),...dims('s',x,y,w,h,dx,dy,l,9)];};
 /** The box growing one slab of the base at a time, with its volume. */
-const rise=(v:number):Picture=>{const s=7,w=6*s,dx=4*s*.55,dy=4*s*.4,x=34,y=61,slabs:Picture=[];for(let k=0;k<v;k++)slabs.push(...solid('k'+k+'_',x,y-k*9,w,9,dx,dy,k%2?GOLD:['sky','pale','blue']));
- return [...slabs,...dims('s',x,y,w,v*9,dx,dy,['6 cm','4 cm',v+' cm'],9),text('n',128,44,String(24*v),18,'blue'),text('nw',128,56,'cm³',9,'blue')];};
+const rise=(v:number):Picture=>{const s=7,w=6*s,dx=4*s*.55,dy=4*s*.4,x=34,y=61,slabs:Picture=[];for(let k=0;k<v;k++)slabs.push(...solid('k'+k+'_',x,y-k*s,w,s,dx,dy,k%2?GOLD:['sky','pale','blue']));
+ return [...slabs,...dims('s',x,y,w,v*s,dx,dy,['6 cm','4 cm',v+' cm'],9),text('n',128,44,String(24*v),18,'blue'),text('nw',128,56,'cm³',9,'blue')];};
 /** The box growing sideways: the end face is fixed. */
 const stretch=(v:number):Picture=>[...boxed(v,3,4,9,[v+' cm','4 cm','3 cm'],70,45),text('n',138,44,String(12*v),17,'blue'),text('nw',138,56,'cm³',9,'blue')];
 /** A box with the known face shaded and named. */
@@ -31,7 +31,7 @@ const lesson:FlowLesson={
   {k:'tap',say:'Volume 96 cm³. Tap the face that needs depth 4 cm.',pic:[box('a',30,45,42,40,'sky','16 cm²',{size:9}),box('b',80,45,42,40,'yellow','24 cm²',{size:9}),box('c',130,45,42,40,'pink','32 cm²',{size:9})],hit:['a','b','c'],ok:['b'],wrong:{a:'96 ÷ 16 is 6.',c:'96 ÷ 32 is 3.'},after:'24 × 4 = 96.',hint:'Which face times 4 makes 96?'},
   {k:'type',say:'7 cm high, volume 84 cm³. What is the base area?',pic:boxed(4,7,3,6,['','','7 cm']),answer:'12',unit:'cm²',wrong:{'77':'Divide the volume by the height.','588':'Divide, do not multiply.'},after:'84 ÷ 7 = 12 cm².',hint:'Base area × 7 = 84.'},
   {k:'choose',say:'Which finds the missing length?',pic:boxed(6,3,4,9,['?','4 cm','3 cm']),options:[{t:'Volume ÷ (4 × 3)',ok:true},{t:'Volume ÷ (4 + 3)',why:'4 + 3 is not the area of the end face.'},{t:'Volume − 4 − 3',why:'Volume is made by multiplying, so undo it by dividing.'}],after:'Divide by the area of the end face.',hint:'Find the face you know first.'},
-  {k:'type',story:'A tank holds 3000 cm³ of water. Its floor is 25 cm by 20 cm.',say:'How deep is the water?',pic:boxed(25,9,20,2.3,['25 cm','20 cm','?']),answer:'6',unit:'cm',wrong:{'120':'You divided by 25 only. Use the whole floor.','150':'You divided by 20 only. Use the whole floor.','500':'3000 ÷ 500, not the floor alone.'},after:'Floor 500 cm². 3000 ÷ 500 = 6 cm.',hint:'Find the floor area first.'},
+  {k:'type',story:'A tank holds 3000 cm³ of water. Its floor is 25 cm by 20 cm.',say:'How deep is the water?',pic:boxed(25,6,20,2.3,['25 cm','20 cm','?']),answer:'6',unit:'cm',wrong:{'120':'You divided by 25 only. Use the whole floor.','150':'You divided by 20 only. Use the whole floor.','500':'500 is the floor area. How many 500s are in 3000?'},after:'Floor 500 cm². 3000 ÷ 500 = 6 cm.',hint:'Find the floor area first.'},
   {k:'type',story:'A milk carton holds 1.8 ℓ. Its base is 12 cm by 10 cm.',say:'How tall is the milk when full?',pic:boxed(12,15,10,3.2,['12 cm','10 cm','?']),answer:'15',unit:'cm',wrong:{'0.015':'1.8 ℓ is 1800 cm³. Change units first.','150':'You divided by 12 only.','180':'You divided by 10 only.'},after:'1800 ÷ 120 = 15 cm.',hint:'1.8 ℓ = 1800 cm³.'},
  ],
  film:{scenes:[

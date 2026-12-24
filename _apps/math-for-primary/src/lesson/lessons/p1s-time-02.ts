@@ -11,7 +11,7 @@ import {clock} from './shared-things';
 const run=(h:number,m:number,fives=false):Picture=>[...clock('c',48,45,34,h,m,{fives}),text('n',124,48,String(m),30,'red'),text('w',124,66,'minutes',9)];
 const read=(h:number,m:number,words:string):Picture=>[...clock('c',46,45,34,h,m),box('lab',122,45,66,26,'pale',words,{size:12,flat:true})];
 /** Minutes as a bar: the first 60 are one hour. */
-const hours=(m:number,label=true):Picture=>{const w=136,x=12,u=w/Math.max(m,60);return m>60?[...bar('b',x,40,w,18,[{v:60,t:label?'1 hour':'60',fill:'blue'},{v:m-60,t:String(m-60),fill:'orange'}]),brace('br',x,x+u*m,52,`${m} minutes`)]:[box('b0',x+u*m/2,40,u*m,18,'blue',label?'1 hour':'60',{flat:true}),brace('br',x,x+u*m,52,`${m} minutes`)];};
+const hours=(m:number,label=true):Picture=>{const w=136,x=12,u=w/Math.max(m,60);return m>60?[...bar('b',x,40,w,18,[{v:60,t:label?'1 hour':'60',fill:'blue'},{v:m-60,t:label?String(m-60):'?',fill:'orange'}]),brace('br',x,x+u*m,52,`${m} minutes`)]:[box('b0',x+u*m/2,40,u*m,18,'blue',label?'1 hour':'60',{flat:true}),brace('br',x,x+u*m,52,`${m} minutes`)];};
 const lesson:FlowLesson={
  can:'change minutes into hours and minutes',
  beats:[

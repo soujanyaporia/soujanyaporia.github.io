@@ -17,7 +17,7 @@ const lesson:FlowLesson={
  beats:[
   {k:'slide',say:'12 squares. Slide the rows to make a full rectangle.',min:1,max:12,start:5,goal:3,pic:v=>rect(12,v),off:v=>12%v===0?`Yes, ${v} rows works! Now find the one with 3 rows.`:`Red squares are left over with ${v} rows.`,after:'3 rows of 4. So 3 and 4 are factors of 12.',hint:'Try 3 rows.'},
   {k:'slide',say:'Now make another one, with just 2 rows.',min:1,max:12,start:5,goal:2,pic:v=>rect(12,v),off:v=>`That is ${v} rows. Make 2.`,after:'2 rows of 6. So 2 and 6 are factors too.',hint:'Slide down to 2.'},
-  {k:'many',say:'Tap every number of rows that makes a full rectangle of 12.',cards:['1','2','3','4','5','6'],ok:[0,1,2,3,5],wrong:{4:'5 rows leaves 2 squares over, so 5 is not a factor.'},pic:rect(12,1),after:'A factor leaves nothing over. 5 does.',hint:'Try each one. Does 12 share out evenly?'},
+  {k:'many',say:'Tap every number of rows that makes a full rectangle of 12.',cards:['1','2','3','4','5','6'],ok:[0,1,2,3,5],wrong:{4:'5 rows leaves 2 squares over, so 5 is not a factor.'},pic:rect(12,1),after:'A factor leaves nothing over. 5 leaves 2 over, so it is not one.',hint:'Try each one. Does 12 share out evenly?'},
   {k:'type',say:'3 is a factor of 12. What is its partner?',pic:pairs(12,[[3,4]]).map(s=>s.id==='r4'?{...s,t:'?'} as typeof s:s),answer:'4',wrong:{'9':'3 × 9 is not 12. Think times, not add.','36':'36 is 3 × 12. What times 3 makes 12?'},then:pairs(12,[[1,12],[2,6],[3,4]]),after:'Factors come in pairs: 1 and 12, 2 and 6, 3 and 4.',hint:'3 times what is 12?'},
   {k:'choose',story:'Dan lists the factors of 30 as 2, 3, 5, 6, 10 and 15.',say:'What has he missed?',pic:bow([2,3,5,6,10,15]),options:[{t:'1 and 30',ok:true},{t:'4 and 8',why:'30 cannot be shared into 4 equal rows.'},{t:'Nothing',why:'Every number can make 1 long row. Which pair is that?'}],then:bow([1,2,3,5,6,10,15,30]),after:'1 and the number itself are always a pair.',hint:'Think of one long row.'},
   {k:'drag',say:'Find each partner for 28. Drag them into place.',pic:slots(['1','2','4','','','']),move:['c0','c1','c2'],into:{s3:['c2'],s4:['c0'],s5:['c1']},wrong:'Partners work from the outside in: 1 goes with the last one.',then:bow([1,2,4,7,14,28]),after:'1×28, 2×14 and 4×7. Six factors.',hint:'4 times what is 28?'},
@@ -28,7 +28,7 @@ const lesson:FlowLesson={
  ],
  film:{scenes:[
   {say:'Mei has eighteen stickers. She wants them in a neat rectangle.',pic:tiles(18,3,{y:45}).map((t,i)=>({...t,x:28+(i%6)*21+(i*7%9)-4,y:22+Math.floor(i/6)*23+(i*5%11)-5,rot:i*37%40-20,...{w:11,h:11}}))},
-  {say:'One long row works. So one and eighteen are factors.',pic:tiles(18,3,{y:36,h:50}),then:rect(18,1)},
+  {say:'One long row works. So one and eighteen are factors.',pic:rect(18,1)},
   {say:'Two rows of nine work too. So do three rows of six.',pic:rect(18,2),then:rect(18,3)},
   {say:'Will four rows work?',pic:rect(18,3),ask:{options:['No','Yes'],ok:0,no:{1:'Four rows of four is sixteen. What happens to the other two?'}}},
   {say:'No. Two stickers are left over, so four is not a factor.',pic:rect(18,3),then:rect(18,4)},

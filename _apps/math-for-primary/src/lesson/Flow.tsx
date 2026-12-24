@@ -5,7 +5,7 @@ import {numberValue} from '../primary/numberValue';
 import {freshSeed} from '../engine/random';
 import {useProgress} from '../state/ProgressContext';
 import type {Lesson} from '../teach/model';
-import {answerEventId,completeEventId,nodeId,questionKey,type ClimbState} from '../teach/progress';
+import {answerEventId,completeEventId,nodeId,questionKey,reviewNodeId,type ClimbState,type LessonMode} from '../teach/progress';
 import {ToolView} from '../teach/tools/Tools';
 import {roundDone} from '../teach/Play';
 import {recordingFor} from '../media/narration';
@@ -27,7 +27,7 @@ const fresh:ClimbState={level:0,run:0,miss:0,n:0,top:0,seen:[],over:false};
 const UP=2,STEPS=5;
 interface Saved {v:1;attempt:string;seed:number;at:number;climb:ClimbState|null}
 const kv=browserStorage(),place=(scope:string,id:string)=>`math-for-primary.flow.v1:${scope}:${id}`;
-const load=(scope:string,id:string,beats:number):Saved=>{try{const s=JSON.parse(kv?.getItem(place(scope,id))??'null');if(s?.v===1&&s.at<=beats&&typeof s.seed==='number')return s;}catch{/* Start fresh. */}return {v:1,attempt:newSessionId(),seed:freshSeed(),at:0,climb:null};};
+const load=(scope:string,id:string,beats:number,first=0):Saved=>{try{const s=JSON.parse(kv?.getItem(place(scope,id))??'null');if(s?.v===1&&s.at<=beats&&typeof s.seed==='number')return s;}catch{/* Start fresh. */}return {v:1,attempt:newSessionId(),seed:freshSeed(),at:first,climb:null};};
 /** The finger moves a number; the picture follows. */
 function Slide({b,v,set,done}:{b:Extract<Beat,{k:'slide'}>;v:number;set:(v:number)=>void;done:boolean}){
  const step=b.step??1,snap=(x:number)=>Number((b.min+Math.round((x-b.min)/step)*step).toFixed(6)),pic=useMemo(()=>done&&b.then?b.then:b.pic(v),[b,v,done]);
@@ -65,24 +65,26 @@ function BeatView({beat:b,report,hint}:{beat:Beat;report:Report;hint:string|null
  </>;
 }
 /** Fetches the lesson’s screens, which takes a moment only the first time. */
-export function Flow({lesson}:{lesson:Lesson}){
+/** “Look again” starts at the last three screens; “Harder one” goes straight to the hardest questions. */
+export function Flow({lesson,mode='learn'}:{lesson:Lesson;mode?:LessonMode}){
  const [flow,setFlow]=useState<FlowLesson|null>(null),[lost,setLost]=useState(false);
  useEffect(()=>{let on=true;loadFlow(lesson.id).then(f=>{if(on)setFlow(f);}).catch(()=>{if(on)setLost(true);});return()=>{on=false;stopSpeaking();};},[lesson.id]);
  if(lost)return <main className="fl fl-end"><h1>This lesson did not load.</h1><button type="button" className="fl-go" onClick={()=>location.reload()}>Try again</button></main>;
- return flow?<Play lesson={lesson} flow={flow}/>:<main className="fl" aria-busy="true"/>;
+ return flow?<Play lesson={lesson} flow={flow} mode={mode}/>:<main className="fl" aria-busy="true"/>;
 }
-function Play({lesson,flow}:{lesson:Lesson;flow:FlowLesson}){
+function Play({lesson,flow,mode}:{lesson:Lesson;flow:FlowLesson;mode:LessonMode}){
+ const spot=mode==='learn'?lesson.id:`${lesson.id}:${mode}`,first=mode==='learn'?0:mode==='review'?Math.max(0,flow.beats.length-3):flow.beats.length;
  const [P,setP]=useState<Practice|null>(null);useEffect(()=>{const t=window.setTimeout(()=>void import('./Practise').then(m=>setP(m)).catch(()=>{/* Asked for again below. */}),600);return()=>clearTimeout(t);},[]);
- const {scope,emit}=useProgress(),sound=useFeedbackSound(),[s,setS]=useState<Saved>(()=>load(scope,lesson.id,flow.beats.length)),[sheet,setSheet]=useState<Sheet|null>(null),[bar,setBar]=useState<{ready:boolean;label:string}>({ready:false,label:''}),act=useRef<(()=>void)|null>(null),result=useRef<{first:boolean;answer:string;shown?:boolean}>({first:true,answer:''}),[hints,setHints]=useState(0),[leaving,setLeaving]=useState(false),[done,setDone]=useState(false),helped=useRef(false);
- const leaveRef=useDialogFocus(leaving,()=>setLeaving(false)),levels=useMemo(()=>P?P.climbLevels(lesson,s.seed):null,[P,lesson,s.seed]),steps=levels?.length??STEPS,teaching=s.at<flow.beats.length,climb=s.climb??fresh,level=levels?.[Math.min(climb.level,steps-1)];
- const save=(n:Saved)=>{setS(n);try{kv?.setItem(place(scope,lesson.id),JSON.stringify(n));}catch{/* The lesson still works. */}};
+ const {scope,emit}=useProgress(),sound=useFeedbackSound(),[s,setS]=useState<Saved>(()=>load(scope,spot,flow.beats.length,first)),[sheet,setSheet]=useState<Sheet|null>(null),[bar,setBar]=useState<{ready:boolean;label:string}>({ready:false,label:''}),act=useRef<(()=>void)|null>(null),result=useRef<{first:boolean;answer:string;shown?:boolean}>({first:true,answer:''}),[hints,setHints]=useState(0),[leaving,setLeaving]=useState(false),[done,setDone]=useState(false),helped=useRef(false);
+ const leaveRef=useDialogFocus(leaving,()=>setLeaving(false)),levels=useMemo(()=>P?P.climbLevels(lesson,s.seed):null,[P,lesson,s.seed]),steps=levels?.length??STEPS,teaching=s.at<flow.beats.length,climb=s.climb??(levels&&mode!=='learn'?{...fresh,level:mode==='challenge'?levels.length-1:Math.min(1,levels.length-1)}:fresh),level=levels?.[Math.min(climb.level,steps-1)];
+ const save=(n:Saved)=>{setS(n);try{kv?.setItem(place(scope,spot),JSON.stringify(n));}catch{/* The lesson still works. */}};
  const q=useMemo(()=>{if(teaching||!level||!P)return null;if(level.papers){const fresh=level.papers.filter(p=>!climb.seen.includes(p.prompt)),pool=fresh.length?fresh:level.papers;const paper=pool[climb.n%pool.length],plain=P.plainPaper(paper);return plain?{item:plain}:{paper};}let it=level.gen!(s.seed+climb.n*7,climb.n%6);for(let k=1;k<8&&climb.seen.includes(it.prompt+(it.display??''));k++)it=level.gen!(s.seed+climb.n*7+k*131,(climb.n+k)%6);return {item:it};},[teaching,level,climb.n,s.seed,P]);
  const say=teaching?flow.beats[s.at].say:'',total=flow.beats.length+steps*UP,where=teaching?s.at:flow.beats.length+Math.min(steps*UP,climb.level*UP+climb.run);
  useEffect(()=>{if(say&&lesson.level<=2&&s.at>0&&recordingFor(say))speak(say);},[say]);
  const report:Report=r=>{if(r.sheet!==undefined){setSheet(r.sheet);if(r.sheet)sound(r.sheet.good?'correct':'retry');}if(r.ready!==undefined)setBar({ready:r.ready,label:r.label??''});if(r.act!==undefined)act.current=r.act;if(r.first!==undefined)result.current={first:r.first&&!helped.current,answer:r.answer??'',shown:r.shown};};
  const clear=()=>{setSheet(null);setBar({ready:false,label:''});act.current=null;setHints(0);helped.current=false;window.scrollTo({top:0});};
  const evidence=(key:string,correct:boolean)=>emit({id:answerEventId(s.attempt,s.at,key),at:Date.now(),kind:'primary_answer',activityId:lesson.activityId,questionKey:questionKey(lesson,s.at,key),answer:result.current.answer.slice(0,200),correct,firstTry:result.current.first,hints:result.current.first?0:1,tries:result.current.first?1:2});
- const finish=(c:ClimbState)=>{const stars=c.top>=steps?3:c.top>=steps/2?2:1;emit({id:completeEventId(s.attempt),at:Date.now(),kind:'session',stars,lessonId:nodeId(lesson)});try{kv?.removeItem(place(scope,lesson.id));}catch{/* Nothing to clear. */}setS({...s,climb:c});setDone(true);};
+ const finish=(c:ClimbState)=>{const stars=c.top>=steps?3:c.top>=steps/2?2:1;emit({id:completeEventId(s.attempt),at:Date.now(),kind:'session',stars,lessonId:mode==='review'?reviewNodeId(lesson):nodeId(lesson)});try{kv?.removeItem(place(scope,spot));}catch{/* Nothing to clear. */}setS({...s,climb:c});setDone(true);};
  const step=(shown=false)=>{if(teaching){const b=flow.beats[s.at];if(!['watch'].includes(b.k))evidence(`beat-${s.at}`,true);save({...s,at:s.at+1});}else{evidence(`climb-${climb.n}`,!shown);const n=P!.climbNext(climb,shown?'shown':result.current.first?'first':'helped',steps,q!.paper?q!.paper.prompt:q!.item!.prompt+(q!.item!.display??''));if(n.over){finish(n);return;}save({...s,climb:n});}clear();};
  const press=()=>{if(sheet?.good)step(!!result.current.shown);else act.current?.();},hintList=teaching?[flow.beats[s.at].hint].filter(Boolean) as string[]:q?.item?[...q.item.hints,...q.item.steps.slice(-1)]:[],hint=hints?hintList[Math.min(hints,hintList.length)-1]??null:null;
  useEffect(()=>{if(!sheet?.good)return;const k=(e:KeyboardEvent)=>{if(e.key==='Enter'){e.preventDefault();step(!!result.current.shown);}};const t=window.setTimeout(()=>window.addEventListener('keydown',k),350);return()=>{clearTimeout(t);window.removeEventListener('keydown',k);};});

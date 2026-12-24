@@ -21,7 +21,7 @@ const lesson:FlowLesson={
   {k:'choose',say:'270 + 50. Which columns change?',pic:num(270),options:[{t:'Tens and hundreds',ok:true},{t:'Tens only',why:'7 tens and 5 tens is 12 tens. Can 12 sit in one box?'},{t:'Ones only',why:'50 has no ones.'}],then:num(320,[2,1],'270 + 50 = 320'),after:'12 tens are 1 hundred and 2 tens.',hint:'What is 7 + 5 tens?'},
   {k:'type',say:'What is 463 − 80?',pic:num(463),answer:'383',wrong:{'423':'That takes only 40.','455':'80 is tens, not ones.','463':'Something must change.'},then:num(383,[2,1],'463 − 80 = 383'),after:'Take 100, give back 20: 383.',hint:'Break a hundred into tens.'},
   {k:'type',say:'What is 231 + 10?',pic:num(231),answer:'241',wrong:{'232':'10 is one ten.','331':'That adds 100.'},then:num(241,[1],'231 + 10 = 241'),after:'241.',hint:'One more ten.'},
-  {k:'many',say:'Tap every sum where only the tens digit changes.',cards:['413 + 50','413 + 90','768 − 40','768 − 4','229 + 10'],ok:[0,2,4],wrong:{1:'10 + 90 tens rolls over into the hundreds.',3:'4 changes the ones.'},after:'No carrying, so only the tens move.',hint:'Do the tens stay under 10?'},
+  {k:'many',say:'Tap every sum where only the tens digit changes.',cards:['413 + 50','413 + 90','768 − 40','768 − 4','229 + 10'],ok:[0,2,4],wrong:{1:'1 ten and 9 tens make 10 tens, so the hundreds change too.',3:'4 changes the ones.'},after:'No carrying, so only the tens move.',hint:'Do the tens stay under 10?'},
   {k:'type',story:'Nurul has $345 saved. She spends $100 on a bicycle repair.',say:'How much is left?',pic:num(345),answer:'245',unit:'$',wrong:{'335':'$100 is one hundred, not one ten.','445':'She spends it.'},then:num(245,[2],'345 − 100 = 245'),after:'Only the hundreds changed: $245.',hint:'Take 1 from the hundreds.'},
  ],
  film:{scenes:[

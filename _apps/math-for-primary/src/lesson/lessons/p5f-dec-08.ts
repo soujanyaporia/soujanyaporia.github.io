@@ -21,7 +21,7 @@ const lesson:FlowLesson={...base,
   {k:'type',say:'Write 0.04 as a fraction in simplest form.',pic:dec('0.04'),answer:'1/25',wrong:{'2/5':'The 4 is in hundredths.','4/10':'0.4 would be 4/10.'},then:dec('0.04',1,25),after:'4/100 = 1/25.',hint:'4/100, then ÷ 4.'},
   {k:'drag',say:'Drag each mixed number under its decimal.',pic:match([box('p',80,24,32,22,'yellow','2 2/5',{size:8}),box('q',80,62,32,22,'yellow','2 1/25',{size:8})]),move:['p','q'],into:{za:['p'],zb:['q']},wrong:'Is the 4 in the tenths or the hundredths?',then:match([box('p',34,66,32,22,'yellow','2 2/5',{size:8}),box('q',126,66,32,22,'yellow','2 1/25',{size:8})]),after:'2.4 is 2 and 4/10. 2.04 is 2 and 4/100.',hint:'Keep the 2, change the rest.'},
   {k:'many',say:'Tap every fraction that equals 0.25.',cards:['1/4','25/100','2/5','5/20','25/10'],ok:[0,1,3],wrong:{2:'2/5 is 0.4.',4:'25/10 is 2.5.'},after:'All are 25 hundredths.',hint:'Make hundredths.'},
-  {k:'choose',say:'Which decimal is 9/50?',pic:[frac('a',80,45,9,50,22)],options:[{t:'0.18',ok:true},{t:'0.9',why:'That is 9/10.'},{t:'0.09',why:'Double the top and bottom first.'}],after:'9/50 = 18/100 = 0.18. Check backwards like this.',hint:'50 × 2 = 100.'},
+  {k:'choose',say:'Which decimal is 9/50?',pic:[frac('a',80,45,9,50,22)],options:[{t:'0.18',ok:true},{t:'0.9',why:'That is 9/10.'},{t:'0.09',why:'Double the top and bottom first.'}],after:'9/50 = 18/100 = 0.18.',hint:'50 × 2 = 100.'},
  ],
 };
 export default lesson;

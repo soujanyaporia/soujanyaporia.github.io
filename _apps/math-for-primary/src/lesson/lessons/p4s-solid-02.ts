@@ -21,7 +21,7 @@ const done=(f:Pt[],d=5):Picture=>[...front(f),...lines(f,d).map((s,i)=>i===0?{..
 const slope=(v:number):Picture=>[...front(QUAD),...lines(QUAD,5,[1,2,3]),seg('w',QUAD[0],[QUAD[0][0]+32,QUAD[0][1]-v*5.5],'red',1.6)];
 const big:Picture=[poly('f',[[30,76],[66,76],[66,50],[30,50]],'sky'),poly('k',[[60,66],[134,66],[134,12],[60,12]],'none',{fill:'pale',o:.5}),seg('1',[30,76],[60,66]),seg('2',[66,76],[134,66]),seg('3',[66,50],[134,12]),seg('4',[30,50],[60,12]),seg('5',[60,66],[134,66]),seg('6',[134,66],[134,12]),seg('7',[134,12],[60,12]),seg('8',[60,12],[60,66])];
 const pyr=(n:number):Picture=>{const A:Pt=[46,62],B:Pt=[98,62],C:Pt=[116,44],D:Pt=[64,44],T:Pt=[81,8];return [poly('base',[A,B,C,D],'yellow'),...([[A,B],[B,C],[C,D],[D,A]] as [Pt,Pt][]).map(([a,b],i)=>seg('s'+i,a,b,i>1?'red':'ink',1.3,i>1)),...(n>1?[dot('T',...T,2.4,'red')]:[]),...(n>2?[A,B,C,D].map((p,i)=>seg('t'+i,p,T,i===3?'red':'blue',1.3,i===3)):[])];};
-const cards:Picture=[box('z1',30,24,38,26,'pale','1',{size:11,line:true,flat:true}),box('z2',80,24,38,26,'pale','2',{size:11,line:true,flat:true}),box('z3',130,24,38,26,'pale','3',{size:11,line:true,flat:true}),box('j',30,70,44,18,'pink','join ends',{size:7}),box('r',80,70,44,18,'yellow','front face',{size:7}),box('g',130,70,44,18,'lime','lines back',{size:7})];
+const cards:Picture=[box('z1',30,24,46,26,'pale','1',{size:11,line:true,flat:true}),box('z2',80,24,46,26,'pale','2',{size:11,line:true,flat:true}),box('z3',130,24,46,26,'pale','3',{size:11,line:true,flat:true}),box('j',30,70,44,18,'pink','join ends',{size:7}),box('r',80,70,44,18,'yellow','front face',{size:7}),box('g',130,70,44,18,'lime','lines back',{size:7})];
 
 const lesson:FlowLesson={
  can:'draw a cube, cuboid, prism or pyramid so that it looks solid',

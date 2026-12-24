@@ -1,4 +1,4 @@
-import {box,brace,clock,text} from '../../stage/kit';
+import {box,brace,text} from '../../stage/kit';
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
 
@@ -15,6 +15,8 @@ const hours=(m:number,note=true,y=46,words?:string):Picture=>[...[0,1,2].map(i=>
 const named=(m:number,y=46):Picture=>hours(m,true,y,m<60?`${m} minutes`:`${m} min = ${Math.floor(m/60)} h ${m%60} min`);
 const total=(h:number,m:number):Picture=>[...hours(h*60+m,false,44),brace('br',L,L+U*(h*60+m),69,`${h*60+m} min`,{size:10}),text('t',80,22,`${h} h ${m} min`,13)];
 const given=(h:number,m:number):Picture=>[...hours(h*60+m,false,44),text('t',80,22,`${h} h ${m} min`,13)];
+/** Empty hour blocks with the time written above: the child does the sharing out. */
+const ask=(t:string):Picture=>[...hours(0,false),text('t',80,26,t,13)];
 const lesson:FlowLesson={
  can:'change between minutes, and hours and minutes',
  beats:[
@@ -22,12 +24,12 @@ const lesson:FlowLesson={
   {k:'slide',say:'Now show 1 hour and 40 minutes.',min:0,max:180,step:5,start:0,goal:100,pic:v=>hours(v),off:v=>v===140?'100 minutes make an hour? Count 60 for the hour, then 40.':`That is ${Math.floor(v/60)} h ${v%60} min.`,then:total(1,40),after:'1 h 40 min is 60 + 40 = 100 minutes.',hint:'One full block, then 40 more.'},
   {k:'choose',story:'Nina says 2 h 5 min is 205 minutes.',say:'What went wrong?',pic:given(2,5),options:[{t:'Each hour is 60 minutes, not 100',ok:true},{t:'She should multiply 2 by 5',why:'The 5 is extra minutes. Add them after changing the hours.'},{t:'She should write 25 minutes',why:'2 hours alone are already more than 25 minutes.'}],then:total(2,5),after:'60 + 60 + 5 = 125 minutes.',hint:'How long is each green block?'},
   {k:'type',say:'How many minutes is 2 h 45 min?',pic:given(2,45),answer:'165',unit:'min',wrong:{'245':'An hour is 60 minutes, not 100.','105':'There are two hours, not one.','120':'Add the 45 extra minutes too.'},then:total(2,45),after:'2 × 60 = 120, then 120 + 45 = 165.',hint:'Change the hours first.'},
-  {k:'type',say:'77 minutes is 1 hour and how many minutes?',pic:hours(77,false),answer:'17',unit:'min',wrong:{'77':'Take out the 60 that makes the hour.','23':'That is the space left in the second block.'},then:named(77),after:'77 − 60 = 17, so it is 1 h 17 min.',hint:'Take one whole hour out.'},
-  {k:'choose',say:'A film lasts 135 minutes. How long is that?',pic:hours(135),options:[{t:'2 h 15 min',ok:true},{t:'1 h 35 min',why:'That gives an hour 100 minutes.'},{t:'2 h 35 min',why:'Two hours are 120 minutes. What is left of 135?'}],then:named(135),after:'135 is 60 + 60 + 15, so 2 h 15 min.',hint:'How many sixties fit in 135?'},
+  {k:'type',say:'77 minutes is 1 hour and how many minutes?',pic:ask('77 min'),answer:'17',unit:'min',wrong:{'77':'Take out the 60 that makes the hour.','23':'That is the space left in the second block.'},then:named(77),after:'77 − 60 = 17, so it is 1 h 17 min.',hint:'Take one whole hour out.'},
+  {k:'choose',say:'A show lasts 145 minutes. How long is that?',pic:ask('145 min'),options:[{t:'2 h 25 min',ok:true},{t:'1 h 45 min',why:'That gives an hour 100 minutes.'},{t:'2 h 45 min',why:'Two hours are 120 minutes. What is left of 145?'}],then:named(145),after:'145 is 60 + 60 + 25, so 2 h 25 min.',hint:'How many sixties fit in 135?'},
   {k:'drag',say:'Drag the longer time into the box.',pic:[box('z',80,30,60,26,'pale','',{flat:true,line:true}),text('lab',80,54,'longer',9,'grey'),box('a',40,74,52,20,'yellow','1 h 30 min',{size:9}),box('b',120,74,52,20,'sky','95 min',{size:9})],move:['a','b'],into:{z:['b']},wrong:'1 h 30 min is 90 minutes. Compare with 95.',after:'1 h 30 min is 90 minutes, so 95 minutes is longer.',hint:'Change both into minutes.'},
   {k:'many',say:'Tap every time equal to 3 hours.',cards:['180 min','300 min','2 h 60 min','1 h 120 min','2 h 100 min'],ok:[0,2,3],wrong:{1:'300 minutes uses 100 for each hour.',4:'2 h is 120 minutes. Add 100 and you get 220, not 180.'},after:'3 hours is 3 × 60 = 180 minutes.',hint:'Turn each into minutes.'},
   {k:'type',story:'Aisha revises for 45 minutes, then 50 minutes.',say:'Altogether that is 1 hour and how many minutes?',pic:[...hours(45,false)],answer:'35',unit:'min',wrong:{'95':'Take the 60 minutes that make one hour out of 95.','5':'Add 45 and 50 first. Then take 60 away.'},then:named(95),after:'45 + 50 = 95 minutes, which is 1 h 35 min.',hint:'Add, then take out an hour.'},
-  {k:'type',story:'A drive takes 1 h 50 min. A train takes 85 minutes.',say:'How many minutes longer is the drive?',pic:[...clock('c',80,45,34,1,50)],answer:'25',unit:'min',wrong:{'65':'1 h 50 min is 110 minutes, not 150.','195':'Longer means take away.','35':'Check: 60 + 50 = 110. Then 110 − 85.'},then:[box('d',68,28,110,16,'blue','drive 110 min',{flat:true,line:true,size:9}),box('e',55.5,52,85,16,'orange','train 85 min',{flat:true,line:true,size:9}),brace('br',98,123,62,'25 min')],after:'110 − 85 = 25 minutes longer.',hint:'Change the drive into minutes first.'},
+  {k:'type',story:'A drive takes 1 h 50 min. A train takes 85 minutes.',say:'How many minutes longer is the drive?',pic:[box('d',80,30,100,18,'blue','drive 1 h 50 min',{flat:true,line:true,size:9}),box('e',80,58,100,18,'orange','train 85 min',{flat:true,line:true,size:9})],answer:'25',unit:'min',wrong:{'65':'1 h 50 min is 110 minutes, not 150.','195':'Longer means take away.','35':'Check: 60 + 50 = 110. Then 110 − 85.'},then:[box('d',68,28,110,16,'blue','drive 110 min',{flat:true,line:true,size:9}),box('e',55.5,52,85,16,'orange','train 85 min',{flat:true,line:true,size:9}),brace('br',98,123,62,'25 min')],after:'110 − 85 = 25 minutes longer.',hint:'Change the drive into minutes first.'},
  ],
  film:{scenes:[
   {say:'A film is 135 minutes long. Is that more than two hours?',pic:[text('t',80,52,'135 min',30)]},

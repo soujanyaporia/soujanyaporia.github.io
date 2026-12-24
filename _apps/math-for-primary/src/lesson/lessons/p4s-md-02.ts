@@ -27,7 +27,7 @@ const lesson:FlowLesson={
   {k:'type',story:'A school hall has 24 rows of 35 seats.',say:'How many seats are there?',pic:two(35,24,false,false),answer:'840',wrong:{'59':'24 rows of 35 is times.','210':'The 2 in 24 means 20.','700':'Add the 4 rows as well.'},then:two(35,24,true,true,true),after:'140 + 700 = 840 seats.',hint:'35 × 4, then 35 × 20.'},
  ],
  film:{scenes:[
-  {say:'A farmer plants thirty four rows with sixteen seedlings in each.',pic:area([34],[16],{u:2.6,sides:false})},
+  {say:'A farmer plants sixteen rows with thirty four seedlings in each.',pic:area([34],[16],{u:2.6,sides:false})},
   {say:'Too many to count one by one. Split the field.',pic:area([34],[16],{u:2.6}),then:area([30,4],[10,6],{u:2.6})},
   {say:'Thirty times ten is three hundred. Four times ten is forty.',pic:area([30,4],[10,6],{u:2.6}),then:area([30,4],[10,6],{u:2.6,show:['p0_0','p0_1']})},
   {say:'The bottom is six rows. What is thirty times six?',pic:area([30,4],[10,6],{u:2.6,show:['p0_0','p0_1'],hot:['p1_0']}),ask:{options:['One hundred and eighty','Eighteen'],ok:0,no:{1:'Three times six is eighteen. This is thirty times six.'}}},

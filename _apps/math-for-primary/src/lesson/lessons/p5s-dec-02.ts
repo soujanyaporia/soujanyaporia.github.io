@@ -36,7 +36,7 @@ const lesson:FlowLesson={
   {say:'So where is one point five kilometres, in metres?',pic:both('km','m',1000,2,1.5,{hideSmall:true}),ask:{options:['1500 m','150 m','15000 m'],ok:0,no:{1:'That is less than one kilometre.',2:'That is fifteen kilometres.'}}},
   {say:'Fifteen hundred metres. So Ravi walked one hundred metres further than Mei.',pic:both('km','m',1000,2,1.5),then:both('km','m',1000,2,1.4)},
   {say:'Going to a smaller unit, you multiply. Going to a bigger one, you divide.',pic:q('km × 1000 = m'),then:q('km × 1000 = m','m ÷ 1000 = km')},
-  {say:'Careful: not every pair is a thousand. A metre is one hundred centimetres.',pic:q('1 m = 100 cm'),ask:{options:['250 cm','2500 cm'],ok:0,no:{1:'That would use a thousand. How many centimetres are in a metre?'}}},
+  {say:'Not every pair is a thousand. A metre is one hundred centimetres. So what is two point five metres?',pic:q('1 m = 100 cm'),ask:{options:['250 cm','2500 cm'],ok:0,no:{1:'That would use a thousand. How many centimetres are in a metre?'}}},
   {say:'Two point five metres is two hundred and fifty centimetres.',pic:q('2.5 m = ? cm'),then:q('2.5 m = 250 cm','2.5 × 100')},
   {say:'Remember: first ask how many small units make one big one.',pic:q('1 km = 1000 m','1 kg = 1000 g'),then:q('1 ℓ = 1000 ml','1 m = 100 cm')},
  ]},

@@ -17,7 +17,7 @@ const lesson:FlowLesson={
   {k:'tap',say:'25 + 10: tap the answer.',pic:[box('p',36,45,36,28,'white','26',{size:16,line:true}),box('q',80,45,36,28,'white','35',{size:16,line:true}),box('r',124,45,36,28,'white','15',{size:16,line:true})],hit:['p','q','r'],ok:['q'],wrong:'10 is one stick. Which digit grows?',then:sh(35,[25,'+',10,'=',35]),after:'One more ten: 35.',hint:'Add a stick.'},
   {k:'choose',say:'73 + 6, in your head?',pic:sh(73,[73,'+',6]),options:[{t:'79',ok:true},{t:'133',why:'6 is ones, so it goes with the 3.'},{t:'67',why:'We add, so it grows.'}],then:sh(79,[73,'+',6,'=',79]),after:'3 + 6 = 9 ones. 79.',hint:'Ones go with ones.'},
   {k:'many',say:'Tap every sum that changes the tens digit.',cards:['42 + 10','42 + 3','65 − 20','65 − 4'],ok:[0,2],wrong:{1:'Adding 3 changes the ones.',3:'Taking 4 changes the ones.'},after:'Adding or taking whole tens changes the tens.',hint:'Which numbers have a zero?'},
-  {k:'type',story:'Aisha has 50 cents and spends 20 cents.',say:'How many cents are left?',pic:[...Array.from({length:5},(_,i)=>({id:`c${i}`,k:'dot' as const,x:28+i*26,y:45,r:11,fill:'yellow' as const,t:'10¢'}))],answer:'30',wrong:{'48':'She spent 20, not 2.','70':'Spending takes away.'},then:[...Array.from({length:3},(_,i)=>({id:`c${i}`,k:'dot' as const,x:54+i*26,y:45,r:11,fill:'yellow' as const,t:'10¢'}))],after:'5 tens − 2 tens = 3 tens.',hint:'Count coins left.'},
+  {k:'type',story:'Aisha has 50 cents and spends 20 cents.',say:'How many cents are left?',pic:[...Array.from({length:5},(_,i)=>({id:`c${i}`,k:'dot' as const,x:28+i*26,y:45,r:11,fill:'grey' as const,t:'10¢'}))],answer:'30',wrong:{'48':'She spent 20, not 2.','70':'Spending takes away.'},then:[...Array.from({length:3},(_,i)=>({id:`c${i}`,k:'dot' as const,x:54+i*26,y:45,r:11,fill:'grey' as const,t:'10¢'}))],after:'5 tens − 2 tens = 3 tens.',hint:'Count coins left.'},
  ],
  film:{scenes:[
   {say:'Ben is at the hawker centre. He has thirty-four stickers.',pic:shN(34)},
@@ -27,7 +27,7 @@ const lesson:FlowLesson={
   {say:'Thirty-six. Only the ones change.',pic:shN(34),then:shN(36)},
   {say:'Now fifty-eight, take away thirty. Which digit will change?',pic:shN(58),ask:{options:['The tens','The ones'],ok:0,no:{1:'Thirty is three tens. The ones stay as they are.'}}},
   {say:'The tens! Fifty-eight becomes twenty-eight.',pic:shN(58),then:shN(28)},
-  {say:'Tens with tens, ones with ones. All in your head!',pic:shN(28),then:shN(29)},
+  {say:'Tens with tens, ones with ones. All in your head!',pic:shN(28)},
  ]},
 };
 export default lesson;

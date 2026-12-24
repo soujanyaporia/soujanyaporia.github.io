@@ -15,7 +15,7 @@ const move=(h:number,m:number,d:number):Picture=>[...clock('c',48,45,34,h,m+d),b
 const lesson:FlowLesson={
  can:'find when something ends, half an hour or 1 hour later',
  beats:[
-  {k:'slide',say:'It is 3 o’clock. Move on half an hour.',min:0,max:60,step:5,start:0,goal:30,pic:v=>move(3,0,v),off:v=>v<30?'Half a turn. Go on.':'Too far. Go back to half a turn.',after:'Half a turn is 30 minutes. It is 3:30.',hint:'The long hand goes halfway round, to 6.'},
+  {k:'slide',say:'It is 3 o’clock. Move on half an hour.',min:0,max:60,step:5,start:0,goal:30,pic:v=>move(3,0,v),off:v=>v<30?'Not half a turn yet. Go on.':'Too far. Go back to half a turn.',after:'Half a turn is 30 minutes. It is 3:30.',hint:'The long hand goes halfway round, to 6.'},
   {k:'slide',say:'Now move on 1 hour from 7:30.',min:0,max:90,step:5,start:0,goal:60,pic:v=>move(7,30,v),off:v=>v<60?`${v} minutes. A full turn is 60.`:'More than 1 hour. Go back.',after:'One full turn. The long hand is back on 6, the hour moved on.',hint:'Go all the way round once.'},
   {k:'choose',say:'A show starts at 4:00. It lasts 1 hour. When does it end?',pic:both(4,0,0,false),options:[{t:'5:00',ok:true},{t:'4:01',why:'1 hour is a full turn of the long hand.'},{t:'4:30',why:'That is only half an hour.'}],then:both(4,0,60),after:'1 hour on from 4:00 is 5:00.',hint:'The short hand moves on one number.'},
   {k:'choose',story:'Ben says, “8:30 and half an hour is 8:60.”',say:'What should Ben say?',pic:both(8,30,0,false),options:[{t:'9:00',ok:true},{t:'8:60',why:'60 minutes make a new hour. A clock never says 60.'},{t:'8:00',why:'Time goes forward, not back.'}],then:both(8,30,30),after:'The long hand reaches 12, so a new hour begins.',hint:'Where is the long hand after half a turn?'},
@@ -29,7 +29,7 @@ const lesson:FlowLesson={
   {say:'Aisha puts a cake in the oven at three o’clock.',pic:[...clock('c',52,45,35,3,0),pic('k','cake',128,46,34)]},
   {say:'It needs half an hour. When should she take it out?',pic:move(3,0,0)},
   {say:'Half an hour is half a turn of the long hand.',pic:move(3,0,0),then:move(3,0,30)},
-  {say:'Then she cools it for one hour, from three thirty.',pic:move(3,30,0),ask:{options:['4:30','4:00','3:31'],ok:0,no:{1:'That is just half an hour more.',2:'An hour is a whole turn, not one minute.'}}},
+  {say:'It cools for one hour, from three thirty. When is it ready?',pic:move(3,30,0),ask:{options:['4:30','4:00','3:31'],ok:0,no:{1:'That is just half an hour more.',2:'An hour is a whole turn, not one minute.'}}},
   {say:'A whole turn. Four thirty.',pic:move(3,30,0),then:move(3,30,60)},
   {say:'Her brother comes at five forty five. He stays half an hour.',pic:move(5,45,0)},
   {say:'When does he go?',pic:move(5,45,0),ask:{options:['6:15','5:75'],ok:0,no:{1:'A clock never shows seventy five minutes.'}}},

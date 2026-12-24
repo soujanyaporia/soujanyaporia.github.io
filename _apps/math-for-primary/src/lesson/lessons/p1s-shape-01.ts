@@ -18,7 +18,7 @@ const family=(names=true):Picture=>[shape('a','circle',30,40,36,'pink'),shape('b
 const lesson:FlowLesson={
  can:'name shapes by their sides and corners, even when turned',
  beats:[
-  {k:'slide',say:'Turn the square onto its corner. Count the corners.',min:0,max:45,step:5,start:0,goal:45,pic:v=>corners('s',80,45,sq(22),v,'sky'),off:()=>'Keep turning until a corner points down.',after:'Still 4 corners and 4 sides the same. Still a square.',hint:'Slide all the way.'},
+  {k:'slide',say:'Turn the square onto its corner. Count the corners.',min:0,max:45,step:5,start:0,goal:45,pic:v=>corners('s',80,45,sq(22),v,'sky'),off:()=>'Keep turning until a corner points down.',after:'Still 4 corners and 4 equal sides. Still a square.',hint:'Slide all the way.'},
   {k:'slide',say:'Now turn the triangle upside down.',min:0,max:180,step:15,start:0,goal:180,pic:v=>corners('t',80,45,tri(24),v,'yellow'),off:()=>'Turn it more, until it points down.',after:'Turned round, it is still a triangle. 3 sides, 3 corners.',hint:'Slide to the end.'},
   {k:'tap',say:'Tap every triangle.',pic:zoo,hit:['a','b','c','d','e','f'],ok:['a','d'],wrong:{b:'Count its corners. There are 4.',c:'It has no corners at all.',e:'It has one side that bends.',f:'One of its sides is curved.'},after:'3 straight sides makes a triangle, any way round.',hint:'Look for 3 straight sides.'},
   {k:'choose',story:'Jun says, “This is a diamond, not a square.”',say:'What is it?',pic:corners('s',80,45,sq(24),45,'sky',false),options:[{t:'A square',ok:true},{t:'A triangle',why:'Count the corners. Are there 3?'},{t:'A rectangle with long sides',why:'Are any sides longer than the others?'}],then:corners('s',80,45,sq(22),0,'sky'),after:'Turn it back and see. 4 equal sides: a square.',hint:'Tilt your head.'},

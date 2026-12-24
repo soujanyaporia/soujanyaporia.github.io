@@ -29,7 +29,7 @@ export const slices=(id:string,x:number,y:number,r:number,n:number,open:boolean,
   const k=top?i:n-1-i;return top?sector(`${id}${i}`,left+k*2*half,base,r,-a/2,a/2,fill):sector(`${id}${i}`,left+k*2*half+half,base-deep,r,180-a/2,180+a/2,fill);});};
 /** A wheel that has rolled `turn` of a full turn along the ground from x0. The red trail is the rim it has laid down. */
 export const wheel=(id:string,x0:number,ground:number,r:number,turn:number):Picture=>{const x=x0+2*Math.PI*r*turn,y=ground-r;
- return [line(`${id}road`,4,ground+1.4,156,ground+1.4,'grey',{w:1}),line(`${id}trail`,x0,ground,x0+Math.max(.01,2*Math.PI*r*turn),ground,'red',{w:2}),{...circle(`${id}tyre`,x,y,r,'pale'),rot:turn*360},{...line(`${id}spoke`,x,y,x,y+r,'red',{w:1.6}),rot:turn*360},{...line(`${id}across`,x-r,y,x+r,y,'grey',{w:.9}),rot:turn*360},dot(`${id}hub`,x,y,1.8,'ink')];};
+ return [line(`${id}road`,4,ground+1.4,156,ground+1.4,'grey',{w:1}),line(`${id}trail`,x0,ground,x0+Math.max(.01,2*Math.PI*r*turn),ground,'red',{w:2}),{...circle(`${id}tyre`,x,y,r,'sky'),rot:turn*360},{...line(`${id}spoke`,x,y,x,y+r,'red',{w:1.6}),rot:turn*360},{...line(`${id}left`,x,y,x-r,y,'grey',{w:.9}),rot:turn*360},{...line(`${id}right`,x,y,x+r,y,'grey',{w:.9}),rot:turn*360},dot(`${id}hub`,x,y,1.8,'ink')];};
 /** Unit squares in a block, coloured row by row: the first `on` squares are filled. */
 export const rows=(id:string,x:number,y:number,c:number,cols:number,n:number,on:number,fill:Paint='orange'):Picture=>grid(id,x,y,c,cols,n,(i,j)=>j*cols+i<on?fill:'white').map((s,i)=>({...s,d:i<on?i*30:0}));
 /** A labelled rectangle: its width underneath, its height at the left. */
@@ -48,3 +48,13 @@ export const walk=(id:string,x:number,y:number,u:number,pts:Pt[],n:number,lag=0)
 /** A piece turned `deg` about the point `on`, so it swings there on screen. Half a turn about the middle of a side lays it on the other side of that side. */
 export const turned=(id:string,pts:Pt[],on:Pt,deg:number,fill:Paint):Shape=>({id,k:'poly',x:on[0],y:on[1],pts:pts.map(p=>[p[0]-on[0],p[1]-on[1]] as Pt),fill,line:true,rot:deg});
 export const mid=(a:Pt,b:Pt):Pt=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+/** `n` equal steps along a curve (degrees clockwise from the top), both ends included. */
+export const round=(x:number,y:number,r:number,from:number,to:number,n:number):Pt[]=>Array.from({length:n+1},(_,i)=>{const d=(from+(to-from)*i/n)*Math.PI/180;return [x+Math.sin(d)*r,y-Math.cos(d)*r] as Pt;});
+/** `n` equal steps along a straight side, both ends included. */
+export const along=(a:Pt,b:Pt,n:number):Pt[]=>Array.from({length:n+1},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n] as Pt);
+/** Join runs that meet end to start into one closed path, one point for each step. */
+export const path=(...runs:Pt[][]):Pt[]=>runs.flatMap(p=>p.slice(0,-1));
+/** An ant that has walked the first n steps of a closed path: the way it came is red. */
+export const stroll=(id:string,s:Pt[],n:number):Picture=>{const at=s[n%s.length];return [...s.map((p,i)=>{const q=s[(i+1)%s.length],on=i<n;return {...line(`${id}${i}`,p[0],p[1],on?q[0]:p[0],on?q[1]:p[1],'red',{w:2.2}),...(on?{}:{o:0})};}),dot(`${id}ant`,at[0],at[1],3,'ink')];};
+/** The top half of a circle, standing on y. The unseen dot marks its crown, so that the picture is measured properly. */
+export const dome=(id:string,x:number,y:number,r:number,fill:Paint):Picture=>[sector(id,x,y,r,-90,90,fill),dot(`${id}crown`,x,y-r,.1,'none')];

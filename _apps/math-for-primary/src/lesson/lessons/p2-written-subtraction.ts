@@ -1,6 +1,6 @@
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
-import {sum,taking} from './shared-numbers';
+import {adding,sum,taking} from './shared-numbers';
 
 /**
  * Take away across a zero. The idea: with no tens to open, open a hundred into ten tens first, then one of those tens.
@@ -20,7 +20,7 @@ const lesson:FlowLesson={
   {k:'choose',story:'Mei says 403 − 157 is 354.',say:'What did she do?',pic:sum(403,157,'−',A[0]),options:[{t:'She flipped the digits',ok:true},{t:'She added',why:'Adding would give more than 403.'},{t:'She opened twice',why:'Look at her ones: 4. She did 7 take 3.'}],then:sum(403,157,'−',A[5]),after:'She did 7 − 3. But it must be 13 − 7.',hint:'Her ones digit is 4. Which is 7 take 3?'},
   {k:'slide',say:'Your turn. Slide through 700 − 245.',min:0,max:5,start:0,goal:5,pic:run(700,245,taking(700,245)),off:say,after:'7 hundreds became 6 hundreds, 9 tens, 10 ones. 455.',hint:'Slide all the way.'},
   {k:'choose',say:'400 is opened into 3 hundreds, then what?',pic:sum(400,126,'−',taking(400,126)[0]),options:[{t:'9 tens and 10 ones',ok:true},{t:'10 tens and 10 ones',why:'One of the 10 tens opens to make the ones.'},{t:'9 tens and 9 ones',why:'A ten opens into exactly ten ones.'}],then:sum(400,126,'−',taking(400,126)[2]),after:'3 hundreds, 9 tens, 10 ones. Still 400.',hint:'A ten opens into 10 ones.'},
-  {k:'type',say:'Check: 274 + 126 = ?',pic:sum(400,126,'−',taking(400,126)[5]),answer:'400',wrong:{'390':'The ones make a new ten.','300':'The tens make a new hundred.'},after:'Adding brings you back to 400. So 274 is right.',hint:'Add what is left to what was taken.'},
+  {k:'type',say:'Check: 274 + 126 = ?',pic:sum(274,126,'+',adding(274,126)[0]),then:sum(274,126,'+',adding(274,126)[3]),answer:'400',wrong:{'390':'The ones make a new ten.','300':'The tens make a new hundred.'},after:'Adding brings you back to 400. So 274 is right.',hint:'Add what is left to what was taken.'},
   {k:'many',say:'Tap every sum that needs a hundred opened.',cards:['506 − 238','586 − 231','700 − 45','648 − 219'],ok:[0,2],wrong:{1:'Every top digit is big enough here.',3:'There are tens to open for the ones.'},after:'With 0 tens and not enough ones, open a hundred first.',hint:'Look for a 0 in the tens place.'},
   {k:'type',story:'There are 205 seats on a ferry. 67 are taken.',say:'How many seats are free?',pic:sum(205,67,'−',taking(205,67)[0]),answer:'138',wrong:{'262':'You flipped 7 and 5, and 6 and 0.','148':'Only 9 tens are left after opening.','272':'Taken seats come away. Take away.'},then:sum(205,67,'−',taking(205,67)[5]),after:'138 seats are still free.',hint:'Open a hundred, then a ten.'},
  ],

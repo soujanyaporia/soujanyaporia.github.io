@@ -32,7 +32,7 @@ const lesson:FlowLesson={
   {say:'Can that be right? First, make the number easy.',pic:near(400),then:near(500)},
   {say:'Four hundred and ninety seven is nearly five hundred. Count six of them.',pic:lots(1),then:lots(6)},
   {say:'So the answer must be near three thousand. Is twenty nine thousand near it?',pic:scale([],3000,30000),ask:{options:['No, far too big','Yes, close enough'],ok:0,no:{1:'Look for three thousand and twenty nine thousand on a line. Would they sit side by side?'}}},
-  {say:'Far too big! She must have pressed a key twice.',pic:scale([],3000,30000),then:scale([['29,820',29820]],3000,30000)},
+  {say:'Far too big! She must have keyed in an extra zero.',pic:scale([],3000,30000),then:scale([['29,820',29820]],3000,30000)},
   {say:'She tries again and gets two thousand nine hundred and eighty two. Much better.',pic:scale([['29,820',29820]],3000,30000),then:scale([['2,982',2982,true]],3000,6000)},
   {say:'Now you. Which number is close to nine hundred and ninety eight plus three thousand?',pic:sums(['998 + 3,000']),ask:{options:['Four thousand','Thirteen thousand'],ok:0,no:{1:'Nine hundred and ninety eight is about one thousand, not ten thousand.'}}},
   {say:'About four thousand, because one thousand and three thousand make four thousand.',pic:sums(['998 + 3,000']),then:sums(['998 + 3,000','1,000 + 3,000 = 4,000'])},

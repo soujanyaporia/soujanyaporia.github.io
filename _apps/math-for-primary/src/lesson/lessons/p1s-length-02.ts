@@ -27,7 +27,7 @@ const lesson:FlowLesson={
  ],
  film:{scenes:[
   {say:'Aisha wants a line six centimetres long, for a bracelet string.',pic:[line('ln',40,52,120,52,'blue',{w:2.2}),text('q',80,38,'6 cm',14,'blue')]},
-  {say:'She takes her ruler and her pencil. Where should she start?',pic:go(0,0),ask:{options:['On the zero mark','At the edge of the wood','On the one'],ok:0,no:{1:'There is a little bit of wood before zero. It is not part of the count.',2:'Then the first centimetre would be missing.'}}},
+  {say:'She takes her ruler and her pencil. Where should she start?',pic:ruler('r',X,48,U,12),ask:{options:['On the zero mark','At the edge of the wood','On the one'],ok:0,no:{1:'There is a little bit of wood before zero. It is not part of the count.',2:'Then the first centimetre would be missing.'}}},
   {say:'On zero! Then she draws along the ruler.',pic:go(0,0),then:go(0,3)},
   {say:'One, two, three, four, five, six. Stop!',pic:go(0,3),then:go(0,6,hops(0,6))},
   {say:'Jun starts at one instead, and stops at six.',pic:go(1,1),then:go(1,6)},

@@ -1,7 +1,7 @@
 import {box,hop} from '../../stage/kit';
 import type {Picture} from '../../stage/types';
 import type {FlowLesson} from '../types';
-import {board,of} from './shared-numbers';
+import {mat,of} from './shared-numbers';
 
 /**
  * Number patterns. The idea: the same jump happens between every pair of neighbours.
@@ -11,7 +11,7 @@ const X=[22,60,98,136];
 /** Four number cards in a row, with the jumps written over them when `jump` is given. */
 const row=(v:string[],jump='',hot=-1,y=46,pre='k'):Picture=>[...v.map((t,i)=>box(pre+i,X[i],y,30,22,i===hot?'yellow':'sky',t,{size:12,line:true})),...(jump?[0,1,2].flatMap(i=>hop(pre+'h'+i,X[i]+4,X[i+1]-4,y-13,jump,10,jump.startsWith('−')?'red':'orange')):[])];
 /** A pattern with the blocks of one of its numbers underneath. */
-const build=(v:string[],n:number,hot=3):Picture=>[...board(of(n)).map(s=>({...s,y:s.y*.6+36,...('y2' in s?{y2:s.y2*.6+36}:{}),...(s.k==='box'?{h:s.h*.6}:{})})),...v.map((t,i)=>box('k'+i,X[i],17,30,19,i===hot?'yellow':'sky',t,{size:11,line:true}))];
+const build=(v:string[],n:number,hot=3):Picture=>[...mat(of(n),{x:2,y:31,w:[62,52,42],h:58,u:1.5,cols:['h','t','o']}),...v.map((t,i)=>box('k'+i,X[i],17,30,19,i===hot?'yellow':'sky',t,{size:11,line:true}))];
 const lesson:FlowLesson={
  can:'find the jump in a number pattern and write the next numbers',
  beats:[

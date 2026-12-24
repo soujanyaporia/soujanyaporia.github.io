@@ -1,8 +1,11 @@
 import indexData from './narration-index.json';
+import filmData from './film-voices.json';
 import {narrationKey} from '../lib/speechText';
 export interface Recording {duration:number;voice:string;cues?:number[];style?:string;approved?:boolean;}
 const index=indexData as Record<string,Recording>;
-export const recordingFor=(text:string)=>{const entry=index[narrationKey(text)];return entry?.approved?entry:undefined;};
+/** The films and new lesson screens: only the names of the clips are kept, to stay small. */
+const films=new Set(filmData.clips.split(' ')),film:Recording={duration:0,voice:filmData.voice,style:filmData.style,approved:true};
+export const recordingFor=(text:string)=>{const key=narrationKey(text);if(films.has(key))return film;const entry=index[key];return entry?.approved?entry:undefined;};
 export const recordingUrl=(text:string)=>`${import.meta.env.BASE_URL}audio/${narrationKey(text)}.mp3?v=${recordingFor(text)?.style??'natural'}`;
 export interface VoicePlayback {pause:()=>void;resume:()=>void;stop:()=>void;seek?:(seconds:number)=>void;setRate?:(rate:number)=>void;}
 export interface VoiceOptions {rate?:number;startAt?:number;onTime?:(seconds:number)=>void;onStatus?:(status:string)=>void;onInterrupt?:()=>void;onEnd?:()=>void;onProgress?:(fraction:number)=>void;onError?:()=>void;}
