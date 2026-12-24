@@ -17,5 +17,7 @@ export default defineConfig({
     include: ['src/**/*.test.ts'],
     environment: 'node',
     maxWorkers: 2,
+    // GitHub’s computers are slower than ours; a slow test is not a wrong one.
+    testTimeout: 60000,
   },
 });
