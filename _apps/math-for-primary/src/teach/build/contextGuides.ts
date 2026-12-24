@@ -19,7 +19,7 @@ export function contextGuide(p:PlanEntry):VisualGuide|null{
   if(/compare/.test(o))return {title:'Compare dollars first, then cents',setup:'Which amount is greater: $2.35 or $2.50?',frames:[
    f('Both amounts contain two whole dollars. The dollar parts are equal, so they cannot decide which is greater.',table(['Amount','Dollars','Cents'],[['$2.35','2','35'],['$2.50','2','50']],'Compare the same units')),
    f('Compare the cents next. Fifty cents is greater than thirty-five cents.',{kind:'bar',whole:null,parts:[],compare:{top:35,bottom:50,names:['35 cents','50 cents']}},'35 < 50'),
-   f('The second amount has the same dollars and more cents, so $2.50 is greater. Writing $2.5 means the same as $2.50.',table(['Smaller amount','Greater amount'],[['$2.35','$2.50']],'Money uses two decimal places'),'$2.35 < $2.50')
+   f('The second amount has the same dollars and more cents, so $2.50 is greater. Money always has two digits after the point: $2.50, not $2.5.',table(['Smaller amount','Greater amount'],[['$2.35','$2.50']],'Money uses two decimal places'),'$2.35 < $2.50')
   ]};
   return {title:'The decimal point separates dollars from cents',setup:'We have one dollar, twenty cents and five cents. How do we write their total as an amount of money?',frames:[
    f('One dollar is worth one hundred cents. These model coins show 100, 20 and 5 cents.',{kind:'scene',scene:'money',values:[100,20,5],phase:0},'100 + 20 + 5 = 125 cents'),
@@ -28,7 +28,7 @@ export function contextGuide(p:PlanEntry):VisualGuide|null{
    f('To count or convert an amount, group each hundred cents into a dollar and keep the remaining cents.',table(['Dollars and cents','Cents altogether'],[['$2.35','235 cents']],'Two hundreds and thirty-five more'),'2 × 100 + 35 = 235 cents')
   ]};
  }
- if(c==='MEASURE'&&/choose suitable/.test(o))return {title:'Choose a unit that fits what you measure',setup:'Would you measure the length of a pencil in centimetres, kilograms or litres?',frames:[
+ if(c==='MEASURE'&&/choose suitable/.test(o))return {title:'Choose a unit that fits what you measure',setup:'Metres, kilograms and litres each measure a different kind of thing.',frames:[
   f('First decide what you are measuring. A pencil’s length is a distance, so use a length unit.',picture({type:'ruler',length:12},'A pencil measured in centimetres'),'Length → centimetres or metres'),
   f('Mass tells us how heavy something is. Use grams for a light object and kilograms for a heavier one.',table(['What we measure','Suitable unit'],[['Mass of an apple','grams'],['Mass of a child','kilograms']],'Choose a mass unit')),
   f('Liquid volume tells us how much liquid a container holds. Litres suit a bottle or jug.',table(['What we measure','Suitable unit'],[['Liquid in a jug','litres'],['Length of a classroom','metres'],['Length of a pencil','centimetres']],'Match the kind of measurement first')),
@@ -66,7 +66,7 @@ export function contextGuide(p:PlanEntry):VisualGuide|null{
   f('Start a new copy of that group at the second circle. It must be followed by a triangle, then another triangle.',picture({type:'pattern',items:['●','▲','▲','●','?','?']},'Keep the order inside each repeated group.')),
   f('A pattern may repeat colour, size or direction as well as shape. Name what changes and what repeats before choosing the next item.',picture({type:'pattern',items:['●','▲','▲','●','▲','▲']},'The completed pattern follows the same rule.'))
  ]};
- if(c==='ANGLE'&&/notation/.test(o))return {title:'The middle letter names the corner',setup:'The two rays BA and BC meet at B. How do we name the angle between them?',frames:[
+ if(c==='ANGLE'&&/notation/.test(o))return {title:'The middle letter names the corner',setup:'The two rays BA and BC meet at B. We will name the angle between them and see how wide it opens.',frames:[
   f('Find the meeting point of the two rays. That point is B, the vertex of the angle.',drawing('angle-name',0)),
   f('Read from A along a ray to B, then along the other ray to C. Write ∠ABC; the vertex B stays in the middle.',drawing('angle-name',1),'∠ABC'),
   f('Reading the other way gives ∠CBA. This names the same opening because B is still the middle letter.',drawing('angle-name',1),'∠ABC = ∠CBA')

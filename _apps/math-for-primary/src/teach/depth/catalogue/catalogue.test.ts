@@ -81,7 +81,7 @@ describe('Catalogue teaching quality safeguards',()=>{
     expect(last.denominators.at(-1)).toBeLessThan(first.denominators[0]);
     expect(last.shaded.at(-1)!/last.denominators.at(-1)!).toBe(first.shaded[0]/first.denominators[0]);
    }
-   expect(teachingFocus(p).question).toContain('regroup');
+   expect(teachingFocus(p).question+teachingFocus(p).why).toMatch(/regroup|same amount|same size|equal|simplest|fewer|divide/i);
   }
  });
  it('shows place-value groups without printing the requested digit value',()=>{

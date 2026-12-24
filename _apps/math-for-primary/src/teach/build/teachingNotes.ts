@@ -8,7 +8,7 @@ export function modelCaption(t?:Tool):string|undefined{
  case 'focus':return modelCaption(t.source);
  case 'diagram':return undefined; // The diagram component already shows its caption.
  case 'table':return `${t.caption.replace(/[.]+$/,'')}. Read each value with the heading above its column.`;
- case 'counters':return 'Each dot stands for one object. A full row holds five; two full rows make ten.';
+ case 'counters':return 'Each dot stands for one object.';
  case 'bond':if(t.covered)return `Start with the whole ${t.whole}. Take away the ${t.covered==='a'?'left':'right'} part of ${t.parts[t.covered==='a'?0:1]}. The other part stays.`;return `The whole is ${t.hide==='whole'?'hidden':t.whole}. The two branches show the parts that belong to that whole.`;
  case 'fractions':return 'Each strip is one whole of the same size. Count all the equal parts, then count the shaded parts.';
  case 'hundred':return 'The whole grid has 100 equal squares. One full row is 10 hundredths, or one tenth.';
@@ -18,7 +18,7 @@ export function modelCaption(t?:Tool):string|undefined{
  case 'line':return 'Start at the marked number. A jump to the right adds; a jump to the left takes away. Read the size of each jump.';
  case 'bar':return t.compare?'Both bars use the same scale. Compare their lengths and read the names beside them.':'The complete bar is the whole. Each labelled section is one part of it.';
  case 'ratio':return 'All the small boxes represent equally sized units, even when they belong to different rows.';
- case 'percent':return `The full bar represents ${t.unit??''}${t.whole}, which is 100%. The shaded share is ${t.percent}%.`;
+ case 'percent':return `The full bar shows ${t.unit==='$'?`$${t.whole}`:`${t.whole}${t.unit?' '+t.unit:''}`}, which is 100%. The shaded share is ${t.percent}%.`;
  case 'balance':return 'Matching bags hold the same amount. A level balance means both sides have equal value.';
  case 'place':return 'Read the place heading before the digit. A counter in a different column has a different value.';
  case 'net-model':return `The flat shapes are the faces of a ${t.shape}. The joined edges are the folds.`;
@@ -36,7 +36,7 @@ export function modelCaption(t?:Tool):string|undefined{
  case 'scene':{
  const [a,b,c,d]=t.values;
  const notes:Record<string,string>={
- 'triangle':`Base = ${a} units. Perpendicular height = ${b} units. The little square marks a right angle.`,
+ 'triangle':a>1&&b>1?`The base is ${a} units and the height is ${b} units. The little square marks a right angle.`:'The little square shows where the height meets the base at a right angle.',
  'area':`Each little square is one square unit. There are ${a} squares across and ${b} rows.`,
  'fraction-product':`The whole rectangle has ${b} equal rows and ${d} equal columns. We are finding ${a}/${b} of ${c}/${d}.`,
  'fraction':'Both strips show equal wholes. Colour shows the amount; the dividing lines show the size of each part.',
@@ -66,7 +66,7 @@ function modelReason(t?:Tool):string|undefined{
  if(t.kind==='hundred')return 'One small square is one hundredth of the whole. Ten small squares make one tenth, so the same shaded amount can be described in more than one way.';
  if(t.kind==='share')return 'Equal sharing means every share has the same amount. Check both conditions: the shares match, and all the starting objects are accounted for.';
  if(t.kind==='ratio')return 'One unit must have the same value in every row. That lets us compare amounts by counting their units.';
- if(t.kind==='balance')return 'Equality is a relationship between both sides. Adding or removing the same amount on both sides keeps that relationship true.';
+ if(t.kind==='balance')return 'Every bag holds the same hidden number. The two sides are worth the same, so do the same to both.';
  if(t.kind==='scene'){
  const p=t.phase;
  return ({'fraction-product':p===0?'Start with the fraction after “of”. This shaded part is the amount we are taking a share of.':p===1?'Taking a fraction of an amount means sharing that amount into equal parts, then choosing some of them. Only the overlap belongs to both selections.':'The overlap counts the parts we kept. Count it against every equal part in the original whole, not just the originally shaded part.',
@@ -75,7 +75,7 @@ function modelReason(t?:Tool):string|undefined{
  'circle-area':'Area counts all the surface inside the circle. Moving its pieces without gaps or overlaps keeps that surface unchanged.',
  'timeline':'Split a long wait into easier jumps. Add the durations of the jumps, not the clock readings at their ends.',
  'bundle-ten':'Each small counter is one. Each outlined group holds ten of those same counters. Moving them does not change how many we have.',
- 'place':'A digit tells us how many units there are. Its position tells us what size those units are; that is why a zero can matter.',
+ 'place':'Where a digit sits tells you what it counts: ones, tens, hundreds. A zero keeps an empty place.',
  'angles':'The unknown angle must fill exactly the part of the straight turn that the known angle does not use.',
  'ratio':'Keep the number of units separate from the value of one unit. Multiplying them gives the amount in that row.'} as Record<string,string>)[t.scene];
  }

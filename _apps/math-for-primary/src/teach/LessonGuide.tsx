@@ -7,7 +7,7 @@ import { FACET_LABEL,REP_LABEL,TOOL_LABEL,WORLDS,type Lesson,type Stage,type Too
 import { stageItems } from './LessonPlayer';
 import './teach.css';
 import { guidePath } from '../seo/paths';
-const STAGE_LABEL:Record<Stage['kind'],string>={reflect:'Explain in your own words',readiness:'Readiness check',hook:'Story hook',explore:'Explore with a manipulative',notice:'What do you notice?',connect:'Concrete → pictorial → abstract',explain:'Explanation',worked:'Worked example',practice:'Practice',apply:'Apply in a story',reason:'Reasoning',mastery:'Mastery check',discovery:'Discovery moment'};
+const STAGE_LABEL:Record<Stage['kind'],string>={play:'Find out by doing',climb:'Climbing practice',reflect:'Explain in your own words',readiness:'Readiness check',hook:'Story hook',explore:'Explore with a manipulative',notice:'What do you notice?',connect:'Concrete → pictorial → abstract',explain:'Explanation',worked:'Worked example',practice:'Practice',apply:'Apply in a story',reason:'Reasoning',mastery:'Mastery check',discovery:'Discovery moment'};
 /** Every manipulative a lesson shows, wherever it appears: stages, worked steps, items and clues. */
 function lessonTools(l:Lesson):Tool[]{
  const out:Tool[]=[],add=(t?:Tool|null)=>{if(t)out.push(t);};
@@ -38,7 +38,7 @@ export function LessonGuide({id}:{id:string}){
    {s.kind==='explore'&&<p className="muted">Goal: {s.goalHint} Model: {TOOL_LABEL[s.tool.kind]}.</p>}
    {s.kind==='worked'&&<p className="muted">Problem: {s.problem} · {s.steps.length} revealed steps, {s.steps.filter(x=>x.ask).length} asking the pupil to answer.</p>}
    {s.kind==='explain'&&s.why&&<p className="muted">“Why does this work?”: {s.why.question}</p>}
-   {(s.kind==='practice'||s.kind==='apply')&&<p className="muted">{s.count} generated questions{s.kind==='practice'?` (${s.mode})`:''}. Example: {item?.prompt} {item?.display??''} → {item?.answer}</p>}
+   {(s.kind==='practice'||s.kind==='apply')&&<p className="muted">{s.count} generated questions{s.kind==='practice'?` (${s.mode}${s.stories?`, ending with ${s.stories} word problems`:''})`:''}. Example: {item?.prompt} {item?.display??''} → {item?.answer}</p>}
    {s.kind==='mastery'&&<p className="muted">{s.gens.length} questions, one per facet: {s.gens.map(g=>FACET_LABEL[g.facet]).join('; ')}.</p>}
    {s.kind==='reflect'&&<><p>{s.text}</p><ul>{s.prompts.map(p=><li key={p}>{p}</li>)}</ul><p className="muted">Listen to the pupil’s explanation. The app does not automatically assess their speech, drawing or written explanation.</p></>}{s.kind==='reason'&&<p className="muted">{s.items.length} reasoning questions, for example: {s.items[0]?.prompt}</p>}</li>;})}</ol></section>
   <section className="stage-card"><h2>Expected misconceptions</h2><ul className="guide-list">{lesson.misconceptions.map(m=><li key={m.name}><strong>{m.name}.</strong> {m.fix}</li>)}</ul></section>

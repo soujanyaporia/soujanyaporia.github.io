@@ -1,3 +1,4 @@
+import {Hands} from './Hands';
 import {ColumnArithmetic} from './ColumnCalculation';
 import {jumpOffered} from './moves';
 import {JoinParts} from './JoinParts';
@@ -101,6 +102,7 @@ export function ToolView({tool,onChange,staticView=false}:{tool:Tool;onChange?:(
  if(tool.kind==='fraction-pieces')return <FractionPieces t={tool} onChange={onChange}/>;
  switch(tool.kind){case 'focus':return <figure className='tool-focus'><div style={{transform:`rotate(${tool.rotate}deg)`}}><ToolView tool={tool.source} staticView={staticView}/></div><figcaption>{tool.caption}</figcaption></figure>;case 'scene':return <LessonScene t={tool} interactive={!staticView}/>;case 'foundation-visual':return <FoundationPicture t={tool}/>;
   case 'net-model':return <NetModel shape={tool.shape}/>;
+  case 'hands':return <Hands t={tool} onChange={onChange}/>;
   case 'geometry':return <GeometryWorkbench tool={tool} onChange={onChange}/>;
   case 'diagram':return <figure className="tool"><Picture model={tool.picture}/><figcaption>{tool.caption}</figcaption></figure>;
   case 'table':return <div className="tool table-scroll"><table className="school-table"><caption>{tool.caption}</caption><thead><tr>{tool.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{tool.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>;

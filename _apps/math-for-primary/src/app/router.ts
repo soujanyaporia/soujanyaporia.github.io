@@ -9,7 +9,7 @@ export type RewardsTab = 'quests' | 'chests' | 'shop' | 'stickers';
 
 export type Route =
   | { name: 'home' }
-  | { name: 'guest' | 'account' | 'school' | 'demo' | 'curriculum' | 'foundations' | 'school-start' | 'register' | 'coverage' | 'daily' }
+  | { name: 'guest' | 'account' | 'school' | 'demo' | 'curriculum' | 'foundations' | 'school-start' | 'register' | 'coverage' | 'daily' | 'skills' }
   | { name: 'papers';level?:number;track?:'standard'|'foundation';topic?:string }
   | { name: 'about'; section?: string }
   | { name: 'teach'; id?: string; mode?: 'learn' | 'challenge' | 'review' }
@@ -43,7 +43,7 @@ export function parseRoute(hash: string): Route {
   try { parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent); }
   catch { return { name: 'home' }; }
   switch (parts[0]) {
-    case 'guest': case 'account': case 'school': case 'demo': case 'curriculum': case 'foundations': case 'school-start': case 'register': case 'daily':
+    case 'guest': case 'account': case 'school': case 'demo': case 'curriculum': case 'foundations': case 'school-start': case 'register': case 'daily': case 'skills':
       return {name:parts[0]};
     case 'papers':{
       const path=/^p([1-6])([sf])$/.exec(parts[1]??'');

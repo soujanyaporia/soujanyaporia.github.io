@@ -16,8 +16,10 @@ export function freshItemWork(showTool:boolean):ItemWork{return {value:'',tries:
 export function mergeItemWork(previous:ItemWork|undefined,next:ItemWork):ItemWork{
  return {...next,tries:Math.max(previous?.tries??0,next.tries),hints:Math.max(previous?.hints??0,next.hints),teach:Math.max(previous?.teach??0,next.teach),usedRecovery:!!previous?.usedRecovery||next.usedRecovery};
 }
+/** Where a child is on the climb: the level, how many right in a row, and what they have already been asked. */
+export interface ClimbState {level:number;run:number;miss:number;n:number;top:number;seen:string[];over:boolean}
 export type LessonMode='learn'|'challenge'|'review';
-export interface LessonAttempt {revision?:string;v:1;lessonId:string;attemptId:string;seed:number;mode:LessonMode;stage:number;items:Record<string,ItemRecord>;work?:Record<string,ItemWork>;done:Record<string,boolean>;readinessMissed:boolean;confidence:number|null;startedAt:number;updatedAt:number;completedAt:number|null;stars:number|null}
+export interface LessonAttempt {revision?:string;v:1;lessonId:string;attemptId:string;seed:number;mode:LessonMode;stage:number;items:Record<string,ItemRecord>;work?:Record<string,ItemWork>;climb?:ClimbState;done:Record<string,boolean>;readinessMissed:boolean;confidence:number|null;startedAt:number;updatedAt:number;completedAt:number|null;stars:number|null}
 const PREFIX='math-for-primary.lessons.v1:';
 export const nodeId=(lesson:Pick<Lesson,'id'>)=>`learn.${lesson.id}`;
 export const reviewNodeId=(lesson:Pick<Lesson,'id'>)=>`learn.${lesson.id}.review`;

@@ -11,8 +11,10 @@ import {activityById} from '../primary/catalog';
  * teaching plan. The lesson tests check that this index matches the lesson catalog exactly.
  */
 export type { LessonMeta };
+import {voiced} from './voice';
+import {teachingOrder} from './order';
 const fromPlan:LessonMeta[]=PLAN.map(p=>({id:p.id,level:p.level,track:p.track,title:p.title,world:p.world,minutes:p.minutes,activityId:p.activityId,skillIds:p.skillIds,objective:p.objective}));
-export const LESSON_INDEX:LessonMeta[]=[...withColumnLessons(withFourAddends([...HAND_INDEX,...fromPlan].sort((a,b)=>a.level-b.level),FOUR_ADDENDS_META),COLUMN_LESSON_META),...P4_ARCHIVE_META].sort((a,b)=>a.level-b.level);
+export const LESSON_INDEX:LessonMeta[]=[...withColumnLessons(withFourAddends([...HAND_INDEX,...fromPlan].sort((a,b)=>a.level-b.level),FOUR_ADDENDS_META),COLUMN_LESSON_META),...P4_ARCHIVE_META].map(voiced).sort(teachingOrder);
 export const lessonMeta=(id:string)=>LESSON_INDEX.find(l=>l.id===id);
 export const lessonsForLevel=(level:number,track:Track)=>LESSON_INDEX.filter(l=>l.level===level&&(l.track==='both'||l.track===track));
 export function lessonsForActivity(activityId:string){

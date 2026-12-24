@@ -9,6 +9,6 @@ export function words(n:number):string{
  const parts:string[]=[],m=Math.floor(n/1e6),th=Math.floor((n%1e6)/1000),rest=n%1000;
  if(m)parts.push(`${under1000(m)} million`);
  if(th)parts.push(`${under1000(th)} thousand`);
- if(rest)parts.push(under1000(rest));
+ if(rest)parts.push(rest<100&&parts.length?`and ${under1000(rest)}`:under1000(rest));
  return parts.join(' ');
 }

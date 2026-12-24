@@ -1,5 +1,5 @@
 import { Rng,hashString } from '../engine/random';
-import { numberValue } from '../primary/generate';
+import { numberValue } from '../primary/numberValue';
 import type { Item } from './model';
 /** A seeded random stream for one lesson item. */
 export const rngFor=(lessonId:string,seed:number,index:number,salt='')=>new Rng(hashString(`${lessonId}:${salt}:${seed}:${index}`));

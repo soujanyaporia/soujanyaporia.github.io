@@ -39,4 +39,4 @@ const SEARCH_TOPICS: Readonly<Record<string, string>> = {
   'p6f-shape-03': 'Angles in composite figures',
 };
 
-export const lessonSearchTopic = (lesson: Pick<Lesson, 'id' | 'title'>) => SEARCH_TOPICS[lesson.id] ?? lesson.title;
+export const lessonSearchTopic = (lesson: Pick<Lesson, 'id' | 'title' | 'objectives'>) => SEARCH_TOPICS[lesson.id] ?? (/^p\d[sf]-/.test(lesson.id) ? lesson.objectives[0] : lesson.title);

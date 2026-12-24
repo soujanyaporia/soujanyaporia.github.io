@@ -2,11 +2,47 @@
 
 New app path: **`/singapore-primary-maths/`**. The release includes `dist-legacy/` redirects for `/math-for-primary/`, preserving saved hash routes and search parameters. Deploy `dist/` at the new path and `dist-legacy/` at the old path together.
 
+## Rebuild, 24 December 2026 (not yet released)
+
+The live site is still the November release (`28068e4`). This working copy is a rebuild of the design, the lessons and the core exercises. Saved progress, web addresses, school accounts and lesson recordings carry over. The version before it is in `.recovery/pre-rebuild-2026-12-24/`.
+
+**Design: mosaic.** The look comes from the tiled dragon playgrounds of Singapore's housing estates. Each primary year has one glaze colour. A lesson is a tile: finish it and the tile lights up, along with part of the year's number. Tokens are in `src/styles/base.css`, screens in `src/styles/app.css`, and the tile components in `src/ui/Mosaic.tsx`. Type is Gabarito (headings) and Lexend (text), both bundled.
+
+**Lessons.** All 272 lessons run through five chapters: Warm up, See it, Do it, Your turn, Show it (`src/teach/arc.ts`). Most went from 13 screens to 10.
+- `src/teach/voice.ts` holds a child-friendly title and one "big idea" for every lesson. Syllabus wording stays in `objectives`, the coverage map and search titles.
+- `src/teach/order.ts` orders lessons by topic and objective, so P1 opens with counting.
+- `src/teach/clues.ts` stops a clue from giving the answer or repeating itself.
+- "Solve one together" shows the working before it asks for the answer.
+
+**Exercises.** All 200 core activities use new generators in `src/primary/core/` (number, fractions, measure, proportion, data).
+- Every question has two clues that use its own numbers, worked steps, and replies to the mistakes children commonly make.
+- A set of eight changes shape: plain, story, missing number, "What went wrong?" and a two-step stretch.
+- Paper-style patterns get the same clue ladder and mistake replies through `src/primary/coach.ts`.
+- `src/primary/paperImports/baseQuestions.ts` freezes the old wording that some reviewed paper patterns adapt.
+
+**Loading.** The home page no longer downloads the question generators: about 240 KB of compressed script instead of about 1 MB. `dailyCalendar.ts` knows which topic falls on which day; `dailyPlan.ts` picks the questions.
+
+Content versions are now practice paper 15, daily plan 15 and generator 2. An unfinished activity, lesson or paper from the November release restarts with a short message; finished work and stars are kept.
+
+## Earlier releases
+
 **Release checkpoint — 4 November 2026:** the counts below describe the current source, whose new content pass is not yet released. The frontend is live at `314a3d84f6068261ad634a1f123648393b3c227f`. The school API is deployed as Sites version 5 from `0b1173289b9ac691c126ad5ea2532f4a33724d90`; its `/health` endpoint reports API contract version 3 with `primary-sessions-1`. Frontend and API releases are separate.
 
 A Singapore Primary 1–6 maths learning application. Choose a primary year to load its own activities; P5 and P6 also have separate Foundation paths. Guest play needs no sign-in. The **Create guest account** menu entry saves an optional nickname and chosen level on this browser, preserving existing progress. School accounts save completed answers and learning progress across devices.
 
 **Made with the help of AI.** The questions, explanations, hints, diagrams and code were produced with AI assistance, and AI can be confidently wrong. Automated tests check the mathematics, but a teacher has not reviewed every item. Use this as a learning resource alongside a teacher or parent, and check anything that looks wrong. See [About, privacy and AI](https://soujanyaporia.github.io/singapore-primary-maths/#/about) in the app.
+
+## Paper library, school papers and lesson review — 24 December 2026
+
+**How the papers are made is explained in one place: [PAPERS.md](PAPERS.md).**
+
+- `src/primary/library/` holds 443 question types written from the downloaded papers, each with a second, independent solution in its `.check.ts` file. `figure.ts` draws any labelled diagram to scale.
+- **Like a school paper** (`src/primary/schoolPaper.ts`) builds whole papers with the sections, marks, times and topic shares counted in the 2024–2026 papers. P6 uses the 2026 layout. Missed questions link to the lessons that teach them.
+- Lessons end with up to three problems, short to long, with clues and a second try. A question may only use skills taught by then.
+- `src/teach/warm.ts` (33 hand-written warm-ups) and `src/teach/build/clearGuides.ts` (12 walkthroughs written for one lesson each) replace text that did not fit its lesson. `src/primary/core/grammar.ts` puts right phrases such as “1 litres”.
+
+**Narration.** Changing the words of a walkthrough needs a new recording, made on this computer:
+`node scripts/export-narration.mjs`, then `.tools/natural-voice/bin/python scripts/generate-natural-narration.py`, then copy `.generated/natural-narration-index.json` to `src/media/narration-index.json` and run `node scripts/check-narration.mjs`.
 
 ## Daily practice and fresh papers — November 2026
 
@@ -63,6 +99,8 @@ Samples are written under `.generated/premium-narration/`. No pupil data enters 
 | P5 Foundation | 33 | 49 |
 | P6 Foundation | 22 | 22 |
 | Total | 248 | 270 |
+
+This table describes the November catalogue. The lesson catalogue is now 272.
 
 Counts are derived from the actual activity and lesson catalogues. The 1,600 daily addresses and generated practice papers are separate from the 248 activity count. Daily plans and paper sessions use generator version 3; saved paper codes use format version 3 so changed content cannot inherit old answers.
 

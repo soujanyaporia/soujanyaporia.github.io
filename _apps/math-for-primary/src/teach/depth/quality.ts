@@ -16,9 +16,9 @@ function reflectionFor(lesson:Lesson):Reflection|null{
  if(!worked)return null;
  const simple=lesson.level<=2;
  return {kind:'reflect',title:'Teach it back',text:`Look back at our worked question: ${worked.problem}`,tool:worked.tool??worked.steps[0]?.tool,
-  prompts:simple?['Point to what we started with. What does each part of the picture mean?','Tell someone what you did first, and why.','How can you check your answer?']:['Identify what is known and what the question asks you to find.','Explain the first step using the meaning of the picture or quantities. Why is that step allowed?','Explain a check that connects your result to the original question.'],
-  explanation:worked.steps.map(s=>[s.text,s.math].filter(Boolean).join(' ')),
-  transfer:'In the next example, name what has changed. Decide which part of your explanation still works.'};
+  prompts:simple?['Point to what we started with. What does each part of the picture mean?','Tell someone what you did first, and why.','How can you check your answer?']:['What did we know at the start? What were we looking for?','What did we do first, and why does that work?','How could you show a friend that the answer is right?'],
+  explanation:worked.steps.filter(s=>!/^(Now it is your turn|Try it\.)/.test(s.text)).map(s=>[s.text,s.math].filter(Boolean).join(' ')),
+  transfer:'Now change one number in the question. Follow the same steps. What answer do you get?'};
 }
 export function improveTeachingQuality(original:Lesson):Lesson{
  const lesson=referenceLesson(original),stages=[...lesson.stages];

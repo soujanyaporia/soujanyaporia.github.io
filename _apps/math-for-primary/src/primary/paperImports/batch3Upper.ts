@@ -1,5 +1,6 @@
 import {Rng,hashString} from '../../engine/random';
-import {makeQuestion,type Question} from '../generate';
+import {makeBaseQuestion as makeQuestion} from './baseQuestions';
+import {type Question} from '../generate';
 import type {Activity,GameKind} from '../catalog';
 import {makeP1HenryPark2025Question} from './p1HenryPark2025';
 import {P1_HENRY_PARK_2025_PATTERNS} from './p1HenryPark2025Meta';

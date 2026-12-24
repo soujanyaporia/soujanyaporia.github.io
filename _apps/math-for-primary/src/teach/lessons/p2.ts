@@ -24,7 +24,7 @@ function missingFactor(id:string,salt:string):Gen{return (seed,i)=>{
   check:`${a} × ${b} = ${total} ✓`};
 };}
 function arrayRead(id:string,salt:string):Gen{return (seed,i)=>{
- const r=rngFor(id,seed,i,salt),a=r.int(2,6),b=r.int(2,9),answer=`${a} × ${b} = ${a*b}`;
+ const r=rngFor(id,seed,i,salt),a=r.int(2,6),b=r.pick(TABLES.filter(t=>t!==a)),answer=`${a} × ${b} = ${a*b}`;
  return {key:`${salt}-${i}`,prompt:'Which multiplication does this array show?',answer,choices:choicesOf(r,answer,[`${a} + ${b} = ${a+b}`,`${a} × ${b} = ${a*b+b}`,`${a+1} × ${b} = ${(a+1)*b}`]),facet:'visual',rep:'array',tool:{kind:'array',rows:a,cols:b},
   hints:['Count the rows, then count how many are in each row.'],steps:[`There are ${a} rows.`,`Each row has ${b}.`,`${a} rows of ${b} is ${a} × ${b} = ${a*b}.`]};
 };}
@@ -49,7 +49,7 @@ function repeatedMatch(id:string,salt:string):Gen{return (seed,i)=>{
   hints:[`${a} × ${b} means ${a} groups of ${b}.`,`So we add ${b} ${plural(a,'time')}.`],steps:[`${a} groups of ${b}.`,`${repeated(a,b)} = ${a*b}.`],check:`${repeated(a,b)} = ${a*b} = ${a} × ${b} ✓`};
 };}
 function turnAround(id:string,salt:string):Gen{return (seed,i)=>{
- const r=rngFor(id,seed,i,salt),a=r.int(2,6),b=r.int(2,9),answer=`Yes: the same array turned a quarter turn, so both are ${a*b}`;
+ const r=rngFor(id,seed,i,salt),a=r.int(2,6),b=r.pick(TABLES.filter(t=>t!==a)),answer=`Yes: the same array turned a quarter turn, so both are ${a*b}`;
  return {key:`${salt}-${i}`,prompt:`Is ${a} × ${b} the same as ${b} × ${a}?`,answer,choices:choicesOf(r,answer,['No: the groups are different sizes',`No: ${b} × ${a} is bigger`,'Only when one number is 2']),facet:'reasoning',rep:'array',tool:{kind:'array',rows:a,cols:b},
   hints:['Turn the array a quarter turn. Does the number of dots change?'],steps:[`${a} rows of ${b} has ${a*b} dots.`,`Turned round it is ${b} rows of ${a}: still ${a*b} dots.`,'Multiplication can be done in either order.']};
 };}

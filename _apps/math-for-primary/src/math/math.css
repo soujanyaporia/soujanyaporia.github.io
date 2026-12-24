@@ -6,10 +6,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.28em;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  
   color: var(--ink);
 }
 
@@ -33,7 +33,7 @@
 
 .eq-op {
   color: var(--ink-2);
-  font-weight: 800;
+  font-weight:600;
 }
 
 .eq-rel {
@@ -43,7 +43,7 @@
 .eq-text {
   font-size: 0.55em;
   color: var(--ink-2);
-  font-weight: 800;
+  font-weight:600;
 }
 
 .hl-a {
@@ -168,7 +168,7 @@
   background: var(--surface);
   box-shadow: 0 4px 0 var(--line-2);
   font-size: 2rem;
-  font-weight: 900;
+  font-weight:600;
   color: var(--ink);
   cursor: pointer;
   display: grid;
@@ -204,7 +204,7 @@
 }
 
 .numpad-check span {
-  font-weight: 900;
+  font-weight:600;
   font-size: 0.95rem;
   margin-top: 2px;
 }
@@ -234,7 +234,7 @@
 .story-text {
   flex: 1;
   font-size: clamp(1.25rem, 2.3vw, 1.6rem);
-  font-weight: 700;
+  font-weight:600;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -244,7 +244,7 @@
 }
 
 .story-question {
-  font-weight: 900;
+  font-weight:600;
 }
 
 .story.compact .story-text {
@@ -254,7 +254,7 @@
 .story-num {
   background: var(--yellow-soft);
   color: var(--ink);
-  font-weight: 900;
+  font-weight:600;
   padding: 0 0.22em;
   border-radius: 0.3em;
   box-shadow: inset 0 -0.14em 0 var(--yellow);
@@ -297,9 +297,8 @@
 
 .work-note {
   font-size: 0.85rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight:600;
+  
   color: var(--ink-3);
 }
 

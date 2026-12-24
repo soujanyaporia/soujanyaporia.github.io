@@ -15,8 +15,8 @@ describe('Paper setup and resume',()=>{
   const position=7; // A saved middle question remains independent of the sampled task family.
   const saved={...createPaperAttempt(paper),position};saved.answers[0]='17';writePaperAttempt(kv,'guest',saved);vi.stubGlobal('localStorage',kv);
   const html=renderToStaticMarkup(createElement(PracticePapers));
-  expect(html).toContain('<h1>Create a paper</h1>');expect(html).toContain('Create my paper');
-  expect(html).toContain(`Continue my paper · question ${position+1}`);expect(html).not.toContain('class="paper-question-nav"');
+  expect(html).toContain('<h1>Make a paper</h1>');expect(html).toContain('Make my paper');
+  expect(html).toContain(`You are on question ${position+1} of 18`);expect(html).toContain('Carry on');expect(html).not.toContain('class="paper-question-nav"');
   expect([...values.values()][0]).toBe(JSON.stringify(saved));
  });
 });

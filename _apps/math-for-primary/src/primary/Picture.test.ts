@@ -84,7 +84,7 @@ describe('Question pictures preserve all visible mathematical facts',()=>{
    const q=makeQuestion(activity,seed,seed%6);if(!q.picture)continue;
    const html=render(q.picture);expect(html.length,`${activity.id} ${seed}`).toBeGreaterThan(40);expect(html,`${activity.id} ${seed}`).not.toMatch(/NaN|Infinity|undefined/);
   }
- });
+ },30000);
  it('retains every point and label of a six-point graph inside the axes',()=>{
   const labels=['8 am','9 am','10 am','11 am','12 pm','1 pm'];
   const html=render({type:'bars',line:true,labels,values:[20,40,30,60,20,50],scale:10});

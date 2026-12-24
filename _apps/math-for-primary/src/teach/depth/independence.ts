@@ -15,7 +15,7 @@ export const INDEPENDENCE_CHECKS:Record<string,[Item,Item]>={
   transfer('There are ten children. Four wear caps. How many do not wear caps?','6',{kind:'bond',whole:10,parts:[4,6],hide:'b',locked:true},['Ten is the whole group. Four with caps is one part.','Find the other part: take four away from ten.'],'4 with caps + 6 without caps = all 10 children.',{'4':'Four counts those with caps. Find the other part.','14':'The four children are already included in the ten.'})
  ],
  'p1s-as-07':[
-  plan('We take five from thirteen. Which action checks how many are left?',['Put the five back.','Take five away again.'],'Put the five back.','A check should rebuild the group we started with.',{'Take five away again.':'That takes away a second group. To check, undo the first taking-away action.'}),
+  plan('We take five from thirteen, and eight are left. How can we check the eight?',['Put the five back.','Take five away again.'],'Put the five back.','A check should rebuild the group we started with.',{'Take five away again.':'That takes away a second group. To check, undo the first taking-away action.'}),
   transfer('A bus has twelve children. Four get off. How many stay on the bus?','8',{kind:'take-away',start:12,removed:[8,9,10,11]},['The bus starts with twelve children.','Four leave. Count the children without crosses.'],'8 children stay. Putting the 4 back gives 12 again.',{'16':'The four children get off, so the group becomes smaller.','4':'Four get off. Count those who stay.'})
  ],
  'p2s-md-02':[

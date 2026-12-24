@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.0",
   "type": "module",
-  "description": "Singapore Primary 1\u20136 maths activities with school accounts and Standard/Foundation paths.",
+  "description": "Singapore Primary 1–6 maths activities with school accounts and Standard/Foundation paths.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/build-seo.mjs && python3 scripts/check-seo.py && node scripts/build-redirects.mjs && node scripts/check-redirects.mjs && node scripts/build-offline.mjs",
@@ -17,15 +17,18 @@
     "test:narration-assets": "node scripts/check-narration.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/lexend": "^5.3.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "0.188.0",
     "@vitejs/plugin-react": "^6.1.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",

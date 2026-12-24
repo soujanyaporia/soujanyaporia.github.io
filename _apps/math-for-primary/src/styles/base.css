@@ -1,77 +1,103 @@
 /**
- * Design system — modern and calm.
+ * Mosaic design system.
  *
- * The warm paper canvas stays; the structure around it is contemporary. Surfaces are quiet white
- * planes separated by hairlines and soft shadow rather than heavy outlines, type carries the
- * hierarchy, and colour is used sparingly for meaning. Every colour below is paired with an `-ink`
- * tone that reaches at least 4.5:1 on its own `-soft` fill, so a tinted panel can carry text.
+ * The look comes from the tiled playgrounds of Singapore's housing estates: flat glazed colour,
+ * square tiles, thin grout lines, dark ink. Each primary year owns one glaze (`--lv`), and ink is
+ * the text colour on every one of them. There are no gradients and no soft shadows; a surface is
+ * separated by its colour or by a line.
  */
 :root {
-  --bg: #fff8ef;
-  --bg-deep: #fbeedd;
-  --surface: #ffffff;
-  --surface-2: #fffaf3;
-  --ink: #1d2742;
-  --ink-2: #4f5a75;
-  --ink-3: #8a93a8;
-  --line: #f0e4d3;
-  --line-2: #e3d3bd;
+  --ink: #0c1a2b;
+  --ink-2: #44525f;
+  --ink-3: #66718a;
+  --grout: #f3f5f4;
+  --line: #dde3e4;
+  --line-2: #b7c2c8;
+  --tile: #ffffff;
 
-  --blue: #3f6df2;
-  --blue-dark: #2b54cc;
-  --blue-soft: #e9efff;
-  --blue-ink: #2447b8;
+  --sun: #ffc21f;
+  --coral: #ff6b4a;
+  --coral-deep: #ee5432;
+  --jade: #14b88f;
+  --sky: #45a6ff;
+  --violet: #a08bff;
+  --rose: #ff74ad;
+  --cobalt: #2549d8;
+
+  /* The current year's glaze. `data-level` on a screen changes all four. */
+  --lv: var(--sun);
+  --lv-deep: #f2ab00;
+  --lv-soft: #fff4d3;
+  --lv-ink: #6d4a00;
+  --lv-tile: #ee8a00;
+  --dragon: #ff6b4a;
+  --dragon-deep: #ee5432;
+  --dragon-crest: #14b88f;
+
+  /* Names used by the teaching pictures and the older guided lessons. */
+  --bg: var(--grout);
+  --bg-deep: #dbe4f0;
+  --surface: var(--tile);
+  --surface-2: #f5f8fc;
+  --blue: #3d6ff0;
+  --blue-dark: #2549d8;
+  --blue-soft: #e4ecff;
+  --blue-ink: #1f3fb4;
   --orange: #ff8a3d;
   --orange-dark: #dd6a1d;
-  --orange-soft: #fff0e3;
-  --orange-ink: #b4520f;
-  --green: #1fa971;
-  --green-dark: #148559;
-  --green-soft: #e2f7ee;
-  --green-ink: #0f7049;
-  --purple: #8b5cf6;
-  --purple-dark: #6b3fdc;
-  --purple-soft: #f1ebff;
-  --purple-ink: #5b32c4;
+  --orange-soft: #ffeede;
+  --orange-ink: #a84a0c;
+  --green: #16a87f;
+  --green-dark: #0c805f;
+  --green-soft: #daf5ec;
+  --green-ink: #08664b;
+  --purple: #8a6cf5;
+  --purple-dark: #6847da;
+  --purple-soft: #eee9ff;
+  --purple-ink: #5031ba;
   --teal: #0fa3a8;
   --teal-dark: #0a8185;
-  --teal-soft: #ddf5f5;
-  --teal-ink: #0a6d70;
-  --yellow: #ffc83d;
-  --yellow-dark: #dfa20c;
-  --yellow-soft: #fff5d6;
-  --pink: #e0457b;
+  --teal-soft: #dcf4f5;
+  --teal-ink: #0a6568;
+  --yellow: #ffc21f;
+  --yellow-dark: #dc9d00;
+  --yellow-soft: #fff4d3;
+  --pink: #e64a8a;
   --pink-dark: #b8335f;
-  --pink-soft: #ffe6ef;
-  --pink-ink: #a12a55;
+  --pink-soft: #ffe4ef;
+  --pink-ink: #9b1f55;
   --amber: #f0a020;
-  --amber-soft: #fff4dd;
-  --amber-ink: #8a5300;
-
-  /* The accent a surface paints with; screens and cards reassign these two. */
-  --accent: var(--blue);
-  --accent-deep: var(--blue-dark);
+  --amber-soft: #fff1d0;
+  --amber-ink: #7a4b00;
+  --accent: var(--cobalt);
+  --accent-deep: #1b37a8;
   --accent-soft: var(--blue-soft);
   --accent-ink: var(--blue-ink);
 
-  --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius: 16px;
-  --radius-sm: 11px;
-  --radius-pill: 999px;
-  /* Depth comes from light, not outlines: a close contact shadow plus a wide soft one. */
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius: 12px;
+  --radius-sm: 9px;
+  --radius-pill: 9px;
   --edge: 0 1px 0 var(--line);
-  --shadow-sm: 0 1px 2px rgba(29, 39, 66, 0.05), 0 4px 10px -6px rgba(29, 39, 66, 0.12);
-  --shadow: 0 1px 3px rgba(29, 39, 66, 0.05), 0 12px 28px -14px rgba(29, 39, 66, 0.22);
-  --shadow-lg: 0 2px 6px rgba(29, 39, 66, 0.05), 0 30px 60px -26px rgba(29, 39, 66, 0.3);
-  --shadow-accent: 0 14px 30px -16px color-mix(in srgb, var(--accent) 55%, transparent);
-  --font: 'Nunito Variable', 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --tap: 56px;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: 0 18px 50px -20px rgba(20, 33, 61, 0.45);
+  --shadow-accent: none;
+  --font: 'Lexend Variable', 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
+  --tap: 52px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --press: 120ms var(--spring);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --press: 120ms var(--ease-out);
   color-scheme: light;
 }
+[data-level='1'] { --lv: #ffc21f; --lv-deep: #f2ab00; --lv-soft: #fff4d3; --lv-ink: #6d4a00; --lv-tile: #ee8a00; }
+[data-level='2'] { --lv: #ff7b5c; --lv-deep: #ee5e3c; --lv-soft: #ffe8e1; --lv-ink: #98300f; --lv-tile: #d6401d; --dragon: #14b88f; --dragon-deep: #0c9a77; --dragon-crest: #a08bff; }
+[data-level='3'] { --lv: #2cc79f; --lv-deep: #12ab83; --lv-soft: #d9f6ec; --lv-ink: #07604a; --lv-tile: #07896a; }
+[data-level='4'] { --lv: #56b0ff; --lv-deep: #2f94ee; --lv-soft: #e0f0ff; --lv-ink: #0c4c8c; --lv-tile: #1a72cf; }
+[data-level='5'] { --lv: #ab98ff; --lv-deep: #8e77f2; --lv-soft: #eeeaff; --lv-ink: #4c31ad; --lv-tile: #6d52da; }
+[data-level='6'] { --lv: #ff86b8; --lv-deep: #f2639f; --lv-soft: #ffe6f0; --lv-ink: #951a56; --lv-tile: #d23a7d; --dragon: #45a6ff; --dragon-deep: #2a8ae6; }
 
 *,
 *::before,
@@ -88,8 +114,8 @@ body {
   margin: 0;
   min-height: 100dvh;
   font-family: var(--font);
-  font-size: 18px;
-  line-height: 1.45;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -101,6 +127,14 @@ h2,
 h3,
 p {
   margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 button {
@@ -125,8 +159,8 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,26 +219,26 @@ svg {
 
 .topbar-title h1 {
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  font-weight: 850;
+  font-weight: 600;
   line-height: 1.15;
 }
 
 .topbar-title p {
   color: var(--ink-2);
   font-size: 0.98rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .section-title {
   font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 850;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------------- buttons */
 
 .btn {
-  --btn-bg: var(--blue);
-  --btn-edge: var(--blue-dark);
+  --btn-bg: var(--ink);
+  --btn-edge: var(--ink);
   --btn-ink: #fff;
   display: inline-flex;
   align-items: center;
@@ -216,10 +250,9 @@ svg {
   border-radius: var(--radius);
   background: var(--btn-bg);
   color: var(--btn-ink);
-  font-weight: 850;
-  font-size: 1.15rem;
-  letter-spacing: 0.01em;
-  box-shadow: 0 4px 0 var(--btn-edge);
+  font-weight: 600;
+  font-size: 1.05rem;
+  box-shadow: none;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -228,8 +261,7 @@ svg {
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--btn-edge);
+  transform: scale(0.98);
 }
 
 .btn:disabled {
@@ -299,14 +331,13 @@ svg {
   border: 2px solid var(--line);
   background: var(--surface);
   color: var(--ink-2);
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: none;
   cursor: pointer;
   transition: transform 0.08s, box-shadow 0.08s;
 }
 
 .icon-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--line);
+  transform: scale(0.96);
 }
 
 .icon-btn.small {
@@ -327,7 +358,7 @@ svg {
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  border: 1px solid rgba(29, 39, 66, 0.04);
+  border: 1px solid var(--line);
 }
 
 .chip {
@@ -339,7 +370,7 @@ svg {
   border-radius: 999px;
   background: var(--surface);
   border: 2px solid var(--line);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.98rem;
   color: var(--ink-2);
 }
@@ -353,10 +384,8 @@ svg {
 }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.76rem;
-  font-weight: 900;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ink-3);
 }
 
@@ -447,7 +476,7 @@ svg {
 
 .page-title {
   font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -456,7 +485,7 @@ svg {
   gap: 4px;
   padding: 5px;
   border-radius: 20px;
-  background: #f1e7d9;
+  background: var(--grout);
 }
 
 .segmented button {
@@ -465,7 +494,7 @@ svg {
   border: 0;
   border-radius: 15px;
   background: transparent;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 1rem;
   color: var(--ink-2);
   cursor: pointer;
@@ -477,5 +506,5 @@ svg {
 .segmented button.on {
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 2px 0 #e3d3bd;
+  box-shadow: 0 0 0 1px var(--line-2);
 }

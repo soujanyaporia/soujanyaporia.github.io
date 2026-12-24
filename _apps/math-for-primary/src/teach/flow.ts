@@ -8,6 +8,8 @@ export function stageFlow(stage:Stage,index:number,lesson:Lesson):StageFlow{
  case 'explain':return {phase:'watch',label:'Watch a picture example',transition:'Here is a picture example for this idea. Read its starting situation below, then follow the changes one step at a time.'};
  case 'reflect':return {phase:'try',label:'Put the idea into your own words',transition:'You have tried the steps. Now explain why they work before trying a different example.'};
  case 'worked':return {phase:'together',label:'Work through an example',transition:'Now read this question carefully. We will work through its own numbers and picture together.'};
+ case 'play':return {phase:'together',label:'Find out',transition:'Move the model and see what happens.'};
+ case 'climb':return {phase:'try',label:'Climb',transition:'Start easy and climb. Two in a row moves you up.'};
  case 'explore':return {phase:'together',label:'Make the idea yourself',transition:'Now you control the model. Read the target below, make the change, then check it.'};
  case 'notice':return {phase:'together',label:'Explain what happened',transition:'Look at the question and model below. Choose the explanation that fits them.'};
  case 'connect':return {phase:'together',label:'Connect the picture to the maths',transition:'Follow how the objects, picture and number sentence express the same relationship.'};
@@ -27,12 +29,12 @@ export function withLessonFlow(lesson:Lesson):Lesson{
 export function nextStageLabel(stage?:Stage):string{
  if(!stage)return 'Finish lesson';
  if(stage.actionLabel)return `${stage.actionLabel} →`;
- const labels:Record<Stage['kind'],string>={reflect:'Teach it back',hook:'Meet the example',explain:'See how it works',worked:'Work it out together',notice:'Explain the idea',explore:'Try the model',connect:'Connect the ideas',readiness:'Try a question',practice:stage.kind==='practice'&&stage.mode==='independent'?'Try on your own':'Practise with help',apply:'Try a story',reason:'Explain and check',mastery:'Check what I know',discovery:'See what I learned'};
+ const labels:Record<Stage['kind'],string>={play:'Find out',climb:'Start the climb',reflect:'Teach it back',hook:'Meet the example',explain:'See how it works',worked:'Work it out together',notice:'Explain the idea',explore:'Try the model',connect:'Connect the ideas',readiness:'Try a question',practice:stage.kind==='practice'&&stage.mode==='independent'?'Try on your own':'Practise with help',apply:'Try a story',reason:'Explain and check',mastery:'Check what I know',discovery:'See what I learned'};
  return `${labels[stage.kind]} →`;
 }
 
 export function questionPurpose(item:{facet?:string},stage:Stage):string{
- if(item.facet==='reasoning')return 'Choose the reason that explains this example.';
+ if(item.facet==='reasoning')return 'Which reason fits?';
  if(item.facet==='reverse')return 'Check this example by working back to its starting information.';
  if(stage.kind==='apply'||item.facet==='word')return 'Read the story. What do you need to find?';
  if(item.facet==='missing')return 'Find what the missing value represents before calculating.';

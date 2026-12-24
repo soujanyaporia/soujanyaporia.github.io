@@ -43,6 +43,6 @@ export function CloudSyncProvider({ children }: { children: ReactNode }) {
 export function useCloudSync() { return useContext(Context); }
 export function CloudStatusPill() {
   const { user } = useAccount(), { view, open } = useCloudSync(); if (user) return null;
-  const label = view.status === 'syncing' ? 'Saving…' : view.status === 'synced' ? 'Cloud Saved ✓' : view.status === 'offline-saved-locally' ? 'Saved on Device (Offline)' : view.status === 'pending' ? 'Saved on Device' : view.status === 'error' ? 'Cloud save needs attention' : 'Save Progress (Free)';
+  const label = view.status === 'syncing' ? 'Saving…' : view.status === 'synced' ? 'Cloud Saved ✓' : view.status === 'offline-saved-locally' ? 'Saved on Device (Offline)' : view.status === 'pending' ? 'Saved on Device' : view.status === 'error' ? 'Cloud save needs attention' : 'Save my progress';
   return <div className="cloud-controls"><button className={`cloud-pill cloud-${view.status}`} onClick={open} title={view.lastSyncedAt ? `Last saved ${new Date(view.lastSyncedAt).toLocaleString()}` : 'Save your progress on another device'}><span aria-hidden="true">{view.status === 'synced' ? '✓' : '☁'}</span><span>{label}</span></button>{view.shared && <button className="cloud-shared-exit" onClick={open}>Finish &amp; Log Out (Shared Computer)</button>}</div>;
 }

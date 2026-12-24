@@ -14,7 +14,7 @@ export function deepenAuthored(lesson:Lesson):Lesson{
  const stages=lesson.stages.map((s):Stage=>{
   if(s.kind==='worked')return {...s,title:s.title,flow:{phase:'together',label:'Bring the idea to this question',transition:`${focus.look} We will use that relationship with the question below. Read its own values before starting.`}};
   if(s.kind==='explain')return {...s,flow:{phase:'watch',label:'See why the relationship works',transition:`${focus.look} The picture example below has its own stated quantities; keep those quantities together through its steps.`}};
-  if(s.kind==='hook')return {...s,next:`${focus.look} Follow the next activity to investigate that relationship.`};
+  if(s.kind==='hook')return {...s,next:'Look closely at the picture. What do you notice?'};
   if(s.kind==='readiness'||s.kind==='reason')return {...s,items:s.items.map(enhance)};
   if(s.kind==='practice'||s.kind==='apply')return {...s,gen:(seed,i)=>enhance(s.gen(seed,i))};
   if(s.kind==='mastery')return {...s,gens:s.gens.map(g=>({...g,gen:(seed,i)=>enhance({...g.gen(seed,i),facet:g.facet})}))};

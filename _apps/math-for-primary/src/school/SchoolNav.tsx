@@ -1,64 +1,46 @@
-import { CloudStatusPill } from '../components/cloudSync/CloudSyncContext';
-import { useEffect, useRef } from 'react';
-import { useAccount } from './AccountContext';
-import { useProgress } from '../state/ProgressContext';
-import { useRoute } from '../app/router';
-import { Icon, type IconName } from '../ui/Icon';
-import { AdventureBuddy, MotionToggle, SoundToggle } from '../ui/Adventure';
+import {CloudStatusPill} from '../components/cloudSync/CloudSyncContext';
+import {useEffect,useRef,type ReactNode} from 'react';
+import {useAccount} from './AccountContext';
+import {useProgress} from '../state/ProgressContext';
+import {useRoute} from '../app/router';
+import {Icon,type IconName} from '../ui/Icon';
+import {MotionToggle,SoundToggle} from '../ui/Adventure';
+import {Emblem} from '../ui/Emblem';
+import {PUBLIC_BASE} from '../seo/paths';
 import './school.css';
-import './navigation.css';
-import { PUBLIC_BASE } from '../seo/paths';
 
-export function SchoolNav() {
-  const { user, connection } = useAccount(), { syncStatus, status, progress } = useProgress(), route = useRoute();
-  const staff = !!user && user.role !== 'student';
-  const more = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (more.current) more.current.open = false;
-  }, [route]);
-  useEffect(() => {
-    const closeOutside = (event: PointerEvent) => {
-      if (more.current?.open && event.target instanceof Node && !more.current.contains(event.target)) more.current.open = false;
-    };
-    document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
-  }, []);
-  const links: { label: string; to: string; icon: IconName; active: boolean }[] = [
-    { label: 'Daily practice', to: '#/daily', icon: 'target', active: route.name === 'daily' },
-    { label: 'Create a paper', to: '#/papers', icon: 'pencil', active: route.name === 'papers' },
-    { label: 'Learn', to: '#/teach', icon: 'book', active: route.name === 'teach' },
-  ];
-  const explore: typeof links = [
-    { label: 'Home', to: '#/', icon: 'home', active: route.name === 'home' },
-    { label: 'Watch', to: '#/watch', icon: 'play', active: route.name === 'watch' },
-    { label: 'Missions', to: '#/missions', icon: 'puzzle', active: route.name === 'missions' },
-    { label: 'Math Lab', to: '#/lab', icon: 'bulb', active: route.name === 'lab' },
-    { label: 'My progress', to: '#/progress', icon: 'trophy', active: route.name === 'progress' },
-  ];
-  return <header className="adventure-sidebar clear-navigation">
-    <a className="adventure-brand" href="#/" aria-label="Singapore Primary Maths — home" aria-current={route.name === 'home' ? 'page' : undefined}><span className="brand-buddy"><AdventureBuddy happy /></span><span><strong>Singapore<span>Primary Maths</span></strong></span></a>
-    <nav className="adventure-nav" aria-label="Main navigation">
-      {links.map(link => <a key={link.to} className={link.active ? 'active' : ''} aria-current={link.active ? 'page' : undefined} href={link.to}><Icon name={link.icon} size={23} /><span>{link.label}</span>{link.active && <i />}</a>)}
-      <details className="nav-more" ref={more} onKeyDown={event => {
-        if (event.key === 'Escape' && more.current?.open) {
-          more.current.open = false;
-          more.current.querySelector('summary')?.focus();
-          event.stopPropagation();
-        }
-      }}>
-        <summary><Icon name="grid" size={23}/><span>More</span></summary>
-        <div className="nav-more-panel" onClick={event => { if (event.target instanceof Element && event.target.closest('a') && more.current) more.current.open = false; }}>
-          <div className="nav-explore-links">{explore.map(link => <a key={link.to} className={link.active ? 'active' : ''} aria-current={link.active ? 'page' : undefined} href={link.to}><Icon name={link.icon} size={20}/><span>{link.label}</span></a>)}</div>
-          <div className="nav-information-links"><a href="#/curriculum">Curriculum</a><a href={`${PUBLIC_BASE}lessons/`}>Lesson guides</a><a href="#/about">About &amp; help</a><a href={staff ? '#/school' : '#/school-start'}>{staff ? 'My school' : 'For schools'}</a>{!user && <a href="#/account">School sign in</a>}</div>
-          <div className="nav-preferences"><SoundToggle/><MotionToggle/></div>
-        </div>
-      </details>
-    </nav>
-    <div className="sidebar-bottom">
-      <CloudStatusPill/>
-      <a className="sidebar-account" aria-label={user?`Account for ${user.name}`:progress.profile.name?`Guest profile for ${progress.profile.name}`:'Create a guest profile'} href={user ? '#/account' : '#/guest'}><span className="profile-circle"><Icon name="user" size={20}/></span><span><strong>{user?.name || progress.profile.name || 'Hello, explorer!'}</strong><small>{user ? 'My account' : progress.profile.name ? 'Guest profile' : 'Create a guest profile'}</small></span><Icon name="arrowRight" size={17}/></a>
-      {user?.role === 'student' && !user.mustChange && <span className={`sync-label sync-${status.state}`} role="status">{status.state === 'expired' || status.state === 'error' ? <a href="#/account">{syncStatus}</a> : syncStatus}</span>}
-      {staff && connection === 'offline' && <span className="sync-label" role="status">Offline — school pages need a connection</span>}
-    </div>
-  </header>;
+type Link={label:string;short?:string;to:string;icon:IconName;active:boolean};
+/** A disclosure that closes on navigation, outside taps and Escape. */
+function More({children}:{children:ReactNode}){
+ const box=useRef<HTMLDetailsElement>(null),route=useRoute();
+ useEffect(()=>{if(box.current)box.current.open=false;},[route]);
+ useEffect(()=>{const outside=(e:PointerEvent)=>{if(box.current?.open&&e.target instanceof Node&&!box.current.contains(e.target))box.current.open=false;};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[]);
+ return <details className="shell-more" ref={box} onKeyDown={e=>{if(e.key==='Escape'&&box.current?.open){box.current.open=false;box.current.querySelector('summary')?.focus();e.stopPropagation();}}}><summary><Icon name="user" size={21}/><span>Grown-ups</span></summary><div className="shell-panel" onClick={e=>{if(e.target instanceof Element&&e.target.closest('a')&&box.current)box.current.open=false;}}>{children}</div></details>;
+}
+export function SchoolNav(){
+ const {user,connection}=useAccount(),{syncStatus,status,progress}=useProgress(),route=useRoute(),staff=!!user&&user.role!=='student',name=user?.name||progress.profile.name;
+ const main:Link[]=[
+  {label:'Play',to:'#/',icon:'map',active:['home','teach'].includes(route.name)&&!(route.name==='teach'&&!route.id)},
+  {label:'Practise',to:'#/daily',icon:'target',active:['daily','papers','skills','missions'].includes(route.name)},
+  {label:'My stars',to:'#/progress',icon:'star',active:route.name==='progress'},
+ ];
+ const explore:Link[]=[
+  {label:'List of all lessons',to:'#/teach',icon:'book',active:route.name==='teach'&&!route.id},
+  {label:'Maths Lab',to:'#/lab',icon:'bulb',active:route.name==='lab'},
+ ];
+ const link=(l:Link)=><a key={l.to} href={l.to} aria-current={l.active?'page':undefined}><Icon name={l.icon} size={21}/><span>{l.label}</span></a>;
+ const panel=<>{explore.map(link)}<hr/><div className="small-links"><a href="#/curriculum">Syllabus</a><a href={`${PUBLIC_BASE}lessons/`}>Lesson guides</a><a href="#/about">About &amp; help</a><a href={staff?'#/school':'#/school-start'}>{staff?'My school':'For schools'}</a>{!user&&<a href="#/account">School sign in</a>}</div><hr/><div className="shell-prefs"><SoundToggle/><MotionToggle/></div></>;
+ return <>
+  <header className="shell-bar"><div className="shell-inner">
+   <a className="shell-brand" href="#/" aria-label="Singapore Primary Maths, home"><Emblem/><span>Singapore<span>Primary Maths</span></span></a>
+   <nav className="shell-nav" aria-label="Main navigation">{main.map(link)}<More>{panel}</More></nav>
+   <div className="shell-end">
+    {user?.role==='student'&&!user.mustChange&&<span className={`shell-sync sync-${status.state}`} role="status">{status.state==='expired'||status.state==='error'?<a href="#/account">{syncStatus}</a>:syncStatus}</span>}
+    {staff&&connection==='offline'&&<span className="shell-sync" role="status">Offline. School pages need a connection.</span>}
+    <CloudStatusPill/>
+    <a className="shell-user" href={user?'#/account':'#/guest'} title={name||'Your profile'} aria-label={user?`Account for ${user.name}`:name?`Guest profile for ${name}`:'Create a guest profile'}><Icon name="user" size={21}/></a>
+   </div>
+  </div></header>
+  <nav className="shell-tabs" aria-label="Main navigation, small screens">{main.map(link)}<More>{panel}</More></nav>
+ </>;
 }

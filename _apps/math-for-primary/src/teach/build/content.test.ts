@@ -1,3 +1,4 @@
+import {ownLesson} from '../own';
 import {modelCaption} from './teachingNotes';
 import {numberBondGuide,numberBondSpec,numberBondExample} from './families/numberBonds';
 import {Rng} from '../../engine/random';
@@ -69,28 +70,28 @@ describe('Expanded syllabus content',()=>{
 
  it('introduces the picture example and announces the separate worked question',()=>{
   for(const l of LESSONS.filter(l=>l.mission)){
-   const hook=l.stages.find(s=>s.kind==='hook')!,worked=l.stages.find(s=>s.kind==='worked')!,end=l.stages.filter(s=>!(s.kind==='practice'&&s.challenge)).at(-1)!; // challenge problems follow the lesson's ending
-   expect(hook.kind==='hook'&&hook.text,l.id).toBe(l.mission!.pictureExample);
+   const hook=l.stages.find(s=>s.kind==='notice'||s.kind==='hook')!,worked=l.stages.find(s=>s.kind==='worked')!,end=l.stages.filter(s=>!(s.kind==='practice'&&s.challenge)).at(-1)!; // challenge problems follow the check, and the finish screen gives the big idea
+   expect((hook.kind==='hook'||hook.kind==='notice')&&hook.text,l.id).toBe(l.mission!.pictureExample);
    const explain=l.stages.find(s=>s.kind==='explain')!;
    expect(explain.kind==='explain'&&explain.example,l.id).toBe(l.mission!.pictureExample);
-   expect(explain.kind==='explain'&&explain.frames?.[0].tool,l.id).toEqual(hook.kind==='hook'&&hook.tool);
+   expect(explain.kind==='explain'&&explain.frames?.[0].tool,l.id).toEqual((hook.kind==='hook'||hook.kind==='notice')&&hook.tool);
    expect(worked.flow?.carry,l.id).toBe(explain.kind==='explain'&&explain.frames?.at(-1)?.text);
    expect(worked.kind==='worked'&&worked.problem,l.id).toContain(l.mission!.question);
    if(worked.kind==='worked'&&worked.tool?.kind==='join-parts'){
     // A child-friendly question may paraphrase the equation; it must still ask for its whole.
     const whole=worked.tool.parts.reduce((sum,n)=>sum+n,0);
     expect(worked.steps.filter(s=>s.ask).at(-1)?.ask?.answer,l.id).toBe(String(whole));
-   }else expect(worked.kind==='worked'&&worked.steps.some(s=>s.ask?.prompt===l.mission!.question),l.id).toBe(true);
-   expect(end.kind==='discovery'&&end.text,l.id).toContain(l.mission!.question);
+   }else if(ownLesson(l.id)?.together)expect(worked.kind==='worked'&&worked.steps.filter(s=>s.ask).length,l.id).toBeGreaterThan(0);
+   else expect(worked.kind==='worked'&&worked.steps.some(s=>s.ask?.prompt===l.mission!.question),l.id).toBe(true);
+   expect(end.kind,l.id).toBe('mastery');
    expect(l.stages.some(s=>s.kind==='notice'),l.id).toBe(true);
   }
  });
  it('explains the triangle-area model and distinguishes it from the height objective',()=>{
   const area=visualGuide(PLAN.find(p=>p.id==='p5s-area-02')!);
-  expect(area.frames.every(f=>f.because&&f.because.length>30)).toBe(true);
-  expect(area.frames.some(f=>f.wonder?.answer.includes('Both triangles'))).toBe(true);
+  expect(area.frames.map(f=>f.text).join(' ')).toMatch(/half/i);expect(area.frames.every(f=>f.tool)).toBe(true);
   const height=visualGuide(PLAN.find(p=>p.code==='AREA'&&/Identify/.test(p.objective))!);
-  expect(height.title).toContain('height');expect(height.frames.at(-1)?.text).toContain('sloping');
+  expect(height.title).toContain('height');expect(height.frames.map(f=>f.text).join(' ')).toMatch(/slop|slant|lean|right angle|square corner/i);
  });
 
  it('offers a dedicated lesson for every mapped objective in the correct class and course',()=>{

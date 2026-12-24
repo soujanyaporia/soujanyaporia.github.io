@@ -22,7 +22,7 @@ describe('Practice paper attempts',()=>{
  it('marks completed responses, including equivalent fractions, without giving blank zero answers credit',()=>{
   const p=paper(),questions=[q(),q({answer:'red',choices:['red','blue']}),q({answer:'2,3,8',order:['8','2','3']}),q({answer:'2/4',fractionBuilder:4}),q({answer:'3/4'}),q({answer:'1/2',requireSimplified:true})];
   const synthetic={...p,items:p.items.map((item,i)=>({...item,question:questions[i]}))};
-  expect(paperMarks(synthetic,[' ','red','2,3','2/4','0.75','2/4'])).toEqual({statuses:['blank','complete','partial','complete','complete','complete'],right:[false,true,false,true,true,false],correct:3,answered:4,unfinished:2,blank:1});
+  expect(paperMarks(synthetic,[' ','red','2,3','2/4','0.75','2/4'])).toEqual({statuses:['blank','complete','partial','complete','complete','complete'],right:[false,true,false,true,true,false],correct:3,earned:3,total:6,answered:4,unfinished:2,blank:1});
   expect(paperMarks(synthetic,['0','red','2,3,8','2/4','3/4','1/2']).correct).toBe(6);
  });
  it('keeps saved answers, position, and marked state through reload, with compact semantic fingerprints',()=>{

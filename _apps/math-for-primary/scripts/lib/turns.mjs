@@ -1,0 +1,3 @@
+import {mkdirSync,rmdirSync,statSync,utimesSync} from 'node:fs';
+/** At most `n` heavy scripts run at once; the others wait their turn. Resolves to a function that gives the turn back. */
+export async function turn(root,n=2){const base=`${root}/.generated/turns`;mkdirSync(base,{recursive:true});for(;;){for(let i=0;i<n;i++){const d=`${base}/${i}`;try{mkdirSync(d);const beat=setInterval(()=>{try{const t=new Date();utimesSync(d,t,t);}catch{/* Gone. */}},4000);beat.unref();const free=()=>{clearInterval(beat);try{rmdirSync(d);}catch{/* Already given back. */}};process.on('exit',free);return free;}catch{try{if(Date.now()-statSync(d).mtimeMs>25000)rmdirSync(d);}catch{/* Someone else tidied up. */}}}await new Promise(r=>setTimeout(r,250+Math.random()*350));}}

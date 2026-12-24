@@ -1,5 +1,5 @@
 import {PAPER_PATTERNS} from './paperCatalog';
-import {dailyActivity} from './dailyPlan';
+import {dailyActivity} from './dailyCalendar';
 import type { Track, Strand } from '../school/curriculum';
 export type GameKind = 'count'|'place'|'compare'|'order'|'pattern'|'ordinal'|'add'|'subtract'|'bond'|'missing'|'groups'|'share'|'money'|'moneyChange'|'length'|'clock'|'duration'|'shape'|'shapePattern'|'pictureGraph'|'oddEven'|'multiply'|'divide'|'fractionShade'|'fractionCompare'|'fractionAdd'|'unitConvert'|'solid'|'remainder'|'fractionEquivalent'|'fractionSimplify'|'fractionSubtract'|'perimeter'|'area'|'angleType'|'parallel'|'barGraph'|'round'|'factor'|'multiple'|'mixedFraction'|'fractionSet'|'decimalPlace'|'decimalCompare'|'decimalRound'|'decimalAdd'|'decimalMultiply'|'symmetry'|'net'|'lineGraph'|'pieChart'|'operations'|'fractionMultiply'|'fractionDecimal'|'percent'|'discount'|'rate'|'triangleArea'|'volume'|'angleFacts'|'triangleAngle'|'quadrilateral'|'fractionDivide'|'reversePercent'|'percentChange'|'ratio'|'ratioShare'|'algebra'|'equation'|'circle'|'volumeMissing'|'average'|'story'|'decimalDivide'|'paper'|'daily';
 export interface Activity { id:string; level:number; track:Track; strand:Strand; kind:GameKind; title:string; objective:string; skillIds:string[]; parameter?:string; canonicalPatternId?:string; icon:string }

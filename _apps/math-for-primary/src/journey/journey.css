@@ -1,0 +1,133 @@
+/* The journey. Scenery sits around the learning, never inside a question. Rules: JOURNEY.md */
+.scene{display:block;width:100%;height:100%}
+.late-scene{position:absolute;inset:0}
+.journey-token{display:grid;place-items:center;aspect-ratio:1;background:#0c1a2b;border-radius:12px}
+.journey-token svg{display:block;width:78%;height:auto}
+.journey-token.is-hidden svg{filter:brightness(0) invert(1) opacity(.34)}
+.journey-mark{font-size:.98rem;font-weight:400;letter-spacing:.005em;opacity:.92}
+.journey-mark strong{font-weight:600;margin-right:12px;padding:4px 11px;border-radius:99px;background:#fff;color:#0c1a2b;font-size:.86rem}
+
+/* Home: one place as a map. Follow the trail; the next stop is lit. */
+.trip-home{padding-bottom:40px}
+.trip-home .home-body{max-width:1240px;padding-top:0}
+.trip-top{max-width:1240px;margin:0 auto;padding:22px 24px 16px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.trip-top .home-hello{font-size:1.1rem;color:var(--ink-2)}
+.trip-top h1{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.2}
+.trip-top .level-row{margin:0;grid-column:auto}
+.trip-top .level-pick button{background:var(--tile);border-radius:99px;width:50px;height:50px;font-size:1.05rem}
+.trip-top .level-pick button[aria-pressed=true]{background:#0c1a2b;color:#fff}
+.trip-pick{max-width:1240px;margin:0 auto;padding:0 24px}
+.trip{position:relative;max-width:1240px;margin:0 auto}
+.trip-title{position:absolute;z-index:2;left:18px;top:18px;display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center;background:#fff;border-radius:18px;padding:11px 20px 12px;box-shadow:0 3px 14px rgba(5,18,34,.2)}
+.trip-title h2{font-size:1.4rem;line-height:1.2}
+.trip-title p{font-size:1rem;color:var(--ink-2);grid-column:1}
+.trip-title button{grid-column:2;grid-row:1/3;width:50px;height:50px;border:0;border-radius:50%;background:#ffcf5c;color:#0c1a2b;display:grid;place-items:center;cursor:pointer}
+.trip-map{position:relative;isolation:isolate;max-width:1240px;height:clamp(540px,50vw,610px);margin:0 auto;border-radius:28px;overflow:hidden}
+.trip-map>.scene{position:absolute;inset:0;z-index:-2}
+.trip-map>ol{list-style:none;margin:0;padding:0}
+.trip-line{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.trip-line path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 17;vector-effect:non-scaling-stroke}
+.trip-line.tall{display:none}
+.trip-stop,.trip-goal{position:absolute;left:var(--x);top:var(--y);width:158px;margin-left:-79px;transform:translateY(-34px)}
+.trip-stop a,.trip-goal{display:grid;justify-items:center;gap:7px;text-align:center;color:var(--ink)}
+.trip-dot{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;color:#0c1a2b;font-size:1.55rem;font-weight:600;box-shadow:0 5px 16px rgba(5,18,34,.3);transition:transform .2s}
+.trip-stop a:hover .trip-dot{transform:scale(1.1)}
+.trip-stop a:focus-visible{outline:0}.trip-stop a:focus-visible .trip-dot{outline:4px solid #0c1a2b;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.trip-name{display:grid;gap:5px;justify-items:center;background:#fff;border-radius:14px;padding:6px 12px;font-size:1rem;font-weight:500;line-height:1.22;box-shadow:0 3px 12px rgba(5,18,34,.18)}
+.is-learned .trip-dot{background:#8fe0b4}.is-mastered .trip-dot{background:#ffd27a}.is-due .trip-dot{background:#ffe9bf}
+.is-next .trip-dot{width:78px;height:78px;margin:-8px 0;font-size:1.9rem;background:#ffcf5c;box-shadow:0 0 0 7px rgba(255,255,255,.6),0 0 0 16px rgba(255,207,92,.38)}
+.is-next .trip-name{margin-top:12px;padding:9px 12px 10px;font-weight:600}
+.trip-name b{background:#0c1a2b;color:#fff;border-radius:99px;padding:8px 24px;font-weight:600;font-size:1.05rem}
+.trip-ride{position:absolute;width:112px;height:75px;bottom:calc(100% + 14px);left:23px;filter:drop-shadow(0 6px 8px rgba(5,18,34,.28));animation:scene-bob 6s infinite ease-in-out}
+.trip-goal .journey-token{width:74px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 5px 16px rgba(5,18,34,.35);margin:-4px 0 4px}
+.trip-goal .journey-token.is-hidden svg{filter:brightness(0) invert(1) opacity(.6)}
+.trip-under{max-width:1240px;margin:0 auto;padding:14px 24px 0;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;font-size:1.1rem}
+.trip-under strong{font-weight:600}
+.trip-places{max-width:1240px;margin:22px auto 34px;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center}
+.trip-places>button{width:52px;height:52px;border-radius:50%;border:0;background:var(--tile);font-size:1.9rem;line-height:1;color:var(--ink);cursor:pointer}
+.trip-places>button:disabled{opacity:.35;cursor:default}
+.trip-places ol{list-style:none;margin:0;padding:6px;display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.trip-places li{flex:0 0 164px}
+.trip-places li button{width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:grid;gap:2px}
+.trip-thumb{position:relative;display:block;height:92px;border-radius:16px;overflow:hidden;background:#0c1a2b;margin-bottom:5px}
+.trip-thumb i{position:absolute;left:8px;bottom:8px;background:#ffcf5c;color:#0c1a2b;font-style:normal;font-weight:600;font-size:.86rem;border-radius:99px;padding:3px 10px}
+.trip-places li button[aria-pressed=true] .trip-thumb{outline:4px solid #0c1a2b;outline-offset:2px}
+.trip-places strong{font-weight:600;font-size:1.02rem;line-height:1.2}
+.trip-places small{font-size:.94rem;color:var(--ink-2)}
+.trip-today{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trip-today a{height:100%;box-sizing:border-box;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;background:var(--tile);border-radius:24px;padding:20px}
+.trip-today strong{font-size:1.25rem;font-weight:600;line-height:1.25;margin-top:6px}
+.trip-today small{font-size:1.02rem;color:var(--ink-2);line-height:1.45}
+.trip-go{justify-self:start;margin-top:10px;background:#0c1a2b;color:#fff;border-radius:99px;padding:11px 24px;font-weight:600}
+.trip-today a:hover .trip-go{background:var(--lv);color:#0c1a2b}
+
+/* Learn: a view of each place */
+.learn-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0c1a2b;border-radius:24px;padding:120px 30px 26px;margin-bottom:22px}
+.learn-hero>.scene{position:absolute;inset:0;z-index:-2}
+.learn-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(80deg,rgba(5,18,34,.82),rgba(5,18,34,.4) 50%,rgba(5,18,34,.05)),linear-gradient(transparent 50%,rgba(5,18,34,.55))}
+.learn-hero.learn-top h1{font-size:clamp(1.9rem,4vw,2.6rem);color:#fff}
+.learn-hero.learn-top p{color:#fff;font-size:1.08rem}
+.learn-page .learn-hero .level-pick button,.learn-page .learn-hero .track-pick button{background:transparent;color:#fff;border-radius:99px;font-weight:400;box-shadow:none}
+.learn-page .learn-hero .level-pick button:hover,.learn-page .learn-hero .track-pick button:hover{background:rgba(255,255,255,.2)}
+.learn-page .learn-hero .level-pick button[aria-pressed=true],.learn-page .learn-hero .track-pick button[aria-pressed=true]{background:#fff;color:#0c1a2b;font-weight:600}
+@media (max-width:760px){.learn-hero{padding:90px 18px 16px;grid-template-columns:1fr}}
+.learn-page .lesson-group>header{align-items:center}
+.lesson-group-scene{width:176px;height:99px;border-radius:12px;overflow:hidden;flex:none;margin-right:16px}
+.lesson-group-scene+h2{margin-right:auto}
+
+/* Choosing a world */
+.world-choose{margin-bottom:46px}
+.world-choose h2{font-size:1.7rem}
+.world-choose>p{color:var(--ink-2);margin:6px 0 20px}
+.world-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.world-card{position:relative;isolation:isolate;min-height:270px;display:flex;align-items:flex-end;text-align:left;border:0;padding:0;border-radius:16px;overflow:hidden;background:#0c1a2b;color:#fff;cursor:pointer;font:inherit}
+.world-card .late-scene{z-index:-1}
+.world-card>span{display:grid;gap:4px;width:100%;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(5,18,34,.86))}
+.world-card strong{font-size:1.5rem;font-weight:500;letter-spacing:-.02em}
+.world-card small{font-size:.95rem;font-weight:300}
+.world-card:hover,.world-card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.world-card[aria-pressed=true]{outline:4px solid var(--lv-deep);outline-offset:3px}
+
+/* Lesson top: the vehicle moves on as steps are done */
+.journey-ride{position:relative;width:100%;flex:none;height:56px;overflow:hidden;background:#0c1a2b;--edge:max(20px,calc((100% - 1200px)/2))}
+.journey-ride::before{content:"";position:absolute;left:var(--edge);right:var(--edge);bottom:21px;border-top:1px solid rgba(255,255,255,.3)}
+.journey-ride svg{position:absolute;bottom:0;width:66px;height:44px;bottom:5px;left:calc(var(--edge) + (100% - 2*var(--edge) - 66px)*var(--along));transition:left .8s cubic-bezier(.3,.7,.2,1)}
+
+/* The finish: what arrived */
+.journey-arrival{border-radius:16px;overflow:hidden;background:#0c1a2b;color:#fff}
+.journey-arrival .scene{height:auto;aspect-ratio:16/9}
+.journey-arrival>div{padding:20px 24px 22px;display:flex;gap:20px;align-items:center}
+.journey-arrival .journey-token{width:108px;flex:none;background:#16293f}
+.journey-arrival h2{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:#fff}
+.journey-arrival p{font-weight:300;margin-top:4px}
+
+/* My progress: everything found so far */
+.journey-found{margin:34px 0 44px}
+.journey-finds{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 14px}
+.journey-finds li{display:grid;gap:6px;align-content:start}
+.journey-finds .journey-token{width:100%;border-radius:16px}.journey-finds .journey-token svg{width:62%}
+.journey-finds p{color:var(--ink-2);font-size:.95rem}
+
+@keyframes scene-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes scene-bob{50%{transform:translateY(-4px)}}
+.scene-new{animation:scene-in 1.6s .5s both cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.scene *,.journey-ride svg,.trip-ride{animation:none!important;transition:none!important}}
+@media (max-width:900px){.world-pick{grid-template-columns:1fr 1fr}.world-card{min-height:210px}}
+/* Phones and tablets: the trail runs from top to bottom, with room for big fingers */
+@media (max-width:1000px){
+ .trip-title{position:static;margin:0 10px 10px;box-shadow:none;grid-template-columns:1fr auto}
+ .trip-map{height:var(--tall);border-radius:22px;margin:0 10px}
+ .trip-line.wide{display:none}.trip-line.tall{display:block}
+ .trip-stop,.trip-goal{left:var(--mx);top:var(--my);width:150px;margin-left:-75px}
+ .trip-ride{bottom:auto;top:-4px;left:auto;right:-74px;width:96px;height:64px}
+ .trip-stop:nth-child(even) .trip-ride{right:auto;left:-74px}
+}
+@media (max-width:760px){
+ .trip-top{padding:16px 16px 12px}.trip-top .level-pick{gap:3px}.trip-top .level-pick button{width:46px;height:46px}
+ .trip-under{padding:14px 16px 0}.trip-places{grid-template-columns:minmax(0,1fr);margin:18px 10px 26px}.trip-places>button{display:none}.trip-places li{flex-basis:148px}
+ .trip-today{grid-template-columns:1fr}
+ .lesson-group-scene{width:112px;height:63px}
+}
+@media (min-width:1001px) and (max-width:1160px){.trip-map{height:620px}.trip{margin:0 16px}.trip-stop,.trip-goal{width:124px;margin-left:-62px}.trip-name{font-size:.94rem;padding:5px 9px}.trip-ride{left:6px}}
+@media (max-width:420px){.world-card>span{padding:50px 13px 13px}.world-card strong{font-size:1.15rem}.world-card small{font-size:.86rem}}
+@media print{.scene,.journey-ride,.journey-arrival,.trip-map,.trip-places{display:none}}

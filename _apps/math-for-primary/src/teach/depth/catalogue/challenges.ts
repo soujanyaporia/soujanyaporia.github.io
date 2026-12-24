@@ -1,6 +1,6 @@
 import type {Rng} from '../../../engine/random';
 import {fmt,rngFor} from '../../gen';
-import {numberValue} from '../../../primary/generate';
+import {numberValue} from '../../../primary/numberValue';
 import type {Item,Stage} from '../../model';
 
 /**

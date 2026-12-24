@@ -39,7 +39,8 @@ export function paperMarks(paper:PracticePaper,answers:string[]){
  const statuses=paper.items.map((item,i)=>paperAnswerStatus(item.question,answers[i]??''));
  const right=paper.items.map((item,i)=>statuses[i]==='complete'&&correctAnswer(item.question,answers[i]??''));
  const answered=statuses.filter(s=>s==='complete').length;
- return {statuses,right,correct:right.filter(Boolean).length,answered,unfinished:paper.items.length-answered,blank:statuses.filter(s=>s==='blank').length};
+ const worth=(i:number)=>paper.items[i].marks??1,total=paper.items.reduce((s,_,i)=>s+worth(i),0),earned=right.reduce((s,ok,i)=>s+(ok?worth(i):0),0);
+ return {statuses,right,earned,total,correct:right.filter(Boolean).length,answered,unfinished:paper.items.length-answered,blank:statuses.filter(s=>s==='blank').length};
 }
 export function updatePaperAnswer(saved:PaperAttempt,value:string):PaperAttempt{
  return saved.marked?saved:{...saved,answers:saved.answers.map((a,i)=>i===saved.position?value.slice(0,200):a)};

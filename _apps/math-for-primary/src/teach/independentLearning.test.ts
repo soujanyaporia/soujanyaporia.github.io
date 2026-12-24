@@ -11,14 +11,14 @@ import {ExampleReplay,PictureKey,reflectionReplay} from './LearningSupport';
 import {ItemCard} from './LessonPlayer';
 
 describe('Support for learning a new idea independently',()=>{
- it('puts a decision and a changed context between reflection and independent practice',()=>{
+ it('puts a decision and a changed context between guided and independent practice',()=>{
   expect(Object.keys(INDEPENDENCE_CHECKS)).toHaveLength(10);
   for(const [id,items] of Object.entries(INDEPENDENCE_CHECKS)){
    const lesson=lessonById(id)!,at=lesson.stages.findIndex(s=>s.title==='Choose a first step, then try it');
-   expect(lesson.stages[at-1].kind,id).toBe('reflect');
+   expect(lesson.stages[at-1],id).toMatchObject({kind:'practice',mode:'guided'});
    expect(lesson.stages[at+1],id).toMatchObject({kind:'practice',mode:'independent'});
    expect(items[0].facet).toBe('reasoning');expect(items[1].facet).toBe('word');
-   expect(lesson.revision).toMatch(/-v6(\+q-2026-11-04-visual2)?$/);
+   expect(lesson.revision).toMatch(/-v6(\+q-2026-11-04-visual2)?\+arc-2026-12$/);
    const bridge=lesson.stages[at];if(bridge.kind!=='practice')throw Error('Missing bridge');
    expect(bridge.gen(5,1).modelNote?.length,id).toBeGreaterThan(40);
    for(const item of items){
@@ -75,7 +75,7 @@ describe('Support for learning a new idea independently',()=>{
   const lesson=lessonById('p6s-alg-05')!,stage=lesson.stages.find(s=>s.kind==='reflect');
   if(stage?.kind!=='reflect')throw Error('Missing reflection');
   const replay=reflectionReplay(stage);
-  expect(replay.problem).toContain('2x + 3 = 11');
+  expect(replay.problem).toContain(stage.text);
   expect(replay.steps.every(s=>s.tool===stage.tool)).toBe(true);
   expect(replay.steps.map(s=>s.text).join(' ')).not.toContain('fourteen');
  });

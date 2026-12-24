@@ -29,12 +29,11 @@ describe('Learning interface and support',()=>{
   const worked=lessonById('p1s-as-07')!.stages.find(s=>s.kind==='worked')!;
   if(worked.kind!=='worked')throw Error('worked example missing');
   const step=worked.steps.find(s=>s.ask)!;
-  expect(workedFeedback(step,'3')).toContain('took away');
-  expect(workedFeedback(step,'20')).toContain('adds');
-  expect(workedFeedback(step,'99')).toContain('without a cross');
+  const slips=Object.entries(step.ask!.wrong!);expect(slips.length).toBeGreaterThan(0);
+  for(const [wrong,reply] of slips){expect(reply.length).toBeGreaterThan(12);expect(workedFeedback(step,wrong)).toContain(reply);}
   const fraction=lessonById('p2s-frac-01')!.stages.find(s=>s.kind==='worked')!;
   if(fraction.kind!=='worked')throw Error('worked example missing');
-  expect(workedFeedback(fraction.steps[1],'2/3')).toContain('include blue');
+  for(const s of fraction.steps.filter(s=>s.ask))for(const [wrong,reply] of Object.entries(s.ask!.wrong??{}))expect(workedFeedback(s,wrong)).toContain(reply);
  });
  it('uses text keyboards for fractions, times and words without putting the answer in the placeholder',()=>{
   for(const answer of ['7/9','3 1/2','10:45 am','square'])expect(answerFormat(answer).inputMode).toBe('text');

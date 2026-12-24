@@ -1,9 +1,9 @@
+import {ownLesson} from './own';
 import {describe,it,expect} from 'vitest';
 import {LESSONS,lessonById} from './catalog';
 import {nextStageLabel,nextUnansweredQuestion} from './flow';
 import {PLAN} from './build/plan';
 import {visualGuide} from './build/guides';
-import {arithmeticWorked} from './build/arithmeticSteps';
 import {measureSpec} from './build/families/measure';
 import {Rng} from '../engine/random';
 
@@ -18,38 +18,23 @@ describe('Connected teaching sequence',()=>{
  });
  it('introduces the actual visual example instead of an unrelated calculation',()=>{
   const l=lessonById('p1s-as-07')!;
-  const hook=l.stages.find(s=>s.kind==='hook')!,explain=l.stages.find(s=>s.kind==='explain')!,worked=l.stages.find(s=>s.kind==='worked')!;
-  expect(hook.kind).toBe('hook');expect(explain.kind).toBe('explain');expect(worked.kind).toBe('worked');
-  if(hook.kind!=='hook'||explain.kind!=='explain'||worked.kind!=='worked')return;
-  expect(hook.text).toContain('13');expect(hook.text.toLowerCase()).toContain('take away 5');
-  expect(explain.example).toBe(hook.text);
-  expect(explain.frames![0].text).toContain('13');
-  expect(worked.problem).toContain('17 counters. Take away 3');
-  expect(worked.flow!.transition).toContain('changing the example');
-  expect(worked.steps[0].text).toContain('17');
-  expect(worked.steps.some(s=>s.ask?.answer==='14')).toBe(true);
+  const hook=l.stages.find(s=>s.kind==='notice')!,explain=l.stages.find(s=>s.kind==='explain')!,worked=l.stages.find(s=>s.kind==='worked')!;
+  expect(hook.kind).toBe('notice');expect(explain.kind).toBe('explain');expect(worked.kind).toBe('worked');
+  if(hook.kind!=='notice'||explain.kind!=='explain'||worked.kind!=='worked')return;
+  expect(explain.example).toBe(hook.text);expect(explain.frames![0].tool).toBeDefined();
+  expect(worked.problem).not.toBe(hook.text);expect(worked.flow!.transition).toContain('changing the example');
+  expect(worked.steps.some(s=>s.ask)).toBe(true);
  });
 
- it('keeps intermediate equations and inverse checks attached to their method',()=>{
-  const g=visualGuide(PLAN.find(p=>p.id==='p1s-as-07')!);
-  const throughTen=g.alternatives!.find(a=>a.label==='Go through 10')!;
-  expect(throughTen.intro).toContain('first reach 10');
-  expect(throughTen.frames.some(f=>f.math?.includes('13 − 3 = 10')&&f.math.includes('10 − 2 = 8'))).toBe(true);
-  expect(throughTen.frames.at(-1)!.math).toBe('8 + 5 = 13');
-  expect(g.method!.label).toBe('Take away');
-  const pictures=g.frames.flatMap(f=>f.tool?.kind==='foundation-visual'&&f.tool.visual.type==='counters'?[f.tool.visual]:[]);
-  expect(pictures.every(v=>v.groups.reduce((n,g)=>n+g.count,0)===13)).toBe(true);
-  expect(pictures[0].groups).toHaveLength(1);
-  expect(pictures.some(v=>v.groups.reduce((n,g)=>n+(g.crossed??0),0)===5)).toBe(true);
-  expect(pictures.at(-1)!.groups.reduce((n,g)=>n+(g.crossed??0),0)).toBe(0);
-  expect(g.frames.at(-1)!.caption).toContain('put back');
-  const frames=arithmeticWorked({a:17,b:3,c:14,op:'-'},'Calculate 17 − 3.');
-  expect(frames.at(-1)!.math).toBe('14 + 3 = 17');
+ it('teaches going through 10, and its sums are true',()=>{
+  const own=ownLesson('p1s-as-07')!,words=[...own.guide!.frames,...own.together!.steps];
+  expect(words.map(f=>f.text).join(' ')).toMatch(/\b10\b|ten/);
+  for(const f of words)for(const m of (f.math??'').matchAll(/(\d+) ([+−]) (\d+) = (\d+)/g))expect(m[2]==='+'?+m[1]+ +m[3]:+m[1]-+m[3],f.math).toBe(+m[4]);
  });
 
  it('provides a purpose and a descriptive next action throughout every Learn lesson',()=>{
   for(const l of LESSONS){
-   expect(l.revision,l.id).toMatch(/^(connected-flow-2026-09-12|depth-2026-09-12-v1|catalogue-depth-2026-09-12-v1|catalogue-depth-2026-09-18-v2|catalogue-depth-2026-09-19-v3|catalogue-depth-2026-09-19-v4|depth-2026-09-19-v4|catalogue-depth-2026-09-19-v5|depth-2026-09-19-v5|catalogue-depth-2026-09-19-v6|depth-2026-09-19-v6|catalogue-depth-2026-11-04-child-sequence-v1|catalogue-depth-written-columns-2026-11-04-v1|catalogue-depth-2026-11-05-p4-(parts|transfer)-v1)(\+q-2026-11-04-visual2)?(\+(names|scope)-2026-11-04)?$/);
+   expect(l.revision,l.id).toMatch(/^(connected-flow-2026-09-12|depth-2026-09-12-v1|catalogue-depth-2026-09-12-v1|catalogue-depth-2026-09-18-v2|catalogue-depth-2026-09-19-v3|catalogue-depth-2026-09-19-v4|depth-2026-09-19-v4|catalogue-depth-2026-09-19-v5|depth-2026-09-19-v5|catalogue-depth-2026-09-19-v6|depth-2026-09-19-v6|catalogue-depth-2026-11-04-child-sequence-v1|catalogue-depth-written-columns-2026-11-04-v1|catalogue-depth-2026-11-05-p4-(parts|transfer)-v1)(\+q-2026-11-04-visual2)?(\+(names|scope)-2026-11-04)?\+arc-2026-12$/);
    for(const [i,s] of l.stages.entries()){
     expect(s.flow?.transition.length,`${l.id}:${i}`).toBeGreaterThan(25);
     expect(s.flow?.label.length,`${l.id}:${i}`).toBeGreaterThan(5);
@@ -70,8 +55,8 @@ describe('Connected teaching sequence',()=>{
  it('keeps seconds questions, pictures and reasoning about minutes and seconds',()=>{
   const p=PLAN.find(p=>p.id==='p3s-time-01')!;
   const g=visualGuide(p);
-  expect(g.setup).toContain('2 minutes and 15 seconds');
-  expect(g.frames.at(-1)?.math).toBe('135 s = 2 min 15 s');
+  const said=g.setup+g.frames.map(f=>f.text+(f.math??'')).join(' ');
+  expect(said).toMatch(/\bs\b|seconds/);expect(said).toContain('60');expect(said).not.toMatch(/\bhour/);
   for(let seed=0;seed<20;seed++){
    const e=measureSpec(p).example(new Rng(seed),0);
    expect(e.why).toContain('60 seconds');expect(e.why).not.toContain('hour');

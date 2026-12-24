@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { AdventureBuddy } from '../ui/Adventure';
 import { Icon } from '../ui/Icon';
 import { Picture } from '../primary/Picture';
 import { Scratchpad } from '../ui/Scratchpad';
 import { ToolView } from './tools/Tools';
 import type { Tool } from './model';
+import { TopicPreview } from '../primary/TopicPreview';
+import type { GameKind } from '../primary/catalog';
 import './teach.css';
 /** Free exploration: every manipulative from the lessons, with no questions attached. */
 interface LabTool {id:string;name:string;about:string;group:string;tool:Tool}
@@ -33,6 +34,7 @@ export const LAB_TOOLS:LabTool[]=[
  {id:'ratio-bars',name:'Ratio bars',about:'Change how many equal units each person has. Every unit here stands for eight.',group:'Ratio and algebra',tool:{kind:'ratio',names:['Ali','Ben'],units:[3,2],unitValue:8}},
  {id:'balance',name:'Algebra balance',about:'Keep both sides equal while you take the same amount off each side.',group:'Ratio and algebra',tool:{kind:'balance',left:{x:2,n:3},right:{x:0,n:11},xValue:4}},
 ];
+const PREVIEW:Record<string,GameKind>={'take-away':'subtract','fraction-pieces':'fractionShade','triangle-pair':'triangleArea','volume-builder':'volume',ruler:'length','angle-builder':'angleType','clock-builder':'clock','rectangle-builder':'area','mirror-builder':'symmetry',nets:'net',counters:'count','number-bond':'bond','number-line':'pattern','equal-groups':'groups',array:'multiply',sharing:'share','fraction-wall':'fractionEquivalent','bar-model':'add','place-value':'decimalPlace','hundred-grid':'percent','percent-bar':'discount','ratio-bars':'ratio',balance:'equation'};
 function NetExplorer(){
  const [shape,setShape]=useState<Extract<Tool,{kind:'net-model'}>['shape']>('cube'),[flat,setFlat]=useState(true);
  const facts={'cube':[6,12,8],'cuboid':[6,12,8],'triangular prism':[5,9,6],'square pyramid':[5,8,5]}[shape];
@@ -44,5 +46,11 @@ function LabCard({item}:{item:LabTool}){
 }
 export function MathLab({tool}:{tool?:string}){
  const [query,setQuery]=useState(''),groups=[...new Set(LAB_TOOLS.map(t=>t.group))],picked=LAB_TOOLS.find(t=>t.id===tool),visible=LAB_TOOLS.filter(t=>`${t.name} ${t.about} ${t.group}`.toLowerCase().includes(query.toLowerCase().trim()));
- return <main className="teach math-lab"><a className="back-link" href={picked?'#/lab':'#/teach'}>← {picked?'All tools':'Back to Learn'}</a>{picked?<><p className="teach-eyebrow">MATH LAB · {picked.group.toUpperCase()}</p><LabCard key={picked.id} item={picked}/><a className="lab-mission-link" href="#/missions"><Icon name="puzzle"/><span>Ready for a mission? Put these tools to work.</span><Icon name="arrowRight"/></a></>:<><header className="lab-library-head"><div><p className="teach-eyebrow">A PLACE TO WONDER</p><h1>What will you<br/><em>discover today?</em></h1><p className="stage-text">{LAB_TOOLS.length} maths tools. No timer. No wrong turns. Tap, build and change one thing at a time.</p></div><AdventureBuddy/></header><a className="lab-mission-link" href="#/missions"><Icon name="puzzle"/><span><strong>Want something to solve?</strong> Try a hands-on mission for your level.</span><Icon name="arrowRight"/></a><label className="lab-search">Find a tool<input type="search" placeholder="Try fractions, clock or balance" value={query} onChange={e=>setQuery(e.target.value)}/></label>{tool&&!picked&&<p role="status">That tool is not here. Choose one below.</p>}<p className="lab-results" role="status">{visible.length} tools to explore</p>{groups.filter(g=>visible.some(t=>t.group===g)).map(g=><section className="lab-tool-group" key={g}><h2>{g}</h2><div className="lab-tool-grid">{visible.filter(t=>t.group===g).map((t,i)=><a className={`lab-tool-tile lab-tile-${i%3}`} key={t.id} href={`#/lab/${t.id}`}><span className="lab-tile-symbol" aria-hidden="true">{t.tool.kind==='geometry'?t.tool.mode==='clock'?'◷':t.tool.mode==='angle'?'∠':'◇':t.tool.kind==='fractions'||t.tool.kind==='fraction-pieces'?'½':t.tool.kind==='percent'||t.tool.kind==='hundred'?'%':t.tool.kind==='balance'?'x':t.tool.kind==='ratio'?':':t.tool.kind==='array'||t.tool.kind==='groups'?'×':'+'}</span><strong>{t.name}</strong><p>{t.about}</p><span className="lab-tile-open">Open tool <Icon name="arrowRight" size={18}/></span></a>)}</div></section>)}{!visible.length&&<section className="stage-card"><h2>No tools match yet.</h2><button className="teach-btn" onClick={()=>setQuery('')}>Show every tool</button></section>}</>}<p className="teach-foot">Explore with touch, a mouse or a keyboard. Made with AI help; check anything that looks wrong with a teacher or parent.</p></main>;
+ if(picked)return <main className="learn-page lab-page"><a className="text-link" href="#/lab">All tools</a><LabCard key={picked.id} item={picked}/><nav className="home-more" aria-label="Next"><a href="#/missions"><Icon name="puzzle" size={20}/>Use this in a mission</a></nav></main>;
+ return <main className="learn-page lab-page"><header className="learn-top"><div><h1>Maths Lab</h1><p>{LAB_TOOLS.length} things to move, build and change. No questions, no timer.</p></div></header>
+  <label className="learn-search"><span className="sr-only">Find a tool</span><Icon name="search" size={23}/><input type="search" placeholder="Find a tool: clock, fractions, balance…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+  {tool&&<p role="status">That tool is not here. Choose one below.</p>}<p className="sr-only" role="status">{visible.length} tools</p>
+  {groups.filter(g=>visible.some(t=>t.group===g)).map(g=><section className="lesson-group" key={g}><header><h2>{g}</h2></header><ul className="skill-list lab-list">{visible.filter(t=>t.group===g).map(t=><li key={t.id}><a href={`#/lab/${t.id}`}><TopicPreview kind={PREVIEW[t.id]??'bond'}/><span><strong>{t.name}</strong><small>{t.about}</small></span></a></li>)}</ul></section>)}
+  {!visible.length&&<section className="lesson-none"><h2>No tool matches “{query.trim()}”</h2><button className="btn-line" onClick={()=>setQuery('')}>Show every tool</button></section>}
+  <p className="app-note">Works with touch, a mouse or a keyboard.</p></main>;
 }

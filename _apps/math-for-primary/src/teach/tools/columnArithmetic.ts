@@ -28,7 +28,7 @@ export function columnSteps(a:number,b:number,operation:ColumnOperation):ColumnS
    if(sum>=10){
     carry[column-1]=Math.floor(sum/10);
     const next=SINGULAR[width-column]??columnPlace(width,column-1);
-    add({phase:'exchange',column,exchange:{from:column,to:column-1},text:`${sum} ${place} make 1 ${next} and ${digit} ${place}. Write ${digit} here. Carry 1 to the next column.`,equation:`${top[column]} + ${bottom[column]}${incoming?' + '+incoming:''} = ${sum}`,prompt:`What digit do we write in the ${place} column?`,answer:String(digit)});
+    add({phase:'exchange',column,exchange:{from:column,to:column-1},text:`${sum} ${place} make 1 ${next} and ${digit} ${digit===1?SINGULAR[width-column-1]??place:place}. Write ${digit} here. Carry 1 to the next column.`,equation:`${top[column]} + ${bottom[column]}${incoming?' + '+incoming:''} = ${sum}`,prompt:`What digit do we write in the ${place} column?`,answer:String(digit)});
    }else{
     add({phase:'write',column,text:`Add the ${place}${incoming?', including the carried 1':''}. Write ${digit} in this column.`,equation:`${top[column]} + ${bottom[column]}${incoming?' + '+incoming:''} = ${sum}`,prompt:`What digit belongs in the ${place} column?`,answer:String(digit)});
    }
@@ -47,6 +47,6 @@ export function columnSteps(a:number,b:number,operation:ColumnOperation):ColumnS
    add({phase:'write',column,text:`Now subtract the ${place}. Write ${digit} in this column.`,equation:`${top[column]} − ${bottom[column]} = ${digit}`,prompt:`What digit belongs in the ${place} column?`,answer:String(digit)});
   }
  }
- add({phase:'complete',column:null,text:operation==='+'?'Read the answer from left to right. Subtract one addend to check.':'Read the answer from left to right. Add back the amount taken away to check.',equation:operation==='+'?`${answer} − ${b} = ${a}`:`${answer} + ${b} = ${a}`});
+ add({phase:'complete',column:null,text:operation==='+'?'Read the answer from left to right. Take one of the numbers away to check.':'Read the answer from left to right. Add back the amount taken away to check.',equation:operation==='+'?`${answer} − ${b} = ${a}`:`${answer} + ${b} = ${a}`});
  return steps;
 }

@@ -16,7 +16,7 @@ const THINGS=[
 /** `n` whole numbers with exactly the requested average, so every question has an exact answer. */
 function valuesWithAverage(r:Rng,n:number,average:number){
  const v=Array.from({length:n},()=>average);
- for(let k=0;k+1<n;k+=2){const d=r.int(0,Math.min(3,average-1));v[k]+=d;v[k+1]-=d;}
+ for(let k=0;k+1<n;k+=2){const d=r.int(k===0?1:0,Math.min(3,average-1));v[k]+=d;v[k+1]-=d;}
  return r.shuffle(v);
 }
 const sum=(v:number[])=>v.reduce((s,x)=>s+x,0);
@@ -50,7 +50,7 @@ function totalGen(id:string){return gen(id,'reverse',(r,key)=>{
 });}
 function countGen(id:string){return gen(id,'missing',(r,key)=>{
  const n=r.int(3,6),average=r.int(4,10),total=n*average;
- return item({key,prompt:`${total} is shared out so that the average is ${average}. How many items are there?`,answer:String(n),facet:'missing',rep:'sharing',
+ return item({key,prompt:`The total is ${total} and the average is ${average}. How many numbers were added?`,answer:String(n),facet:'missing',rep:'sharing',
   hints:['Total = average × number of items.','So number of items = total ÷ average.',`${total} ÷ ${average}`],
   steps:[`${average} × ? = ${total}`,`${total} ÷ ${average} = ?`],
   wrong:{[String(total-average)]:`That subtracts. Ask instead how many ${average}s fit into ${total}: ${total} ÷ ${average}.`},

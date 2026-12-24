@@ -75,7 +75,7 @@ describe('Pictures for early primary questions',()=>{
    const e=lessonExample(p,measureSpec(p),seed,seed%6),t=e.tool;
    expect(t.kind).toBe('diagram');if(t.kind!=='diagram')continue;
    expect(t.picture.type).toBe('pattern');if(t.picture.type!=='pattern')continue;
-   const icon=e.prompt.includes('classroom')?'🏫':e.prompt.includes('pencil')?'✏️':e.prompt.includes('child')?'🧒':'🪣';
+   const icon=Object.entries({classroom:'🏫',pencil:'✏️',child:'🧒',bucket:'🪣',bus:'🚌',letter:'✉️',rice:'🍚',bath:'🛁'}).find(([word])=>e.prompt.includes(word))![1];
    expect(t.picture.items).toEqual([icon]);
    expect(t.caption).not.toMatch(/\d/);
   }

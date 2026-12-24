@@ -73,14 +73,14 @@ function modelReading(p:PlanEntry,e:Example,tool:Tool):{prompt:string;tool:Tool}
  switch(k.kind){
   case 'round':return tool.kind==='diagram'&&UNIT_WORD[v.unit]?{tool,prompt:`Round the middle number to the nearest ${UNIT_WORD[v.unit]}.`}:null;
   case 'dec-round':return {tool:T(['Number','Decimal places to keep'],[fmt(v.x),v.places],'Round only at the end'),prompt:'Round the number in the table to the number of decimal places shown.'};
-  case 'dec-quotient':return {tool:T(['Divide','By','Decimal places to keep'],[v.a,v.b,v.places],'Divide first, then round'),prompt:'Divide the first number by the second, then round to the number of decimal places shown.'};
+  case 'dec-quotient':return {tool:T(['Divide','By','Decimal places to keep'],[v.a,v.b,v.places],'Divide first, then round'),prompt:'Divide the first number by the second. Then round it as the table says.'};
   case 'dec-place':{const digits=k.s.text.split('.')[1]?.split('').map(Number)??[];return digits.length&&digits.length<=3?{tool:{kind:'place',wholes:Math.floor(v.x),digits,hideValue:true},prompt:`What is the value of the ${k.s.place} digit in the chart?`}:null;}
   case 'frac-div':{const m=e.prompt.match(/^Calculate (.+) ÷ (.+)\.$/);return m?{tool:T(['Amount','Divide by'],[m[1],m[2]],'Division compares or shares the amount'),prompt:'Divide the amount in the table by the number beside it.'}:null;}
   case 'frac-times':return tool.kind==='scene'?null:{tool:T(['Amount','Multiply by'],[k.s.left,k.s.right],'Multiplication scales the amount'),prompt:'Multiply the amount in the table by the number beside it.'};
   case 'frac-of':return {tool:T(['Whole amount','Fraction to find'],[v.whole,`${v.a}/${v.d}`],'The fraction is a share of the whole amount'),prompt:'Find the fraction shown of the whole amount in the table.'};
   case 'frac-simplify':return v.b<=24?{tool:strip([v.b],[v.a]),prompt:'Write the shaded part of the strip as a fraction in simplest form.'}:{tool:T(['Fraction'],[`${v.a}/${v.b}`],'Divide the top and the bottom by the same number'),prompt:'Write the fraction in the table in simplest form.'};
   case 'frac-missing':{const bottom=k.s.missing==='bottom',big=Number(e.answer);if(bottom&&big<=24)return {tool:strip([v.d,big],[v.n,v.given]),prompt:'The two strips show the same amount. Into how many equal parts is the bottom strip cut?'};if(!bottom&&v.given<=24)return {tool:strip([v.d,v.given],[v.n,big]),prompt:'The two strips show the same amount. How many parts of the bottom strip are shaded?'};return null;}
-  case 'frac-share':return {tool:T(['Cakes','Children sharing'],[v.w,v.d],'Every child gets an equal share'),prompt:'The cakes in the table are shared equally. What fraction of a cake does each child get?'};
+  case 'frac-share':return {tool:T(['Cakes','Children sharing'],[v.w,v.d],'Every child gets an equal share'),prompt:'The cakes in the table are shared equally. How much cake does each child get?'};
   case 'gcf':return {tool:T(['First number','Second number'],[v.x,v.y],'Look for factors of both numbers'),prompt:'Find the greatest common factor of the two numbers in the table.'};
   case 'lcm':return {tool:T(['First number','Second number'],[v.a,v.b],'Look for multiples of both numbers'),prompt:'Find the smallest common multiple of the two numbers in the table.'};
   case 'nth-multiple':return {tool:T(['Number','Which multiple'],[v.a,ORDINAL(v.count)],'Count in equal steps'),prompt:'Find the multiple described in the table.'};
@@ -106,7 +106,7 @@ function modelReading(p:PlanEntry,e:Example,tool:Tool):{prompt:string;tool:Tool}
   case 'pct-fraction':return {tool:{kind:'hundred',shaded:v.pct,hideValue:true},prompt:'Write the shaded part of the grid as a fraction in simplest form.'};
   case 'discount':return {tool:T(['Price before discount ($)','Discount (%)'],[v.base,v.rate],'The discount is a share of the price before it'),prompt:'What is the sale price of the item in the table?'};
   case 'gst':return {tool:T(['Price before GST ($)','GST rate (%)'],[v.base,v.rate],'GST is a share of the pre-tax price'),prompt:'What is the price including GST for the item in the table?'};
-  case 'interest':return {tool:T(['Principal ($)','Interest rate per year (%)'],[v.base,v.rate],'One year of simple interest'),prompt:'How much interest does the principal in the table earn in one year?'};
+  case 'interest':return {tool:T(['Money in the bank ($)','Interest for one year (%)'],[v.base,v.rate],'Interest is extra money the bank pays'),prompt:'How much interest does the money in the table earn in one year?'};
   case 'angle-point':case 'angle-straight':case 'angle-opposite':case 'tri-third':case 'isosceles':case 'para-angle':case 'corner-split':return tool.kind==='table'?{tool,prompt:'Use the table to find the unknown angle.'}:null;
   case 'mirror':return {tool:T(['Squares from the mirror line'],[v.d],'Reflection keeps the distance from the mirror'),prompt:'How many squares from the mirror line is the reflected point?'};
   case 'ratio-share':return tool.kind==='ratio'?{tool,prompt:'Use the ratio model. How many belong to the first share?'}:null;

@@ -97,7 +97,7 @@ export const P5_LESSONS:Lesson[]=[{
    {text:'As a fraction: 50/100, which simplifies to 1/2.',math:'50/100 = 1/2'},
    {text:'As a decimal: 50 hundredths.',math:'50/100 = 0.5'},
    {text:'As a percentage: per hundred.',math:'1/2 = 0.5 = 50%'}]},
-  {kind:'explain',title:'Making the whole 100',text:'A percentage rewrites any part-of-a-whole so that the whole is 100. To change a fraction, find the equivalent fraction with denominator 100. Then Mei’s 18/25 becomes 72/100, and the two test scores can be compared fairly.',math:'18/25 = 72/100 = 72%',tool:grid(72),
+  {kind:'explain',title:'Making the whole 100',text:'A percentage rewrites any part-of-a-whole so that the whole is 100. To change a fraction, find the equivalent fraction with denominator 100. Then Mei’s 18/25 becomes 72/100, and we can compare the two scores. Ben has 72/100 as well, so they did equally well.',math:'18/25 = 72/100 = 72%',tool:grid(72),
    why:{question:'Why is 100 so useful?',answer:'Any two amounts can be compared once they share a whole. One hundred works well because it fits our place-value system: hundredths are already the second decimal place, so a percentage, a decimal and a fraction are the same information written three ways.',tool:grid(18)}},
   {kind:'worked',title:'Worked example',problem:'Write 3/5 as a percentage.',steps:[
    {text:'We need an equivalent fraction with 100 parts.',ask:{prompt:'5 × ? = 100',answer:'20'}},
@@ -140,7 +140,7 @@ export const P5_LESSONS:Lesson[]=[{
   {kind:'worked',title:'Worked example',problem:'15% of 60',steps:[
    {text:'Start with 10%.',math:'10% of 60 = 6',ask:{prompt:'What is 10% of 60?',answer:'6'}},
    {text:'5% is half of 10%.',math:'5% of 60 = 3'},
-   {text:'Add the steps.',math:'15% = 10% + 5% = 6 + 3',ask:{prompt:'What is 15% of 60?',answer:'9'}},
+   {text:'Add the steps.',math:'15% of 60 = 10% of 60 + 5% of 60 = 6 + 3',ask:{prompt:'What is 15% of 60?',answer:'9'}},
    {text:'So 15% of 60 is 9.',tool:BAR(60,20,'')},
    {text:'Check with 1%: 60 ÷ 100 = 0.6, and 15 × 0.6 = 9.',math:'15% of 60 = 9 ✓'}]},
   {kind:'practice',mode:'guided',title:'Try it with help',gen:percentOfQuantity(B,'guided',true),count:4},

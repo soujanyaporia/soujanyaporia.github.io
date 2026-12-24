@@ -46,7 +46,7 @@ function ratioNotDifference(id:string,salt:string):Gen{return (seed,i)=>{
   hints:['If one unit were 4, what would the two amounts be?'],steps:[`With 1 unit = 4: the first is ${a*4} and the second is ${b*4}, a difference of ${(a-b)*4}.`,`The difference changes with the unit, but the ratio ${a} : ${b} stays the same.`]};
 };}
 function shareInRatio(id:string,salt:string):Gen{return (seed,i)=>{
- const r=rngFor(id,seed,i,salt),a=r.int(1,5),b=r.int(1,5),unit=r.int(3,15),total=(a+b)*unit,askFirst=r.chance(.5);
+ const r=rngFor(id,seed,i,salt),a=r.int(1,5),b0=r.int(1,5),b=b0===a?a%5+1:b0,unit=r.int(3,15),total=(a+b)*unit,askFirst=r.chance(.5);
  return {key:`${salt}-${i}`,prompt:`${total} stickers are shared between Ali and Ben in the ratio ${a} : ${b}. How many does ${askFirst?'Ali':'Ben'} get?`,answer:String((askFirst?a:b)*unit),unit:'stickers',facet:'direct',rep:'ratio-bars',tool:bars(['Ali','Ben'],[a,b],null,total),
   hints:[`Count the units: ${a} + ${b} = ${a+b}.`,`${a+b} units = ${total}, so 1 unit = ${total} ÷ ${a+b}.`,`${askFirst?a:b} units × ${unit}`],
   steps:[`Total units: ${a} + ${b} = ${a+b}.`,`1 unit = ${total} ÷ ${a+b} = ${unit}.`,`${askFirst?'Ali':'Ben'} has ${askFirst?a:b} units = ${askFirst?a:b} × ${unit}.`],
@@ -55,7 +55,7 @@ function shareInRatio(id:string,salt:string):Gen{return (seed,i)=>{
   check:`${a*unit} + ${b*unit} = ${total} ✓`};
 };}
 function oneUnit(id:string,salt:string):Gen{return (seed,i)=>{
- const r=rngFor(id,seed,i,salt),a=r.int(1,5),b=r.int(1,5),unit=r.int(3,12),total=(a+b)*unit;
+ const r=rngFor(id,seed,i,salt),a=r.int(1,5),b0=r.int(1,5),b=b0===a?a%5+1:b0,unit=r.int(3,12),total=(a+b)*unit;
  return {key:`${salt}-${i}`,prompt:`${total} is shared in the ratio ${a} : ${b}. What is one unit worth?`,answer:String(unit),facet:'missing',rep:'ratio-bars',tool:bars(['First','Second'],[a,b],null,total),
   hints:[`How many units altogether? ${a} + ${b}.`,`${total} ÷ ${a+b}`],steps:[`${a+b} units make ${total}.`,`1 unit = ${total} ÷ ${a+b} = ${unit}.`],check:`${a+b} × ${unit} = ${total} ✓`};
 };}
@@ -165,7 +165,7 @@ export const P6_LESSONS:Lesson[]=[{
    {text:'One unit is 40 ÷ 5 = 8.',math:'1 unit = 8',tool:bars(['Ali','Ben'],[3,2],8,40)},
    {text:'Ali gets 3 × 8 and Ben gets 2 × 8.',math:'Ali = 24   Ben = 16   (24 + 16 = 40)'}]},
   {kind:'explain',title:'One unit is the key',text:'Every ratio problem turns on the value of one unit. Count the units, use what you are told to find one unit, then multiply for each share. The same idea works when you are told the difference instead of the total.',math:'5 units = 40 → 1 unit = 8 → 3 units = 24',tool:bars(['Ali','Ben'],[3,2],8,40),
-   why:{question:'Why does the difference method work?',answer:'If Ali has 3 units and Ben has 2, Ali has exactly 1 unit more. So an extra $12 means one unit is $12, and every share can be worked out from that. The bars make the extra unit easy to see.',tool:bars(['Ali','Ben'],[3,2],12)}},
+   why:{question:'Why does the difference method work?',answer:'If Ali has 3 units and Ben has 2, Ali has exactly 1 unit more. So if Ali gets $12 more, one unit is $12. Ali gets 3 × $12 = $36 and Ben gets 2 × $12 = $24. The bars make the extra unit easy to see.',tool:bars(['Ali','Ben'],[3,2],12)}},
   {kind:'worked',title:'Worked example',problem:'$63 is shared in the ratio 4 : 3. How much is the larger share?',steps:[
    {text:'Count the units.',math:'4 + 3 = 7 units',ask:{prompt:'How many units altogether?',answer:'7'}},
    {text:'Find one unit.',math:'63 ÷ 7 = 9',ask:{prompt:'What is one unit worth?',answer:'9'}},

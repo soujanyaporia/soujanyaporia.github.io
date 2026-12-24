@@ -2,6 +2,110 @@
   "schema": 1,
   "entries": [
     {
+      "id": "category-revenue-proportional-counts",
+      "level": 5,
+      "title": "Money from categories found by ratio, fraction or graph",
+      "objective": "Find how many items are in each category from times-as-many facts, a fraction or a graph total, then use prices to find money or counts.",
+      "skillIds": [
+        "P5.S.FRAC.05",
+        "P5.S.RATE.02",
+        "P4.S.FRAC.03"
+      ],
+      "canonicalPatternId": "p5-category-revenue-from-proportional-counts",
+      "parameter": "rag-category-revenue-proportional-counts",
+      "entryFile": "src/primary/paperImports/ragCategoryRevenue.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragCategoryRevenue.test.ts",
+          "sha256": "2572ddd1fd031a15b014612b48c95feb65dde7b9c81542cc1a0552475d9c74a8"
+        },
+        {
+          "path": "src/primary/paperImports/ragCategoryRevenue.ts",
+          "sha256": "50c8724a88820d2a0d1ede2c843794f891d86ad610b075c5593b19cba7a7d6d2"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "df9be00a4f409589",
+          "sourceQuestion": "17",
+          "sourcePages": [
+            8
+          ]
+        },
+        {
+          "paperId": "c509f2306dbbe933",
+          "sourceQuestion": "10",
+          "sourcePages": [
+            27,
+            28,
+            29
+          ]
+        }
+      ],
+      "jobId": "rag-14485598ac759118addd",
+      "packetSha256": "41f1b0567cf6c7851f77bb00d0c781ed7607de678fac0a32c1396d79403838db",
+      "candidateSha256": "c7bdb9325fd1042f9ce7ebd32ee15f3915c18a8f4437e879148dc87755bacf04",
+      "checkReportSha256": "bb9d0c61dbb6df4a1d7cb6a8e3560202ec75fdeca4f2b32945ee8f3c8ee3076d",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "changed-difference-final-ratio",
+      "level": 5,
+      "title": "Find amounts after unequal changes",
+      "objective": "Use the new difference after items are removed, and the final multiple, to find an unknown amount.",
+      "skillIds": [
+        "P3.S.AS.01",
+        "P4.S.MD.03"
+      ],
+      "canonicalPatternId": "p5-changed-difference-final-ratio",
+      "parameter": "rag-changed-difference-final-ratio",
+      "entryFile": "src/primary/paperImports/ragChangedDifferenceFinalRatio.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragChangedDifferenceFinalRatio.test.ts",
+          "sha256": "53ab0f43833c3c61893c88b7e0cbc65bdff2f52eb245a9f3bd4103b3fcd3aed1"
+        },
+        {
+          "path": "src/primary/paperImports/ragChangedDifferenceFinalRatio.ts",
+          "sha256": "7512dbf8e1ea33c343ba589656b914f430b060bd4b0a43d259b6bf157d8cbc4c"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "df9be00a4f409589",
+          "sourceQuestion": "10",
+          "sourcePages": [
+            4
+          ]
+        },
+        {
+          "paperId": "f236829037abfe11",
+          "sourceQuestion": "2",
+          "sourcePages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "paperId": "8c9b6285937b51cc",
+          "sourceQuestion": "2",
+          "sourcePages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "jobId": "rag-8c0174c124e434dcf868",
+      "packetSha256": "39d384161b46d264f5c96178929cc82f28e03a25a9ffef30f77e49d0104561e1",
+      "candidateSha256": "15876cf40ca11f023a4eea9bedb0adad5e01bb01a72e54c46d07e7a25c9992fe",
+      "checkReportSha256": "29997ed4cb84b1f6aca8fe5796ba79c79bd499d0c7d731e58b3cf877492cdcbf",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "compass-direction-constraints",
       "level": 5,
       "title": "Find points by compass direction",
@@ -93,6 +197,60 @@
       "packetSha256": "e5ce56e4c99b087d8020ac0d2fe5e5ffee1740d175c4528b542f2435f9443872",
       "candidateSha256": "c845cea5e498b164e748286eea19866e75f572271ad5539875dba351fd5244aa",
       "checkReportSha256": "24b0dc23411a97fb44dfaab272ceb016f2a48885f0cee13fb96b163c98d3c853",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "construct-triangle-target-area",
+      "level": 5,
+      "title": "Locate the third corner of a triangle with a given area",
+      "objective": "Use base, perpendicular height and area = base × height ÷ 2 to locate the missing corner of an isosceles or right-angled triangle on a square grid",
+      "skillIds": [
+        "P5.S.AREA.01",
+        "P5.S.AREA.02",
+        "P5.S.SHAPE.01"
+      ],
+      "canonicalPatternId": "p5-construct-triangle-target-area",
+      "parameter": "rag-construct-triangle-target-area",
+      "entryFile": "src/primary/paperImports/ragConstructTriangleArea.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragConstructTriangleArea.test.ts",
+          "sha256": "500c32888a9af9834159d8a37df252fc4104c92d6319e6133b7d00a86ded87e6"
+        },
+        {
+          "path": "src/primary/paperImports/ragConstructTriangleArea.ts",
+          "sha256": "445bbc1f3624d71833d49ea03e7f5fef2e2305d235f5268da14f1d8668abe43c"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "883238908ee0af18",
+          "sourceQuestion": "23",
+          "sourcePages": [
+            14
+          ]
+        },
+        {
+          "paperId": "3b90a4d326e2b2a4",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            18,
+            19
+          ]
+        },
+        {
+          "paperId": "9126ea50894ab173",
+          "sourceQuestion": "10",
+          "sourcePages": [
+            25,
+            26
+          ]
+        }
+      ],
+      "jobId": "rag-9d2733182fb4973a4311",
+      "packetSha256": "ab9ec4f019f4f88f4f68792cc76b78e548398d4ab0bd7d7ec5a78860e209a9e9",
+      "candidateSha256": "d41980a022999009edffe9001c30c7be4e5c693435e3cf8fd11640e92a173a4c",
+      "checkReportSha256": "00441fd66dcbe004427839018e1949eef77a44b4650a617bcb9cf75665ddbdfa",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -232,6 +390,51 @@
       "packetSha256": "21c13d4e90e80295d6b48d964ef66a0ce009025b91f460986309a4a6b333b8d2",
       "candidateSha256": "55000e7ddb9d0f85abd9a7441b9dac21629f483a8a5d1920c18d87652bd6be60",
       "checkReportSha256": "0ee2a81f64ff7684d9fea3d9b748876116d0e6f0e7d0b078bdfe592c3a0c07a3",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p1-count-between-endpoints",
+      "level": 1,
+      "title": "Count items strictly between two endpoints",
+      "objective": "Count the numbers or positions that lie between two given endpoints, without counting either endpoint.",
+      "skillIds": [
+        "P1.S.WN.01",
+        "P1.S.WN.06",
+        "P1.S.AS.02"
+      ],
+      "canonicalPatternId": "p1-count-between-endpoints",
+      "parameter": "rag-p1-count-between-endpoints",
+      "entryFile": "src/primary/paperImports/ragBetweenEndpoints.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragBetweenEndpoints.test.ts",
+          "sha256": "d9132b0dcf9c367122963c65e2cea587a68cc6753f925c19a9bf66dbe6f8c166"
+        },
+        {
+          "path": "src/primary/paperImports/ragBetweenEndpoints.ts",
+          "sha256": "7f7ea6519372071113a567e7d97993f7d031d32adffe421108357818bf5e98e6"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "60eb3dae0cd1d412",
+          "sourceQuestion": "19",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "paperId": "630b4101612e5e55",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            11
+          ]
+        }
+      ],
+      "jobId": "rag-d5e7e176af474bb94149",
+      "packetSha256": "34a20a1cc2dbe3d8bc7713e848e7d7bbb0ddc2a783b6c1d9b100215ba25530f4",
+      "candidateSha256": "94c8ea347f2eedc712c2875f98f8e809b792f6e09791ee8d66eebcf112c3e602",
+      "checkReportSha256": "ecc815cc1e2ecfce20eb64da6a68ce10359dcdac8e02e7bb911649473a499127",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -3906,6 +4109,42 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p2-number-bond-missing-entry",
+      "level": 2,
+      "title": "Complete a three-digit number bond",
+      "objective": "Read which entry of a part-whole number bond is empty, then add the two parts for a missing whole or subtract the known part from the whole for a missing part.",
+      "skillIds": [
+        "P2.S.AS.01"
+      ],
+      "canonicalPatternId": "p2-number-bond-missing-entry",
+      "parameter": "rag-p2-number-bond-missing-entry",
+      "entryFile": "src/primary/paperImports/ragP2NumberBondMissing.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP2NumberBondMissing.test.ts",
+          "sha256": "af0a43179807d32ce8294ba30fe80629b742c1ec604e0fea740b9ce4ad597c5a"
+        },
+        {
+          "path": "src/primary/paperImports/ragP2NumberBondMissing.ts",
+          "sha256": "b4a84792b4412997afa45508130a33cc63baa1724dbec27b91162e0b6d786a56"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "03e9aa92d8cda75a",
+          "sourceQuestion": "8",
+          "sourcePages": [
+            6
+          ]
+        }
+      ],
+      "jobId": "rag-7b57925ab34dc3c3889d",
+      "packetSha256": "9fbef3319340383a607c2856f66706a4ec88952fd4fb244ffb534b5457500339",
+      "candidateSha256": "9fe34bd21904b2ea66c4e0d2bafa8d4d2d22e66ceb7f8cf36c0fd9907eaae1f6",
+      "checkReportSha256": "2a8fa87dd93f89da9b43dfb4c561f5f7820566a4dfd87172620b48906f3ca02a",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p2-numeral-from-digit-clues",
       "level": 2,
       "title": "Find the number from its digits",
@@ -6250,6 +6489,44 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p2-rag-pictograph-pair-total",
+      "level": 2,
+      "title": "Find two rows that make a pictograph total",
+      "objective": "Divide a total by the symbol key, then find the two pictograph rows whose symbol counts add to that number.",
+      "skillIds": [
+        "P2.S.GRAPH.01",
+        "P2.S.MD.01",
+        "P2.S.AS.01"
+      ],
+      "canonicalPatternId": "p2-pictograph-pair-with-target-total",
+      "parameter": "rag-p2-rag-pictograph-pair-total",
+      "entryFile": "src/primary/paperImports/ragP2PictographPairTotal.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP2PictographPairTotal.test.ts",
+          "sha256": "56f9fd2433d93f2e4c8d29dd1e909b5caaef168ee0c086c491b0748f2a651759"
+        },
+        {
+          "path": "src/primary/paperImports/ragP2PictographPairTotal.ts",
+          "sha256": "8cc5db90f8062b096b7c66f499a1133eb7be828469f367b36911f20f344cfadf"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "77104df205b7aedf",
+          "sourceQuestion": "20",
+          "sourcePages": [
+            11
+          ]
+        }
+      ],
+      "jobId": "rag-63b1bc83af00c690fbea",
+      "packetSha256": "b305aa45c1d9b7ba746e8dc6109e9b0eab5a587f5897fccb4c0164b557e9e1af",
+      "candidateSha256": "3ae2beb7654c937db1a6a32e9dca55df8a3c628acd99fcffab0fc1e83e6114f2",
+      "checkReportSha256": "8ef96b4b836019ca778c63cf0f5a5fdee0677c22b243309a30f44059e7f1037d",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p2-rag-pictured-fraction",
       "level": 2,
       "title": "Read or match a pictured fraction",
@@ -7688,6 +7965,43 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p2-total-known-differences",
+      "level": 2,
+      "title": "Find the shortest from a total",
+      "objective": "Use a total and known differences between three measurements to find the shortest one.",
+      "skillIds": [
+        "P2.S.AS.01",
+        "P2.S.MD.02"
+      ],
+      "canonicalPatternId": "p2-total-known-differences",
+      "parameter": "rag-p2-total-known-differences",
+      "entryFile": "src/primary/paperImports/ragP2TotalKnownDifferences.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP2TotalKnownDifferences.test.ts",
+          "sha256": "4116d8c06cb987cd676492f065141fe9976f672aa6f61a3e3ce217efaaddc140"
+        },
+        {
+          "path": "src/primary/paperImports/ragP2TotalKnownDifferences.ts",
+          "sha256": "709bb082981b92fe500dfd82335fc81935185ee97c59f55f9a1065dd9deb9b3f"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "272d925b8db5ea98",
+          "sourceQuestion": "44",
+          "sourcePages": [
+            22
+          ]
+        }
+      ],
+      "jobId": "rag-b648adafe2c72ac5fb66",
+      "packetSha256": "ea1b734b4aef53d792bc95c0b66099d45d59ee9d5fb4f6115b4681e4162e61a1",
+      "candidateSha256": "615461e89a122a0a446aa259273ff1739090d799ea246ee921a89413c636de8c",
+      "checkReportSha256": "b1bb42da72085b6d750f57e12cef6cbfe6bf4ca4122c9b0cfa13ccca928521d0",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p2-words-to-numeral",
       "level": 2,
       "title": "Read a number in words",
@@ -8496,6 +8810,44 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p3-denomination-counts-matched-pairs",
+      "level": 3,
+      "title": "Counting notes and coins from matched pairs",
+      "objective": "Use the value of one matched pair of money pieces, after removing any extra pieces, to find how many of each kind there are.",
+      "skillIds": [
+        "P3.S.MD.04",
+        "P3.S.MD.03",
+        "P3.S.AS.01"
+      ],
+      "canonicalPatternId": "p3-denomination-counts-matched-pairs",
+      "parameter": "rag-p3-denomination-counts-matched-pairs",
+      "entryFile": "src/primary/paperImports/ragDenominationPairs.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragDenominationPairs.test.ts",
+          "sha256": "d9173e439c9a531a8384741a88ed8beb9deca04878d465e4db22130297665bcd"
+        },
+        {
+          "path": "src/primary/paperImports/ragDenominationPairs.ts",
+          "sha256": "a9582df53180bbc7c9ab9faf96e3cd2028e081cd71591ce720bf4cb9eae4527b"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "fd24add1687e8c02",
+          "sourceQuestion": "30",
+          "sourcePages": [
+            10
+          ]
+        }
+      ],
+      "jobId": "rag-1b9da79acb32220ec7b6",
+      "packetSha256": "e016afec618c97b401eaa927ff1f20367a394d1dcf1320465eb1ca86ccab020d",
+      "candidateSha256": "b1e4ec8a70baaa6c857955eb0b22294f8b8d1bb836ea43905f7c79f0d2714db1",
+      "checkReportSha256": "19e0122251e8460d149effa32b17db1cb79dcf6682493c6cc09e9f3dcf636ab5",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p3-derived-purchase",
       "level": 3,
       "title": "Money left after a purchase",
@@ -9005,6 +9357,51 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p3-fraction-changes-missing-amount",
+      "level": 3,
+      "title": "Missing amount after fraction changes",
+      "objective": "Use related fractions to find a missing spill, or the starting amount after an addition and a use, and give a fraction in simplest form.",
+      "skillIds": [
+        "P3.S.FRAC.05",
+        "P3.S.FRAC.02",
+        "P3.S.FRAC.01"
+      ],
+      "canonicalPatternId": "p3-missing-amount-in-fraction-changes",
+      "parameter": "rag-p3-fraction-changes-missing-amount",
+      "entryFile": "src/primary/paperImports/ragFractionChangesMissingAmount.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragFractionChangesMissingAmount.test.ts",
+          "sha256": "a5bdbe5cf79abc32eb15ab45e7871d77b66c2fb375f9dabc8615e6d2b30e74bd"
+        },
+        {
+          "path": "src/primary/paperImports/ragFractionChangesMissingAmount.ts",
+          "sha256": "86a7eb79d42a01099939be8037feb14c31c78feec0bf9c451ac018c2557aeeff"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "758b25a8f639ba3f",
+          "sourceQuestion": "30",
+          "sourcePages": [
+            11
+          ]
+        },
+        {
+          "paperId": "fd24add1687e8c02",
+          "sourceQuestion": "40",
+          "sourcePages": [
+            16
+          ]
+        }
+      ],
+      "jobId": "rag-248ecafdea20df752bb1",
+      "packetSha256": "91f27955d7f27015dc5900b5dceff522cce10b7c53977f2a7393eb30c43a1d6f",
+      "candidateSha256": "ba98a508859bb64135008626f0aa5c25b4b5b78eaecbf2613458085a2970f4e3",
+      "checkReportSha256": "2a682dab8bddc9c11ed4fc063afc139ba379c9f2d68c9c8615d5321979316ce1",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p3-fraction-relationship",
       "level": 3,
       "title": "Fill the gaps in equal fractions",
@@ -9459,6 +9856,49 @@
       "packetSha256": "00708dee19d55672119da6f6b21aa249ca8420fc615fbffb6dd49c7aa1b8a168",
       "candidateSha256": "35a5fd3b56b1d35333ade759fde6805343d8f34fc09568219defccdeb64a4c70",
       "checkReportSha256": "b9f411972e5bc765974f2b24aea0f9540fbc6832928bb981a762bcc4873b0a95",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p3-missing-entry-additive-equation",
+      "level": 3,
+      "title": "Missing entry in an additive equation",
+      "objective": "Use inverse addition and subtraction to find a missing number, or one hidden digit, in a four-digit relation.",
+      "skillIds": [
+        "P3.S.AS.01"
+      ],
+      "canonicalPatternId": "p3-missing-entry-additive-equation",
+      "parameter": "rag-p3-missing-entry-additive-equation",
+      "entryFile": "src/primary/paperImports/ragMissingAdditiveEntry.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragMissingAdditiveEntry.test.ts",
+          "sha256": "258968fac365d971e5b329bfb4b15cf32e2cca5e8d64dd7e9b9027cb4128c50b"
+        },
+        {
+          "path": "src/primary/paperImports/ragMissingAdditiveEntry.ts",
+          "sha256": "017056189c2aeeafac0a8a562e7f7818d8677152764ac2b1b8060384fd95bb6d"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "3df4f0af406f9c94",
+          "sourceQuestion": "36",
+          "sourcePages": [
+            11
+          ]
+        },
+        {
+          "paperId": "0bc8a182817130ac",
+          "sourceQuestion": "11",
+          "sourcePages": [
+            5
+          ]
+        }
+      ],
+      "jobId": "rag-7b11d7ea22203a16e6d9",
+      "packetSha256": "b0d9e8c82a00aae5d650eff4006c47012a5e186fa857a5a6c67dc04b331c58a0",
+      "candidateSha256": "067c23be4a894502930d13bdefa5fd1715dd1a313c9400d9eda778ee9cfb3979",
+      "checkReportSha256": "95fbc24f9ec62d635371085f66eedaaffc7bf970e1d0bc023fcc11b42a6936a3",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -13068,6 +13508,50 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p4-rank-readings-identify-labels",
+      "level": 4,
+      "title": "Rank readings and identify labels",
+      "objective": "Compare displayed readings, then name the label with the least reading or the second smallest reading.",
+      "skillIds": [
+        "P4.S.GRAPH.01",
+        "P3.S.GRAPH.01"
+      ],
+      "canonicalPatternId": "p4-rank-readings-identify-labels",
+      "parameter": "rag-p4-rank-readings-identify-labels",
+      "entryFile": "src/primary/paperImports/ragP4RankReadingsLabels.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP4RankReadingsLabels.test.ts",
+          "sha256": "949a4ed0d5f0ab822ee0c0a5ec2705a578a3a842ffe21cd256a52a804034a594"
+        },
+        {
+          "path": "src/primary/paperImports/ragP4RankReadingsLabels.ts",
+          "sha256": "d3f5c7497ea5ff67f722a07ddac7e0c906f8c3afa6d3fdc23a71d3479f5676e6"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "19a5d5f3598a407e",
+          "sourceQuestion": "14",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "paperId": "372e97982a104db2",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            7
+          ]
+        }
+      ],
+      "jobId": "rag-4e39d7f78f6b696fea9e",
+      "packetSha256": "4ca05d92a2cc71b4f1f4aaac3c16f9527f1bdbfba68bb78403e2ef3c31c7ef62",
+      "candidateSha256": "2cbe6eeacf7305e36b8454ddfb1b3aa14fee29242f8f4b96511e55501f07891c",
+      "checkReportSha256": "1e6cfe7bedf1f16e488ec5f8e828f27e2574c4aba3be338d31673a14614a9e40",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p4-rearranged-tile-outline",
       "level": 4,
       "title": "Around the tiles",
@@ -13102,6 +13586,81 @@
       "packetSha256": "53c074e07b6980d5c5f8d01b4d7124186ba125e15d9ab575e5ae0fa43149d80d",
       "candidateSha256": "b7cad48b42d9fcfe27e745d4f33cd6a2f18502eb4e71510f2276f7b8073155f9",
       "checkReportSha256": "d3731587b2c6d2dd346fe15532c6fa7446bf06c6f26ac01f2c04ae0a67c25b3f",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p4-recover-counts-from-totals",
+      "level": 4,
+      "title": "Recover counts from totals",
+      "objective": "Subtract the counts you can see from a total to find hidden counts in a table, then combine them.",
+      "skillIds": [
+        "P4.S.GRAPH.01",
+        "P4.S.GRAPH.04",
+        "P3.S.AS.01"
+      ],
+      "canonicalPatternId": "p4-recover-counts-from-totals-table",
+      "parameter": "rag-p4-recover-counts-from-totals",
+      "entryFile": "src/primary/paperImports/ragP4RecoverCountsFromTotals.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP4RecoverCountsFromTotals.test.ts",
+          "sha256": "73dd2fe1f52b96831d8256a049db6eea983141567cfdf201bdaf92caee89f6d6"
+        },
+        {
+          "path": "src/primary/paperImports/ragP4RecoverCountsFromTotals.ts",
+          "sha256": "f490507219180bdc756182517db646135b266abcdc63d35bc11a511d4b5f9563"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "ff8be11a6148b4a2",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            7
+          ]
+        }
+      ],
+      "jobId": "rag-6b7ab8fedd7798995b42",
+      "packetSha256": "51a532d1b367aa5cacd784ea405005b916d7dd2791289d130a5126730503a8f6",
+      "candidateSha256": "ea05f789738505aea0163504f452716726a2535b345e3f36bcefa78d6402551f",
+      "checkReportSha256": "393ac03fa733a8e7208cd343e84a43b42aae84605cd5abb5dd134e6cc00f51a6",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p4-stated-difference-quantity",
+      "level": 4,
+      "title": "Add a stated difference",
+      "objective": "Find a number or count that is a stated amount more than a known or derived reference quantity.",
+      "skillIds": [
+        "P4.S.WN.01",
+        "P3.S.AS.01"
+      ],
+      "canonicalPatternId": "p4-quantity-from-stated-difference",
+      "parameter": "rag-p4-stated-difference-quantity",
+      "entryFile": "src/primary/paperImports/ragP4StatedDifferenceQuantity.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP4StatedDifferenceQuantity.test.ts",
+          "sha256": "e06d70394ebfe808e5fd37f914366279b3ec2a8d34afdd6cfacabaaf2a49ae56"
+        },
+        {
+          "path": "src/primary/paperImports/ragP4StatedDifferenceQuantity.ts",
+          "sha256": "df33ba50e4fe4d03486ef4ee09d3fe91ee0ac62c76db2334f74462b95c202e8c"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "207834ffa5a3a566",
+          "sourceQuestion": "21",
+          "sourcePages": [
+            12
+          ]
+        }
+      ],
+      "jobId": "rag-fba6598c5e915c83508d",
+      "packetSha256": "cf57b3c8c14eaa66c258310c62684456d64ecf8412279e88cca4f53886a02370",
+      "candidateSha256": "e5bcd3372efdc6871e970273f0958f7e152b4125bf163bddf5d0c6f9e1d009d3",
+      "checkReportSha256": "857e5749f72f8f5ac0ed125b9708f7949e949b2f18a9b0738eb72bce17cef905",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -13643,6 +14202,97 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-decimal-multiplication-factor-count-round",
+      "level": 5,
+      "title": "Decimal multiplication with factors and rounding",
+      "objective": "Multiply a decimal by a comparison factor and a count, or multiply a decimal by 10 or 100 and round the product.",
+      "skillIds": [
+        "P5.S.DEC.01",
+        "P4.S.DEC.04",
+        "P4.S.DEC.06"
+      ],
+      "canonicalPatternId": "p5-decimal-multiplication-factor-count-round",
+      "parameter": "rag-p5-decimal-multiplication-factor-count-round",
+      "entryFile": "src/primary/paperImports/ragDecimalMultiplicationFactors.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragDecimalMultiplicationFactors.test.ts",
+          "sha256": "a6649b9629bf88bb6211b241f9b654fad57a362e68b6cfd42f6696c7092c24be"
+        },
+        {
+          "path": "src/primary/paperImports/ragDecimalMultiplicationFactors.ts",
+          "sha256": "b8fa682f5d1e8716a4ca526507a5ca0c06009d025e224b140f9685ac1e0eb939"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "aff15b011c1803b5",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            16
+          ]
+        },
+        {
+          "paperId": "0f09af9c626163d5",
+          "sourceQuestion": "11",
+          "sourcePages": [
+            5
+          ]
+        }
+      ],
+      "jobId": "rag-8b409b6ef6d27a3f4ac8",
+      "packetSha256": "137f67e1c2994fe51b8bd16af101e9225bd2678b7dd4ffe9ad096eafa3b9fd6c",
+      "candidateSha256": "84870db5c4d7c9cf9765897ccb39c72090071d294d153b1d854f649438529b9b",
+      "checkReportSha256": "5ba83b662785f6ea27dafb38268046d44877e91e159f0417374f4a6888cc9d01",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-decimal-place-value-and-successive-changes",
+      "level": 5,
+      "title": "Decimal differences and successive changes",
+      "objective": "Add and subtract decimals, including place-value quantities, a comparison through a middle amount and two successive decreases.",
+      "skillIds": [
+        "P4.S.DEC.05",
+        "P4.S.DEC.01"
+      ],
+      "canonicalPatternId": "p5-decimal-addition-subtraction-successive-changes",
+      "parameter": "rag-p5-decimal-place-value-and-successive-changes",
+      "entryFile": "src/primary/paperImports/ragP5DecimalSuccessiveChanges.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP5DecimalSuccessiveChanges.test.ts",
+          "sha256": "fb8f2068ca7139122f91f531a98f92bfba2dcecc1bb7fc2ff876b30aa2c3277e"
+        },
+        {
+          "path": "src/primary/paperImports/ragP5DecimalSuccessiveChanges.ts",
+          "sha256": "fc3574b06a8e5c22100a48fa28ba569a8b0c55290de3a108b96b5e8983d495b0"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "547eceff08702cd8",
+          "sourceQuestion": "7",
+          "sourcePages": [
+            4,
+            5
+          ]
+        },
+        {
+          "paperId": "538f5c434409ffbc",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            2,
+            3
+          ]
+        }
+      ],
+      "jobId": "rag-126ebab10e1d60cb718d",
+      "packetSha256": "984fe9fbc9cdd21d06e20be0401613ebbdcf76d563d065ccb470a59bd495afbb",
+      "candidateSha256": "1cde0b3ee55a90e2109360ba8fe321a79d8a3380ab2aa26ded1bea2ff9f2d968",
+      "checkReportSha256": "c04154f0345d09106f53ff47b5fad5709bb21ec176727f2558b7cf25f5878777",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-direction-and-rotation",
       "level": 5,
       "title": "Directions and turns",
@@ -13749,6 +14399,50 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-equal-sharing-fraction-combine",
+      "level": 5,
+      "title": "Combine equal shares and fraction midpoints",
+      "objective": "Divide quantities into equal shares, then add fractions or find the fraction halfway between two fractions.",
+      "skillIds": [
+        "P5.S.FRAC.02",
+        "P4.S.FRAC.04"
+      ],
+      "canonicalPatternId": "p5-equal-sharing-fraction-combine",
+      "parameter": "rag-p5-equal-sharing-fraction-combine",
+      "entryFile": "src/primary/paperImports/ragEqualSharingFractionCombine.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragEqualSharingFractionCombine.test.ts",
+          "sha256": "be194f67eb0372c615f99fea760c993c5a66ab933951fc0d8c442fe3f8a5b1b8"
+        },
+        {
+          "path": "src/primary/paperImports/ragEqualSharingFractionCombine.ts",
+          "sha256": "0fe2959cda6ee13337970edcbbc4f30fe607650ad9718cb41c98eeb5a21e01c7"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "883238908ee0af18",
+          "sourceQuestion": "17",
+          "sourcePages": [
+            11
+          ]
+        },
+        {
+          "paperId": "f220c9894043aa30",
+          "sourceQuestion": "27",
+          "sourcePages": [
+            11
+          ]
+        }
+      ],
+      "jobId": "rag-936ac83950e275465a7a",
+      "packetSha256": "10e6b0a3b6e1621237b95fe482359e164080a3061978d95c51e03daad376e2eb",
+      "candidateSha256": "5c811167315dd3d07d2ade92942e4e0df261e9e450ce1fb4322379a152fea816",
+      "checkReportSha256": "aded0b83fc41c41dfba1d611d766832d44dbc9f98093bb564cf101b9dc7b49be",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-fixed-quantity-changes",
       "level": 5,
       "title": "Find an amount before fixed fraction changes",
@@ -13852,6 +14546,88 @@
       "packetSha256": "c274c5e66ba53e3c8dfe00426051bf792162b659aec2d11e46cb69542acac9f0",
       "candidateSha256": "685764deb1406d72567178dd7c06dcb8ea136658c7d304b744cdc05136c21b40",
       "checkReportSha256": "4179e5190e41a0fe36fdda922a26fbb4552227c4a2171396630869a5ba51c83b",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-forward-rounding-sums",
+      "level": 5,
+      "title": "Round a sum or add rounded numbers",
+      "objective": "Round a sum to a stated place, or round each number first and add to estimate a total",
+      "skillIds": [
+        "P4.S.WN.02",
+        "P4.S.WN.03",
+        "P5.S.WN.01"
+      ],
+      "canonicalPatternId": "p5-forward-rounding",
+      "parameter": "rag-p5-forward-rounding-sums",
+      "entryFile": "src/primary/paperImports/ragForwardRounding.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragForwardRounding.test.ts",
+          "sha256": "e2904a8df63fbd4fdb3b1e4743b27149c103c39f38797186dc95050e73e98292"
+        },
+        {
+          "path": "src/primary/paperImports/ragForwardRounding.ts",
+          "sha256": "a9211b24a84efd67ee59b53607b68bbc84558b4430af4b55e05b72e16ee623e0"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "ab7ed879da32c0e5",
+          "sourceQuestion": "26",
+          "sourcePages": [
+            11
+          ]
+        },
+        {
+          "paperId": "91d7b4ddebbb9bc5",
+          "sourceQuestion": "16",
+          "sourcePages": [
+            8
+          ]
+        }
+      ],
+      "jobId": "rag-948ac26cf371020f40e5",
+      "packetSha256": "b182d4c741743d167295eb432cdf2a12927ed88f6cc0a47f38187c6095be3c70",
+      "candidateSha256": "5e4396db9549b835e193dc0c8c27195a581cf50d3ae4b6b4b49e8745719f20d7",
+      "checkReportSha256": "78324763986777a5bc6c1095f6dd3a97c268eac058de4dfeada3f751d1b62182",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-greatest-multiple-below-bound",
+      "level": 5,
+      "title": "Multiples and groups around a bound",
+      "objective": "Use whole-number division to find the greatest or least multiple next to a strict bound, or the number of full groups.",
+      "skillIds": [
+        "P4.S.FACT.03",
+        "P3.S.MD.02"
+      ],
+      "canonicalPatternId": "p5-greatest-multiple-below-bound",
+      "parameter": "rag-p5-greatest-multiple-below-bound",
+      "entryFile": "src/primary/paperImports/ragGreatestMultipleBelow.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragGreatestMultipleBelow.test.ts",
+          "sha256": "4a17c1734a5b72442c8fb940bef96e9ee1c2a3de58cb59c430b171a77c6ea520"
+        },
+        {
+          "path": "src/primary/paperImports/ragGreatestMultipleBelow.ts",
+          "sha256": "028680dab0cdeac119787fcb63efd93831c964f8d99698532e3f3d756a4d8bfa"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c509f2306dbbe933",
+          "sourceQuestion": "18",
+          "sourcePages": [
+            10
+          ]
+        }
+      ],
+      "jobId": "rag-2ab59720b45f5ee34ad7",
+      "packetSha256": "e3e925565d890a9d80047656554c88ba21c2a00bf3907cc8dd511689d36fbe95",
+      "candidateSha256": "ece06c55b52f22e556377adb7beb35184c04684b362f1b80e52bb3a278709ae8",
+      "checkReportSha256": "d8cafcf160523f7645cd2f4c8f936eab5a65c0f014753e6a3b3875df5232fea5",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -14002,6 +14778,60 @@
       "packetSha256": "986a9c9e86afc4f942bed553dba1c4c9f7a4d0e23ffb53846f99c70629aee260",
       "candidateSha256": "a90fe24bc1e5dec90dcc03203218346af088b316e23202004f583542bb68883c",
       "checkReportSha256": "750af8921331e2189a5a52668f45b5764c6187cd9637d4717fae8f59b68ad727",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-missing-cuboid-dimension",
+      "level": 5,
+      "title": "Missing cuboid dimension",
+      "objective": "Find a missing cuboid dimension or water depth by dividing a volume by a base area or by two known dimensions",
+      "skillIds": [
+        "P5.S.VOL.03",
+        "P5.S.VOL.04",
+        "P5.S.VOL.05"
+      ],
+      "canonicalPatternId": "p5-missing-cuboid-dimension",
+      "parameter": "rag-p5-missing-cuboid-dimension",
+      "entryFile": "src/primary/paperImports/ragMissingCuboidDimension.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragMissingCuboidDimension.test.ts",
+          "sha256": "96a19e60ac214daecf6e21967f5205b466be6ef4eb33262dd0b9ab5c879ef1df"
+        },
+        {
+          "path": "src/primary/paperImports/ragMissingCuboidDimension.ts",
+          "sha256": "0cc61e264d094cb13aeafc0e82450a6b4453255e4050a346b2deb32f29de1a75"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c5b849c02d285800",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "paperId": "87ebf6837f5e619e",
+          "sourceQuestion": "28",
+          "sourcePages": [
+            15
+          ]
+        },
+        {
+          "paperId": "c1dab0f58ea4113c",
+          "sourceQuestion": "40",
+          "sourcePages": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "jobId": "rag-5b669699cf4bd43cd798",
+      "packetSha256": "1cae6046e14c50a7483b6825f1e0dc0c4aaaf78c1b0adc8bc12e417409bf94ae",
+      "candidateSha256": "92fc5a548471ef93c725f34036b08b5c0446e2df787fcbf8618505e4ee504fcd",
+      "checkReportSha256": "bc48475c248e8528a64b67cc0e7de38605cde5bd79fd583e6e183ba5eee0eb7a",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -14327,6 +15157,50 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-proportional-price-equivalence",
+      "level": 5,
+      "title": "Equal-cost items: find a quantity or an affordable amount",
+      "objective": "Use equal-cost groups to convert between two kinds of item, or to find how many items a budget buys.",
+      "skillIds": [
+        "P5.S.RATE.01",
+        "P5.S.RATE.02"
+      ],
+      "canonicalPatternId": "p5-proportional-price-equivalence",
+      "parameter": "rag-p5-proportional-price-equivalence",
+      "entryFile": "src/primary/paperImports/ragProportionalPriceEquivalence.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragProportionalPriceEquivalence.test.ts",
+          "sha256": "53cc74f4c80ade1fd5737d51d58d0d75f3c404d8edef51ce760baf54ecb8ba0a"
+        },
+        {
+          "path": "src/primary/paperImports/ragProportionalPriceEquivalence.ts",
+          "sha256": "feb94c9f9b112b43c98e283deb38d178293ed0bce92e57025068937e52159889"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "9126ea50894ab173",
+          "sourceQuestion": "28",
+          "sourcePages": [
+            15
+          ]
+        },
+        {
+          "paperId": "f220c9894043aa30",
+          "sourceQuestion": "27",
+          "sourcePages": [
+            11
+          ]
+        }
+      ],
+      "jobId": "rag-2b90fdf49619eed73411",
+      "packetSha256": "90b922dd5c84989feab298981f8cf2b751d81fd2d74e2b5d9bdf7f7d32a2c66b",
+      "candidateSha256": "1d6f2e39e43238f620ef80394a56ef5f1baf6022cca09606826668fd82f9fa5a",
+      "checkReportSha256": "c0d0541bf6d36de16916bd6eb4a944671e537790746cee445f04dee6efaa6464",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-purchase-combination-optimization",
       "level": 5,
       "title": "Choose the least costly purchase",
@@ -14489,6 +15363,43 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-rag-direct-fractional-quantity",
+      "level": 5,
+      "title": "Find the rest using a fraction of a total",
+      "objective": "Multiply a total (a time converted to minutes, or equal groups) by the complementary fraction to find the rest.",
+      "skillIds": [
+        "P5.S.FRAC.05",
+        "P4.S.FRAC.03"
+      ],
+      "canonicalPatternId": "p5-direct-fractional-quantity",
+      "parameter": "rag-p5-rag-direct-fractional-quantity",
+      "entryFile": "src/primary/paperImports/ragDirectFractionalQuantity.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragDirectFractionalQuantity.test.ts",
+          "sha256": "8c0c2f5d80a2182211eb1805b0fdf546977d13abf007ad3aa141495c104fbec5"
+        },
+        {
+          "path": "src/primary/paperImports/ragDirectFractionalQuantity.ts",
+          "sha256": "1c615ea0cd34e8789f1a25c7bdacb1ff6e7164d5ddbca5498d1ec3046ccd5173"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c1dab0f58ea4113c",
+          "sourceQuestion": "26",
+          "sourcePages": [
+            13
+          ]
+        }
+      ],
+      "jobId": "rag-ce50af8340a951ac9c38",
+      "packetSha256": "524804853734152b706c9f5e2d686b78db3f160b028bffd7cfc4cf165113e52d",
+      "candidateSha256": "4d953f94b49df0529407cfd7a44d41f954835ec71a94f9bc1d233bd0deec1c74",
+      "checkReportSha256": "36a14ee5a877e0bf5be7f630fa9a805c6be083b69f4a91f42d494354be161645",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-rag-overlap-triangle-accounting",
       "level": 5,
       "title": "Account for a shared triangle area",
@@ -14532,6 +15443,61 @@
       "packetSha256": "8322f488e39ded05a4137b2763e15d115025028c786c5c96c694b4b58df3219f",
       "candidateSha256": "40b5a724a47421f3a278f33bab916beeec60cc0d50382239adbad7167f10c7f0",
       "checkReportSha256": "727ba0c8bea3919b98d2327426c62efd2850d49aab4b37c6a755c26265f0723e",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-rag-part-to-whole-fraction",
+      "level": 5,
+      "title": "Find a part as a fraction of the whole",
+      "objective": "Divide a part by its whole, reading values from a graph or adding category counts, and simplify",
+      "skillIds": [
+        "P5.S.FRAC.02",
+        "P3.S.FRAC.02",
+        "P3.S.GRAPH.01",
+        "P4.S.GRAPH.02"
+      ],
+      "canonicalPatternId": "p5-part-to-whole-fraction",
+      "parameter": "rag-p5-rag-part-to-whole-fraction",
+      "entryFile": "src/primary/paperImports/ragPartToWholeFraction.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragPartToWholeFraction.test.ts",
+          "sha256": "e9d100f7b790aa7624ac2789446d227e3b8cbaa80c2b7f1088df7515621ad580"
+        },
+        {
+          "path": "src/primary/paperImports/ragPartToWholeFraction.ts",
+          "sha256": "70452fb7d03cf35e8d4c925a66e5e065a2fa57c13aa3225f7f2a58e59e135dd6"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c5b849c02d285800",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            20
+          ]
+        },
+        {
+          "paperId": "9126ea50894ab173",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "paperId": "fa2b8fe7054d8e8e",
+          "sourceQuestion": "40",
+          "sourcePages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "jobId": "rag-f2aa4f4776bb725a52a3",
+      "packetSha256": "c2ca0f4e8686b501169fc3c736cb8fa78a55d656ab2aa9eaafca684ebc14e7b9",
+      "candidateSha256": "c991827ca3f5eb43c9bfca84e030537fae07f5ad00386e9b031598295903d52b",
+      "checkReportSha256": "4987c1de241ca1655c1385c7c0ba7ebfb307b5b460aaf1e4d57d89a11f12b735",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -14639,6 +15605,110 @@
       "packetSha256": "35cd01ba4a980d4ffba0a36601243d12a928c838edfe0c92b668aa360b4ba7d5",
       "candidateSha256": "549dba16ad97e61746135480b7c300ed62bf9fb24c14c15dadf4e72325e1a2e6",
       "checkReportSha256": "2eeed6094d6943ecd16db76154b2b1e0faa608aaa3914a1ad788db753ea5bec7",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-rag-recover-whole-from-known-share",
+      "level": 5,
+      "title": "Recover a whole from a known share",
+      "objective": "Use a known share of a whole to recover the whole, then find the requested amount",
+      "skillIds": [
+        "P5.S.PCT.02",
+        "P5.S.PCT.03",
+        "P5.S.FRAC.05"
+      ],
+      "canonicalPatternId": "p5-recover-whole-from-known-share",
+      "parameter": "rag-p5-rag-recover-whole-from-known-share",
+      "entryFile": "src/primary/paperImports/ragRecoverWholeFromKnownShare.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragRecoverWholeFromKnownShare.test.ts",
+          "sha256": "7f5b797a502f76281022ca4e6d5386083abc7d820a09f5d9cae85e02b80e4790"
+        },
+        {
+          "path": "src/primary/paperImports/ragRecoverWholeFromKnownShare.ts",
+          "sha256": "f8ba076766ce1e2fc38343f4a161b41b933f66f93e5f42e80e38bd9dacc2a3a8"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c1dab0f58ea4113c",
+          "sourceQuestion": "11",
+          "sourcePages": [
+            22
+          ]
+        },
+        {
+          "paperId": "0f09af9c626163d5",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            6
+          ]
+        },
+        {
+          "paperId": "883238908ee0af18",
+          "sourceQuestion": "80",
+          "sourcePages": [
+            21
+          ]
+        }
+      ],
+      "jobId": "rag-f83f386e73797ab18f85",
+      "packetSha256": "81aa7fedc8b61e7b8aad4cf0976005386c567d9ea02d1fcc00f4a864c5e77ab3",
+      "candidateSha256": "d26b6f5194179c1717a4b28edd16266ccdda3d14a2710b0b0ca63d46f8c88bee",
+      "checkReportSha256": "ecc0d43a9102d263718bc3f43d8aecfa399c594a8ec6fb7ee514da11f28b8540",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-rag-two-amounts-percent-changes",
+      "level": 5,
+      "title": "Two amounts with separate percentage changes",
+      "objective": "Use a known difference and separate percentage changes to recover a starting amount.",
+      "skillIds": [
+        "P5.S.PCT.03",
+        "P5.S.PCT.02"
+      ],
+      "canonicalPatternId": "p5-two-amounts-separate-percentage-changes",
+      "parameter": "rag-p5-rag-two-amounts-percent-changes",
+      "entryFile": "src/primary/paperImports/ragTwoAmountsPercentChanges.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragTwoAmountsPercentChanges.test.ts",
+          "sha256": "758fc3bb8db4d2978cad982b02e98778c07fb3f783337984c6e2463d060ac502"
+        },
+        {
+          "path": "src/primary/paperImports/ragTwoAmountsPercentChanges.ts",
+          "sha256": "32774324ce3e037b5ebad00ec18e35b84f9e8bdc37f8f6b4f46d5d2eb3a54f37"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "0b57a62d0f9c143e",
+          "sourceQuestion": "14",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "paperId": "0f09af9c626163d5",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            25
+          ]
+        },
+        {
+          "paperId": "0cc2458871b29a60",
+          "sourceQuestion": "16",
+          "sourcePages": [
+            27,
+            28
+          ]
+        }
+      ],
+      "jobId": "rag-ac9930a00d8961d72a2a",
+      "packetSha256": "113ce83bc46ccbbd0f09af493f472a556f0939c80c88352627b95e71f954c07c",
+      "candidateSha256": "5320b52ce84237fece9220c0257d3551723882a548c5fcffe49e9f28f90a8801",
+      "checkReportSha256": "e021cfc53d869699fe4e45fd9b4e421f8c7251fb137913077b8a39bc6a12c8d5",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -14913,6 +15983,61 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-square-measures-linked-shapes",
+      "level": 5,
+      "title": "Square measurements from linked shapes",
+      "objective": "Recover the side of a square from its area, an equal-perimeter rectangle or an adjacent rectangle, then find a perimeter or an area.",
+      "skillIds": [
+        "P3.S.AREA.03",
+        "P3.S.AREA.02",
+        "P4.S.AREA.01",
+        "P5.S.AREA.03"
+      ],
+      "canonicalPatternId": "p5-square-measures-from-linked-shapes",
+      "parameter": "rag-p5-square-measures-linked-shapes",
+      "entryFile": "src/primary/paperImports/ragSquareLinkedMeasures.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragSquareLinkedMeasures.test.ts",
+          "sha256": "c9c04417cf3d76877bb9f4d95c3ed57d8d441cd627dd89154d6f7d911f581a76"
+        },
+        {
+          "path": "src/primary/paperImports/ragSquareLinkedMeasures.ts",
+          "sha256": "a12ae2386d410c1550d512bcfb2180146c0b3d947c7ec0eab283e9d47589bf82"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "3b90a4d326e2b2a4",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            8
+          ]
+        },
+        {
+          "paperId": "8c4079873c3b5adc",
+          "sourceQuestion": "20",
+          "sourcePages": [
+            10
+          ]
+        },
+        {
+          "paperId": "c1dab0f58ea4113c",
+          "sourceQuestion": "40",
+          "sourcePages": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "jobId": "rag-077a6556ed39c14abeb9",
+      "packetSha256": "b1b7ef81b226c6d9d522f516b969d4dbc9a92c31ec997564c774b40fdb319d1a",
+      "candidateSha256": "3742c169163725c108b229a5fed0d17c6a151f970f679046a9e0245ff0da0e3e",
+      "checkReportSha256": "72ada59659662b1b7618d26b88503c765ec76ee533d4cba204e348fabb5e9fe3",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-sum-and-differences",
       "level": 5,
       "title": "Find amounts from totals and differences",
@@ -15016,6 +16141,54 @@
       "packetSha256": "09833b36d8e484bc19edf0a6e77a6d86faea6bdedb37da1c2849d039ad366794",
       "candidateSha256": "6f64d312707f32489e9fa605df6002d933c22a33706cbaf18692ebb81613c5f6",
       "checkReportSha256": "0ec5e29c933fd71fc9bb7ad0fb4cefd0a8249c3707bb9f55f449f6e6473f9f54",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-tiered-pricing",
+      "level": 5,
+      "title": "Tiered pricing: most items for a budget, and group rental charges",
+      "objective": "Split a quantity or a time across a first rate and a later rate, and use a known budget or group size to find the most items bought or the total paid.",
+      "skillIds": [
+        "P5.S.RATE.02",
+        "P4.S.DEC.05"
+      ],
+      "canonicalPatternId": "p5-tiered-pricing",
+      "parameter": "rag-p5-tiered-pricing",
+      "entryFile": "src/primary/paperImports/ragTieredPricing.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragTieredPricing.test.ts",
+          "sha256": "45905722d848af33378bbfdaeb9fd84437f75ab594a80c85b763a0f4711a6329"
+        },
+        {
+          "path": "src/primary/paperImports/ragTieredPricing.ts",
+          "sha256": "8cb6cca4055ac04f4a5ae5e30bd58678b881cac9c92f0cb03fe0855961c5c937"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "af02422b513a47af",
+          "sourceQuestion": "8",
+          "sourcePages": [
+            22
+          ]
+        },
+        {
+          "paperId": "aff15b011c1803b5",
+          "sourceQuestion": "24",
+          "sourcePages": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "jobId": "rag-7e6423e3eb1245852464",
+      "packetSha256": "718fbcce1990af237dc3dcf26c9f0b2a5396c131fe288df7afa43bd8d229d18b",
+      "candidateSha256": "5e4b87abb885a56c18788bcf9d772adbd103d5cb764e9a75147af298c4c41253",
+      "checkReportSha256": "50249a2574d844d0c9bdca556eb11d3a0a1b95e7652423c55a0ed686193bb75e",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -15179,6 +16352,51 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p5-two-value-outcome-mixture",
+      "level": 5,
+      "title": "Two-value outcome mixture",
+      "objective": "Compare the actual money total with an all-one-type baseline and divide the difference by the value change per replacement.",
+      "skillIds": [
+        "P5.S.RATE.02",
+        "P3.S.MONEY.01"
+      ],
+      "canonicalPatternId": "p5-two-value-outcome-mixture",
+      "parameter": "rag-p5-two-value-outcome-mixture",
+      "entryFile": "src/primary/paperImports/ragTwoValueMixture.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragTwoValueMixture.test.ts",
+          "sha256": "a581a809afa4c38f9aa375635b39b9e1a3a54bd233c9f061db80c76f4b416e6f"
+        },
+        {
+          "path": "src/primary/paperImports/ragTwoValueMixture.ts",
+          "sha256": "173d9c27f3cf8de3c4f2e8d3c16c33f4863d74be1f33354f5d1461bbd0133dc8"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "3bbb12a93b01cbf5",
+          "sourceQuestion": "18",
+          "sourcePages": [
+            36,
+            37
+          ]
+        },
+        {
+          "paperId": "90472f0191850f22",
+          "sourceQuestion": "14",
+          "sourcePages": [
+            24
+          ]
+        }
+      ],
+      "jobId": "rag-615c37ec5f4d38bf3d4b",
+      "packetSha256": "1c02ca4c734363dea4c6d55bc50a2561c9674f645ba7ef1740c260814f808d52",
+      "candidateSha256": "69f441d677ce310f68be40ee46194f8bc03e619af3308be49cb11cc82e956ef9",
+      "checkReportSha256": "7fe98ca4ace31b2f092da42e6168f32632ad6a5683d753f240f5394d6342434d",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p5-unchanged-category-after-removal",
       "level": 5,
       "title": "Find what stays and what leaves",
@@ -15230,6 +16448,58 @@
       "packetSha256": "531d6ec25447f6585e1e44f166e0b1c5fd9b6a53e03e224b8af3bb3ac1db0011",
       "candidateSha256": "22ec4c2b9d3278363145b0c34bd5879bca2baaa6873121cc4070421f6e314e1c",
       "checkReportSha256": "6fea817170956cd8faa173bec24616dd567c7820e352b9710f2f2c19091546a4",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p5-weighted-category-fractions",
+      "level": 5,
+      "title": "Weighted category fractions",
+      "objective": "Combine fractions of subgroups using group sizes, or work back to an original total.",
+      "skillIds": [
+        "P5.S.FRAC.06",
+        "P5.S.FRAC.05",
+        "P4.S.FRAC.03"
+      ],
+      "canonicalPatternId": "p5-weighted-category-fractions",
+      "parameter": "rag-p5-weighted-category-fractions",
+      "entryFile": "src/primary/paperImports/ragWeightedCategoryFractions.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragWeightedCategoryFractions.test.ts",
+          "sha256": "dab028292882ada8020c9c1a2c76c168b69b989ae1631640311a53e86f24b356"
+        },
+        {
+          "path": "src/primary/paperImports/ragWeightedCategoryFractions.ts",
+          "sha256": "1d819017c16fc54b13f24439912d9a4105e58fbff562dc74d8ab627e76fe405f"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "f236829037abfe11",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            8
+          ]
+        },
+        {
+          "paperId": "0cc2458871b29a60",
+          "sourceQuestion": "27",
+          "sourcePages": [
+            13
+          ]
+        },
+        {
+          "paperId": "538f5c434409ffbc",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            23
+          ]
+        }
+      ],
+      "jobId": "rag-1e9093f1d4b03b30cc79",
+      "packetSha256": "0f0841e20e0a691c84f8cd958f9e4b364221f204c5ee1a5d9481e98e861bca7c",
+      "candidateSha256": "d2296264fecf953d8d0ff92f2b5551d83c598b052e25bdfbb55bf7943b3c60e3",
+      "checkReportSha256": "d6ec30addb34d2551888a80c3df10cf2fa751111ba20e7994c3f300861b6e582",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -15438,6 +16708,57 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p6-arc-totals-repeated-units",
+      "level": 6,
+      "title": "Arc totals and repeated circular units",
+      "objective": "Add semicircle, quarter-circle and full-circle wire lengths, including repeated parts and joining pieces",
+      "skillIds": [
+        "P6.S.CIRCLE.02",
+        "P6.S.CIRCLE.03"
+      ],
+      "canonicalPatternId": "p6-arc-totals-repeated-circular-units",
+      "parameter": "rag-p6-arc-totals-repeated-units",
+      "entryFile": "src/primary/paperImports/ragArcTotalsRepeatedUnits.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragArcTotalsRepeatedUnits.test.ts",
+          "sha256": "c55cf3627d36ebc6fa7c9df856677320d805b7d416c102cf6ce330874fd873c8"
+        },
+        {
+          "path": "src/primary/paperImports/ragArcTotalsRepeatedUnits.ts",
+          "sha256": "bf973e73f6a836898d9238c1bfe58bb4b9ae18b194909eff32c2e0a21b054d2e"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "f0eae0eb7d7360ec",
+          "sourceQuestion": "2",
+          "sourcePages": [
+            34
+          ]
+        },
+        {
+          "paperId": "a149fd5e3367da9d",
+          "sourceQuestion": "10",
+          "sourcePages": [
+            22
+          ]
+        },
+        {
+          "paperId": "4f9019c79f2374a7",
+          "sourceQuestion": "22",
+          "sourcePages": [
+            12
+          ]
+        }
+      ],
+      "jobId": "rag-dbf4973ec0d7137acf38",
+      "packetSha256": "72227c526ad1892a5b06c4d40333bc1c3605c8afd62612a75853b67f29fe8269",
+      "candidateSha256": "f457ce43d81c42616cc610b74536107c5d5b70905f4fbff3b6fd86443c6b4b72",
+      "checkReportSha256": "d3c67d7d20c0663774a2c2dbd892f2dd2c8f4e7c1b9a5ffe68f1f5de1ee8b82f",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p6-capacity-fractional-occupancy",
       "level": 6,
       "title": "Capacity from fractional occupancy",
@@ -15542,6 +16863,114 @@
       "packetSha256": "01c3a7e70930bac77ee411e10c80f2390129c66fdaaffac71364207b44d69f38",
       "candidateSha256": "866972d004727f62a1ca4953716fd03614e8e5a6fe982167beb611a2e834a8b3",
       "checkReportSha256": "48bbed2135a18315406a62b48f4b7bd72fecac170fe32d5dd17662ee556b5e49",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6-compass-intersecting-constraints",
+      "level": 6,
+      "title": "Find a place from two compass clues",
+      "objective": "Use two compass-direction clues on a square grid to find a square, then give a direction from it",
+      "skillIds": [
+        "P1.S.SHAPE.03",
+        "P5.S.ANGLE.04"
+      ],
+      "canonicalPatternId": "p6-location-from-intersecting-compass-constraints",
+      "parameter": "rag-p6-compass-intersecting-constraints",
+      "entryFile": "src/primary/paperImports/ragCompassIntersection.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragCompassIntersection.test.ts",
+          "sha256": "cdb2706b6be0bfdc9407c80baa597ec7b722122565d47f677539082025175514"
+        },
+        {
+          "path": "src/primary/paperImports/ragCompassIntersection.ts",
+          "sha256": "3070c0d71d5b8a7532fcea3b0eb2f382389f720c9c724129c01ce5067b671347"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c91db26c550252ff",
+          "sourceQuestion": "11",
+          "sourcePages": [
+            10,
+            11
+          ]
+        },
+        {
+          "paperId": "9d006b9636b59743",
+          "sourceQuestion": "24",
+          "sourcePages": [
+            16,
+            17
+          ]
+        },
+        {
+          "paperId": "9ea95b0048805759",
+          "sourceQuestion": "25",
+          "sourcePages": [
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "jobId": "rag-6b861b2d2289d7ef7a65",
+      "packetSha256": "58793b81dd35361d1d4e5c791ff088923913268b55477e9afcb63c1842c08d1e",
+      "candidateSha256": "b0dde6c82f2ea5cf9b02e80bbd558979da5fce1cda0672b5ff59bc68bbafd9e0",
+      "checkReportSha256": "fb0ad8fc56f95434c8911cccb360f2393e295cfc0fc2627cd2274b3b667fef7d",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6-complementary-share-count-gaps",
+      "level": 6,
+      "title": "Complementary shares and count gaps",
+      "objective": "Use fractions and percentages of one whole, find the gap between shares, and link a count gap to the total.",
+      "skillIds": [
+        "P5.S.PCT.02",
+        "P5.S.PCT.03",
+        "P6.S.PCT.01"
+      ],
+      "canonicalPatternId": "p6-complementary-share-count-gaps",
+      "parameter": "rag-p6-complementary-share-count-gaps",
+      "entryFile": "src/primary/paperImports/ragComplementaryShareGaps.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragComplementaryShareGaps.test.ts",
+          "sha256": "6111700e992967f1a4625590094fef514f80ae0d41e248ea7afc582d4ffab110"
+        },
+        {
+          "path": "src/primary/paperImports/ragComplementaryShareGaps.ts",
+          "sha256": "b8e488ba66cdfa8c9114fb1f54e549452b7612f60663346d20bde8057ad68f65"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "4e88e18ac2b7e71a",
+          "sourceQuestion": "28",
+          "sourcePages": [
+            14,
+            15
+          ]
+        },
+        {
+          "paperId": "1212aeecb5df8c0c",
+          "sourceQuestion": "27",
+          "sourcePages": [
+            13
+          ]
+        },
+        {
+          "paperId": "2dadd0a3ce0662c5",
+          "sourceQuestion": "28",
+          "sourcePages": [
+            16
+          ]
+        }
+      ],
+      "jobId": "rag-09af60eee9fec0c88485",
+      "packetSha256": "d96c3b280af7048f105522584d7ebeb09145d0bfca9fa58c2c4de4dfcde09747",
+      "candidateSha256": "22984013de6b51c687471e75411cec25163de3b6f912194ee23f469956e5d657",
+      "checkReportSha256": "482b4d7fd8b002c9565ba2df0a90dfa84671ac5776316458775ef620fbfc48ae",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -15747,6 +17176,58 @@
       "packetSha256": "9f2cb4b4855e93e3ba13ddf97530f2fa310bdc689968615b5b9b647f5616a228",
       "candidateSha256": "78f27c52c48b641c27ca9a96b172b4fb27c4fc1dbfe63a670068b1f78ba856c9",
       "checkReportSha256": "815566759d6948952be1a955d59f27751b516aa0ad7c913b23c5462042a8fb9e",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6-equilateral-auxiliary-angles",
+      "level": 6,
+      "title": "Equilateral triangles with equal sides in squares and rhombuses",
+      "objective": "Find an unknown angle using 60° angles, equal sides, isosceles triangles and special quadrilateral properties",
+      "skillIds": [
+        "P6.S.SHAPE.01",
+        "P5.S.SHAPE.02"
+      ],
+      "canonicalPatternId": "p6-equilateral-figures-auxiliary-equal-sides",
+      "parameter": "rag-p6-equilateral-auxiliary-angles",
+      "entryFile": "src/primary/paperImports/ragP6EquilateralAuxiliary.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP6EquilateralAuxiliary.test.ts",
+          "sha256": "83ba521a50eeb8fa4b2831e96d45ff67904d53ac5366f59b478140a1759ecf63"
+        },
+        {
+          "path": "src/primary/paperImports/ragP6EquilateralAuxiliary.ts",
+          "sha256": "221720f0f29b1d509bd755ba134ed5e320fc614704da5aa632823cd2fd2cf414"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "595c5ba504d9f023",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            24
+          ]
+        },
+        {
+          "paperId": "ff89a9221e46f71a",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            27,
+            28
+          ]
+        },
+        {
+          "paperId": "9ea95b0048805759",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            32
+          ]
+        }
+      ],
+      "jobId": "rag-03a583ef0b2033a13230",
+      "packetSha256": "e5d2e7e6a8db47e41b235484f87b05a029fc0aa149d771a7261d26d0817cb134",
+      "candidateSha256": "565d895e4c37944b9b88cfe26934cb95b9a6b1e5868d45e7e6575714f78ccba0",
+      "checkReportSha256": "5bce8503c1d629b26cce8f836e04480847b2e92f4eb982cd60a1b54b3f7cd7fe",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -16527,6 +18008,57 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p6-rag-polygon-composite-area",
+      "level": 6,
+      "title": "Composite area of squares, rectangles and triangles",
+      "objective": "Combine areas of squares, rectangles and triangles, using given dimensions to find missing lengths and avoid counting an overlap twice.",
+      "skillIds": [
+        "P5.S.AREA.02",
+        "P5.S.AREA.03"
+      ],
+      "canonicalPatternId": "p6-polygon-composite-area-from-dimensions",
+      "parameter": "rag-p6-rag-polygon-composite-area",
+      "entryFile": "src/primary/paperImports/ragPolygonCompositeArea.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragPolygonCompositeArea.test.ts",
+          "sha256": "1bc836b579d5b8c9fa662b4b49dbae2eca1df52d901f96024aa52c6fd92d7ca3"
+        },
+        {
+          "path": "src/primary/paperImports/ragPolygonCompositeArea.ts",
+          "sha256": "b349955a1957020fea572cfa8bbedd6e2747a27c315305df5ea586e2a8366dfb"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "7929fb89b48e6135",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            16
+          ]
+        },
+        {
+          "paperId": "b13300ac1b1bebc0",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            14
+          ]
+        },
+        {
+          "paperId": "948ca113668805ea",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            14
+          ]
+        }
+      ],
+      "jobId": "rag-dab2d6dcb3d11b03af74",
+      "packetSha256": "bacd01dcb88703092319c6c67e912e50abc835331b7c503c5a1f22bd314e9c4c",
+      "candidateSha256": "a9b25df97510b32685ec3c0eb9afd4fd30ebc252458c94806b3d0a0eb6b4b205",
+      "checkReportSha256": "2c8cfaef40164d65ce573246486db4d13234c2edcabaf3e100b5146199ea8ba6",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p6-rag-quadrant-composite-boundaries",
       "level": 6,
       "title": "Perimeter of figures made with quarter-circles",
@@ -16840,6 +18372,112 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p6-rag-union-overlap-area",
+      "level": 6,
+      "title": "Union and overlap area accounting",
+      "objective": "Use the areas of two identical shapes, their overlap and the combined area to find a missing region.",
+      "skillIds": [
+        "P5.S.AREA.02",
+        "P5.S.AREA.03"
+      ],
+      "canonicalPatternId": "p6-union-overlap-area-accounting",
+      "parameter": "rag-p6-rag-union-overlap-area",
+      "entryFile": "src/primary/paperImports/ragUnionOverlapArea.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragUnionOverlapArea.test.ts",
+          "sha256": "4d00915f0e571a29f6bcffc9dcbee926e4a695d1c5e9767fde702706c7bc8fe8"
+        },
+        {
+          "path": "src/primary/paperImports/ragUnionOverlapArea.ts",
+          "sha256": "a20912323370cedfae987123ec31d25dc5feb10b799de5386c32b2ecff350800"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "ae2078c5e2699a3d",
+          "sourceQuestion": "27",
+          "sourcePages": [
+            24
+          ]
+        },
+        {
+          "paperId": "9d006b9636b59743",
+          "sourceQuestion": "30",
+          "sourcePages": [
+            20,
+            21
+          ]
+        },
+        {
+          "paperId": "649ae716eb3df863",
+          "sourceQuestion": "23",
+          "sourcePages": [
+            14
+          ]
+        }
+      ],
+      "jobId": "rag-42182ce8fdb418be8c17",
+      "packetSha256": "f5f323aef18eb5d4007e38e085829771e63863109745f34af5f8ccd8c0fc3e78",
+      "candidateSha256": "3e3836d945e11b83dbe0c1d27a52f7839bc953d2208cfc94b4983f1c7967690b",
+      "checkReportSha256": "db89481236a0e314e10a9c3864faf5fc9912cdb80d9f1fe3bad76b31954e0237",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6-ratio-change-unchanged-reference",
+      "level": 6,
+      "title": "Ratio changes with an unchanged reference",
+      "objective": "Use a quantity that does not change to line up a starting ratio with a final ratio, then find an increase, a starting total or the unchanged amount.",
+      "skillIds": [
+        "P6.S.RATIO.01",
+        "P6.S.RATIO.02",
+        "P6.S.RATIO.04"
+      ],
+      "canonicalPatternId": "p6-ratio-change-with-unchanged-reference",
+      "parameter": "rag-p6-ratio-change-unchanged-reference",
+      "entryFile": "src/primary/paperImports/ragRatioUnchangedReference.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragRatioUnchangedReference.test.ts",
+          "sha256": "07e854baf75fdc819f5e7e9b06a74d267da1cc98687ec94e48b119f99d538bb7"
+        },
+        {
+          "path": "src/primary/paperImports/ragRatioUnchangedReference.ts",
+          "sha256": "c841f1cc6c1fd25547279c24447844249bb39c76b6162e34a0e8b3088f93ee31"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "bed3d830afcc8e93",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            37,
+            38
+          ]
+        },
+        {
+          "paperId": "47d73d742d14496c",
+          "sourceQuestion": "11",
+          "sourcePages": [
+            23
+          ]
+        },
+        {
+          "paperId": "6b76053426b23072",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            31,
+            32
+          ]
+        }
+      ],
+      "jobId": "rag-20e7ef04ae45f1d0334b",
+      "packetSha256": "c42e2ef1035fc9428dfa2deddb84b74a126f7a2a97b3f1dc0b7a5d611cc2750f",
+      "candidateSha256": "9ec3340d3e59bd03b2982593035603cb4d3aefacf9c32f740954b14a74a93764",
+      "checkReportSha256": "ace2346510b40bacd2156e3491919b42b48277de7265614663ef07fe6311f47b",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p6-ratio-displayed-values",
       "level": 6,
       "title": "Ratios from displayed or measured values",
@@ -17053,6 +18691,57 @@
       "packetSha256": "965e9bb534cb9c77a38f5aca1edd0449eaa87b2b70d7605f0654798d744ce9f6",
       "candidateSha256": "8c90f2d1f5788e6d356e5547a85f2ef59d822b0a8fa31737f006a44013b9e2f3",
       "checkReportSha256": "f4b6ef573cef1c0854ac685e23d7324511a6df04be6b8ce4f4a008e2b89d93f6",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6-related-semicircle-boundaries",
+      "level": 6,
+      "title": "Perimeter of figures made from related semicircles",
+      "objective": "Find the diameters or radii of related semicircles from the arrangement, then add the exposed arcs and straight edges.",
+      "skillIds": [
+        "P6.S.CIRCLE.02",
+        "P6.S.CIRCLE.03"
+      ],
+      "canonicalPatternId": "p6-related-semicircle-boundary-perimeter",
+      "parameter": "rag-p6-related-semicircle-boundaries",
+      "entryFile": "src/primary/paperImports/ragRelatedSemicircleBoundaries.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragRelatedSemicircleBoundaries.test.ts",
+          "sha256": "705a64258771b2818cac8df41b9f9b95609098b7dce90e378eff5333e8e914bd"
+        },
+        {
+          "path": "src/primary/paperImports/ragRelatedSemicircleBoundaries.ts",
+          "sha256": "29081b2992a4f1ed4b403692992ae0ae8efb415a873abfa4769e4ffc01edba31"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "c30d5b96813b5c1a",
+          "sourceQuestion": "14",
+          "sourcePages": [
+            7
+          ]
+        },
+        {
+          "paperId": "1b577f5d5e9cb8dd",
+          "sourceQuestion": "24",
+          "sourcePages": [
+            14
+          ]
+        },
+        {
+          "paperId": "5d55e8ed314724d8",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            8
+          ]
+        }
+      ],
+      "jobId": "rag-8f04b366bc017d958458",
+      "packetSha256": "19b1a2f9c19e27c274339f11fa8a33fdd0df1bbc7772e185e125afad4453a7cc",
+      "candidateSha256": "1c6b686b796d00310ae06268357ef50c3cd2085521c3667a13c94a4382fd658e",
+      "checkReportSha256": "b98081924438d24d932a997c2e621c3c1dcc42b0b8eb9e0d81946b811c437364",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -17375,6 +19064,59 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "p6-weighted-component-shading",
+      "level": 6,
+      "title": "Shaded fraction of a figure made from parts",
+      "objective": "Use ratios and fractions of the parts to find what fraction of a whole figure is shaded",
+      "skillIds": [
+        "P6.S.RATIO.05",
+        "P5.S.FRAC.06"
+      ],
+      "canonicalPatternId": "p6-weighted-component-shading",
+      "parameter": "rag-p6-weighted-component-shading",
+      "entryFile": "src/primary/paperImports/ragWeightedComponentShading.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragWeightedComponentShading.test.ts",
+          "sha256": "31f729794f650bf14cef48ab9eac9ad41cc5bf6384fbefbbd05efe6bb8559ccd"
+        },
+        {
+          "path": "src/primary/paperImports/ragWeightedComponentShading.ts",
+          "sha256": "538c98c3aa9bb6616c69da9b0910655112676656bf780f9113dfb338408129d5"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "b13300ac1b1bebc0",
+          "sourceQuestion": "30",
+          "sourcePages": [
+            17,
+            19
+          ]
+        },
+        {
+          "paperId": "55d4843b161b88ae",
+          "sourceQuestion": "10",
+          "sourcePages": [
+            21
+          ]
+        },
+        {
+          "paperId": "e143afd98053f571",
+          "sourceQuestion": "22",
+          "sourcePages": [
+            12,
+            13
+          ]
+        }
+      ],
+      "jobId": "rag-9857137ea8a3e629f457",
+      "packetSha256": "b4bb6e2db0f901390d5df577ba83047087e95f607b28d53b9104a0a17ae6378b",
+      "candidateSha256": "7ea5edfdc9c98b7777541fb850bdee2435ad4871f8b509545c47643aa190ab1c",
+      "checkReportSha256": "dbb278a962f745050161ce8d2235a0d94e6326349dc49934c0f2ba218b6da7ea",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "p6-whole-from-difference-between-shares",
       "level": 6,
       "title": "Find the whole from a difference between shares",
@@ -17426,6 +19168,57 @@
       "packetSha256": "8337d98854fda543556e2aa049baca04e641fa12d2f362759f989b35dedda23d",
       "candidateSha256": "69107c8188f1c48971414107b800b1d2882c7abe342816fb11d53f77043b0baf",
       "checkReportSha256": "bfede57c81fe48ff12c2bec5cbeec37f293a8236161d3291174d1f876b9cbb6b",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "p6s-rag-linked-ratio-quantities",
+      "level": 6,
+      "title": "Find quantities from linked ratios",
+      "objective": "Link ratios through a shared term, value one unit from a known amount and find the requested quantity",
+      "skillIds": [
+        "P6.S.RATIO.01",
+        "P6.S.RATIO.03"
+      ],
+      "canonicalPatternId": "p6-linked-ratio-quantities",
+      "parameter": "rag-p6s-rag-linked-ratio-quantities",
+      "entryFile": "src/primary/paperImports/ragLinkedRatioQuantities.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragLinkedRatioQuantities.test.ts",
+          "sha256": "a4f9f2bba5253d4ea8a871a97620e1e8a4661796def4eaac273fe3fb5b0b9cc3"
+        },
+        {
+          "path": "src/primary/paperImports/ragLinkedRatioQuantities.ts",
+          "sha256": "6c128f401a058b00bb299e4d8b18b1fecff26b17bdeef3f9e11978107338f3bc"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "29ba7702443df0b7",
+          "sourceQuestion": "9",
+          "sourcePages": [
+            8
+          ]
+        },
+        {
+          "paperId": "23efd344b066f1d4",
+          "sourceQuestion": "25",
+          "sourcePages": [
+            13
+          ]
+        },
+        {
+          "paperId": "55d4843b161b88ae",
+          "sourceQuestion": "14",
+          "sourcePages": [
+            6
+          ]
+        }
+      ],
+      "jobId": "rag-2583c340606f4cf56bfe",
+      "packetSha256": "b0738a9fcbacc1c477bcb7e229994087ff080c7f1f4a85ca6e80c270e0425a7d",
+      "candidateSha256": "29074904f08a637ba4cfaa38e8f66179b3c33db642d67c5d55c6e7b76d339977",
+      "checkReportSha256": "a60fd3e2c4c0154280ab610d47d598ede4745eb7a4175072ab102a210050c8e7",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -20168,6 +21961,50 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "rag-p4-decimal-to-simplest-mixed-number",
+      "level": 4,
+      "title": "Write a decimal as a simplest mixed number",
+      "objective": "Write a decimal greater than 1 as a mixed number whose fraction part is in simplest form.",
+      "skillIds": [
+        "P4.S.DEC.08",
+        "P4.S.FRAC.02"
+      ],
+      "canonicalPatternId": "p4-decimal-to-simplest-mixed-number",
+      "parameter": "rag-rag-p4-decimal-to-simplest-mixed-number",
+      "entryFile": "src/primary/paperImports/ragP4DecimalToSimplestMixedNumber.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP4DecimalToSimplestMixedNumber.test.ts",
+          "sha256": "9ab05959117abfd355ff9b3f8a29db11f3a36e7c68a7ae6403edc32708ad2939"
+        },
+        {
+          "path": "src/primary/paperImports/ragP4DecimalToSimplestMixedNumber.ts",
+          "sha256": "5bf2e5811c643bace54cbbac43a3cb976b8ff579658fece3a236c4309ebb7aed"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "818c4da301086867",
+          "sourceQuestion": "24",
+          "sourcePages": [
+            9
+          ]
+        },
+        {
+          "paperId": "8daf50be4fd3f163",
+          "sourceQuestion": "26",
+          "sourcePages": [
+            15
+          ]
+        }
+      ],
+      "jobId": "rag-0361f11a58389b80ae83",
+      "packetSha256": "b5d903d9e6da7e044388185f1cb296cbb357e553c760d129c3134e358ee9d41e",
+      "candidateSha256": "c61c955e6ad405b934c37c2ab273586571ee3ea84e79290bff3493d74f1a21c8",
+      "checkReportSha256": "defc4a6ae96bc82b920c4ae19129900c7209d3ad10cdcdb1f95f39cba3962c3b",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "rag-p4-descending-whole-numbers",
       "level": 4,
       "title": "Order five-digit numbers from largest to smallest",
@@ -21118,6 +22955,58 @@
       "packetSha256": "afe6cd5565405efbe5d8f6198b2de411a0cbb1bc94ca5d6ccd20f35cfe4bb891",
       "candidateSha256": "04d8e7ab02894b43da6bc76b60a3c7deb1b8252e88779fbf03301d79919b5de6",
       "checkReportSha256": "f87175647f11072a4171d99fdb01d3259297b7dfa038ff3eff36af0c0308f598",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "rag-p4-missing-category-total",
+      "level": 4,
+      "title": "Find the missing part of a combined total",
+      "objective": "Work out the known part of a total, subtract it, then divide to find a missing count, amount per month or unit price.",
+      "skillIds": [
+        "P4.S.MD.03",
+        "P4.S.DEC.05",
+        "P4.S.DEC.06"
+      ],
+      "canonicalPatternId": "p4-missing-category-in-combined-total",
+      "parameter": "rag-rag-p4-missing-category-total",
+      "entryFile": "src/primary/paperImports/ragP4MissingCategoryTotal.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP4MissingCategoryTotal.test.ts",
+          "sha256": "fb07692e2fcca1c2d462269f10727c6acd65d90bb4f9a898b0960e109b526c9c"
+        },
+        {
+          "path": "src/primary/paperImports/ragP4MissingCategoryTotal.ts",
+          "sha256": "fee777a7d02044a5d27fe868893457dc3f9d693612ad710b6bc49b1f073765d0"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "d93abda5b1975a1c",
+          "sourceQuestion": "38",
+          "sourcePages": [
+            18
+          ]
+        },
+        {
+          "paperId": "eb21eea787194305",
+          "sourceQuestion": "40",
+          "sourcePages": [
+            18
+          ]
+        },
+        {
+          "paperId": "ddb80790a096ba2d",
+          "sourceQuestion": "29",
+          "sourcePages": [
+            14
+          ]
+        }
+      ],
+      "jobId": "rag-605cd02da689aad2bc11",
+      "packetSha256": "0704df84df18e9882201069c0a4dff724948e70548c65dd2e7ec55a780913688",
+      "candidateSha256": "12533a1b47f768f6dd87ff6403414f1a58edde91f9bd56da80833234a3ff2997",
+      "checkReportSha256": "a528d5220b4a3a05e2d08e6f9e7e69c36d2aeb22b320c0769107571f1e0da299",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -23226,6 +25115,50 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "rag-p5-container-mass-fill",
+      "level": 5,
+      "title": "Container mass and fill fractions",
+      "objective": "Use the mass of part of the contents, or two known totals, to find the empty container mass or the total at a new fill fraction.",
+      "skillIds": [
+        "P5.S.FRAC.05",
+        "P5.S.DEC.02"
+      ],
+      "canonicalPatternId": "p5-container-mass-fill-fractions",
+      "parameter": "rag-rag-p5-container-mass-fill",
+      "entryFile": "src/primary/paperImports/ragContainerMassFill.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragContainerMassFill.test.ts",
+          "sha256": "c489034c6fcd1908b34c2d12911cac7dc732722a08ed1905ad4e75ab004e5c48"
+        },
+        {
+          "path": "src/primary/paperImports/ragContainerMassFill.ts",
+          "sha256": "2abdb27af57c1ab2943321d402a51b35b23363b43b8e37038077d88b435c6cdb"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "0cc2458871b29a60",
+          "sourceQuestion": "20",
+          "sourcePages": [
+            9
+          ]
+        },
+        {
+          "paperId": "8c4079873c3b5adc",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            24
+          ]
+        }
+      ],
+      "jobId": "rag-36711c501b7150b4c2e9",
+      "packetSha256": "51f8278fbc6231d0d1952fca0a60c22166b9a2cb6f918cbff09e40e451d550a2",
+      "candidateSha256": "773b4c9bb27915c6d5aa7f84c48161caf971de1617d0cf6be0a7331277679307",
+      "checkReportSha256": "34bea54fa3db5bd73362c6915db923981d5bd0c72905f6e57c90f4ad227d06de",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "rag-p5-count-ratios-total-value",
       "level": 5,
       "title": "Find counts and amounts using equal groups",
@@ -24952,6 +26885,51 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "rag-p5-mass-unit-rate-scaling",
+      "level": 5,
+      "title": "Mass of a different number of identical items",
+      "objective": "Find the mass of one identical item from a total mass, then scale to a different number of items, converting between kg and g when needed.",
+      "skillIds": [
+        "P5.S.RATE.01",
+        "P5.S.RATE.02",
+        "P5.S.DEC.02"
+      ],
+      "canonicalPatternId": "p5-unit-rate-scaling",
+      "parameter": "rag-rag-p5-mass-unit-rate-scaling",
+      "entryFile": "src/primary/paperImports/ragUnitRateScaling.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragUnitRateScaling.test.ts",
+          "sha256": "d36b67bc3ada2863e50be25683f25192ae970daa2646da30a198a44a63dfb249"
+        },
+        {
+          "path": "src/primary/paperImports/ragUnitRateScaling.ts",
+          "sha256": "ffab8324289d8cc7b774f537959f2025dc8a2c9e74765224a81108f20923583f"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "8b4fb3006fde87bd",
+          "sourceQuestion": "4",
+          "sourcePages": [
+            5
+          ]
+        },
+        {
+          "paperId": "3b90a4d326e2b2a4",
+          "sourceQuestion": "5",
+          "sourcePages": [
+            6
+          ]
+        }
+      ],
+      "jobId": "rag-878afb9abbc7dbc685e2",
+      "packetSha256": "7e8a34e85a78219be431bba6fcdc3620cf88f9c2d2c79f617051e0ad69728e75",
+      "candidateSha256": "3ac63dcf55571795b3e527374f088ded372e62d662229f039b13aba42ee264a0",
+      "checkReportSha256": "b80bd4fa5cb4296c463c3c8508ea9eacef735cd011e97e99d12c859ca6b96654",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "rag-p5-measured-part-of-whole",
       "level": 5,
       "title": "Percentages of measurements",
@@ -25168,6 +27146,51 @@
       "packetSha256": "196de17b6636abd7eff065aabe1f14df0ff5f4e464a78de0e65847294a96aa09",
       "candidateSha256": "a7f94747b0b8c177ffbe6e5a7e3ffccb6b416c6d555b8216847aed303c72a4fe",
       "checkReportSha256": "89e9be34bdc8c42e414e4946bb91a9745184037481823c4f2129f1c507ccf75a",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "rag-p5-mixed-operation-evaluation",
+      "level": 5,
+      "title": "Evaluate a mixed-operation expression",
+      "objective": "Use the order of operations and brackets to find the value of an expression with addition, subtraction, multiplication and division, working left to right at the same level.",
+      "skillIds": [
+        "P5.S.WN.03"
+      ],
+      "canonicalPatternId": "p5-evaluate-mixed-operation-expressions",
+      "parameter": "rag-rag-p5-mixed-operation-evaluation",
+      "entryFile": "src/primary/paperImports/ragMixedOperationEvaluation.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragMixedOperationEvaluation.test.ts",
+          "sha256": "ac8c5c2195b8dc4753625362de4d978119273af841f6b3d165e40cf21da233b1"
+        },
+        {
+          "path": "src/primary/paperImports/ragMixedOperationEvaluation.ts",
+          "sha256": "c41990bb3f6a81c438141eb71b5e45288db0cf59648dc0cf7f930b3ea84a03fb"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "f0230949f4d8139c",
+          "sourceQuestion": "16",
+          "sourcePages": [
+            9
+          ]
+        },
+        {
+          "paperId": "46ca966f1ad77d0f",
+          "sourceQuestion": "6",
+          "sourcePages": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "jobId": "rag-71133e9541852c00b09d",
+      "packetSha256": "a35cc0076bcc2e67cacc1107ba7704a6749db2e14bfb2b3156d57fafaa2ff418",
+      "candidateSha256": "3f6f609a5b7ae5c82af4f476d7dfd83fc6ef2a40d2fcca36dd8293e91a7280de",
+      "checkReportSha256": "64d1f9db954460f7aefba9440ef00a545902ab96c47a7dce3f97b2364b6d2898",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -27638,6 +29661,57 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "rag-p6-average-fixed-count-changes",
+      "level": 6,
+      "title": "Fixed-count changes and corrections to an average",
+      "objective": "Use total change = number of changed values × change in each value to find a group size, an original mark or a revised average.",
+      "skillIds": [
+        "P6.S.AVG.01",
+        "P6.S.AVG.02"
+      ],
+      "canonicalPatternId": "p6-average-fixed-count-changes-corrections",
+      "parameter": "rag-rag-p6-average-fixed-count-changes",
+      "entryFile": "src/primary/paperImports/ragAverageFixedCountChanges.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragAverageFixedCountChanges.test.ts",
+          "sha256": "f611bbc32a7a9ca3e70fa7539586d08e9ef6716334da4d6405f1a4bf1ae4687e"
+        },
+        {
+          "path": "src/primary/paperImports/ragAverageFixedCountChanges.ts",
+          "sha256": "acdab521ca984c83732fdabafc3e796a3e1eac716c011dcfb84507ce2c30a1d0"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "ff89a9221e46f71a",
+          "sourceQuestion": "12",
+          "sourcePages": [
+            24
+          ]
+        },
+        {
+          "paperId": "b6847d13e09ca534",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            9
+          ]
+        },
+        {
+          "paperId": "f94ecb9547de7210",
+          "sourceQuestion": "23",
+          "sourcePages": [
+            11
+          ]
+        }
+      ],
+      "jobId": "rag-1d7f048f6eb2101c3e57",
+      "packetSha256": "c4ecfd87b92ca746592ba687fb2593fd8d1b1f304b22e6beff20cdf2c3d82a29",
+      "candidateSha256": "df9e70042110c6e349f8e663bfb38549a360d415b8cb7e24864749959a5df64f",
+      "checkReportSha256": "e28737d713619cd19ad0af687234f0b8eaffe394a107cd5eec08de8ca984134a",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "rag-p6-complement-of-whole-based-allocations",
       "level": 6,
       "title": "Find what is left after fractions of a whole are taken away",
@@ -27739,6 +29813,57 @@
       "packetSha256": "c1aca05d9f52b107a03cca9d1d965e11ddd39f2fe5e68d30d526bb1a210a93c3",
       "candidateSha256": "f8c06c8e95a5836a3296f7324e0bb7177fea30f08cd8fe8aa0ea39072b935e1a",
       "checkReportSha256": "e30acc31768057c914ed1ae0269e3767778f912726d9b66fea7da0ec8b8084af",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "rag-p6-fraction-add-subtract-conversion",
+      "level": 6,
+      "title": "Add and subtract fractions, including grams to kilograms",
+      "objective": "Use common denominators to add and subtract fractions or mixed numbers, including a remainder given in grams, and give the answer in simplest form.",
+      "skillIds": [
+        "P4.S.FRAC.04",
+        "P5.S.FRAC.04"
+      ],
+      "canonicalPatternId": "p6-fraction-add-subtract-conversion",
+      "parameter": "rag-rag-p6-fraction-add-subtract-conversion",
+      "entryFile": "src/primary/paperImports/ragP6FractionAddSubtract.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragP6FractionAddSubtract.test.ts",
+          "sha256": "9f2b3b5061518c33228f25e8c33bb2eaf8cb45a8dffac3a0bd0463308a30368e"
+        },
+        {
+          "path": "src/primary/paperImports/ragP6FractionAddSubtract.ts",
+          "sha256": "6f634c11122e09d03e29ec0edbc1ca6eb47dd3f43b6b9861b60c77457ada6886"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "8075b80e2358cbe3",
+          "sourceQuestion": "26",
+          "sourcePages": [
+            19
+          ]
+        },
+        {
+          "paperId": "9401e0891cd39f5d",
+          "sourceQuestion": "26",
+          "sourcePages": [
+            25
+          ]
+        },
+        {
+          "paperId": "a149fd5e3367da9d",
+          "sourceQuestion": "17",
+          "sourcePages": [
+            10
+          ]
+        }
+      ],
+      "jobId": "rag-9ecbb290c9868d93b61e",
+      "packetSha256": "a2a251d9ad03f4f24a4fcfcce27a43a93938ca72a31baa69f4076437928574e8",
+      "candidateSha256": "e4c320539084de7c83a69c157dc84591f64ded78ccf29abd50313859b5553e1d",
+      "checkReportSha256": "c59f6f08c14bb0bcd2b17d944c4dd1841a13e4ee8b9e4cb54fbe7a9c295a11c6",
       "status": "checks-passed-source-unaudited"
     },
     {
@@ -29386,6 +31511,61 @@
       "status": "checks-passed-source-unaudited"
     },
     {
+      "id": "sales-from-derived-quantities",
+      "level": 6,
+      "title": "Find sales from percentages, fractions, averages and totals",
+      "objective": "Recover the number sold from an unsold percentage, a chain of fractions, an average or the total takings, then use takings = number sold × price.",
+      "skillIds": [
+        "P5.S.PCT.03",
+        "P5.S.FRAC.05",
+        "P5.S.RATE.02",
+        "P6.S.AVG.01"
+      ],
+      "canonicalPatternId": "p6-sales-from-derived-quantities",
+      "parameter": "rag-sales-from-derived-quantities",
+      "entryFile": "src/primary/paperImports/ragSalesFromDerivedQuantities.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragSalesFromDerivedQuantities.test.ts",
+          "sha256": "3329873de09d6fc25c64fea601637cbc80537aad806c77f438291294dbdd29fe"
+        },
+        {
+          "path": "src/primary/paperImports/ragSalesFromDerivedQuantities.ts",
+          "sha256": "b64dd10ccdda1a6ff160f3730521f43034330d1ba0cf81924f83909c70690a0b"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "ae2078c5e2699a3d",
+          "sourceQuestion": "50",
+          "sourcePages": [
+            37,
+            38
+          ]
+        },
+        {
+          "paperId": "bed3d830afcc8e93",
+          "sourceQuestion": "15",
+          "sourcePages": [
+            39,
+            40
+          ]
+        },
+        {
+          "paperId": "649ae716eb3df863",
+          "sourceQuestion": "25",
+          "sourcePages": [
+            15
+          ]
+        }
+      ],
+      "jobId": "rag-1ab6be08b2585b866cbb",
+      "packetSha256": "6cd804695c3b4e981b657cc1e7b791fad0999b2f3adc6b68bae66230d08efa4b",
+      "candidateSha256": "23f4f65d4b9e455b11d17341ed41d5a44a13fae5c32efcc75deff0b8a4327953",
+      "checkReportSha256": "2594adf7e70e779c302c9db9dc9dcdb7ea8be4a0eb2cefa148d2b357a8a09013",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
       "id": "simple-purchase-equation",
       "level": 6,
       "title": "Solve a simple purchase problem",
@@ -29437,6 +31617,51 @@
       "packetSha256": "693cb62bc9fe37d67ef25add8d7d7d9a85eec4e5a095c5c252fdd3f262877766",
       "candidateSha256": "7d69a401e40ee62b2ef0d12ce3c91240e9917873c703e33c55bd2311051618c5",
       "checkReportSha256": "f9dfe2a0887389e9e867f07cbd7563d2d80e3a48f43ce30408324425b739649e",
+      "status": "checks-passed-source-unaudited"
+    },
+    {
+      "id": "tiered-financial-schedules",
+      "level": 5,
+      "title": "Tiered tax and interest schedules",
+      "objective": "Choose the band that applies, then use a fixed amount plus a percentage to find tax or interest, or work back from the tax to the income.",
+      "skillIds": [
+        "P5.S.PCT.03",
+        "P5.S.PCT.04"
+      ],
+      "canonicalPatternId": "p5-tiered-financial-schedules",
+      "parameter": "rag-tiered-financial-schedules",
+      "entryFile": "src/primary/paperImports/ragTieredFinancialSchedules.ts",
+      "files": [
+        {
+          "path": "src/primary/paperImports/ragTieredFinancialSchedules.test.ts",
+          "sha256": "278dbd92d682ab8543edba7cd9fe4df5ab928857749e015adafe91e0f1e5ab6d"
+        },
+        {
+          "path": "src/primary/paperImports/ragTieredFinancialSchedules.ts",
+          "sha256": "874f304543960923f4d694c8244a28d013e2047bcd52eb3b773ee9fc2de9d286"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "paperId": "78748cea33e71976",
+          "sourceQuestion": "13",
+          "sourcePages": [
+            23
+          ]
+        },
+        {
+          "paperId": "883238908ee0af18",
+          "sourceQuestion": "17",
+          "sourcePages": [
+            34,
+            35
+          ]
+        }
+      ],
+      "jobId": "rag-c17f57a55651cb7622ac",
+      "packetSha256": "5a706667518a1fdbfaf752ca8433e1148c5078cfe6157b757bde19757ee8f63c",
+      "candidateSha256": "8b82f9c872042635f1e9442dc5bf182517a08d2712f5364f0569fe061b6fab23",
+      "checkReportSha256": "ec2eb098b3c0fbf2ee01f58da3aeddcf465e7a5d9b9d80f012ea589ad0a1248f",
       "status": "checks-passed-source-unaudited"
     },
     {

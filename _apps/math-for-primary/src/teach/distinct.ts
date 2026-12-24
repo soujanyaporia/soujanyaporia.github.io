@@ -29,7 +29,7 @@ const generated=(s:Stage)=>s.kind==='practice'||s.kind==='apply'||s.kind==='mast
 // A catalogue lesson may already be wrapped before a review selects/reorders its generators.
 // Weak keys avoid retaining old lesson/player instances solely for this metadata.
 const originalGenerator=new WeakMap<Gen,Gen>();
-const rawGenerator=(gen:Gen):Gen=>originalGenerator.get(gen)??gen;
+export const rawGenerator=(gen:Gen):Gen=>originalGenerator.get(gen)??gen;
 const remember=(wrapped:Gen,raw:Gen):Gen=>{originalGenerator.set(wrapped,raw);return wrapped;};
 
 export function withDistinctQuestions(lesson:Lesson):Lesson{

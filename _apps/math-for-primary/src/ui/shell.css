@@ -57,7 +57,7 @@
 
 .status-level strong {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight:600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -97,7 +97,7 @@
   border: 2px solid var(--line);
   box-shadow: 0 3px 0 var(--line);
   font-size: 1.15rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .status-chip:active {
@@ -148,7 +148,7 @@
   border-radius: 18px;
   color: var(--ink-3);
   font-size: 0.86rem;
-  font-weight: 850;
+  font-weight:600;
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -234,15 +234,13 @@
 
 .toast-text small {
   font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight:600;
   color: var(--ink-3);
 }
 
 .toast-text strong {
   font-size: 1.05rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .toast-meta {
@@ -250,7 +248,7 @@
   align-items: center;
   gap: 4px;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight:600;
   color: var(--purple-ink);
 }
 
@@ -280,13 +278,13 @@
 
 .levelup h2 {
   font-size: 2.6rem;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1;
 }
 
 .levelup-title {
   font-size: 1.3rem;
-  font-weight: 900;
+  font-weight:600;
   color: var(--purple-ink);
 }
 

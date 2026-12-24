@@ -10,6 +10,7 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 try {
   const { publicPages, homeDirectoryHtml, homeSchema } = await server.ssrLoadModule('/src/seo/pages.tsx');
   const { PUBLIC_BASE, SITE_URL } = await server.ssrLoadModule('/src/seo/paths.ts');
+  const { loaderScript } = await server.ssrLoadModule('/src/analytics.ts');
   const pages = publicPages();
   const styles = (await readdir(resolve(root, 'dist/assets'))).filter(name => name.endsWith('.css')).sort();
   const styleLinks = styles.map(name => `<link rel="stylesheet" href="${PUBLIC_BASE}assets/${name}">`).join('\n');
@@ -25,9 +26,10 @@ try {
 <meta property="og:type" content="website"><meta property="og:site_name" content="Singapore Primary Maths"><meta property="og:locale" content="en_SG">
 <meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">
-<meta name="theme-color" content="#fff8ef"><link rel="icon" type="image/svg+xml" href="${PUBLIC_BASE}favicon.svg">
+<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="${PUBLIC_BASE}favicon.svg">
 ${styleLinks}<link rel="stylesheet" href="${PUBLIC_BASE}resources.css">
 ${page.schema.map(schema => `<script type="application/ld+json">${json(schema)}</script>`).join('\n')}
+<script>${loaderScript(page.path)}</script>
 </head><body class="resource-body">${page.html}</body></html>\n`;
     const file = resolve(root, 'dist', page.path.slice(PUBLIC_BASE.length), 'index.html');
     await mkdir(dirname(file), { recursive: true });

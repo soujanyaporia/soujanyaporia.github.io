@@ -1,0 +1,34 @@
+/* Hands-on tools: big, clear and easy to grab */
+.hand-slide,.hand-blocks,.hand-sort,.hand-order,.hand-grid,.hand-cut,.hand-pay,.hand-clock{width:100%;color:#14233a;font-size:1.1rem}
+.hand-slide svg{display:block;width:100%;max-height:290px}.hand-slide svg.live,.hand-clock svg.live{cursor:grab;touch-action:none}.hand-marker{transition:transform .12s}
+.hand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:10px}.hand-row>span{font-weight:600}
+.hand-row input[type=range]{flex:1 1 220px;max-width:460px;height:44px;accent-color:#e4503f}
+.hand-btn{min-width:54px;height:54px;border:0;border-radius:18px;background:#14233a;color:#fff;font:700 1.35rem var(--font);cursor:pointer;padding:0 14px}
+.hand-btn:hover{background:#2b4468}.hand-btn:disabled{background:#d3dbe3;color:#69788a;cursor:default}
+.hand-blocks{display:grid;gap:10px}.hand-blocks section{background:#f2f6fa;border-radius:20px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.hand-blocks h4{font-size:1rem;font-weight:600;margin:0}.hand-blocks strong{font-size:1.9rem;font-weight:700;line-height:1}
+.hand-pile{flex:1;min-height:130px;width:100%;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;justify-content:center}
+.hand-pile i{display:block;border-radius:5px;box-shadow:inset 0 -4px 0 rgba(20,35,58,.2);animation:hand-drop .25s}
+.hand-pile .unit{width:22px;height:22px}.hand-pile .rod{width:13px;height:76px;background-image:repeating-linear-gradient(transparent 0 6px,rgba(255,255,255,.5) 6px 7.6px)!important}.hand-pile .flat{width:48px;height:48px;background-image:repeating-linear-gradient(transparent 0 8px,rgba(255,255,255,.4) 8px 9.6px),repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.4) 8px 9.6px)!important}.hand-pile .cube{width:44px;height:44px;border-radius:9px;box-shadow:inset 0 -9px 0 rgba(20,35,58,.24),inset -7px 0 0 rgba(20,35,58,.12)}
+.hand-swap{border:0;border-radius:14px;background:#ffc02e;color:#14233a;font:600 .98rem var(--font);padding:10px 12px;cursor:pointer}.hand-swap.quiet{background:#dfe8f0}
+.hand-tray{min-height:76px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:6px}
+.hand-card{border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 #c5d1dc,0 0 0 2px #dbe4ec;min-height:56px;min-width:64px;padding:8px 18px;font:600 1.2rem var(--font);color:#14233a;cursor:pointer;touch-action:manipulation}
+.hand-card.held{background:#ffc02e;transform:translateY(-6px) scale(1.05);box-shadow:0 10px 16px rgba(20,35,58,.25)}.hand-card:disabled{cursor:default;opacity:1}
+.hand-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hand-bin{border-radius:22px;background:#eaf1f8;padding:12px;min-height:150px;border:3px dashed transparent}.hand-bin.open{border-color:#2f7fd6;cursor:pointer;background:#e0edfb}
+.hand-bin>button{display:block;width:100%;border:0;background:none;font:700 1.12rem var(--font);color:#14233a;padding:4px 0 10px}.hand-bin>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.hand-bin .hand-card{min-height:46px;padding:6px 13px;font-size:1.05rem}
+.hand-tip{text-align:center;color:#4c5a6d;margin-top:10px}
+.hand-order ol{list-style:none;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0;padding:0}.hand-order .hand-card{min-width:88px;min-height:76px;font-size:1.4rem}
+.hand-ends{display:flex;align-items:center;gap:12px;font-weight:600}.hand-ends i{flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,#8fc7f0,#e4503f)}
+.hand-grid{display:grid;justify-items:center;gap:10px}.hand-grid>div{display:grid;width:100%;border:3px solid #14233a;border-radius:8px;overflow:hidden;touch-action:none}
+.hand-grid button{border:1px solid #a9b8c7;background:#fff;padding:0;cursor:pointer;min-width:0;border-radius:0}.hand-grid button.on{background:#ffa62b}.hand-grid button.fixed{background:#2f7fd6}.hand-grid button.fold{border-right:5px dashed #e4503f}.hand-grid strong{font-size:1.15rem}
+.hand-cut{text-align:center}.hand-cut svg{display:block;width:100%;margin:0 auto}.hand-cut svg.circle{max-width:320px}.hand-cut .tap{cursor:pointer}.hand-cut rect,.hand-cut path{transition:fill .15s}
+.hand-say{font-size:1.25rem;text-align:center;margin-top:8px}.hand-say b{font-size:1.7rem;font-weight:700}
+.hand-counter{min-height:130px;border-radius:22px;background:#e6f3ea;border:3px dashed #9fcbae;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:14px}.hand-counter em{font-style:normal;color:#4c5a6d}
+.hand-pay button{border:0;background:none;padding:0;cursor:pointer}.hand-pay span{display:grid;place-items:center;font-weight:700;color:#14233a;box-shadow:inset 0 0 0 3px rgba(20,35,58,.22),0 3px 0 rgba(20,35,58,.22)}
+.hand-pay .coin{width:62px;height:62px;border-radius:50%;font-size:1.05rem}.hand-pay .note{width:104px;height:56px;border-radius:9px;font-size:1.25rem}.hand-purse{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:8px}.hand-purse button:hover span{transform:translateY(-3px)}
+.hand-clock{text-align:center}.hand-clock svg{width:100%;max-width:330px;display:block;margin:0 auto}
+@keyframes hand-drop{from{transform:translateY(-22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hand-pile i{animation:none}.hand-marker{transition:none}}
+[data-motion=reduced] .hand-pile i{animation:none}
+@media (max-width:640px){.hand-blocks section{padding:10px 5px}.hand-blocks .hand-btn{min-width:40px;height:46px;padding:0 6px}.hand-pile .flat{width:36px;height:36px}.hand-pile .rod{width:10px;height:58px}.hand-pile .cube{width:32px;height:32px}.hand-pile .unit{width:17px;height:17px}}

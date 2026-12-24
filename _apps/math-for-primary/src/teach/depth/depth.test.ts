@@ -11,8 +11,8 @@ describe('Teaching depth exemplars',()=>{
   for(const id of DEPTH_IDS){
    const l=lessonById(id)!;
    expect(l.revision).toContain('depth-');
-   expect(l.stages.slice(0,6).map(s=>s.kind)).toEqual(['readiness','hook','notice','explore','explain','worked']);
-   const explore=l.stages[3];if(explore.kind!=='explore')throw Error('missing interaction');
+   expect(l.stages.slice(0,6).map(s=>s.kind)).toEqual(['readiness','notice','explore','explain','worked','practice']);
+   const explore=l.stages[2];if(explore.kind!=='explore')throw Error('missing interaction');
    expect(explore.goal(explore.tool)).toBe(false);
    expect(goalReachable(explore.tool,explore.goal)).toBe(true);
   }

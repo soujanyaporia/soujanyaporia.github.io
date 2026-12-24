@@ -3,6 +3,45 @@ import type {AdaptedPaperPattern} from './catalog';
 /** Checked generated candidates; source associations remain unaudited. */
 export const RAG_PATTERNS:AdaptedPaperPattern[]=[
   {
+    "parameter": "rag-category-revenue-proportional-counts",
+    "level": 5,
+    "title": "Money from categories found by ratio, fraction or graph",
+    "objective": "Find how many items are in each category from times-as-many facts, a fraction or a graph total, then use prices to find money or counts.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.FRAC.05",
+      "P5.S.RATE.02",
+      "P4.S.FRAC.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-category-revenue-from-proportional-counts",
+    "sourcePaper": "df9be00a4f409589",
+    "sourceParts": [
+      "17"
+    ],
+    "sourcePage": 8,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-changed-difference-final-ratio",
+    "level": 5,
+    "title": "Find amounts after unequal changes",
+    "objective": "Use the new difference after items are removed, and the final multiple, to find an unknown amount.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P3.S.AS.01",
+      "P4.S.MD.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-changed-difference-final-ratio",
+    "sourcePaper": "df9be00a4f409589",
+    "sourceParts": [
+      "10"
+    ],
+    "sourcePage": 4,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-compass-direction-constraints",
     "level": 5,
     "title": "Find points by compass direction",
@@ -36,6 +75,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "36"
     ],
     "sourcePage": 16,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-construct-triangle-target-area",
+    "level": 5,
+    "title": "Locate the third corner of a triangle with a given area",
+    "objective": "Use base, perpendicular height and area = base × height ÷ 2 to locate the missing corner of an isosceles or right-angled triangle on a square grid",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P5.S.AREA.01",
+      "P5.S.AREA.02",
+      "P5.S.SHAPE.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-construct-triangle-target-area",
+    "sourcePaper": "883238908ee0af18",
+    "sourceParts": [
+      "23"
+    ],
+    "sourcePage": 14,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -95,6 +154,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "11"
     ],
     "sourcePage": 26,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p1-count-between-endpoints",
+    "level": 1,
+    "title": "Count items strictly between two endpoints",
+    "objective": "Count the numbers or positions that lie between two given endpoints, without counting either endpoint.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P1.S.WN.01",
+      "P1.S.WN.06",
+      "P1.S.AS.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p1-count-between-endpoints",
+    "sourcePaper": "60eb3dae0cd1d412",
+    "sourceParts": [
+      "19"
+    ],
+    "sourcePage": 5,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -1662,6 +1741,24 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p2-number-bond-missing-entry",
+    "level": 2,
+    "title": "Complete a three-digit number bond",
+    "objective": "Read which entry of a part-whole number bond is empty, then add the two parts for a missing whole or subtract the known part from the whole for a missing part.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P2.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p2-number-bond-missing-entry",
+    "sourcePaper": "03e9aa92d8cda75a",
+    "sourceParts": [
+      "8"
+    ],
+    "sourcePage": 6,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p2-numeral-from-digit-clues",
     "level": 2,
     "title": "Find the number from its digits",
@@ -2672,6 +2769,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p2-rag-pictograph-pair-total",
+    "level": 2,
+    "title": "Find two rows that make a pictograph total",
+    "objective": "Divide a total by the symbol key, then find the two pictograph rows whose symbol counts add to that number.",
+    "strand": "Statistics",
+    "skillIds": [
+      "P2.S.GRAPH.01",
+      "P2.S.MD.01",
+      "P2.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p2-pictograph-pair-with-target-total",
+    "sourcePaper": "77104df205b7aedf",
+    "sourceParts": [
+      "20"
+    ],
+    "sourcePage": 11,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p2-rag-pictured-fraction",
     "level": 2,
     "title": "Read or match a pictured fraction",
@@ -3253,6 +3370,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p2-total-known-differences",
+    "level": 2,
+    "title": "Find the shortest from a total",
+    "objective": "Use a total and known differences between three measurements to find the shortest one.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P2.S.AS.01",
+      "P2.S.MD.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p2-total-known-differences",
+    "sourcePaper": "272d925b8db5ea98",
+    "sourceParts": [
+      "44"
+    ],
+    "sourcePage": 22,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p2-words-to-numeral",
     "level": 2,
     "title": "Read a number in words",
@@ -3582,6 +3718,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p3-denomination-counts-matched-pairs",
+    "level": 3,
+    "title": "Counting notes and coins from matched pairs",
+    "objective": "Use the value of one matched pair of money pieces, after removing any extra pieces, to find how many of each kind there are.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P3.S.MD.04",
+      "P3.S.MD.03",
+      "P3.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p3-denomination-counts-matched-pairs",
+    "sourcePaper": "fd24add1687e8c02",
+    "sourceParts": [
+      "30"
+    ],
+    "sourcePage": 10,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p3-derived-purchase",
     "level": 3,
     "title": "Money left after a purchase",
@@ -3795,6 +3951,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p3-fraction-changes-missing-amount",
+    "level": 3,
+    "title": "Missing amount after fraction changes",
+    "objective": "Use related fractions to find a missing spill, or the starting amount after an addition and a use, and give a fraction in simplest form.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P3.S.FRAC.05",
+      "P3.S.FRAC.02",
+      "P3.S.FRAC.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p3-missing-amount-in-fraction-changes",
+    "sourcePaper": "758b25a8f639ba3f",
+    "sourceParts": [
+      "30"
+    ],
+    "sourcePage": 11,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p3-fraction-relationship",
     "level": 3,
     "title": "Fill the gaps in equal fractions",
@@ -3986,6 +4162,24 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "17"
     ],
     "sourcePage": 8,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p3-missing-entry-additive-equation",
+    "level": 3,
+    "title": "Missing entry in an additive equation",
+    "objective": "Use inverse addition and subtraction to find a missing number, or one hidden digit, in a four-digit relation.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P3.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p3-missing-entry-additive-equation",
+    "sourcePaper": "3df4f0af406f9c94",
+    "sourceParts": [
+      "36"
+    ],
+    "sourcePage": 11,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -5487,6 +5681,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p4-rank-readings-identify-labels",
+    "level": 4,
+    "title": "Rank readings and identify labels",
+    "objective": "Compare displayed readings, then name the label with the least reading or the second smallest reading.",
+    "strand": "Statistics",
+    "skillIds": [
+      "P4.S.GRAPH.01",
+      "P3.S.GRAPH.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p4-rank-readings-identify-labels",
+    "sourcePaper": "19a5d5f3598a407e",
+    "sourceParts": [
+      "14"
+    ],
+    "sourcePage": 6,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p4-rearranged-tile-outline",
     "level": 4,
     "title": "Around the tiles",
@@ -5503,6 +5716,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "40"
     ],
     "sourcePage": 26,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p4-recover-counts-from-totals",
+    "level": 4,
+    "title": "Recover counts from totals",
+    "objective": "Subtract the counts you can see from a total to find hidden counts in a table, then combine them.",
+    "strand": "Statistics",
+    "skillIds": [
+      "P4.S.GRAPH.01",
+      "P4.S.GRAPH.04",
+      "P3.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p4-recover-counts-from-totals-table",
+    "sourcePaper": "ff8be11a6148b4a2",
+    "sourceParts": [
+      "15"
+    ],
+    "sourcePage": 7,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p4-stated-difference-quantity",
+    "level": 4,
+    "title": "Add a stated difference",
+    "objective": "Find a number or count that is a stated amount more than a known or derived reference quantity.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.WN.01",
+      "P3.S.AS.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p4-quantity-from-stated-difference",
+    "sourcePaper": "207834ffa5a3a566",
+    "sourceParts": [
+      "21"
+    ],
+    "sourcePage": 12,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -5717,6 +5969,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p5-decimal-multiplication-factor-count-round",
+    "level": 5,
+    "title": "Decimal multiplication with factors and rounding",
+    "objective": "Multiply a decimal by a comparison factor and a count, or multiply a decimal by 10 or 100 and round the product.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.DEC.01",
+      "P4.S.DEC.04",
+      "P4.S.DEC.06"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-decimal-multiplication-factor-count-round",
+    "sourcePaper": "aff15b011c1803b5",
+    "sourceParts": [
+      "29"
+    ],
+    "sourcePage": 16,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-decimal-place-value-and-successive-changes",
+    "level": 5,
+    "title": "Decimal differences and successive changes",
+    "objective": "Add and subtract decimals, including place-value quantities, a comparison through a middle amount and two successive decreases.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.DEC.05",
+      "P4.S.DEC.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-decimal-addition-subtraction-successive-changes",
+    "sourcePaper": "547eceff08702cd8",
+    "sourceParts": [
+      "7"
+    ],
+    "sourcePage": 4,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p5-direction-and-rotation",
     "level": 5,
     "title": "Directions and turns",
@@ -5752,6 +6043,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "15"
     ],
     "sourcePage": 28,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-equal-sharing-fraction-combine",
+    "level": 5,
+    "title": "Combine equal shares and fraction midpoints",
+    "objective": "Divide quantities into equal shares, then add fractions or find the fraction halfway between two fractions.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.FRAC.02",
+      "P4.S.FRAC.04"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-equal-sharing-fraction-combine",
+    "sourcePaper": "883238908ee0af18",
+    "sourceParts": [
+      "17"
+    ],
+    "sourcePage": 11,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -5791,6 +6101,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "14"
     ],
     "sourcePage": 8,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-forward-rounding-sums",
+    "level": 5,
+    "title": "Round a sum or add rounded numbers",
+    "objective": "Round a sum to a stated place, or round each number first and add to estimate a total",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.WN.02",
+      "P4.S.WN.03",
+      "P5.S.WN.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-forward-rounding",
+    "sourcePaper": "ab7ed879da32c0e5",
+    "sourceParts": [
+      "26"
+    ],
+    "sourcePage": 11,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-greatest-multiple-below-bound",
+    "level": 5,
+    "title": "Multiples and groups around a bound",
+    "objective": "Use whole-number division to find the greatest or least multiple next to a strict bound, or the number of full groups.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.FACT.03",
+      "P3.S.MD.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-greatest-multiple-below-bound",
+    "sourcePaper": "c509f2306dbbe933",
+    "sourceParts": [
+      "18"
+    ],
+    "sourcePage": 10,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -5850,6 +6199,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "2"
     ],
     "sourcePage": 19,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-missing-cuboid-dimension",
+    "level": 5,
+    "title": "Missing cuboid dimension",
+    "objective": "Find a missing cuboid dimension or water depth by dividing a volume by a base area or by two known dimensions",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P5.S.VOL.03",
+      "P5.S.VOL.04",
+      "P5.S.VOL.05"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-missing-cuboid-dimension",
+    "sourcePaper": "c5b849c02d285800",
+    "sourceParts": [
+      "13"
+    ],
+    "sourcePage": 5,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -5971,6 +6340,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p5-proportional-price-equivalence",
+    "level": 5,
+    "title": "Equal-cost items: find a quantity or an affordable amount",
+    "objective": "Use equal-cost groups to convert between two kinds of item, or to find how many items a budget buys.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.RATE.01",
+      "P5.S.RATE.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-proportional-price-equivalence",
+    "sourcePaper": "9126ea50894ab173",
+    "sourceParts": [
+      "28"
+    ],
+    "sourcePage": 15,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p5-purchase-combination-optimization",
     "level": 5,
     "title": "Choose the least costly purchase",
@@ -6032,6 +6420,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p5-rag-direct-fractional-quantity",
+    "level": 5,
+    "title": "Find the rest using a fraction of a total",
+    "objective": "Multiply a total (a time converted to minutes, or equal groups) by the complementary fraction to find the rest.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.FRAC.05",
+      "P4.S.FRAC.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-direct-fractional-quantity",
+    "sourcePaper": "c1dab0f58ea4113c",
+    "sourceParts": [
+      "26"
+    ],
+    "sourcePage": 13,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p5-rag-overlap-triangle-accounting",
     "level": 5,
     "title": "Account for a shared triangle area",
@@ -6048,6 +6455,27 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "14"
     ],
     "sourcePage": 28,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-rag-part-to-whole-fraction",
+    "level": 5,
+    "title": "Find a part as a fraction of the whole",
+    "objective": "Divide a part by its whole, reading values from a graph or adding category counts, and simplify",
+    "strand": "Statistics",
+    "skillIds": [
+      "P5.S.FRAC.02",
+      "P3.S.FRAC.02",
+      "P3.S.GRAPH.01",
+      "P4.S.GRAPH.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-part-to-whole-fraction",
+    "sourcePaper": "c5b849c02d285800",
+    "sourceParts": [
+      "12"
+    ],
+    "sourcePage": 20,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6086,6 +6514,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "6"
     ],
     "sourcePage": 3,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-rag-recover-whole-from-known-share",
+    "level": 5,
+    "title": "Recover a whole from a known share",
+    "objective": "Use a known share of a whole to recover the whole, then find the requested amount",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.PCT.02",
+      "P5.S.PCT.03",
+      "P5.S.FRAC.05"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-recover-whole-from-known-share",
+    "sourcePaper": "c1dab0f58ea4113c",
+    "sourceParts": [
+      "11"
+    ],
+    "sourcePage": 22,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-rag-two-amounts-percent-changes",
+    "level": 5,
+    "title": "Two amounts with separate percentage changes",
+    "objective": "Use a known difference and separate percentage changes to recover a starting amount.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.PCT.03",
+      "P5.S.PCT.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-two-amounts-separate-percentage-changes",
+    "sourcePaper": "0b57a62d0f9c143e",
+    "sourceParts": [
+      "14"
+    ],
+    "sourcePage": 5,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6189,6 +6656,27 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p5-square-measures-linked-shapes",
+    "level": 5,
+    "title": "Square measurements from linked shapes",
+    "objective": "Recover the side of a square from its area, an equal-perimeter rectangle or an adjacent rectangle, then find a perimeter or an area.",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P3.S.AREA.03",
+      "P3.S.AREA.02",
+      "P4.S.AREA.01",
+      "P5.S.AREA.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-square-measures-from-linked-shapes",
+    "sourcePaper": "3b90a4d326e2b2a4",
+    "sourceParts": [
+      "13"
+    ],
+    "sourcePage": 8,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p5-sum-and-differences",
     "level": 5,
     "title": "Find amounts from totals and differences",
@@ -6224,6 +6712,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "4"
     ],
     "sourcePage": 3,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-tiered-pricing",
+    "level": 5,
+    "title": "Tiered pricing: most items for a budget, and group rental charges",
+    "objective": "Split a quantity or a time across a first rate and a later rate, and use a known budget or group size to find the most items bought or the total paid.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.RATE.02",
+      "P4.S.DEC.05"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-tiered-pricing",
+    "sourcePaper": "af02422b513a47af",
+    "sourceParts": [
+      "8"
+    ],
+    "sourcePage": 22,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6287,6 +6794,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p5-two-value-outcome-mixture",
+    "level": 5,
+    "title": "Two-value outcome mixture",
+    "objective": "Compare the actual money total with an all-one-type baseline and divide the difference by the value change per replacement.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.RATE.02",
+      "P3.S.MONEY.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-two-value-outcome-mixture",
+    "sourcePaper": "3bbb12a93b01cbf5",
+    "sourceParts": [
+      "18"
+    ],
+    "sourcePage": 36,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p5-unchanged-category-after-removal",
     "level": 5,
     "title": "Find what stays and what leaves",
@@ -6304,6 +6830,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "14"
     ],
     "sourcePage": 10,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p5-weighted-category-fractions",
+    "level": 5,
+    "title": "Weighted category fractions",
+    "objective": "Combine fractions of subgroups using group sizes, or work back to an original total.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.FRAC.06",
+      "P5.S.FRAC.05",
+      "P4.S.FRAC.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-weighted-category-fractions",
+    "sourcePaper": "f236829037abfe11",
+    "sourceParts": [
+      "15"
+    ],
+    "sourcePage": 8,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6383,6 +6929,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p6-arc-totals-repeated-units",
+    "level": 6,
+    "title": "Arc totals and repeated circular units",
+    "objective": "Add semicircle, quarter-circle and full-circle wire lengths, including repeated parts and joining pieces",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P6.S.CIRCLE.02",
+      "P6.S.CIRCLE.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-arc-totals-repeated-circular-units",
+    "sourcePaper": "f0eae0eb7d7360ec",
+    "sourceParts": [
+      "2"
+    ],
+    "sourcePage": 34,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p6-capacity-fractional-occupancy",
     "level": 6,
     "title": "Capacity from fractional occupancy",
@@ -6421,6 +6986,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "30"
     ],
     "sourcePage": 16,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6-compass-intersecting-constraints",
+    "level": 6,
+    "title": "Find a place from two compass clues",
+    "objective": "Use two compass-direction clues on a square grid to find a square, then give a direction from it",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P1.S.SHAPE.03",
+      "P5.S.ANGLE.04"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-location-from-intersecting-compass-constraints",
+    "sourcePaper": "c91db26c550252ff",
+    "sourceParts": [
+      "11"
+    ],
+    "sourcePage": 10,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6-complementary-share-count-gaps",
+    "level": 6,
+    "title": "Complementary shares and count gaps",
+    "objective": "Use fractions and percentages of one whole, find the gap between shares, and link a count gap to the total.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.PCT.02",
+      "P5.S.PCT.03",
+      "P6.S.PCT.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-complementary-share-count-gaps",
+    "sourcePaper": "4e88e18ac2b7e71a",
+    "sourceParts": [
+      "28"
+    ],
+    "sourcePage": 14,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6496,6 +7100,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "25"
     ],
     "sourcePage": 17,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6-equilateral-auxiliary-angles",
+    "level": 6,
+    "title": "Equilateral triangles with equal sides in squares and rhombuses",
+    "objective": "Find an unknown angle using 60° angles, equal sides, isosceles triangles and special quadrilateral properties",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P6.S.SHAPE.01",
+      "P5.S.SHAPE.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-equilateral-figures-auxiliary-equal-sides",
+    "sourcePaper": "595c5ba504d9f023",
+    "sourceParts": [
+      "12"
+    ],
+    "sourcePage": 24,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -6789,6 +7412,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p6-rag-polygon-composite-area",
+    "level": 6,
+    "title": "Composite area of squares, rectangles and triangles",
+    "objective": "Combine areas of squares, rectangles and triangles, using given dimensions to find missing lengths and avoid counting an overlap twice.",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P5.S.AREA.02",
+      "P5.S.AREA.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-polygon-composite-area-from-dimensions",
+    "sourcePaper": "7929fb89b48e6135",
+    "sourceParts": [
+      "29"
+    ],
+    "sourcePage": 16,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p6-rag-quadrant-composite-boundaries",
     "level": 6,
     "title": "Perimeter of figures made with quarter-circles",
@@ -6905,6 +7547,45 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p6-rag-union-overlap-area",
+    "level": 6,
+    "title": "Union and overlap area accounting",
+    "objective": "Use the areas of two identical shapes, their overlap and the combined area to find a missing region.",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P5.S.AREA.02",
+      "P5.S.AREA.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-union-overlap-area-accounting",
+    "sourcePaper": "ae2078c5e2699a3d",
+    "sourceParts": [
+      "27"
+    ],
+    "sourcePage": 24,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6-ratio-change-unchanged-reference",
+    "level": 6,
+    "title": "Ratio changes with an unchanged reference",
+    "objective": "Use a quantity that does not change to line up a starting ratio with a final ratio, then find an increase, a starting total or the unchanged amount.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P6.S.RATIO.01",
+      "P6.S.RATIO.02",
+      "P6.S.RATIO.04"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-ratio-change-with-unchanged-reference",
+    "sourcePaper": "bed3d830afcc8e93",
+    "sourceParts": [
+      "13"
+    ],
+    "sourcePage": 37,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p6-ratio-displayed-values",
     "level": 6,
     "title": "Ratios from displayed or measured values",
@@ -6978,6 +7659,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "19"
     ],
     "sourcePage": 15,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6-related-semicircle-boundaries",
+    "level": 6,
+    "title": "Perimeter of figures made from related semicircles",
+    "objective": "Find the diameters or radii of related semicircles from the arrangement, then add the exposed arcs and straight edges.",
+    "strand": "Measurement & Geometry",
+    "skillIds": [
+      "P6.S.CIRCLE.02",
+      "P6.S.CIRCLE.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-related-semicircle-boundary-perimeter",
+    "sourcePaper": "c30d5b96813b5c1a",
+    "sourceParts": [
+      "14"
+    ],
+    "sourcePage": 7,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -7097,6 +7797,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-p6-weighted-component-shading",
+    "level": 6,
+    "title": "Shaded fraction of a figure made from parts",
+    "objective": "Use ratios and fractions of the parts to find what fraction of a whole figure is shaded",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P6.S.RATIO.05",
+      "P5.S.FRAC.06"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-weighted-component-shading",
+    "sourcePaper": "b13300ac1b1bebc0",
+    "sourceParts": [
+      "30"
+    ],
+    "sourcePage": 17,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-p6-whole-from-difference-between-shares",
     "level": 6,
     "title": "Find the whole from a difference between shares",
@@ -7115,6 +7834,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "4"
     ],
     "sourcePage": 22,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-p6s-rag-linked-ratio-quantities",
+    "level": 6,
+    "title": "Find quantities from linked ratios",
+    "objective": "Link ratios through a shared term, value one unit from a known amount and find the requested quantity",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P6.S.RATIO.01",
+      "P6.S.RATIO.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-linked-ratio-quantities",
+    "sourcePaper": "29ba7702443df0b7",
+    "sourceParts": [
+      "9"
+    ],
+    "sourcePage": 8,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -8210,6 +8948,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-rag-p4-decimal-to-simplest-mixed-number",
+    "level": 4,
+    "title": "Write a decimal as a simplest mixed number",
+    "objective": "Write a decimal greater than 1 as a mixed number whose fraction part is in simplest form.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.DEC.08",
+      "P4.S.FRAC.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p4-decimal-to-simplest-mixed-number",
+    "sourcePaper": "818c4da301086867",
+    "sourceParts": [
+      "24"
+    ],
+    "sourcePage": 9,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-rag-p4-descending-whole-numbers",
     "level": 4,
     "title": "Order five-digit numbers from largest to smallest",
@@ -8586,6 +9343,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "30"
     ],
     "sourcePage": 11,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-rag-p4-missing-category-total",
+    "level": 4,
+    "title": "Find the missing part of a combined total",
+    "objective": "Work out the known part of a total, subtract it, then divide to find a missing count, amount per month or unit price.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.MD.03",
+      "P4.S.DEC.05",
+      "P4.S.DEC.06"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p4-missing-category-in-combined-total",
+    "sourcePaper": "d93abda5b1975a1c",
+    "sourceParts": [
+      "38"
+    ],
+    "sourcePage": 18,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -9383,6 +10160,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-rag-p5-container-mass-fill",
+    "level": 5,
+    "title": "Container mass and fill fractions",
+    "objective": "Use the mass of part of the contents, or two known totals, to find the empty container mass or the total at a new fill fraction.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.FRAC.05",
+      "P5.S.DEC.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-container-mass-fill-fractions",
+    "sourcePaper": "0cc2458871b29a60",
+    "sourceParts": [
+      "20"
+    ],
+    "sourcePage": 9,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-rag-p5-count-ratios-total-value",
     "level": 5,
     "title": "Find counts and amounts using equal groups",
@@ -10022,6 +10818,26 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-rag-p5-mass-unit-rate-scaling",
+    "level": 5,
+    "title": "Mass of a different number of identical items",
+    "objective": "Find the mass of one identical item from a total mass, then scale to a different number of items, converting between kg and g when needed.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.RATE.01",
+      "P5.S.RATE.02",
+      "P5.S.DEC.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-unit-rate-scaling",
+    "sourcePaper": "8b4fb3006fde87bd",
+    "sourceParts": [
+      "4"
+    ],
+    "sourcePage": 5,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-rag-p5-measured-part-of-whole",
     "level": 5,
     "title": "Percentages of measurements",
@@ -10097,6 +10913,24 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "4"
     ],
     "sourcePage": 6,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-rag-p5-mixed-operation-evaluation",
+    "level": 5,
+    "title": "Evaluate a mixed-operation expression",
+    "objective": "Use the order of operations and brackets to find the value of an expression with addition, subtraction, multiplication and division, working left to right at the same level.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.WN.03"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-evaluate-mixed-operation-expressions",
+    "sourcePaper": "f0230949f4d8139c",
+    "sourceParts": [
+      "16"
+    ],
+    "sourcePage": 9,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -11016,6 +11850,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-rag-p6-average-fixed-count-changes",
+    "level": 6,
+    "title": "Fixed-count changes and corrections to an average",
+    "objective": "Use total change = number of changed values × change in each value to find a group size, an original mark or a revised average.",
+    "strand": "Statistics",
+    "skillIds": [
+      "P6.S.AVG.01",
+      "P6.S.AVG.02"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-average-fixed-count-changes-corrections",
+    "sourcePaper": "ff89a9221e46f71a",
+    "sourceParts": [
+      "12"
+    ],
+    "sourcePage": 24,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-rag-p6-complement-of-whole-based-allocations",
     "level": 6,
     "title": "Find what is left after fractions of a whole are taken away",
@@ -11053,6 +11906,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "14"
     ],
     "sourcePage": 7,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-rag-p6-fraction-add-subtract-conversion",
+    "level": 6,
+    "title": "Add and subtract fractions, including grams to kilograms",
+    "objective": "Use common denominators to add and subtract fractions or mixed numbers, including a remainder given in grams, and give the answer in simplest form.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P4.S.FRAC.04",
+      "P5.S.FRAC.04"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-fraction-add-subtract-conversion",
+    "sourcePaper": "8075b80e2358cbe3",
+    "sourceParts": [
+      "26"
+    ],
+    "sourcePage": 19,
     "sourceMappingStatus": "unaudited"
   },
   {
@@ -11677,6 +12549,27 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
     "sourceMappingStatus": "unaudited"
   },
   {
+    "parameter": "rag-sales-from-derived-quantities",
+    "level": 6,
+    "title": "Find sales from percentages, fractions, averages and totals",
+    "objective": "Recover the number sold from an unsold percentage, a chain of fractions, an average or the total takings, then use takings = number sold × price.",
+    "strand": "Statistics",
+    "skillIds": [
+      "P5.S.PCT.03",
+      "P5.S.FRAC.05",
+      "P5.S.RATE.02",
+      "P6.S.AVG.01"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p6-sales-from-derived-quantities",
+    "sourcePaper": "ae2078c5e2699a3d",
+    "sourceParts": [
+      "50"
+    ],
+    "sourcePage": 37,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
     "parameter": "rag-simple-purchase-equation",
     "level": 6,
     "title": "Solve a simple purchase problem",
@@ -11694,6 +12587,25 @@ export const RAG_PATTERNS:AdaptedPaperPattern[]=[
       "27"
     ],
     "sourcePage": 15,
+    "sourceMappingStatus": "unaudited"
+  },
+  {
+    "parameter": "rag-tiered-financial-schedules",
+    "level": 5,
+    "title": "Tiered tax and interest schedules",
+    "objective": "Choose the band that applies, then use a fixed amount plus a percentage to find tax or interest, or work back from the tax to the income.",
+    "strand": "Number & Algebra",
+    "skillIds": [
+      "P5.S.PCT.03",
+      "P5.S.PCT.04"
+    ],
+    "icon": "✦",
+    "canonicalPatternId": "p5-tiered-financial-schedules",
+    "sourcePaper": "78748cea33e71976",
+    "sourceParts": [
+      "13"
+    ],
+    "sourcePage": 23,
     "sourceMappingStatus": "unaudited"
   },
   {

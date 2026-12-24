@@ -1,5 +1,6 @@
 import {Rng,hashString} from '../../engine/random';
-import {makeQuestion,type Question,type Proof} from '../generate';
+import {makeBaseQuestion as makeQuestion} from './baseQuestions';
+import {type Question,type Proof} from '../generate';
 import type {Activity,GameKind} from '../catalog';
 import {makeP3Raffles2025} from './p3Raffles2025';
 import {makeBatch3Upper} from './batch3Upper';

@@ -118,12 +118,13 @@ describe('On-demand original practice papers',()=>{
   // The adapted paper adds genuine parallel-segment arrangements to the P3 lines pool.
   expect(practicePaperTopics(3,'standard').some(t=>t.id==='LINES')).toBe(true);
   // Grid symmetry tasks now supply enough distinct figures for a focused paper.
-  expect(practicePaperTopics(4,'standard').find(t=>t.id==='SYM')?.maxCount).toBe(6);
-  expect(practicePaperTopics(5,'foundation').some(t=>t.id==='LINES')).toBe(false);
-  expect(practicePaperTopics(1,'standard').find(t=>t.id==='LENGTH')!.maxCount).toBe(6);
-  // Census-built RAG shape families (Nov 2026) give P2 shapes enough distinct families for a 12-question paper;
+  expect(practicePaperTopics(4,'standard').find(t=>t.id==='SYM')?.maxCount).toBeGreaterThanOrEqual(6);
+  // The December 2026 line exercises add everyday and property questions, enough for a focused set.
+  expect(practicePaperTopics(5,'foundation').some(t=>t.id==='LINES')).toBe(true);
+  expect(practicePaperTopics(1,'standard').find(t=>t.id==='LENGTH')!.maxCount).toBeGreaterThanOrEqual(6);
+  // Census-built and library shape types (Nov and Dec 2026) give P2 shapes enough distinct families for a full paper;
   // the loop below still builds every advertised size and checks the questions are distinct.
-  expect(practicePaperTopics(2,'standard').find(t=>t.id==='SHAPE')!.maxCount).toBe(12);
+  expect(practicePaperTopics(2,'standard').find(t=>t.id==='SHAPE')!.maxCount).toBeGreaterThanOrEqual(18);
   expect(generatePracticePaper({...request(3),topic:'LINES'}).items).toHaveLength(6);
   expect(()=>generatePracticePaper({...request(1),topic:'LENGTH',count:18})).toThrow(PracticePaperCapacityError);
   expect(generatePracticePaper({...request(1),topic:'LENGTH',count:6}).items).toHaveLength(6);

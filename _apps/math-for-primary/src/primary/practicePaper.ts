@@ -3,16 +3,18 @@ import {solutionFrames} from '../media/solution';
 import type {Track} from '../school/curriculum';
 import {ACTIVITIES,type Activity} from './catalog';
 import {makeQuestion,type Question} from './generate';
+import {composeSchoolPaper,questionCount,schoolFormat,type PaperSection} from './schoolPaper';
 import {paperReasoningFamily,paperResponseForm,paperCompositionGroup,paperBlueprint} from './paperBlueprints';
 
 /** Bump when the source schedule, seeded draws or question semantics change. */
-export const PRACTICE_PAPER_VERSION=14;
+export const PRACTICE_PAPER_VERSION=15;
 export const PRACTICE_PAPER_COUNTS=[6,12,18] as const;
 export type PracticePaperCount=typeof PRACTICE_PAPER_COUNTS[number];
-export interface PaperRequest {level:number;track:Track;count:PracticePaperCount;topic:string;seed:number}
+export interface PaperRequest {level:number;track:Track;/** 0 means a whole school-style paper; `topic` then names its format. */
+ count:PracticePaperCount|0;topic:string;seed:number}
 export interface PracticePaperTopic {id:string;title:string;activityCount:number;paperFamilyCount:number;structureCount:number;responseTypeCount:number;repeatedStructurePractice:boolean;maxCount:PracticePaperCount}
-export interface PracticePaperItem {number:number;activity:Activity;question:Question}
-export interface PracticePaper {version:number;code:string;request:PaperRequest;items:PracticePaperItem[];diversity:{structureCount:number;responseTypeCount:number;repeatedStructures:number}}
+export interface PracticePaperItem {number:number;activity:Activity;question:Question;marks?:number}
+export interface PracticePaper {version:number;code:string;request:PaperRequest;items:PracticePaperItem[];sections?:PaperSection[];diversity:{structureCount:number;responseTypeCount:number;repeatedStructures:number}}
 export interface RestoredPracticePaper {paper:PracticePaper;answers:(string|null)[];cursor:number}
 
 const TOPIC_NAMES:Record<string,string>={WN:'Whole numbers',AS:'Adding and subtracting',MD:'Multiplying and dividing',FACT:'Factors and multiples',FRAC:'Fractions',MONEY:'Money',DEC:'Decimals',PCT:'Percentages',RATE:'Rate',RATIO:'Ratio',ALG:'Algebra',LENGTH:'Length',MEASURE:'Measurement',TIME:'Time',AREA:'Area and perimeter',VOL:'Volume',ANGLE:'Angles',LINES:'Lines',SYM:'Symmetry',SHAPE:'Shapes',SOLID:'Solid shapes',CIRCLE:'Circles',GRAPH:'Graphs',AVG:'Averages'};
@@ -65,6 +67,11 @@ export function practicePaperTopics(level:number,track:Track,activities:Activity
 
 function checkedRequest(input:PaperRequest,activities:Activity[]):PaperRequest{
  if(!input||!validPath(input.level,input.track))throw new RangeError('Choose P1–P6 Standard, or P5–P6 Foundation.');
+ if(input.count===0){
+  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>0xffffffff)throw new RangeError('The paper seed must be a whole number from 0 to 4294967295.');
+  const topic=String(input.topic).toUpperCase();if(!schoolFormat(input.level,input.track,topic))throw new RangeError('This paper format is not available for the selected level and course.');
+  return {level:input.level,track:input.track,count:0,topic,seed:input.seed};
+ }
  if(!PRACTICE_PAPER_COUNTS.includes(input.count))throw new RangeError('Choose a paper with 6, 12 or 18 questions.');
  if(!Number.isInteger(input.seed)||input.seed<0||input.seed>0xffffffff)throw new RangeError('The paper seed must be a whole number from 0 to 4294967295.');
  const topic=typeof input.topic==='string'?(input.topic.toLowerCase()==='mixed'?'mixed':input.topic.toUpperCase()):'';
@@ -81,10 +88,10 @@ function codeFor(request:PaperRequest){
 export function serializePracticePaper(request:PaperRequest,activities:Activity[]=ACTIVITIES):string{return codeFor(checkedRequest(request,activities));}
 export function parsePracticePaperCode(code:string,activities:Activity[]=ACTIVITIES):PaperRequest|null{
  if(typeof code!=='string')return null;
- const normalized=code.trim().toUpperCase(),m=/^SGM(\d+)-P([1-6])([SF])-(6|12|18)-([A-Z]+)-([0-9A-Z]{1,7})-([0-9A-Z]{1,7})$/.exec(normalized);
+ const normalized=code.trim().toUpperCase(),m=/^SGM(\d+)-P([1-6])([SF])-(0|6|12|18)-([A-Z]+)-([0-9A-Z]{1,7})-([0-9A-Z]{1,7})$/.exec(normalized);
  if(!m||Number(m[1])!==PRACTICE_PAPER_VERSION)return null;
  try{
-  const request=checkedRequest({level:Number(m[2]),track:m[3]==='F'?'foundation':'standard',count:Number(m[4]) as PracticePaperCount,topic:m[5]==='MIX'?'mixed':m[5],seed:parseInt(m[6],36)},activities);
+  const request=checkedRequest({level:Number(m[2]),track:m[3]==='F'?'foundation':'standard',count:Number(m[4]) as PracticePaperCount|0,topic:m[5]==='MIX'?'mixed':m[5],seed:parseInt(m[6],36)},activities);
   return codeFor(request)===normalized?request:null;
  }catch{return null;}
 }
@@ -131,16 +138,26 @@ export class PracticePaperCapacityError extends Error {
  constructor(available:number,structureCount?:number){super(structureCount===undefined?`This topic produced only ${available} different questions. Choose a shorter paper or Mixed practice.`:`This topic has ${structureCount} task structure${structureCount===1?'':'s'}. Choose a shorter paper or Mixed practice for more variety.`);this.name='PracticePaperCapacityError';this.available=available;this.structureCount=structureCount;}
 }
 
+const paperItem=(code:string,activity:Activity,q:Question,slot:number):PracticePaperItem=>{
+ const workedSteps=q.workedSteps??solutionFrames(q).map(f=>({text:f.text,equation:f.equation,picture:f.model??q.picture}));
+ return {number:slot+1,activity,question:{...q,key:`paper:${code}:${slot}`,sourceActivityId:activity.id,workedSteps}};
+};
+const schoolCache=new WeakMap<Activity[],Map<string,PracticePaper>>();
+function schoolPaper(request:PaperRequest,code:string,activities:Activity[]):PracticePaper{
+ let cache=schoolCache.get(activities);if(!cache){cache=new Map();schoolCache.set(activities,cache);}const known=cache.get(code);if(known)return known;
+ const {items,sections}=composeSchoolPaper(schoolFormat(request.level,request.track,request.topic)!,code,sourcesFor(request.level,request.track,activities));
+ const made=items.map((x,i)=>({...paperItem(code,x.activity,x.question,i),marks:x.marks})),structures=new Set(made.map(({activity,question})=>paperReasoningFamily(activity,question)));
+ const paper={version:PRACTICE_PAPER_VERSION,code,request,items:made,sections,diversity:{structureCount:structures.size,responseTypeCount:new Set(made.map(({question})=>paperResponseForm(question))).size,repeatedStructures:made.length-structures.size}};
+ if(cache.size>8)cache.clear();cache.set(code,paper);return paper;
+}
 /** No storage, clock or random global: a code always regenerates the same paper in this version. */
 export function generatePracticePaper(input:PaperRequest,activities:Activity[]=ACTIVITIES):PracticePaper{
  const request=checkedRequest(input,activities),code=codeFor(request);
+ if(request.count===0)return schoolPaper(request,code,activities);
  const pool=sourcesFor(request.level,request.track,activities).filter(a=>request.topic==='mixed'||topicOf(a)===request.topic);
  const bank=topicBank(pool,activities),seen=new Set<string>(),items:PracticePaperItem[]=[],r=new Rng(hashString(`${code}:families`));
  const familyOrder=new Map(r.shuffle([...bank.families]).map(([family,profiles])=>[family,r.shuffle(profiles)]));
- const item=(activity:Activity,q:Question,slot:number):PracticePaperItem=>{
-  const workedSteps=q.workedSteps??solutionFrames(q).map(f=>({text:f.text,equation:f.equation,picture:f.model??q.picture}));
-  return {number:slot+1,activity,question:{...q,key:`paper:${code}:${slot}`,sourceActivityId:activity.id,workedSteps}};
- };
+ const item=(activity:Activity,q:Question,slot:number)=>paperItem(code,activity,q,slot);
  for(let slot=0;slot<request.count;slot++){
   let selected:PracticePaperItem|undefined;
   for(const [family,profiles] of rankedFamilies(items,familyOrder,request)){
@@ -167,9 +184,10 @@ export function generatePracticePaper(input:PaperRequest,activities:Activity[]=A
  return {version:PRACTICE_PAPER_VERSION,code,request,items,diversity:{structureCount:structures.size,responseTypeCount:forms.size,repeatedStructures:items.length-structures.size}};
 }
 
+const expectedCount=(r:PaperRequest)=>r.count||questionCount(schoolFormat(r.level,r.track,r.topic)!);
 /** Save answers separately from the seed/code; the full paper is reproducible and never stores score claims. */
 export function serializePaperResume(paper:PracticePaper,answers:(string|null)[],cursor:number):string{
- if(paper.version!==PRACTICE_PAPER_VERSION||paper.code!==codeFor(paper.request)||paper.items.length!==paper.request.count)throw new RangeError('Invalid paper snapshot.');
+ if(paper.version!==PRACTICE_PAPER_VERSION||paper.code!==codeFor(paper.request)||paper.items.length!==expectedCount(paper.request))throw new RangeError('Invalid paper snapshot.');
  if(answers.length!==paper.items.length||answers.some(a=>a!==null&&typeof a!=='string'))throw new RangeError('Save one answer or null for each question.');
  if(!Number.isInteger(cursor)||cursor<0||cursor>paper.items.length)throw new RangeError('Invalid paper position.');
  return JSON.stringify({version:PRACTICE_PAPER_VERSION,code:paper.code,answers,cursor,fingerprints:paper.items.map(item=>resumeFingerprint(item.question))});
@@ -182,7 +200,7 @@ export function restorePaperResume(serialized:string,activities:Activity[]=ACTIV
   const s=saved as Record<string,unknown>;
   if(s.version!==PRACTICE_PAPER_VERSION||typeof s.code!=='string'||!Array.isArray(s.answers)||!Array.isArray(s.fingerprints)||!Number.isInteger(s.cursor))return null;
   const request=parsePracticePaperCode(s.code,activities);if(!request)return null;
-  const count=request.count,cursor=s.cursor as number;
+  const count=expectedCount(request),cursor=s.cursor as number;
   if(s.answers.length!==count||s.fingerprints.length!==count||cursor<0||cursor>count||s.answers.some(a=>a!==null&&typeof a!=='string'))return null;
   const paper=generatePracticePaper(request,activities),fingerprints=s.fingerprints as unknown[];
   if(paper.items.some((item,i)=>fingerprints[i]!==resumeFingerprint(item.question)))return null;

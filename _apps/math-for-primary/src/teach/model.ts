@@ -1,6 +1,7 @@
 import type {SceneTool,FoundationTool} from './tools/LessonScene';
 import type {GeometryTool} from './tools/GeometryWorkbench';
 import type {ColumnTool} from './tools/columnArithmetic';
+import type {HandsTool} from './tools/Hands';
 import type {Picture} from '../primary/generate';
 import type { Track } from '../school/curriculum';
 /**
@@ -22,7 +23,7 @@ export type Tool=(
  |{kind:'fraction-pieces';widths:number[];selected:number[];shape?:'strip'|'circle'}
  |{kind:'focus';source:Tool;rotate:number;caption:string}
  |SceneTool|FoundationTool
- |GeometryTool|ColumnTool
+ |GeometryTool|ColumnTool|HandsTool
  |{kind:'net-model';shape:'cube'|'cuboid'|'triangular prism'|'square pyramid'}
  |{kind:'diagram';picture:Picture;caption:string}
  |{kind:'table';headers:string[];rows:string[][];caption:string}
@@ -42,6 +43,7 @@ export type Tool=(
  |{kind:'balance';left:{x:number;n:number};right:{x:number;n:number};xValue:number;letter?:string}) & {hideValue?:boolean};
 export type ToolKind=Tool['kind'];
 export const TOOL_LABEL:Record<ToolKind,string>={
+ hands:'Hands-on model',
  'column-algorithm':'Written calculation',
  'join-parts':'Joining groups','take-away':'Taking-away counters','triangle-pair':'Matching triangles','fraction-pieces':'Equal pieces',focus:'A different view',scene:'Picture model','foundation-visual':'Objects and counters',geometry:'Geometry workbench','net-model':'Foldable net',diagram:'Diagram',table:'Table',counters:'Ten frames',bond:'Number bond',bar:'Bar model',line:'Number line',groups:'Equal groups',array:'Array',share:'Sharing board',fractions:'Fraction strips',place:'Place-value chart',hundred:'Hundred grid',percent:'Percentage bar',ratio:'Ratio bars',balance:'Algebra balance'
 };
@@ -73,11 +75,21 @@ export interface Item {
 export type Gen=(seed:number,index:number)=>Item;
 export interface Why {question:string;answer:string;tool?:Tool}
 export interface RevealStep {narration?:string;caption?:string;because?:string;wonder?:{question:string;answer:string};text:string;math?:string;tool?:Tool;ask?:{prompt:string;answer:string;choices?:string[];exact?:boolean;unit?:string;hint?:string;wrong?:Record<string,string>}}
+/** One hands-on challenge. It is right when the model matches `done`, or passes `goal` when there is more than one good answer. */
+export interface PlayRound {ask:string;/** Something to look at beside the model: the graph, table or drawing the round is about. */see?:Tool;tool:Tool;done?:Tool;goal?:(t:Tool)=>boolean;
+ /** What the child has just found out. */
+ yes:string;hint:string}
 export interface StageFlow {phase:'watch'|'together'|'try'|'check';label:string;transition:string;carry?:string}
-export type Stage=({flow?:StageFlow;actionLabel?:string}&(
+export type Stage=({flow?:StageFlow;actionLabel?:string;
+ /** Which part of the lesson this screen belongs to. Set by `reshape` in arc.ts. */
+ chapter?:'warm'|'see'|'do'|'turn'|'show'}&(
 
  |{kind:'readiness';title:string;text?:string;items:Item[];booster:{text:string;math?:string;tool?:Tool}[]}
  |{kind:'hook';title:string;text:string;tool?:Tool;caption?:string;next?:string}
+ /** Find out by doing: small challenges on a model, before anything is explained. Added when the lesson is played. */
+ |{kind:'play';title:string;rounds:PlayRound[]}
+ /** Practice that climbs from easy to school-paper questions. Added when the lesson is played. */
+ |{kind:'climb';title:string;reminder?:{text:string;tool?:Tool}}
  |{kind:'explore';title:string;text:string;tool:Tool;goal:(t:Tool)=>boolean;goalHint:string;success:string}
  |{kind:'notice';title:string;text:string;tool?:Tool;options:{text:string;correct:boolean;reply:string}[]}
  |{kind:'connect';title:string;text?:string;rows:{text:string;math?:string;tool?:Tool}[]}
@@ -85,7 +97,9 @@ export type Stage=({flow?:StageFlow;actionLabel?:string}&(
  |{kind:'worked';title:string;problem:string;tool?:Tool;steps:RevealStep[]}
  |{kind:'reflect';title:string;text:string;tool?:Tool;prompts:string[];explanation:string[];transfer:string}
  /** `challenge` marks the multi-step stretch problems, offered after the lesson rather than inside it. */
- |{kind:'practice';mode:'guided'|'independent';title:string;text?:string;gen:Gen;count:number;challenge?:boolean}
+ |{kind:'practice';mode:'guided'|'independent';title:string;text?:string;gen:Gen;count:number;challenge?:boolean;
+  /** How many of the last questions are word problems. */
+  stories?:number}
  |{kind:'apply';title:string;text?:string;gen:Gen;count:number}
  |{kind:'reason';title:string;text?:string;items:Item[]}
  |{kind:'mastery';title:string;text?:string;gens:{facet:Facet;gen:Gen}[]}
@@ -103,6 +117,8 @@ export const WORLDS:Record<WorldId,{title:string;blurb:string}>={
  'algebra-academy':{title:'Algebra Academy',blurb:'Unknowns, expressions and equations'},
 };
 export interface Lesson {
+ /** “By the end, you can …”: what this lesson is for, in the child's words. */
+ outcome?:string;
  revision?:string;mission?:{goal:string;question:string;connection:string;pictureExample?:string};
  /** Lowercase letters, digits and hyphens; stored as `learn.<id>` in progress. */
  id:string;level:number;track:Track|'both';world:WorldId;title:string;minutes:number;

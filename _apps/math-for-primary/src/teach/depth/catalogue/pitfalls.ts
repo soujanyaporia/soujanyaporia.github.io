@@ -39,7 +39,7 @@ const MD:Rule[]=[
  [/division symbol/,P('Reading the symbol backwards','The number being shared is written first. “Share 20 among 5” is 20 ÷ 5, not 5 ÷ 20.')],
  [/remainder/,P('Ignoring what is left over','The situation decides what to do with the remainder. If 23 pupils need boats holding 4, the answer is 6 boats, because the 3 left still need one.')],
  [/table|related|recall/,P('Learning each fact separately','One array gives four facts. 6 × 7 = 42 also tells us 7 × 6 = 42, 42 ÷ 6 = 7 and 42 ÷ 7 = 6.')],
- [/multiply up to|multiply and divide up to/,P('Forgetting to carry into the next place','Each place is multiplied, and anything over nine moves on. 570 × 3 is 1710: the 21 tens become 1 hundred and 1 ten.')],
+ [/multiply up to|multiply and divide up to/,P('Forgetting to carry into the next place','Each place is multiplied, and anything over nine moves on. 570 × 3 is 1710: the 21 tens become 2 hundreds and 1 ten.')],
  [/divide up to/,P('Dropping a zero in the answer','Every place of the dividend produces a digit. 618 ÷ 6 is 103, not 13, because the tens place gives a zero.')],
  [/three digits by two digits/,P('Forgetting the second row’s place','The tens digit multiplies into tens. For 402 × 67, the 6 contributes 60 × 402, so its partial product ends in a zero.')],
  [/10, 100|powers|multiples/,P('Adding a zero','Multiplying by 10 moves every digit one place left. 4.3 × 10 is 43, and 200 ÷ 100 is 2 rather than “200 with zeros removed”.')],

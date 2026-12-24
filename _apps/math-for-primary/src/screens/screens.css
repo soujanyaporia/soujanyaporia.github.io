@@ -17,8 +17,8 @@
   align-items: center;
   gap: 12px;
   font-size: clamp(1.2rem, 2.2vw, 1.45rem);
-  font-weight: 900;
-  letter-spacing: -0.01em;
+  font-weight:600;
+  
 }
 
 .home-meta {
@@ -41,15 +41,15 @@
 
 .hello h1 {
   font-size: clamp(2rem, 4.4vw, 3rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-weight:600;
+  
   line-height: 1.1;
 }
 
 .hello p {
   margin-top: 4px;
   font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 750;
+  font-weight:600;
   color: var(--ink-2);
 }
 
@@ -89,12 +89,12 @@
 
 .continue-text strong {
   font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.2;
 }
 
 .continue-text .muted {
-  font-weight: 700;
+  font-weight:600;
 }
 
 .continue-btn {
@@ -160,14 +160,14 @@
   position: relative;
   margin-top: 16px;
   font-size: 1.35rem;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.2;
 }
 
 .tile-text {
   position: relative;
   font-size: 1rem;
-  font-weight: 750;
+  font-weight:600;
   color: var(--ink-2);
 }
 
@@ -176,7 +176,7 @@
   right: -6px;
   top: -30px;
   font-size: 150px;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1;
   color: var(--tone-soft);
   pointer-events: none;
@@ -238,18 +238,18 @@
   background: var(--tone);
   color: #fff;
   font-size: 1.4rem;
-  font-weight: 900;
+  font-weight:600;
   box-shadow: 0 4px 0 var(--tone-edge);
 }
 
 .unit-head h2 {
   font-size: 1.35rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .unit-head p {
   font-size: 0.98rem;
-  font-weight: 700;
+  font-weight:600;
   color: var(--ink-2);
 }
 
@@ -283,7 +283,7 @@
   background: var(--tone-soft);
   color: var(--tone-ink);
   font-size: 1.25rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .lesson-card.is-done .lesson-num {
@@ -310,13 +310,13 @@
 
 .lesson-info strong {
   font-size: 1.12rem;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.25;
 }
 
 .lesson-info span {
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight:600;
   line-height: 1.3;
   color: var(--ink-2);
 }
@@ -333,7 +333,7 @@
   border-radius: 999px;
   background: var(--tone);
   color: #fff;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .lesson-arrow {
@@ -384,20 +384,20 @@
 
 .topic-title {
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .topic-pattern {
   margin-bottom: auto;
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight:600;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 
 .topic-pattern.words {
   font-size: 1.05rem;
-  font-weight: 750;
+  font-weight:600;
 }
 
 .pips {
@@ -424,7 +424,7 @@
 
 .pips-label {
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight:600;
   color: var(--ink-3);
 }
 
@@ -443,7 +443,7 @@
 
 .setup-pattern {
   font-size: clamp(2.2rem, 5vw, 3.2rem);
-  font-weight: 900;
+  font-weight:600;
 }
 
 .setup-pattern.words {
@@ -453,7 +453,7 @@
 .setup-lead {
   max-width: 520px;
   font-size: 1.25rem;
-  font-weight: 750;
+  font-weight:600;
   color: var(--ink-2);
 }
 
@@ -495,12 +495,12 @@
 
 .level-chip strong {
   font-size: 1.1rem;
-  font-weight: 900;
+  font-weight:600;
 }
 
 .level-chip span {
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight:600;
   color: var(--ink-3);
 }
 
@@ -561,13 +561,13 @@
 
 .progress-stat strong {
   font-size: 1.9rem;
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.1;
 }
 
 .progress-stat span {
   font-size: 0.92rem;
-  font-weight: 750;
+  font-weight:600;
   color: var(--ink-2);
 }
 
@@ -602,7 +602,7 @@
 
 .chip-pattern {
   color: var(--ink-3);
-  font-weight: 900;
+  font-weight:600;
 }
 
 .skill-groups {
@@ -614,9 +614,7 @@
 .skill-group h3 {
   margin-bottom: 2px;
   font-size: 0.92rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight:600;
   color: var(--tone-ink);
 }
 
@@ -640,12 +638,12 @@
 }
 
 .skill-name strong {
-  font-weight: 850;
+  font-weight:600;
 }
 
 .skill-pattern {
   font-size: 0.95rem;
-  font-weight: 900;
+  font-weight:600;
   color: var(--ink-3);
 }
 
@@ -653,7 +651,7 @@
   min-width: 84px;
   text-align: right;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight:600;
   color: var(--ink-3);
 }
 
@@ -665,7 +663,7 @@
 }
 
 .grownup-facts p {
-  font-weight: 700;
+  font-weight:600;
 }
 
 .grownups .settings {
@@ -709,12 +707,12 @@
 }
 
 .toggle-text strong {
-  font-weight: 900;
+  font-weight:600;
 }
 
 .toggle-text span {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight:600;
   color: var(--ink-3);
 }
 

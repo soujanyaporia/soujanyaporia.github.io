@@ -1,5 +1,25 @@
 # Current checkpoint — paper variety across P1–P6, 5 November 2026
 
+## 24 December 2026: paper library, school papers and lesson review
+
+- 443 new question types (P1 13, P2 24, P3 30, P4 91, P5 39, P6 246). By the 60-paper sample, types that cover 91% of questions now have a generator, up from 75% (P6: 46% to 86%). This counts a type as covered when it has a generator; a rare variant inside it may still be missing.
+- About 443,000 generated questions compared with an independent solution: no disagreement on answers. The deep run found one question with two possible answers and one with a negative salary; both are fixed. One question of every type was also read by hand.
+- Every one of the lessons for P1 to P6 Standard was read in a teaching review: 240 findings, about 200 changed. The Foundation lessons share most templates but were not reviewed separately.
+- Not checked: Safari and Firefox, real phones, printing a whole school paper, and a review by a teacher or with children.
+
+## 24 December 2026: rebuild
+
+Checked locally. Not deployed. No teacher or child has reviewed it.
+
+- **Automated tests:** the app suite, the 690 imported paper-pattern files (2,151 tests) and the school API suite (9 tests).
+- **Generated questions:** 96,000 core questions checked for accepted answers, proofs, a single correct choice, mistakes that are really mistakes, and clues that do not reveal the answer. A smaller version runs in `src/primary/core/core.test.ts`.
+- **Lessons:** clues that gave the answer fell from 280 (in 55 lessons) to 0, and questions with a repeated clue from 216 to 0, over one sampled attempt per lesson. `src/teach/clues.test.ts` checks two more seeds.
+- **Narration:** 272 of 272 walkthroughs have a matching recording. Two were missing before and were recorded locally with the approved voice.
+- **In the browser:** one full lesson and one full practice set played to the finish screen; 41 routes swept at 375 px for sideways overflow; the main screens looked at in 1280, 1024 and 375 px.
+- **Not checked:** Safari, Firefox, real phones and tablets, screen readers, printing a paper, and school sign-in against the live service.
+- **Fixed on the way:** fraction pieces had no visible dividers, typing examples could match the answer, and "rounded to 0 decimal places".
+
+
 This supersedes older checkpoints. The latest user correction is global: papers must contain different reasoning types, not many numeric variants of the same template. The user has explicitly deferred exhaustive source verification in favour of implementation. Preserve short, complete wording, necessary mathematical figures, touch controls, one final check action, and Voice A.
 
 Implemented: structure-first paper scheduling across all P1–P6 Standard and P5–P6 Foundation paths, numerical/answer-control aliases collapsed, topic balancing before strand balancing, honest short-topic repetition notices and size caps, deterministic version9 codes/resume. No repeated reasoning family is selected while an unused suitable family remains. Topic caps are soft; P1 can need four whole-number items to retain18 distinct families. Source-style composition uses twelve inventoried local paper references; it is not inferred from all2,406 papers.

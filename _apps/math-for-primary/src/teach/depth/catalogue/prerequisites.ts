@@ -28,7 +28,7 @@ export function prerequisite(p:PlanEntry):Stage{
  else if(c==='PCT'){item=parts();link='A percentage also describes equal parts of a whole; its whole is split into one hundred parts.';}
  else if(c==='RATIO'||c==='RATE'||c==='AVG'){item=equal();link=c==='RATIO'?'Equal-sized units let us compare shares.':c==='RATE'?'A rate describes the amount in one equal unit.':'An average shares a total equally among the items.';}
  else if(c==='ALG'){item=add();link='An unknown can stand for one of the quantities in a relationship we already understand.';}
- else if(c==='TIME'){item=p.level===1?count():subtract();link=/duration|start|finish/.test(o)?'We will find a gap between two times, or use a gap to find an endpoint.':'Counting equal intervals helps us read and regroup time units.';}
+ else if(c==='TIME'){item=p.level===1?count():subtract();link=/duration|start|finish/.test(o)?'We will find a gap between two times, or use a gap to find an endpoint.':'To read a clock, we count in equal steps.';}
  else if(c==='AREA'){item=/triangle|missing/.test(o)?rectangle():equal();link=/triangle/.test(o)?'We will use a rectangle’s surface to reason about triangles.':/missing/.test(o)?'To recover a missing dimension, first remember how rows form an area.':'Equal rows explain surface area; tracing the outside explains perimeter.';}
  else if(c==='VOL'){item=rectangle();link='A layer has a surface area. Stacking equal layers builds a volume.';}
  else if(c==='LENGTH'||c==='MEASURE'){item=count();link='Measurement counts equal intervals or units. We need to know what each counted unit means.';}

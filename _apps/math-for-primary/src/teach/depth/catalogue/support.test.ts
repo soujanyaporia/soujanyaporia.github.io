@@ -1,3 +1,5 @@
+import {stagesFor} from '../../LessonPlayer';
+import {ownLesson} from '../../own';
 import {REFERENCE_IDS} from '../referenceLessons';
 import {describe,it,expect} from 'vitest';
 import {Rng} from '../../../engine/random';
@@ -134,10 +136,11 @@ describe('Grade-wide content round two',()=>{
   for(const level of [1,2,3,4,5,6])expect(grades.get(level)??0,`P${level} explores`).toBeGreaterThanOrEqual(6);
  },30000);
  it('gives every lesson a hands-on activity that practises its own objective',()=>{
-  for(const lesson of LESSONS)expect(lesson.stages.some(s=>s.kind==='explore'),`${lesson.id}: no hands-on activity`).toBe(true);
+  // As the child plays it: hands on comes straight after the warm-up, before anything is explained.
+  for(const lesson of LESSONS){const kinds=stagesFor(lesson,'learn').map(s=>s.kind);expect(kinds.indexOf('play'),`${lesson.id}: no hands-on activity`).toBeGreaterThan(-1);expect(kinds.indexOf('play'),lesson.id).toBeLessThan(kinds.indexOf('explain'));expect(kinds,lesson.id).toContain('climb');}
   for(const id of ACTIVITY_LESSONS)expect(PLAN.some(p=>p.id===id),`${id}: an activity for a lesson that does not exist`).toBe(true);
   // Older tasks remain active unless a deliberately authored reference sequence replaces them.
-  for(const id of ACTIVITY_LESSONS.filter(id=>!REFERENCE_IDS.includes(id))){const p=PLAN.find(p=>p.id===id)!,task=lessonActivity(p)!,shownTask=lessonById(id)!.stages.find(s=>s.kind==='explore');expect(shownTask&&shownTask.title,id).toBe(task.kind==='explore'?task.title:'');}
+  for(const id of ACTIVITY_LESSONS.filter(id=>!REFERENCE_IDS.includes(id))){const p=PLAN.find(p=>p.id===id)!,task=lessonActivity(p)!,shownTask=lessonById(id)!.stages.find(s=>s.kind==='explore');if(!ownLesson(id)?.play)expect(shownTask&&shownTask.title,id).toBe(task.kind==='explore'?task.title:'');}
  },30000);
  it('names the next group of classic mistakes by value',()=>{
   const time24=plan('TIME',3,/24-hour/);

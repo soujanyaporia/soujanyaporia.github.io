@@ -1,3 +1,4 @@
+import {VOICE} from '../voice';
 import {describe,it,expect} from 'vitest';
 import type {Facet} from '../model';
 import {activityById} from '../../primary/catalog';
@@ -25,7 +26,7 @@ describe('P4 archive lessons',()=>{
   }
  });
  it('registers the lessons and matching lightweight metadata against active activities',()=>{
-  for(const meta of P4_ARCHIVE_META){expect(activityById(meta.activityId)).toBeTruthy();expect(LESSON_INDEX.find(x=>x.id===meta.id)).toEqual(meta);expect(LESSONS.find(x=>x.id===meta.id)?.activityId).toBe(meta.activityId);}
+  for(const meta of P4_ARCHIVE_META){expect(activityById(meta.activityId)).toBeTruthy();expect(LESSON_INDEX.find(x=>x.id===meta.id)).toEqual({...meta,title:VOICE.get(meta.id)!.title});expect(LESSONS.find(x=>x.id===meta.id)?.activityId).toBe(meta.activityId);}
  });
  it('offers reachable hands-on goals and topic-specific challenge questions',()=>{
   for(const lesson of P4_ARCHIVE_LESSONS){const explore=lesson.stages.find(s=>s.kind==='explore');if(explore?.kind!=='explore')throw Error('Missing hands-on stage');expect(explore.goal(explore.tool)).toBe(false);expect(goalReachable(explore.tool,explore.goal)).toBe(true);const challenge=lesson.stages.find(s=>s.kind==='practice'&&s.challenge);if(challenge?.kind!=='practice')throw Error('Missing challenge');for(let seed=0;seed<50;seed++)for(let i=0;i<3;i++){const q=challenge.gen(seed,i),v=nums(q.prompt);if(lesson.id==='p4-three-groups-extra-parts'){const [total,extra,factor]=v,one=(total-extra)/(2*factor+1);expect(Number(q.answer)).toBe(i===0?one*factor:i===1?one:one*factor+extra);}else{const [moved,gap]=v,one=gap+2*moved;expect(Number(q.answer)).toBe(i===0?2*one:i===1?one:2*one-moved);}}}

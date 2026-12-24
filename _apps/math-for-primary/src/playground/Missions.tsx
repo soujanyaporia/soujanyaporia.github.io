@@ -1,7 +1,8 @@
-import { useEffect,useRef,useState } from 'react';
+import { useEffect,useRef,useState,type CSSProperties } from 'react';
 import { useProgress } from '../state/ProgressContext';
 import { CompletionParty,SoundToggle } from '../ui/Adventure';
 import { Icon } from '../ui/Icon';
+import {Emblem} from '../ui/Emblem';
 import { playSound } from '../lib/sound';
 import { TopicPreview } from '../primary/TopicPreview';
 import { stableId } from '../primary/session';
@@ -9,18 +10,17 @@ import { browserStorage } from '../primary/sessionStore';
 import { ToolView } from '../teach/tools/Tools';
 import { Scratchpad } from '../ui/Scratchpad';
 import {SpeakButton} from '../ui/SpeakButton';
-import type { Track } from '../school/curriculum';
 import { MISSION_ROUNDS,missionById,missionsFor,type Mission } from './catalog';
 import { makeMission } from './generate';
 import { freshRun,readRun,writeRun,type MissionRun } from './session';
 import '../teach/teach.css';
+import {LevelPicker,useLevel,PractiseTabs} from '../primary/PrimaryHome';
 import './missions.css';
 export function MissionLibrary(){
- const {progress,emit,scope}=useProgress();const level=progress.primary?.selection?.level??1,track=level<5?'standard':progress.primary?.selection?.track??'standard';
- function select(n:number,t:Track=track){emit({id:crypto.randomUUID(),at:Date.now(),kind:'primary_selection',level:n,track:n<5?'standard':t});}
- return <main className="teach mission-library"><header className="mission-library-heading"><div><h1>Let’s build something.</h1><p>Choose a mission. Try four little puzzles.</p></div><label>My level<select value={level} onChange={e=>select(Number(e.target.value))}>{[1,2,3,4,5,6].map(n=><option key={n} value={n}>Primary {n}</option>)}</select></label></header>
- {level>=5&&<div className="mission-tracks" role="group" aria-label="Curriculum path">{(['standard','foundation'] as const).map(t=><button key={t} aria-pressed={track===t} onClick={()=>select(level,t)}>{t==='standard'?'Standard':'Foundation'}</button>)}</div>}
- <div className="section-heading"><h2>Your P{level}{track==='foundation'?' Foundation':''} missions</h2></div><div className="mission-grid">{missionsFor(level,track).map((m,i)=>{const n=progress.nodes[`mission.${m.id}`],run=readRun(browserStorage(),scope,m),resuming=run&&!run.finishedAt;return <a key={m.id} className={`mission-card mission-tone-${i%3}`} href={`#/missions/${m.id}`}><span className="mission-card-visual"><TopicPreview kind={m.preview}/></span><span className="mission-card-body"><strong>{m.title}</strong><span>{m.about}</span><span className="mission-card-foot"><b>{resuming?`Continue · ${run.round+1}/4`:n?.completions?'Play again':'Let’s explore'}</b><span aria-label={`${n?.bestStars??0} of 3 stars`}>{n?.completions?'★'.repeat(n.bestStars)+'☆'.repeat(3-n.bestStars):'→'}</span></span></span></a>;})}</div><p className="mission-library-note">Take your time. There’s no timer. <a href="#/lab">Explore the tools →</a></p></main>;
+ const {progress,scope}=useProgress(),{level,track,select}=useLevel();
+ return <main className="learn-page" data-level={level}><PractiseTabs now="missions"/><header className="learn-top"><div><h1>Puzzles</h1><p>Build the answer with your hands. Four puzzles in each.</p></div><div className="level-row"><LevelPicker level={level} track={track} onSelect={select}/></div></header>
+  <ol className="lesson-rows">{missionsFor(level,track).map((m,i)=>{const n=progress.nodes[`mission.${m.id}`],run=readRun(browserStorage(),scope,m),open=run&&!run.finishedAt;return <li key={m.id} className="lesson-row"><span className={`lesson-tile ${n?.bestStars===3?'is-mastered':n?.completions?'is-learned':open?'is-started':''}`} aria-hidden="true">{n?.bestStars===3?'★':n?.completions?'✓':i+1}</span><div><h3><a href={`#/missions/${m.id}`}>{m.title}</a></h3><p>{m.about}</p></div><div className="lesson-row-side"><TopicPreview kind={m.preview}/><span>{open?`Puzzle ${run.round+1} of 4`:n?.completions?`${n.bestStars} of 3 stars`:''}</span></div></li>;})}</ol>
+  <nav className="home-more" aria-label="More"><a href="#/lab"><Icon name="bulb" size={20}/>Play freely in the Maths Lab</a></nav></main>;
 }
 function MissionGame({mission:m}:{mission:Mission}){
  const {progress,emit,scope}=useProgress(),sound=progress.settings.sound;
@@ -31,9 +31,10 @@ function MissionGame({mission:m}:{mission:Mission}){
  useEffect(()=>{if(run.finishedAt&&(progress.nodes[`mission.${m.id}`]?.lastAt??0)<run.finishedAt)emit({id:stableId(`mission-complete|${run.id}`),at:run.finishedAt,kind:'session',stars,lessonId:`mission.${m.id}`});},[run.finishedAt,run.id,stars,m.id,emit]);
  function check(){if(run.checked)return;const ok=p.accepts(run.tool);playSound(ok?'correct':'retry',sound);setFeedback(ok?p.explanation:'Not quite yet. Adjust your model and try again.');update({...run,tries:run.tries+1,checked:ok,clean:run.clean+Number(ok&&run.tries===0&&!run.hint)});}
  function next(){if(!run.checked)return;if(run.round===MISSION_ROUNDS-1){update({...run,finishedAt:Date.now()});return;}const round=run.round+1;update({...run,round,tool:makeMission(m,run.seed,round).initial,checked:false,hint:false,tries:0});setFeedback('');setHelp(false);requestAnimationFrame(()=>heading.current?.focus());}
- return <main className="mission-player"><header className="mission-player-top"><a href="#/missions" className="mission-exit" aria-label="Save and leave this mission"><Icon name="close"/></a><div className="mission-title"><strong>{m.title}</strong>{!run.finishedAt&&<div className="mission-progress" role="progressbar" aria-label="Mission progress" aria-valuemin={0} aria-valuemax={MISSION_ROUNDS} aria-valuenow={run.round+Number(run.checked)} aria-valuetext={`Puzzle ${run.round+1} of ${MISSION_ROUNDS}`}><span style={{width:`${(run.round+Number(run.checked))/MISSION_ROUNDS*100}%`}}/></div>}</div>{!run.finishedAt&&<span className="mission-round">{run.round+1}/{MISSION_ROUNDS}</span>}<SoundToggle compact/></header>
- {run.finishedAt?<section className="mission-finished"><CompletionParty/><p className="teach-eyebrow">MISSION COMPLETE</p><h1>You made a discovery!</h1><p>You built and solved all {MISSION_ROUNDS} models in {m.title.toLowerCase()}.</p><div className="mission-stars" aria-label={`${stars} out of 3 stars`}>{'★'.repeat(stars)}{'☆'.repeat(3-stars)}</div><p>{run.clean} of {MISSION_ROUNDS} solved on the first check without a clue. Take your time and keep exploring.</p><div className="mission-actions"><a className="btn btn-primary" href="#/missions">Choose another mission <Icon name="arrowRight"/></a><button className="btn btn-soft" onClick={()=>{update(freshRun(m));setFeedback('');setHelp(false);}}>Play with new numbers</button></div><a className="link-btn" href="#/progress">See my progress →</a></section>:<>
- <section className="mission-workspace"><div className="mission-question"><h1 ref={heading} tabIndex={-1}>{p.prompt}</h1><SpeakButton text={p.prompt} label="Listen to the mission"/></div><div className={`mission-tool ${run.checked?'is-solved':''}`}><ToolView tool={run.tool} onChange={run.checked?undefined:tool=>{update({...run,tool});setFeedback('');}}/></div>
+ return <main className="player mission-player" data-level={m.level}><header className="player-bar"><div className="player-bar-inner"><a href="#/missions" className="player-close" aria-label="Save and leave this mission"><Icon name="close" size={24}/></a><h1>{m.title}{!run.finishedAt&&<small>Puzzle {run.round+1} of {MISSION_ROUNDS}</small>}</h1><div className="player-bar-end"><SoundToggle compact/></div>
+  {!run.finishedAt&&<div className="step-tiles" role="progressbar" aria-label="Mission progress" aria-valuemin={0} aria-valuemax={MISSION_ROUNDS} aria-valuenow={run.round+Number(run.checked)} aria-valuetext={`Puzzle ${run.round+1} of ${MISSION_ROUNDS}`}>{Array.from({length:MISSION_ROUNDS},(_,i)=><i key={i} className={i<run.round||i===run.round&&run.checked?'done':i===run.round?'now':''}/>)}</div>}</div></header>
+ {run.finishedAt?<div className="finish"><CompletionParty/><article className="finish-card"><header className="finish-top"><Emblem happy/><div><h1>Mission complete</h1><p>You built all {MISSION_ROUNDS} models in {m.title}.</p></div></header><div className="finish-body"><div className="star-row" role="img" aria-label={`${stars} of 3 stars`}>{[0,1,2].map(i=><span key={i} className={i<stars?'on':''} style={{'--i':i} as CSSProperties}>★</span>)}</div><p>{run.clean} of {MISSION_ROUNDS} worked on the first check without a clue.</p><div className="finish-actions"><a className="btn-main" href="#/missions">Choose another mission</a><button className="btn-line" onClick={()=>{update(freshRun(m));setFeedback('');setHelp(false);}}>Play with new numbers</button></div></div></article></div>:<>
+ <div className="player-body"><section className="stage-card mission-workspace"><div className="mission-question"><h1 ref={heading} tabIndex={-1}>{p.prompt}</h1><SpeakButton text={p.prompt} label="Listen to the mission"/></div><div className={`mission-tool ${run.checked?'is-solved':''}`}><ToolView tool={run.tool} onChange={run.checked?undefined:tool=>{update({...run,tool});setFeedback('');}}/></div>
  {!run.checked&&<div className="mission-help"><button className="link-btn" aria-expanded={help} aria-controls="mission-help-panel" onClick={()=>setHelp(v=>!v)}>Need help? <span aria-hidden="true">{help?'−':'+'}</span></button></div>}
  {help&&!run.checked&&<div id="mission-help-panel" className="mission-help-panel"><div className="mission-help-options">
  {!run.hint&&<button className="btn btn-soft" data-hint="true" onClick={()=>update({...run,hint:true,hints:run.hints+Number(!run.hint)})}><Icon name="bulb"/>Give me a clue</button>}
@@ -42,8 +43,8 @@ function MissionGame({mission:m}:{mission:Mission}){
  {m.level>=3&&<Scratchpad storageKey={`mission:${m.id}:${run.id}:${run.round}`}/>}</div>}
  <div className={`mission-feedback ${run.checked?'success':feedback?'retry':''}`} role="status" aria-live="polite">{run.checked?<><Icon name="check"/><span>{p.explanation}</span></>:feedback}</div>
  {!saved&&<p className="mission-save-warning" role="status">This browser could not save your place. Keep this page open to continue.</p>}
- </section><div className="mission-check">{run.checked?<button className="btn btn-primary" onClick={next}>{run.round===MISSION_ROUNDS-1?'Finish mission':'Next puzzle'}<Icon name="arrowRight"/></button>:<button className="btn btn-primary" data-no-tap="true" onClick={check}>Check<Icon name="check"/></button>}</div></>}
+ </section></div><nav className="player-foot" aria-label="Mission"><div className="player-foot-inner"><span className="stage-need"/>{run.checked?<button className="btn-main" onClick={next}>{run.round===MISSION_ROUNDS-1?'Finish mission':'Next puzzle'}</button>:<button className="btn-main" data-no-tap="true" onClick={check}>Check</button>}</div></nav></>}
 
  </main>;
 }
-export function MissionScreen({id}:{id:string}){const m=missionById(id);return m?<MissionGame key={m.id} mission={m}/>:<main className="teach"><h1>Let’s find another mission.</h1><a className="btn" href="#/missions">See all missions</a></main>;}
+export function MissionScreen({id}:{id:string}){const m=missionById(id);return m?<MissionGame key={m.id} mission={m}/>:<main className="teach"><h1>We could not find that mission.</h1><a className="btn" href="#/missions">See all missions</a></main>;}

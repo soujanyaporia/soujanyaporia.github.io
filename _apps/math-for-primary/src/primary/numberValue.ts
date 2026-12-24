@@ -1,0 +1,2 @@
+/** Read a typed number, fraction or mixed number. Null when it is none of these. */
+export function numberValue(s:string):number|null{const t=s.trim().replaceAll(',','').replace(/\s+/g,' ');if(/^-?\d+(\.\d+)?$/.test(t))return Number(t);if(/^-?\d+\/\d+$/.test(t)){const [n,d]=t.split('/').map(Number);return d?n/d:null;}if(/^\d+ \d+\/\d+$/.test(t)){const [whole,part]=t.split(' ');return Number(whole)+(numberValue(part)??NaN);}return null;}

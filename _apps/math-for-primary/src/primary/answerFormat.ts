@@ -34,3 +34,14 @@ export function piCoefficient(value:string):number|null{
  const coefficient=m[1]===''||m[1]==='+'?'1':m[1]==='-'?'-1':m[1],parts=coefficient.split('/').map(Number);
  const result=parts.length===2?(parts[1]===0?NaN:parts[0]/parts[1]):parts[0];return Number.isFinite(result)?result:null;
 }
+
+/** An example of the way to type an answer. It is never the answer itself, or equal to it. */
+export function typingExample(q:{answer:string;answerFormat?:'number-words'|'pi';requireMixed?:boolean}):string|null{
+ const value=(s:string)=>{const m=/^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s.trim());return m?Number(m[1]??0)+Number(m[2])/Number(m[3]):null;};
+ const other=(options:string[])=>options.find(o=>o!==q.answer.trim()&&(value(o)===null||value(o)!==value(q.answer)))!;
+ if(q.answerFormat==='pi')return other(['42π','35π']);
+ if(q.requireMixed||/^\d+ \d+\/\d+$/.test(q.answer.trim()))return other(['4 2/7','5 3/8']);
+ if(q.answer.includes('/'))return other(['5/9','3/7']);
+ if(/^\d{1,2}:\d{2}/.test(q.answer.trim()))return /[ap]\.?m/i.test(q.answer)?other(['7:40 am','4:25 pm']):other(['7:40','4:25']);
+ return null;
+}

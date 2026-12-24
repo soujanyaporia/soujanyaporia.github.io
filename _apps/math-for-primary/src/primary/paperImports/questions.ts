@@ -1,3 +1,4 @@
+import {makeLibraryQuestion} from '../library/all';
 import {makeBatch12Decimal} from './batch12Decimal';
 import {makeRagPaperQuestion} from './ragQuestions';
 import {makeBatch12Middle} from './batch12Middle';
@@ -39,6 +40,7 @@ import {makeBatch9Upper} from './batch9Upper';
 
 export function makeAdaptedPaperQuestion(activity:Activity,seed:number,index:number):Question{
  const pattern=adaptedPattern(activity.parameter);if(!pattern)throw Error(`Unknown adapted pattern: ${activity.parameter}`);
+ if(pattern.parameter.startsWith('lib-'))return {...makeLibraryQuestion(pattern.parameter.slice(4),seed,index),key:`${activity.id}:${seed}:${index}`};
  if(pattern.parameter.startsWith('rag-'))return {...makeRagPaperQuestion(pattern.parameter,seed,index),key:`${activity.id}:${seed}:${index}`};
  if(pattern.parameter.startsWith('b12d-'))return {...makeBatch12Decimal(pattern.parameter.slice(5),seed,index),key:`${activity.id}:${seed}:${index}`};
  if(pattern.parameter.startsWith('b12m-'))return {...makeBatch12Middle(pattern.parameter.slice(5),seed,index),key:`${activity.id}:${seed}:${index}`};

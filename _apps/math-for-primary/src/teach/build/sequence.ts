@@ -10,6 +10,7 @@ import {plausible} from '../depth/catalogue/assess';
 import {itemFactory} from '../depth/catalogue/assess';
 import {arithmeticWorked} from './arithmeticSteps';
 import {annotateSteps,friendly} from './teachingNotes';
+import {reveals} from '../clues';
 import {visualGuide} from './guides';
 import type {Rng} from '../../engine/random';
 import {rngFor} from '../gen';
@@ -55,7 +56,7 @@ export function sequence(p:PlanEntry,spec:TopicSpec):Lesson{
  const noticeOptions=[{text:focus.error,correct:false,reply:focus.why},{text:focus.answer,correct:true,reply:focus.why}];if(rngFor(p.id,0,0,'notice').chance(.5))noticeOptions.reverse();
  const reps:Rep[]=['symbols','story'];if(sample.tool.kind==='fractions')reps.push('fraction-wall');else if(sample.tool.kind==='bar')reps.push('bar-model');else if(sample.tool.kind==='table')reps.push('table');else reps.push('diagram');
  const result=makeLesson(p,{
-  canDo:[p.objective,focus.goal,'check the answer against the original quantities and units'],
+  canDo:[p.objective,focus.goal,'check that my answer makes sense'],
   representations:reps,misconceptions:[pitfall(p)??{name:'A tempting shortcut',fix:spec.misconception}],
   stages:[
    prerequisite(p),
@@ -63,9 +64,9 @@ export function sequence(p:PlanEntry,spec:TopicSpec):Lesson{
    {kind:'notice',actionLabel:'Think about the picture',title:'What should we look for?',text:focus.question,tool:guide.frames[0].tool,options:noticeOptions,flow:{phase:'watch',label:'Give the picture a purpose',transition:focus.look}},
    {kind:'explain',title:guide.title,text:guide.frames[0].text,example:pictureExample,method:guide.method,flow:{phase:'watch',label:'Watch the same example',transition:guide.method?.intro??focus.look},frames:annotateSteps(guide.frames),alternatives:guide.alternatives?.map(a=>({...a,frames:annotateSteps(a.frames)})),why:{question:'What did the picture help us see?',answer:guide.frames.at(-1)!.text}},
    ...(activeModel?[activeModel]:[]),
-   {kind:'worked',title:spec.anchor?'Let’s solve our question together':'A new example, together',flow:{phase:'together',label:spec.anchor?'Back to our question':'Use the idea with a new example',transition:spec.anchor?'Keep the same counters. This time, you will finish the answer.':'The picture example is complete. We are changing the example now; read the new question below before starting.',carry:takeaway},problem:sample.prompt+(sample.display?' '+sample.display:''),tool:sample.tool,steps:coachWorked(p,sample,annotateSteps(linkedWorked??[{text:focus.look,tool:questionModel(sample.tool),because:friendly(sample.why)},{text:sample.hint,tool:questionModel(sample.tool),ask:{prompt:sample.prompt,answer:sample.answer,choices:sample.choices}},...sample.steps.filter(text=>friendly(text)!==friendly(sample.hint)&&text!==focus.look).map(text=>({text:friendly(text),tool:sample.tool})),{text:'Check the result against the question we started with.',tool:sample.tool,math:sample.check,because:`We found ${sample.answer}${sample.unit?' '+sample.unit:''}. ${friendly(sample.why)}`}]))},
-   ...(spec.practical?[{kind:'connect' as const,title:'Try a construction',text:'Use the model, then make your own drawing on paper. Compare the features; a teacher or adult can check your drawing.',rows:spec.practical.map(text=>({text}))}]:[]),
-   {kind:'practice',mode:'guided',title:'Build your confidence',text:p.track==='foundation'?'Use the model. Say what one part represents before calculating.':'If you get stuck, tap Need help.',gen:guided,count:p.track==='foundation'?5:3},
+   {kind:'worked',title:spec.anchor?'Let’s solve our question together':'A new example, together',flow:{phase:'together',label:spec.anchor?'Back to our question':'Use the idea with a new example',transition:spec.anchor?'Keep the same counters. This time, you will finish the answer.':'The picture example is complete. We are changing the example now; read the new question below before starting.',carry:takeaway},problem:sample.prompt+(sample.display?' '+sample.display:''),tool:sample.tool,steps:coachWorked(p,sample,annotateSteps(linkedWorked??[{text:focus.look,tool:questionModel(sample.tool),because:friendly(sample.why)},...workedSteps(sample,focus.look),{text:'Does the answer fit the question? Here is one way to check.',tool:sample.tool,math:sample.check,because:/^[\d$]/.test(sample.answer)?`We found ${sample.answer}${sample.unit?' '+sample.unit:''}. ${friendly(sample.why)}`:friendly(sample.why)}]))},
+   ...(spec.practical?[{kind:'connect' as const,title:'Try a construction',text:'Look at the model. Then draw your own on paper and ask an adult to check it.',rows:spec.practical.map(text=>({text}))}]:[]),
+   {kind:'practice',mode:'guided',title:'Build your confidence',text:p.track==='foundation'?'Use the picture. Say what one part stands for first.':'Stuck? Tap “Need help”. You can try as many times as you like.',gen:guided,count:p.track==='foundation'?5:3},
    {kind:'practice',mode:'independent',title:'Try another example',gen:visual,count:3},
    {kind:'apply',title:'Use the idea',gen:word,count:2},
    {kind:'reason',title:'Explain and check',items:[why(371,0),reverse(571,1)]},
@@ -77,6 +78,12 @@ export function sequence(p:PlanEntry,spec:TopicSpec):Lesson{
  result.mission={goal:spec.learningGoal??p.objective,question:sample.prompt,pictureExample,connection:spec.connection??focus.look};
  result.revision='catalogue-depth-2026-09-19-v4';
  return result;
+}
+/** Show the working first. The child finishes the question, and only then sees the line that gives the answer. */
+function workedSteps(sample:Example,look:string):RevealStep[]{
+ const texts=[...new Set([sample.hint,...sample.steps].map(friendly))].filter(t=>t!==look),giveaway=(t:string)=>reveals(t,sample),hidden=questionModel(sample.tool);
+ const at=texts.findIndex(giveaway),before=at<0?texts:texts.slice(0,at),after=at<0?[]:texts.slice(at);
+ return [...before.map(text=>({text,tool:hidden})),{text:before.length?'Now it is your turn. Use the steps so far to finish it.':friendly(sample.hint)===after[0]?'Try it. Use the picture to help you.':friendly(sample.hint),tool:hidden,ask:{prompt:sample.prompt,answer:sample.answer,choices:sample.choices}},...after.map(text=>({text,tool:sample.tool}))];
 }
 function joiningWorked(parts:number[]):RevealStep[]{
  const objects=(n:number,colour:string)=>`${n} ${colour} counter${n===1?'':'s'}`;
@@ -91,7 +98,7 @@ function joiningWorked(parts:number[]):RevealStep[]{
 export const table=(headers:string[],rows:(string|number)[][],caption:string):Tool=>({kind:'table',headers,rows:rows.map(r=>r.map(String)),caption});
 export const diagram=(picture:Extract<Tool,{kind:'diagram'}>['picture'],caption:string):Tool=>({kind:'diagram',picture,caption});
 export function exploreGeometry(mode:Extract<Tool,{kind:'geometry'}>['mode'],a:number,b=3,text='Change the model to match the target.'):TopicSpec['explore']{
- return {kind:'explore',title:'Make it, then notice',text,tool:{kind:'geometry',mode,a:a-(mode==='clock'?5:1),b},goal:t=>t.kind==='geometry'&&t.a===a&&t.b===b,goalHint:mode==='clock'?`Set Hour to ${Math.floor(a/60)%12||12}, Minute to ${a%60}, and choose ${a>=720?'pm':'am'}.`:`Set the first value to ${a}${['angle','ruler'].includes(mode)?'':` and the second to ${b}`}.`,success:'Your construction matches. Look at what changed and what stayed the same.'};
+ return {kind:'explore',title:'Make it, then notice',text,tool:{kind:'geometry',mode,a:a-(mode==='clock'?5:1),b},goal:t=>t.kind==='geometry'&&t.a===a&&t.b===b,goalHint:mode==='clock'?`Set Hour to ${Math.floor(a/60)%12||12}, Minute to ${a%60}, and choose ${a>=720?'pm':'am'}.`:({angle:`Set the angle to ${a} degrees.`,ruler:`Set the length to ${a} cm.`,mirror:`Set the left distance to ${a} and the right distance to ${b}.`,lines:`Set the first line to ${a} and the second line to ${b}.`} as Record<string,string>)[mode]??`Set the width to ${a} and the height to ${b}.`,success:mode==='clock'?'That is the right time. Look at where both hands point.':'You made it. Look at what changed and what stayed the same.'};
 }
 export const exploreFraction=(n=2,d=5):TopicSpec['explore']=>({kind:'explore',title:'Build a fraction',text:`Shade ${n} of the ${d} equal parts. Each part must be the same size.`,tool:{kind:'fractions',denominators:[d],shaded:[0]},goal:t=>t.kind==='fractions'&&t.shaded[0]===n,goalHint:`Tap the ${n}th part to shade ${n} parts.`,success:`The denominator counts all ${d} equal parts. The numerator counts the ${n} selected parts.`});
 export const exploreArray=(rows=3,cols=4):TopicSpec['explore']=>({kind:'explore',title:'Build an array',text:`Make ${rows} rows with ${cols} in each row.`,tool:{kind:'array',rows:rows-1,cols},goal:t=>t.kind==='array'&&t.rows===rows&&t.cols===cols,goalHint:`Set rows to ${rows} and columns to ${cols}.`,success:`${rows} equal rows of ${cols} contain ${rows*cols} objects.`});

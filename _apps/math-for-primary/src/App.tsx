@@ -1,11 +1,12 @@
-import { CloudSyncProvider, CloudStatusPill } from './components/cloudSync/CloudSyncContext';
+import { CloudSyncProvider } from './components/cloudSync/CloudSyncContext';
 import {stopSpeaking} from './lib/speech';
 import {useEffect, useState} from 'react';
 import { Suspense } from 'react';
 import { Experience } from './ui/Adventure';
-import { PrimaryHome } from './primary/PrimaryHome';
+import { PrimaryHome, SkillsPage } from './primary/PrimaryHome';
 import { SessionProvider } from './primary/SessionContext';
 import { useRoute, type Route } from './app/router';
+import { trackPage, trackVisitor } from './analytics';
 import { lazyScreen, RouteBoundary, RouteLoading } from './app/boundary';
 import { ProgressProvider } from './state/ProgressContext';
 import { AccountProvider, useAccount } from './school/AccountContext';
@@ -51,6 +52,7 @@ function Screen({ route }: { route: Route }) {
     case 'foundations': return <HomeScreen />;
     case 'activity': return <PrimaryGame key={route.id} id={route.id} />;
     case 'daily': return <DailyPractice />;
+    case 'skills': return <SkillsPage />;
     case 'papers': return <PracticePapers key={`${route.level}:${route.track}:${route.topic}`} preset={route} />;
     case 'guest': return <GuestScreen />;
     case 'account': return <AccountScreen />;
@@ -98,13 +100,15 @@ function AccountApp() {
   const route = useRoute();
   useEffect(()=>()=>stopSpeaking(),[JSON.stringify(route)]);
   const {user,loading,connection,error,retry,continueAsGuest}=useAccount();
+  // One page view for each page, once we know who is visiting (guest, pupil or staff; never which person).
+  useEffect(()=>{if(loading)return;trackVisitor(user?.role);trackPage(route);},[JSON.stringify(route),loading,user?.role]);
   if(loading)return <main className="school-page loading-page" aria-busy="true"><p className="school-eyebrow">School account</p><h1>Opening your account…</h1></main>;
   if(connection==='unreachable')return <main className="school-page loading-page"><p className="school-eyebrow">School account</p><h1>We can’t reach your school account right now.</h1><p role="status">{error}</p><p>Answers already waiting on this device are kept and will be saved the next time you sign in.</p><div className="loading-actions"><button className="btn" onClick={retry}>Try again</button><button className="btn btn-soft" onClick={continueAsGuest}>Play as a guest instead</button></div></main>;
   const screen=user?.mustChange?{name:'account' as const}:route;
   const focus=['lesson','practice-topic','mixed','activity'].includes(screen.name)||((screen.name==='teach'||screen.name==='missions'||screen.name==='watch')&&!!screen.id);
   const routeKey=JSON.stringify(screen);
-  return <ProgressProvider key={user?.id+(user?.mustChange?'change':'ready')+guestEpoch}><SessionProvider><CloudSyncProvider><Experience><div className={`app adventure-app ${focus?'focus-mode':'has-sidebar'}`}>
-    {!focus&&<SchoolNav/>}{focus&&<div className="cloud-focus-header"><CloudStatusPill/></div>}<RouteBoundary resetKey={routeKey}><Suspense fallback={<RouteLoading label={loadingLabel(screen)}/>}><Screen route={screen}/></Suspense></RouteBoundary>
+  return <ProgressProvider key={user?.id+(user?.mustChange?'change':'ready')+guestEpoch}><SessionProvider><CloudSyncProvider><Experience><div className={`app ${focus?'focus-mode':'has-nav'}`}>
+    {!focus&&<SchoolNav/>}<RouteBoundary resetKey={routeKey}><Suspense fallback={<RouteLoading label={loadingLabel(screen)}/>}><Screen route={screen}/></Suspense></RouteBoundary>
   </div></Experience></CloudSyncProvider></SessionProvider></ProgressProvider>;
 }
 export function App(){return <AccountProvider><AccountApp/></AccountProvider>;}

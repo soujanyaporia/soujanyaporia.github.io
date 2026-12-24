@@ -56,7 +56,7 @@ export function alignedGuide(p:PlanEntry):VisualGuide|null{
  if(c==='FACT'&&/common/.test(o))return {title:'Find factors that fit both numbers',setup:'We want equal group sizes that divide both 12 and 18 without leftovers.',frames:[
   step('Twelve counters fit into four rows of three. So three is a factor of twelve.',{kind:'array',rows:4,cols:3},'12 ÷ 3 = 4'),
   step('Eighteen counters also fit into rows of three, this time six rows. Three is a factor of both numbers.',{kind:'array',rows:6,cols:3},'18 ÷ 3 = 6'),
-  step('List the factors of each number and keep the values in both lists. The common factors are 1, 2, 3 and 6.',table(['Number','Factors'],[['12','1, 2, 3, 4, 6, 12'],['18','1, 2, 3, 6, 9, 18']],'A common factor must fit both numbers'),'Common factors: 1, 2, 3, 6')
+  step('List the factors of each number and keep the values in both lists. The common factors are 1, 2, 3 and 6. The biggest one, 6, is the greatest common factor.',table(['Number','Factors'],[['12','1, 2, 3, 4, 6, 12'],['18','1, 2, 3, 6, 9, 18']],'A common factor must fit both numbers'),'Common factors: 1, 2, 3, 6')
  ]};
  if(c==='FRAC'&&/like fractions/.test(o)&&/add|subtract/.test(o))return {title:'Join and remove pieces of the same size',setup:'One fifth of a strip is shaded. Shade two more fifths. What fraction is shaded now?',frames:[
   step('The whole strip has five equal parts. One part is shaded: one fifth.',strips([5],[1]),'1/5'),

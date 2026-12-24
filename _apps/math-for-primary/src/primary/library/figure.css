@@ -1,0 +1,16 @@
+.paper-figure{margin:0 auto;width:100%;max-width:460px}
+.paper-figure svg{display:block;width:100%;height:auto;stroke:#2c4a63;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.paper-figure text{fill:#1c2f42;stroke:#fff;stroke-width:3.5px;paint-order:stroke;font-size:16px;font-weight:600}
+.paper-figure .figure-big{font-size:22px;font-weight:800}
+.paper-figure .figure-dot{fill:#1c2f42;stroke:none}
+.paper-figure .figure-mark,.paper-figure .figure-mark path{stroke:#b4591f;stroke-width:2}
+.paper-figure .figure-bar{stroke:#6d7f8f;stroke-width:1.3}
+.paper-figure figcaption{text-align:center;font-size:.9rem;color:#4c5b69}
+.paper-table{overflow-x:auto;max-width:100%}
+.paper-table table{border-collapse:collapse;margin:0 auto;background:#fff;color:#1c2f42;font-size:1rem}
+.paper-table caption{font-weight:700;padding-bottom:.5rem}
+.paper-table th,.paper-table td{border:1.5px solid #9fb0bf;padding:.5rem .8rem;text-align:center;font-variant-numeric:tabular-nums}
+.paper-table thead th{background:#e6eff8}
+.paper-table tbody th{text-align:left;font-weight:600}
+/* A 400-unit drawing shrinks to about 300 px on a phone; keep its labels readable. */
+@media(max-width:560px){.paper-figure text{font-size:19px;stroke-width:4px}.paper-figure .figure-big{font-size:25px}}

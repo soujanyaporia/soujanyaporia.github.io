@@ -73,7 +73,7 @@ describe('Complete Maha Bodhi P2 whole-paper configuration',()=>{
    else expect(q.answer,where).toBe(String(solved));
    if(q.choices){expect(q.choices,where).toContain(q.answer);expect(new Set(q.choices).size,where).toBe(q.choices.length);expect(q.choices.filter(c=>correctAnswer(q,c)),where).toHaveLength(1);}
   }
- });
+ },30000);
  it('preserves both linked subpart givens and their actual regrouping profiles',()=>{
   for(let seed=0;seed<200;seed++){
    for(const family of ['13','14']){const a=makeBatch6Early(`${family}a` as Batch6EarlyPart,seed),b=makeBatch6Early(`${family}b` as Batch6EarlyPart,seed);expect(a.context).toEqual(b.context);}

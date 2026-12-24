@@ -7,9 +7,9 @@
 .nanyang-set strong{display:block;margin-bottom:.25rem}
 .nanyang-set svg{display:block;width:100%;max-width:200px;margin:auto;height:auto}
 .nanyang-table table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #bdcfd8;border-radius:12px;overflow:hidden;table-layout:fixed;font-variant-numeric:tabular-nums}
-.nanyang-table caption{text-align:left;font-weight:800;padding:0 0 .7rem}
+.nanyang-table caption{text-align:left;font-weight:600;padding:0 0 .7rem}
 .nanyang-table th,.nanyang-table td{padding:.8rem .25rem;text-align:center;border-right:1px solid #cedce3;border-bottom:1px solid #cedce3;overflow-wrap:anywhere}
-.nanyang-table th{background:#edf5f8;font-weight:800}
+.nanyang-table th{background:#edf5f8;font-weight:600}
 .nanyang-table th:last-child,.nanyang-table td:last-child{border-right:0}
 .nanyang-table tbody tr:last-child>*{border-bottom:0}
 @media(max-width:420px){.nanyang-table{font-size:.85rem}.nanyang-table th,.nanyang-table td{padding:.75rem .15rem}.nanyang-set{padding:.4rem}.nanyang-sets{gap:.4rem}}

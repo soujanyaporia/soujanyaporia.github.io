@@ -1,5 +1,5 @@
 import type {Rng} from '../../../engine/random';
-import {numberValue} from '../../../primary/generate';
+import {numberValue} from '../../../primary/numberValue';
 import {fmt,isCorrect,rngFor} from '../../gen';
 import type {Facet,Gen,Item,Rep,Tool} from '../../model';
 import type {Example,TopicSpec} from '../../build/sequence';
@@ -7,6 +7,7 @@ import type {PlanEntry} from '../../build/plan';
 import {friendly} from '../../build/teachingNotes';
 import type {TeachingFocus} from './focus';
 import {modelFor,visualQuestion} from './questions';
+import {tidyClues} from '../../clues';
 import {factsOf,nums} from './facts';
 import {mistakesFor,type Mistake} from './mistakes';
 import {strategiesFor,type Way} from './strategies';
@@ -61,7 +62,7 @@ export function itemFactory(p:PlanEntry,spec:TopicSpec,focus:TeachingFocus){
  const everywhere=(test:(e:Example)=>boolean)=>Array.from({length:24},(_,s)=>draw(900+s,s%6,'probe')).every(d=>test(d.e));
  const inverseLesson=everywhere(inverseOK),unfamiliarLesson=everywhere(unfamiliarOK);
  const accepts=(mode:Mode)=>mode==='missing'||mode==='reverse'&&inverseLesson?inverseOK:mode==='unfamiliar'?unfamiliarOK:null;
- const hintsFor=(e:Example)=>[...new Set([e.hint,...e.steps.slice(0,-1),focus.look])].filter(h=>h&&h.trim().length>4).slice(0,3);
+ const hintsFor=(e:Example)=>tidyClues([focus.look,e.hint,...e.steps.slice(0,-1)],e);
  const unitOf=(e:Example)=>e.unit&&!e.choices?` ${e.unit}`:'';
  const repFor=(e:Example):Rep=>e.tool.kind==='fractions'?'fraction-wall':e.tool.kind==='bar'?'bar-model':e.tool.kind==='table'?'table':'symbols';
  function inverse(e:Example,which:'first'|'second',key:string,facet:Facet):{item:Item;mistakes:Mistake[]}{
@@ -86,7 +87,7 @@ export function itemFactory(p:PlanEntry,spec:TopicSpec,focus:TeachingFocus){
   else if(['sub','dec-sub','money-sub','bond-part'].includes(k)){if(e.tool.kind==='bar'){tool={kind:'table',headers:['Whole','Part taken away','Part left'],rows:[[F(a),F(b),'?']],caption:'One part is taken from the whole'};prompt='Use the table. How much is left?';}else{tool={kind:'bar',whole:a,parts:[null,b],labels:['left','taken away']};prompt='The bar model shows a whole and one of its parts. How long is the missing part?';}steps=['The two parts make the whole.',`The missing part is ${F(a)} − ${F(b)}.`];}
   else if(k==='mul'||k==='rate-total'||k==='dec-mul'){const count=k==='dec-mul'?b:Math.min(a,b),each=k==='dec-mul'?a:Math.max(a,b);tool={kind:'bar',whole:null,parts:Array(count).fill(each)};prompt='The bar is made of equal parts. How long is the whole bar?';steps=[`There are ${count} equal parts of ${F(each)}.`,`${count} × ${F(each)}.`];}
   else{tool={kind:'bar',whole:a,parts:Array(b).fill(null)};prompt='The whole bar is cut into equal parts. How long is each part?';steps=[`The whole is ${F(a)}, cut into ${b} equal parts.`,`${F(a)} ÷ ${b}.`];}
-  return {key,prompt,answer:e.answer,unit:e.unit,facet:'unfamiliar',rep:tool.kind==='table'?'table':'bar-model',tool,requiresModel:true,hints:[steps[0],'Read every number in the model before you calculate.'],steps:[...steps,`The answer is ${F(c)}${unitOf(e)}.`],check:e.check};
+  return {key,prompt,answer:e.answer,unit:e.unit,facet:'unfamiliar',rep:tool.kind==='table'?'table':'bar-model',tool,requiresModel:true,hints:[steps[0],'Read every number in the picture first.'],steps:[...steps,`The answer is ${F(c)}${unitOf(e)}.`],check:e.check};
  }
  function analysis(e:Example,mistakes:Mistake[],r:Rng,key:string):Item|null{
   const usable=mistakes.filter(m=>plausible(e,m));if(!usable.length)return null;
@@ -94,7 +95,7 @@ export function itemFactory(p:PlanEntry,spec:TopicSpec,focus:TeachingFocus){
   const right=`Nothing is wrong: ${shown} is correct.`;
   const prompt=r.pick([`${name} answers “${q}” with ${shown}. What went wrong?`,`${name} works out “${q}” and gets ${shown}. Which mistake did ${name} make?`,`Look at ${name}’s answer to “${q}”: ${shown}. Why is it not right?`]);
   return {key,prompt,answer:m.why,choices:r.shuffle([m.why,...others.map(o=>o.why),right]),exact:true,facet:'reasoning',rep:'story',tool:e.tool,
-   hints:[`Solve “${q}” yourself first, then compare with ${name}’s answer.`,`Which step would give ${shown}?`],
+   hints:[`Solve “${q}” yourself first, then compare with ${name}’s answer.`,'Work it out yourself first. Then find where the two answers part ways.'],
    steps:[`The correct answer is ${e.answer}${unitOf(e)}.`,`${name} got ${shown}.`,m.why],check:e.check,
    wrong:{...Object.fromEntries(others.map(o=>[o.why,`That mistake would give ${o.answer}, not ${m.answer}.`])),[right]:`${shown} is not correct. Check it: ${e.check}`}};
  }
@@ -107,7 +108,7 @@ export function itemFactory(p:PlanEntry,spec:TopicSpec,focus:TeachingFocus){
   const name=r.pick(NAMES),shown=`${e.answer}${unitOf(e)}`,yes=`Yes. ${e.check}`,usable=mistakes.filter(m=>plausible(e,m)).slice(0,2);
   const nos=[...new Set(usable.length?usable.map(m=>`No. ${m.why}`):[`No. ${friendly(e.error)}`])];
   return {key,prompt:`${name}’s answer to “${e.prompt.trim()}” is ${shown}. Is ${name} right? Work backwards to check.`,answer:yes,choices:r.shuffle([yes,...nos]),exact:true,facet:'reverse',rep:'symbols',tool:e.tool,
-   hints:['Use the answer to rebuild the numbers you started with.',e.hint],steps:[e.why,e.check],check:e.check,
+   hints:['Start from the answer and work backwards. Do you get the numbers in the question?',e.hint],steps:[e.why,e.check],check:e.check,
    wrong:Object.fromEntries(nos.map(n=>[n,`Work backwards to test it: ${e.check}`]))};
  }
  function build(mode:Mode,d:Drawn,key:string):{item:Item;mistakes:Mistake[]}{

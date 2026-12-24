@@ -1,11 +1,13 @@
 #!/bin/zsh
 # P5 + P6 full 60-paper scope on Claude Sonnet (Codex is blocked until 5 Dec). Same flow as the Codex runner:
 # generate (slim prompt) with promote every 5 min, regenerate rejected jobs, second --retry-failed pass.
-# census-build's gate paces jobs against the plan windows (75% of 5 h, 85% weekly), so no probe calls are made here.
+# census-build's gate paces jobs against the plan windows (caps below), so no probe calls are made here.
 # If the breaker trips (usage limit hit by other Claude use), wait 30 min and resume, up to 12 times per pass.
 cd "/Users/poriasoujanya/Documents/Math for Primary" || exit 1
 B=scripts/census-build.py
-G=(--engine claude --model sonnet --effort high --timeout 900 --breaker 4 --job-share 0.04 --start-gap 45 --usage-cap 0.75)
+# Caps: user asked (2026-11-06 17:55) to run until the 5-hour window hits 100% rather than stop at 75% / weekly 85%.
+# CAP=0.75 WCAP=0.85 restores the headroom for the account owner's own Claude use.
+G=(--engine claude --model sonnet --effort high --timeout 900 --breaker 4 --job-share 0.04 --start-gap 45 --usage-cap ${CAP:-1.0} --weekly-cap ${WCAP:-1.0})
 LOG=.generated/census-build-full-scope.log
 log() { echo "$(date +%H:%M:%S) $*" >> $LOG; }
 

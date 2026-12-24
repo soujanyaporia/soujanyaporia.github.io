@@ -9,7 +9,7 @@ const PREFIX='math-for-primary.paper-history.v1:',MAX_TOTAL=48,MAX_PER_PATH=6,LO
 const familyPattern=/^[a-zA-Z0-9:_-]{1,160}$/;
 const isEntry=(x:unknown):x is PaperHistoryEntry=>{
  if(!x||typeof x!=='object')return false;const v=x as Record<string,unknown>;
- return Number.isInteger(v.level)&&Number(v.level)>=1&&Number(v.level)<=6&&(v.track==='standard'||v.track==='foundation'&&Number(v.level)>=5)&&Array.isArray(v.families)&&v.families.length>0&&v.families.length<=18&&v.families.every(f=>typeof f==='string'&&familyPattern.test(f));
+ return Number.isInteger(v.level)&&Number(v.level)>=1&&Number(v.level)<=6&&(v.track==='standard'||v.track==='foundation'&&Number(v.level)>=5)&&Array.isArray(v.families)&&v.families.length>0&&v.families.length<=48&&v.families.every(f=>typeof f==='string'&&familyPattern.test(f));
 };
 /** Input and result are chronological, oldest first; preserve at most six per grade/path. */
 function bounded(entries:PaperHistoryEntry[]):PaperHistoryEntry[]{
@@ -37,7 +37,7 @@ export function paperFreshnessScore(families:readonly string[],recent:readonly P
  * itself. No source, topic, grade, or within-paper balance rule is bypassed.
  */
 export function generateFreshPracticePaper(request:Omit<PaperRequest,'seed'>,seeds:number[],history:PaperHistoryEntry[]):PracticePaper{
- const limit=request.count===18?12:16,candidates=[...new Set(seeds.slice(0,limit))];
+ const limit=request.count===0?4:request.count===18?12:16,candidates=[...new Set(seeds.slice(0,limit))];
  if(!candidates.length||candidates.some(s=>!Number.isInteger(s)||s<0||s>0xffffffff))throw new RangeError('Provide valid random paper seeds.');
  const recent=bounded(Array.isArray(history)?history:[]).filter(e=>e.level===request.level&&e.track===request.track).slice(-LOOKBACK);
  let best=generatePracticePaper({...request,seed:candidates[0]});

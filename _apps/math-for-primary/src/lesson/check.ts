@@ -1,0 +1,37 @@
+import {numberValue} from '../primary/numberValue';
+import {roundDone} from '../teach/Play';
+import {bounds,edges,textWidth,wordsAt,type Rect} from '../stage/measure';
+import type {Picture} from '../stage/types';
+import {rollEnd} from './Hill';
+import type {FlowLesson} from './types';
+
+const words=(s:string)=>s.trim().split(/\s+/).length;
+/** What is wrong with a picture: things off the board, words too small to read, or words on top of each other. */
+export function pictureFaults(p:Picture):string[]{const out:string[]=[],ids=new Set<string>(),labels:[string,Rect][]=[];if(!p.length)return ['the picture is empty'];if(p.length>260)out.push(`${p.length} shapes is too many`);
+ for(const s of p){if(ids.has(s.id))out.push(`two shapes are called ${s.id}`);ids.add(s.id);if(Object.values(s).some(v=>typeof v==='number'&&!Number.isFinite(v)))out.push(`${s.id} has a broken number`);if((s.o??1)<.05)continue;const [a,b,c,d]=edges(s);if(a<-.5||b<-.5||c>160.5||d>90.5)out.push(`${s.id} is off the board (${[a,b,c,d].map(Math.round).join(', ')}; the board is 160 by 90)`);
+  const size='size' in s?s.size:undefined;if(size!==undefined&&size<(s.k==='frac'?6:5.5)&&('t' in s&&s.t||s.k==='frac'))out.push(`${s.id}: words of size ${size} are too small on a phone (6.500 or more)`);if(s.k==='box'&&s.t&&!s.size&&Math.min(9,s.h*.6,s.w/(s.t.length*.6))<5)out.push(`${s.id}: “${s.t}” does not fit its box`);if(s.k==='box'&&s.t&&s.t.length>1&&s.size&&textWidth(s.t,s.size)>s.w+1)out.push(`${s.id}: “${s.t}” is wider than its box`);const w=wordsAt(s);if(w)labels.push([s.id,w]);}
+ const [l,t,r,b]=bounds(p);if(Math.abs((l+r)/2-80)>17||Math.abs((t+b)/2-45)>13)out.push(`sits off centre: it covers ${[l,t,r,b].map(Math.round).join(', ')}, so its middle is ${Math.round((l+r)/2)}, ${Math.round((t+b)/2)} and should be near 80, 45`);if(r-l<60&&b-t<44)out.push(`is small: ${Math.round(r-l)} by ${Math.round(b-t)} on a board of 160 by 90. Draw it bigger`);
+ // Words half hidden by a tile that has its own words.
+ for(const [n,a] of labels)for(const b of p){if((b.k!=='box'&&b.k!=='dot')||!b.t||b.id===n)continue;const e=edges(b),x=Math.min(a[2],e[2])-Math.max(a[0],e[0]),y=Math.min(a[3],e[3])-Math.max(a[1],e[1]);if(x>1.5&&y>1.5)out.push(`the words of ${n} touch the tile ${b.id} (“${b.t}”)`);}
+ for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const [n,a]=labels[i],[m,b]=labels[j],x=Math.min(a[2],b[2])-Math.max(a[0],b[0]),y=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(x>1.2&&y>1.2)out.push(`the words of ${n} and ${m} overlap`);}
+ return out;}
+const inside=(p:Picture,z:string)=>p.find(s=>s.id===z);
+/** Everything a machine can check about a lesson. An empty list means it passes. */
+export function faults(f:FlowLesson):string[]{const out:string[]=[];if(!f.can||/^you can|\.$/i.test(f.can))out.push('can: finish the words “Now you can …”, with no full stop');if(f.beats.length<8||f.beats.length>16)out.push(`${f.beats.length} screens; use 8 to 16`);
+ const hands=['slide','tap','drag','place','make'];if(!hands.includes(f.beats[0]?.k))out.push('the first screen must be hands-on');const doing=f.beats.filter(b=>[...hands,'end'].includes(b.k)).length;if(doing<3)out.push(`only ${doing} hands-on screens; at least 3`);if(f.beats.filter(b=>b.k==='watch').length>3)out.push('too many screens to watch');
+ f.beats.forEach((b,i)=>{const at=`screen ${i+1} (${b.k})`,no=(m:string)=>out.push(`${at}: ${m}`);if(words(b.say)>14)no(`${words(b.say)} words to say; 14 at most: ${b.say}`);if(words(b.after)>20)no(`${words(b.after)} words after; 20 at most`);if(b.k!=='watch'&&!b.hint)no('needs a hint');if('story' in b&&b.story&&words(b.story)>30)no('the story is over 30 words');if(/[—–]/.test(b.say+b.after+(b.hint??'')))no('no dashes, please');
+  const pics:[string,Picture][]=[];if('pic' in b&&b.pic)pics.push(...(typeof b.pic==='function'?[...new Set([b.min,b.start,b.goal,b.max])].map(v=>[`picture at ${v}`,(b.pic as (v:number)=>Picture)(v)] as [string,Picture]):[['picture',b.pic] as [string,Picture]]));if(b.then)pics.push(['last picture',b.then]);for(const [n,p] of pics)for(const m of pictureFaults(p))no(`${n}: ${m}`);
+  if(b.k==='slide'){if(b.goal===b.start)no('starts at the goal');if(b.goal<b.min||b.goal>b.max||b.start<b.min||b.start>b.max)no('goal or start is outside the slide');const s=b.step??1;if(Math.abs((b.goal-b.min)/s-Math.round((b.goal-b.min)/s))>1e-6)no('the goal is between two steps');}
+  if(b.k==='tap'){for(const id of [...b.hit,...b.ok])if(!inside(b.pic,id))no(`nothing is called ${id}`);if(!b.ok.every(o=>b.hit.includes(o)))no('a right answer cannot be tapped');if(b.hit.length<=b.ok.length)no('every part that can be tapped is right');if(typeof b.wrong!=='string')for(const h of b.hit)if(!b.ok.includes(h)&&!b.wrong[h])no(`no reply for ${h}`);}
+  if(b.k==='drag'){for(const id of [...b.move,...Object.keys(b.into)])if(!inside(b.pic,id))no(`nothing is called ${id}`);for(const [z,w] of Object.entries(b.into)){const q=inside(b.pic,z);if(q&&b.move.some(m=>{const s=inside(b.pic,m);return !!s&&q.k==='box'&&Math.abs(s.x-q.x)<=q.w/2+3&&Math.abs(s.y-q.y)<=q.h/2+3;}))no(`a piece already sits in ${z}`);if(Array.isArray(w)&&!w.every(x=>b.move.includes(x)))no('a needed piece cannot be moved');}}
+  if(b.k==='choose'){if(b.options.filter(o=>o.ok).length!==1)no('exactly one right option');if(b.options.length<2||b.options.length>4)no('2 to 4 options');for(const o of b.options)if(!o.ok&&!o.why)no(`no reply for “${o.t}”`);if(new Set(b.options.map(o=>o.t)).size!==b.options.length)no('two options are the same');}
+  if(b.k==='type'){if(numberValue(b.answer)===null)no('the answer must be a number');if(!Object.keys(b.wrong??{}).length)no('reply to the likely wrong answers');if(b.wrong?.[b.answer])no('the right answer is listed as wrong');if(b.hill&&b.ball!==undefined&&Number(b.answer)!==(rollEnd(b.hill,b.ball)==='hi'?b.hill.hi:b.hill.lo))no('the hill gives another answer');}
+  if(b.k==='many')b.cards.forEach((c,j)=>{if(!b.ok.includes(j)&&!b.wrong[j])no(`no reply for “${c}”`);});
+  if(b.k==='place'&&(b.at===b.start||b.at<b.hill.lo||b.at>b.hill.hi))no('the ball starts at the goal, or the goal is off the hill');
+  if(b.k==='make'){const r={ask:'',yes:'',hint:'',tool:b.tool,done:b.done,goal:b.goal};if(!b.done&&!b.goal)no('needs done or goal');else{if(roundDone(r,b.tool))no('is finished before it starts');if(b.done&&!roundDone(r,b.done))no('the finished model does not pass');}}
+ });
+ if(!f.film)out.push('there is no film');else{const s=f.film.scenes;if(s.length<6||s.length>11)out.push(`the film has ${s.length} scenes; use 6 to 11`);const asks=s.filter(x=>x.ask).length;if(asks<1||asks>3)out.push(`the film asks ${asks} times; use 1 to 3`);if(s[0]?.ask||s.at(-1)?.ask)out.push('a film cannot open or close with a question');
+  s.forEach((x,i)=>{const no=(m:string)=>out.push(`film ${i+1}: ${m}`);if(words(x.say)>22)no(`${words(x.say)} words; 22 at most`);if(/[—–×÷=<>□½¼¾%]/.test(x.say))no('write signs as words, because the voice reads them');for(const m of pictureFaults(x.pic))no(`picture: ${m}`);if(x.then)for(const m of pictureFaults(x.then))no(`last picture: ${m}`);
+   if(x.ask){if(x.ask.options.length<2||x.ask.options.length>4)no('2 to 4 options');x.ask.options.forEach((o,j)=>{if(j!==x.ask!.ok&&!x.ask!.no[j])no(`no reply for “${o}”`);});if(!x.ask.options[x.ask.ok])no('no right option');}});
+  if(s.filter(x=>x.then).length<s.length/3)out.push('the film hardly moves; give more scenes a “then” picture');}
+ return out;}

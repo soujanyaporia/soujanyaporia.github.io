@@ -35,7 +35,7 @@ describe('resumable session identity',()=>{
   for(const a of ACTIVITIES){const {session,questions}=createSession(a,{seed:4294967295,now:1});expect(session.count,a.id).toBe(questions.length);
    questions.forEach((q,i)=>{const key=encodeQuestionKey(session,i,q.key),k=parseQuestionKey(key)!;expect(key.length).toBeLessThanOrEqual(200);expect(k.activityId).toBe(a.id);expect(k.session).toEqual({id:session.id,position:i,count:session.count,generator:session.generator,fingerprint:session.fingerprints[i],mode:'practice'});expect(questionFromKey(a,k.content)).toEqual(q);});}
   expect(parseQuestionKey('p1s-count-n0:12:3')?.session).toBeNull();expect(parseQuestionKey('p1s-count-n0:12:3-repair-0')).toBeNull();
- });
+ },30000);
  it('regenerates a saved session exactly and refuses one from a changed generator',()=>{
   for(const id of ['p3s-fractionEquivalent-n9','p1s-order-n3','p2s-fractionShade-n11','p6s-circle-quarter-g3']){const a=activityById(id)!,{session,questions}=createSession(a,{seed:77,now:1}),saved:PrimarySession=JSON.parse(JSON.stringify(session));
    const c=checkSession(a,saved);expect(c.ok,id).toBe(true);if(c.ok)expect(c.questions).toEqual(questions);

@@ -1,4 +1,4 @@
-/* ---------------------------------------------------------------- lesson frame */
+
 
 .phase-steps {
   display: flex;
@@ -15,7 +15,7 @@
   border: 2px solid var(--line);
   background: var(--surface);
   color: var(--ink-3);
-  font-weight: 850;
+  font-weight:600;
   font-size: 0.95rem;
 }
 
@@ -27,7 +27,7 @@
   place-items: center;
   background: var(--line);
   color: var(--ink-2);
-  font-weight: 900;
+  font-weight:600;
 }
 
 .phase-step.current {
@@ -70,7 +70,7 @@
   animation: pop-in 0.35s var(--spring);
 }
 
-/* ---------------------------------------------------------------- intro cards */
+
 
 .intro {
   display: flex;
@@ -99,7 +99,7 @@
   border-radius: 999px;
   background: var(--tone-soft);
   color: var(--tone-ink);
-  font-weight: 850;
+  font-weight:600;
 }
 
 .intro-say {
@@ -108,7 +108,7 @@
   gap: 14px;
   max-width: 780px;
   font-size: clamp(1.45rem, 3vw, 2.05rem);
-  font-weight: 900;
+  font-weight:600;
   line-height: 1.3;
 }
 
@@ -120,7 +120,7 @@
   gap: 12px;
 }
 
-/* ---------------------------------------------------------------- worked examples */
+
 
 .example-card {
   padding: clamp(18px, 3vw, 34px);
@@ -150,7 +150,7 @@
   background: var(--yellow-soft);
   color: var(--ink);
   font-size: 1.2rem;
-  font-weight: 750;
+  font-weight:600;
   text-align: left;
 }
 
@@ -194,7 +194,7 @@
   }
 }
 
-/* ---------------------------------------------------------------- completion */
+
 
 .completion {
   position: relative;
@@ -211,7 +211,7 @@
 
 .completion h2 {
   font-size: clamp(2rem, 4vw, 2.6rem);
-  font-weight: 900;
+  font-weight:600;
 }
 
 .completion-goal {
@@ -223,7 +223,7 @@
   border-radius: 999px;
   background: var(--green-soft);
   color: var(--green-ink);
-  font-weight: 850;
+  font-weight:600;
 }
 
 .completion-stats {
@@ -244,21 +244,18 @@
 
 .stat strong {
   font-size: 2rem;
-  font-weight: 900;
+  font-weight:600;
   color: var(--tone-ink);
   line-height: 1.1;
 }
 
 .stat span {
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight:600;
   color: var(--ink-2);
 }
 
-.completion-note {
-  font-weight: 750;
-  color: var(--ink-2);
-}
+
 
 .completion-badges {
   display: flex;
@@ -288,7 +285,7 @@
   }
 }
 
-/* ---------------------------------------------------------------- medals */
+
 
 .medal {
   width: 150px;
@@ -324,13 +321,13 @@
 }
 
 .medal-title {
-  font-weight: 900;
+  font-weight:600;
   font-size: 1rem;
 }
 
 .medal-desc {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight:600;
   color: var(--ink-3);
   line-height: 1.3;
 }

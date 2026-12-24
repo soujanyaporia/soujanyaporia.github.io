@@ -88,7 +88,7 @@ function wholeOrPart(id:string,salt:string):Gen{return (seed,i)=>{
 function wrongMove(id:string,salt:string):Gen{return (seed,i)=>{
  const r=rngFor(id,seed,i,salt),a=r.int(3,9),b=r.int(2,a-1),wrongAns=a-b,answer=`Wei subtracted, but the box is the whole: ${a} + ${b} = ${a+b}`;
  return {key:`${salt}-${i}`,prompt:`□ − ${a} = ${b}. Wei says □ = ${wrongAns} because ${a} − ${b} = ${wrongAns}. What would you tell Wei?`,answer,choices:choicesOf(r,answer,['Wei is right','The box is the part left, so □ = '+b,`□ = ${a}`]),facet:'reasoning',rep:'bar-model',
-  hints:['Check Wei\'s answer: is it true that '+wrongAns+' − '+a+' = '+b+'?'],steps:[`${wrongAns} − ${a} does not make ${b}.`,`The box is the whole: ${a} + ${b} = ${a+b}.`,`Check: ${a+b} − ${a} = ${b} ✓`]};
+  hints:[`Try Wei’s answer. If there were only ${wrongAns} at first, could we take ${a} away and have ${b} left?`],steps:[`${wrongAns} − ${a} does not make ${b}.`,`The box is the whole: ${a} + ${b} = ${a+b}.`,`Check: ${a+b} − ${a} = ${b} ✓`]};
 };}
 export const P1_LESSONS:Lesson[]=[{
  id:A,level:1,track:'both',world:'operation-station',title:'Find the missing part',minutes:10,skillIds:['P1.S.AS.03','P1.S.AS.04'],activityId:'p1s-missing-n9',

@@ -18,9 +18,9 @@ it('does not ask a six-year-old about unrelated three- or four-digit examples',(
  }
 });
 it('keeps the queue direction and the unjoined third group explicit',()=>{
- const ordinal=teachingFocus(PLAN.find(p=>p.id==='p1s-wn-06')!);
+ const ordinal=youngFocus(PLAN.find(p=>p.id==='p1s-wn-06')!)!;
  expect(ordinal.answer).toBe('At the front.');expect(ordinal.why).toContain('other end changes');
- const three=teachingFocus(PLAN.find(p=>p.id==='p1s-as-06')!);
+ const three=youngFocus(PLAN.find(p=>p.id==='p1s-as-06')!)!;
  expect(three.answer).toContain('still waiting');expect(three.why).toContain('all three');
  expect(youngFocus(PLAN.find(p=>p.id==='p6s-alg-05')!)).toBeUndefined();
 });

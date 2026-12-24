@@ -25,15 +25,3 @@ export function AdventureScene({model,kind,marked=[],onMark}:{model:PictureModel
   </div>;
   return <div className={`illustrated-question scene-${model.type}`}><Picture model={model}/></div>;
 }
-
-export function PlayScenery() {
-  return <div className="play-scenery" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-    <g className="scenery-clouds" fill="#fff" opacity=".75"><path d="M80 130Q80 105 110 104Q118 60 160 80Q188 74 202 108Q232 103 242 132Z"/><path d="M1260 180Q1260 152 1291 156Q1300 122 1332 135Q1361 129 1377 160Q1410 154 1416 182Z"/></g>
-    <path d="M0 752Q230 665 470 770Q750 675 1000 755Q1300 655 1600 748V900H0Z" fill="#cde8ca"/>
-    <path d="M0 828Q300 735 620 832Q970 750 1190 825Q1420 762 1600 801V900H0Z" fill="#aed7ad"/>
-    <g transform="translate(40 490)"><path d="M55 120v205" stroke="#a88755" strokeWidth="24" strokeLinecap="round"/><ellipse cx="56" cy="100" rx="78" ry="105" fill="#6bbb97"/><ellipse cx="42" cy="78" rx="49" ry="74" fill="#83cfab"/><path d="M55 99v92M55 137l-29-29M55 162l31-35" fill="none" stroke="#58a983" strokeWidth="6" strokeLinecap="round"/></g>
-    <g transform="translate(1460 480)"><path d="M55 120v205" stroke="#a88755" strokeWidth="24" strokeLinecap="round"/><ellipse cx="56" cy="100" rx="78" ry="105" fill="#6bbb97"/><ellipse cx="42" cy="78" rx="49" ry="74" fill="#83cfab"/><path d="M55 99v92M55 137l-29-29M55 162l31-35" fill="none" stroke="#58a983" strokeWidth="6" strokeLinecap="round"/></g>
-    <g transform="translate(120 835)"><path d="M0 15v35M32 24v25" stroke="#fff0c7" strokeWidth="13"/><path d="M-28 17Q-4-22 25 17Z" fill="#ed9c85"/><path d="M12 27Q31 0 50 27Z" fill="#eec97a"/><circle cx="-8" cy="7" r="4" fill="#ffe6c9"/></g>
-    <g transform="translate(1380 854)"><ellipse cx="0" cy="15" rx="50" ry="28" fill="#70b68b"/><ellipse cx="40" cy="25" rx="45" ry="23" fill="#8ac59a"/></g>
-  </svg></div>;
-}

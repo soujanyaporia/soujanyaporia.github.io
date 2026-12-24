@@ -10,7 +10,15 @@ Model: $RAG_CLAUDE_MODEL (default sonnet). Effort: $RAG_CODEX_EFFORT (default hi
 import base64, json, os, subprocess, sys
 from pathlib import Path
 
-DEFAULT_BIN = Path.home() / 'Library/Application Support/Claude/claude-code/2.1.317/91184d3d9ba3/claude.app/Contents/MacOS/claude'
+def default_bin():
+    """The Claude app replaces its bundled claude-code folder on update (2.1.317 vanished by 2026-11-12 and every
+    job failed with FileNotFoundError), so take the most recently installed bundle rather than a fixed path."""
+    bundles = sorted((Path.home() / 'Library/Application Support/Claude/claude-code').glob('*/*/claude.app/Contents/MacOS/claude'),
+                     key=lambda p: p.stat().st_mtime)
+    if bundles:
+        return str(bundles[-1])
+    import shutil
+    return shutil.which('claude') or 'claude'
 SYSTEM = ('You write and review question-generator modules for a Singapore primary mathematics app. Follow the '
           'user message exactly. You have no tools: everything you need is in the message and the attached page '
           'images. Reply only with the structured output the schema asks for.')
@@ -75,7 +83,7 @@ def main():
         content.append({'type': 'image', 'source': {'type': 'base64', 'media_type': MEDIA.get(Path(p).suffix.lower(), 'image/png'),
                                                      'data': base64.b64encode(Path(p).read_bytes()).decode()}})
     msg = json.dumps({'type': 'user', 'message': {'role': 'user', 'content': content}})
-    cmd = [os.environ.get('RAG_CLAUDE_BIN', str(DEFAULT_BIN)), '-p', '--input-format', 'stream-json',
+    cmd = [os.environ.get('RAG_CLAUDE_BIN') or default_bin(), '-p', '--input-format', 'stream-json',
            '--output-format', 'stream-json', '--verbose', '--json-schema', Path(schema).read_text(encoding='utf-8'),
            '--model', os.environ.get('RAG_CLAUDE_MODEL', 'sonnet'), '--effort', os.environ.get('RAG_CODEX_EFFORT', 'high'),
            '--tools', '', '--no-session-persistence', '--strict-mcp-config', '--safe-mode', '--disable-slash-commands',

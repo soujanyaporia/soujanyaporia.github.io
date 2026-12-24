@@ -136,6 +136,7 @@ export function strategiesFor(p:PlanEntry,e:Example,f:Facts=factsOf(p,e)):Way[]{
    out.push(W('Change it into minutes',`Write ${forward?f.s.start:f.s.end} as minutes after midnight.`,`${forward?'Add':'Subtract'} ${v.duration}, then change back into a time.`));break;}
   case 'time-24':out.push(W(v.pm?'Add 12 to afternoon hours':'Morning hours stay the same',v.pm?`${v.h} pm is hour ${v.h+12} of the day.`:`Write the hour with two digits: ${String(v.h).padStart(2,'0')}.`,'The minutes do not change.'));break;
   case 'clock':out.push(W('Short hand, then long hand','The short hand points to, or just past, the hour.','Count the long hand in fives from the 12.'));break;
+  case 'line-end':out.push(W('Move along the ruler',`Imagine the line starting at 0 and ending at ${v.n}.`,`Slide the whole line along by ${v.start}.`));break;
   case 'length':out.push(W('Count the spaces','Start at the 0 mark.','Count each one-centimetre space up to the far end.'));break;
   case 'area-tri':out.push(W('Halve the rectangle',`A ${v.b} by ${v.h} rectangle has area ${v.b*v.h}.`,'The triangle covers half of it.'));if(v.b%2===0)out.push(W('Halve the base first',`Half the base is ${v.b/2}.`,`${v.b/2} × ${v.h}.`));else if(v.h%2===0)out.push(W('Halve the height first',`Half the height is ${v.h/2}.`,`${v.b} × ${v.h/2}.`));break;
   case 'area-house':out.push(W('Split into two shapes',`Rectangle: ${v.a} × ${v.b}.`,`Triangle: ${v.base} × ${v.h} ÷ 2.`,'Add the two areas.'));break;

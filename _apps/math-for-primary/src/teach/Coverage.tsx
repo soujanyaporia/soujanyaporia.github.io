@@ -16,7 +16,7 @@ export function Coverage(){
  const rows=skills.map(s=>{
   const activities=ACTIVITIES.filter(a=>a.skillIds.includes(s.id)),lessons=LESSON_INDEX.filter(l=>l.skillIds.includes(s.id));
   const stages=lessons.flatMap(l=>lessonById(l.id)?.stages??[]);
-  return {s,lessons,activities,guided:stages.some(s=>s.kind==='practice'&&s.mode==='guided'&&s.count>0),practice:stages.some(s=>s.kind==='practice'&&s.count>0)||activities.length>0,mastery:stages.some(s=>s.kind==='mastery'&&s.gens.length>0),visual:stages.some(s=>s.kind==='explore')||activities.some(a=>VISUAL_KINDS.has(a.kind)),word:stages.some(s=>s.kind==='apply'&&s.count>0)||activities.some(a=>WORD_KINDS.has(a.kind))};
+  return {s,lessons,activities,guided:stages.some(s=>s.kind==='practice'&&s.mode==='guided'&&s.count>0),practice:stages.some(s=>s.kind==='practice'&&s.count>0)||activities.length>0,mastery:stages.some(s=>s.kind==='mastery'&&s.gens.length>0),visual:stages.some(s=>s.kind==='explore')||activities.some(a=>VISUAL_KINDS.has(a.kind)),word:stages.some(s=>s.kind==='apply'&&s.count>0||s.kind==='practice'&&!!s.stories)||activities.some(a=>WORD_KINDS.has(a.kind))};
  });
  const withLesson=rows.filter(r=>r.lessons.length).length,withPractice=rows.filter(r=>r.practice).length;
  const tick=(on:boolean,label:string)=><td className={on?'cov-yes':'cov-no'}><span aria-label={`${label}: ${on?'available':'not yet'}`}>{on?'✓':'—'}</span></td>;

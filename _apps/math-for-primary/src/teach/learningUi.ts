@@ -1,3 +1,4 @@
+import {typingExample} from '../primary/answerFormat';
 import type {LessonMeta} from './handIndex';
 import {feedbackFor} from './gen';
 import {WORLDS,type Lesson,type RevealStep,type Stage} from './model';
@@ -42,8 +43,10 @@ export function workedFeedback(step:RevealStep,answer:string){
  return specific??step.ask.hint??'Not quite yet. Look at this step again, or open a clue below. Your answer is still here to change.';
 }
 export function answerFormat(answer:string):{inputMode:'text'|'decimal';placeholder:string;hint?:string}{
- if(answer.includes('/'))return {inputMode:'text',placeholder:'e.g. 2/3',hint:answer.includes(' ')?'Use a space for a mixed number, such as 1 2/3.':'Use / between the top and bottom numbers, such as 2/3.'};
- if(answer.includes(':'))return {inputMode:'text',placeholder:'e.g. 2:30',hint:'Use a colon between hours and minutes. Include am or pm if the question asks for it.'};
+ const example=typingExample({answer});
+ if(answer.includes('/'))return {inputMode:'text',placeholder:`For example, ${example}`,hint:answer.includes(' ')?`Leave a space after the whole number, like ${example}.`:`Type / between the top and bottom numbers, like ${example}.`};
+ if(answer.includes(':')&&example)return {inputMode:'text',placeholder:`For example, ${example}`,hint:'Type : between the hours and minutes. Add am or pm if the question asks for it.'};
+ if(answer.includes(':'))return {inputMode:'text',placeholder:'Type your answer',hint:'Type : between the numbers.'};
  if(/[a-z]/i.test(answer))return {inputMode:'text',placeholder:'Type your answer'};
  return {inputMode:'decimal',placeholder:'Type a number'};
 }

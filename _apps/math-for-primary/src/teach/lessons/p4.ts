@@ -13,7 +13,7 @@ function digitValue(id:string,salt:string):Gen{return (seed,i)=>{
  const r=rngFor(id,seed,i,salt),wholes=r.int(1,9),digits=[r.int(1,9),r.int(1,9),r.int(1,9)],place=r.int(0,2),digit=digits[place],answer=digit/10**(place+1);
  return {key:`${salt}-${i}`,prompt:`What is the value of the ${digit} in the ${PLACES[place]} column?`,display:fmt(value(wholes,digits)),answer:fmt(answer),facet:'direct',rep:'place-value',tool:chart(wholes,digits),
   hints:[`Find which column the ${digit} sits in.`,`It is in the ${PLACES[place]} column.`,`${digit} ${PLACES[place]} = ${digit} ÷ ${10**(place+1)}.`],
-  steps:[`The digit ${digit} is in the ${PLACES[place]} column.`,`${digit} ${PLACES[place]} means ${digit} ÷ ${10**(place+1)}.`,'What is its value?'],
+  steps:[`The digit ${digit} is in the ${PLACES[place]} column.`,`${digit} ${PLACES[place]} means ${digit} ÷ ${10**(place+1)}.`,`So its value is ${fmt(answer)}.`],
   wrong:{...(digit!==answer?{[String(digit)]:`${digit} is the digit. Its value depends on the column it sits in: here it means ${digit} ${PLACES[place]}.`}:{})},
   check:`${digit} ${PLACES[place]} = ${fmt(answer)} ✓`};
 };}
