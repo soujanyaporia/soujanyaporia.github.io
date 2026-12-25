@@ -76,8 +76,10 @@ function Ring({s}:{s:Live}){switch(s.k){
 export function Stage({pic,label,span,hit,hot,good,onTap,drag,onDrop,onMove,children}:{pic:Picture;label?:string;span?:number;hit?:string[];hot?:string[];good?:string[];onTap?:(id:string)=>void;/** Shapes that can be dragged. */drag?:string[];onDrop?:(id:string,x:number,y:number)=>void;onMove?:(x:number,y:number,end:boolean)=>void;children?:ReactNode}){
  const now=useGlide(pic,span),svg=useRef<SVGSVGElement>(null),[held,setHeld]=useState<{id:string;dx:number;dy:number;x:number;y:number}|null>(null);
  const spot=(e:PointerEvent)=>{const m=svg.current!.getScreenCTM()!,p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [Math.min(157,Math.max(3,p.x)),Math.min(87,Math.max(3,p.y))] as const;};
- const sliding=useRef(false);
- return <svg ref={svg} className={`stage ${onMove?'can-slide':''}`} viewBox="0 0 160 90" role="img" aria-label={label??'Moving picture'}
+ const sliding=useRef(false),pieces=!!drag?.length;
+ // A second guard for iPad: while a finger is on a picture with pieces to drag, the page must not scroll away under it.
+ useEffect(()=>{const el=svg.current;if(!el||!pieces)return;const stop=(e:TouchEvent)=>{if(e.cancelable)e.preventDefault();};el.addEventListener('touchmove',stop,{passive:false});return()=>el.removeEventListener('touchmove',stop);},[pieces]);
+ return <svg ref={svg} className={`stage ${onMove?'can-slide':''} ${pieces?'can-drag':''}`} viewBox="0 0 160 90" role="img" aria-label={label??'Moving picture'}
   onPointerDown={onMove?e=>{sliding.current=true;e.currentTarget.setPointerCapture(e.pointerId);onMove(...spot(e),false);}:undefined}
   onPointerMove={onMove?e=>{if(sliding.current)onMove(...spot(e),false);}:held?e=>{const [x,y]=spot(e);setHeld(h=>h&&{...h,x:x-h.dx,y:y-h.dy});}:undefined}
   onPointerUp={onMove?e=>{if(sliding.current){sliding.current=false;onMove(...spot(e),true);}}:held?()=>{const h=held;setHeld(null);onDrop?.(h.id,h.x,h.y);}:undefined}

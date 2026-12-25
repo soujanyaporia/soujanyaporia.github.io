@@ -1,0 +1,11 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const box=new Map<string,string>();
+vi.mock('../primary/sessionStore',()=>({browserStorage:()=>({getItem:(k:string)=>box.get(k)??null,setItem:(k:string,v:string)=>void box.set(k,v),removeItem:(k:string)=>void box.delete(k)})}));
+const {battery,charge,readRules,spend,USUAL,writeRules}=await import('./energy');
+const T0=Date.parse('2026-12-26T02:00:00Z');
+describe('the battery of the map',()=>{beforeEach(()=>box.clear());
+ it('lasts half an hour of play and is filled by a quarter of an hour of learning',()=>{expect(USUAL).toEqual({on:true,play:30,learn:15});expect(battery('a',T0).left).toBe(1800);spend('a',1799,T0);expect(battery('a',T0).rest).toBe(false);spend('a',5,T0);expect(battery('a',T0)).toMatchObject({left:0,rest:true});charge('a',14*60,T0);expect(battery('a',T0).rest).toBe(true);charge('a',60,T0);expect(battery('a',T0)).toMatchObject({left:1800,rest:false});});
+ it('does not run down while it rests, and learning before it is empty counts as well',()=>{spend('a',600,T0);charge('a',150,T0);expect(battery('a',T0).left).toBe(1500);spend('a',1500,T0);charge('a',60,T0);spend('a',100,T0);expect(battery('a',T0).left).toBe(120);});
+ it('starts every day full, for each child alone',()=>{spend('a',9999,T0);expect(battery('b',T0).rest).toBe(false);expect(battery('a',T0+864e5)).toMatchObject({left:1800,rest:false});});
+ it('follows the rules of the parents',()=>{writeRules('a',{on:true,play:20,learn:10});spend('a',1200,T0);expect(battery('a',T0).rest).toBe(true);charge('a',600,T0);expect(battery('a',T0).left).toBe(1200);writeRules('a',{on:false,play:20,learn:10});spend('a',5000,T0);expect(battery('a',T0).rest).toBe(false);box.set('math-for-primary.energy-rules.v1:c','{"play":9999}');expect(readRules('c')).toEqual(USUAL);});
+});

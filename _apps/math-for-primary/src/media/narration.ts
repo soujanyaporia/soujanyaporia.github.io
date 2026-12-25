@@ -10,6 +10,8 @@ export const recordingUrl=(text:string)=>`${import.meta.env.BASE_URL}audio/${nar
 export interface VoicePlayback {pause:()=>void;resume:()=>void;stop:()=>void;seek?:(seconds:number)=>void;setRate?:(rate:number)=>void;}
 export interface VoiceOptions {rate?:number;startAt?:number;onTime?:(seconds:number)=>void;onStatus?:(status:string)=>void;onInterrupt?:()=>void;onEnd?:()=>void;onProgress?:(fraction:number)=>void;onError?:()=>void;}
 let current:VoicePlayback|null=null,interrupt:(()=>void)|undefined;
+/** Is somebody speaking right now? */
+export const narrating=()=>current!==null;
 export function stopNarration(){const notify=interrupt;current?.stop();current=null;interrupt=undefined;notify?.();}
 /** Only reviewed recordings are used. Missing clips never fall back to a rejected voice. */
 export function playNarration(text:string,options:VoiceOptions={}):VoicePlayback{

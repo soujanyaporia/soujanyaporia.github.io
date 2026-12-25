@@ -1,0 +1,20 @@
+import * as T from 'three';
+import {NEAR,type Open} from './world';
+
+/** Real street furniture, playgrounds and garden things: which model stands for each kind of object, how large, and how far up. */
+export const THINGS:Record<string,{model:string;k?:number;turn?:number;/** Closer than this it is drawn in full. */near?:number}>={bench:{model:'bench'},bin:{model:'bin'},busstop:{model:'shelter',k:.86},pot:{model:'plantpot'},hydrant:{model:'hydrant'},umbrella:{model:'umbrella'},postbox:{model:'postbox'},slide:{model:'slide'},swing:{model:'swing'},seesaw:{model:'seesaw'},bikes:{model:'bikerack'},hotdog:{model:'hotdog'},newsstand:{model:'newsstand'},kiosk:{model:'newsstand'},phonebox:{model:'phonebox'},cafe:{model:'cafe'},fountain:{model:'fountain',k:1.25},easel:{model:'easel'},snowman:{model:'snowman'},sled:{model:'sled'},rock:{model:'boulder',k:.8},surfboard:{model:'surfboard'},deckchair:{model:'lounger'},parasol:{model:'umbrella'},hay:{model:'hay'},scarecrow:{model:'scarecrow'},wheelbarrow:{model:'wheelbarrow'},crates:{model:'crate'},barrel:{model:'barrel'},cone:{model:'cone'},igloo:{model:'igloo'},picnic:{model:'picnic'},totem:{model:'totem'},campfire:{model:'campfire'},forklift:{model:'forklift'},anchor:{model:'anchor'},bollard:{model:'bollard'},tent:{model:'tent'},rugs:{model:'bedouin',k:.55},beehive:{model:'beehive'},sunflowers:{model:'sunflower'},pumpkin:{model:'pumpkin'},mushroom:{model:'mushroom'},boat:{model:'rowboat'},egg:{model:'nest'},icecream:{model:'hotdog'},goldcar:{model:'plantpot'},cactus:{model:'cactus',k:.42},crab:{model:'crab'},tikitorch:{model:'tikitorch'},geyser:{model:'geyser',k:.34},lavarock:{model:'lavarock',k:.8},picnictable:{model:'picnictable'},bananaplant:{model:'bananaplant'},hammock:{model:'hammock'},pineapples:{model:'pineapple',k:1.3},cocopalm:{model:'cocopalm',near:75},scooters:{model:'bikerack'},
+ // Whole houses, which keep their full shape further away.
+ 'house:thatch':{model:'thatch',near:130},'house:stone':{model:'stonecottage',near:130},'house:brick':{model:'brickcottage',near:130},'house:villa':{model:'balivilla',k:.52,near:130},'house:beach':{model:'beachhut',near:110},lamp:{model:'lamp'}};
+export interface Spot3 {what:string;x:number;y:number;z:number;turn:number;k:number}
+/** All of them near the child, drawn together: full detail close by, a light shape further away. */
+export class Things{
+ private lots=new Map<string,Spot3[]>();private mesh=new Map<string,T.InstancedMesh>();private dirty=true;private at=[1e9,1e9];
+ constructor(private w:Open){}
+ set(key:string,l:Spot3[]){this.lots.set(key,l);this.dirty=true;}
+ drop(key:string){if(this.lots.delete(key))this.dirty=true;}
+ step(){const {w}=this;if(!this.dirty&&Math.hypot(w.x-this.at[0],w.z-this.at[1])<9)return;const zoo=w.zoo;if(!zoo)return;this.dirty=false;this.at=[w.x,w.z];const far=w.low?95:165,n=new Map<string,number>(),need=new Set<string>(),m=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),s=new T.Vector3(),up=T.Object3D.DEFAULT_UP;
+  for(const l of this.lots.values())for(const o of l){const d=Math.hypot(o.x-w.x,o.z-w.z);if(d>far)continue;const t=THINGS[o.what];if(!zoo.has(t.model)){need.add(t.model);continue;}const near=d<(t.near?t.near*(w.low?.6:1):w.low?26:46),key=`${t.model}:${near?'body':'far'}`,i=n.get(key)??0;let g=this.mesh.get(key);if(!g){const p=zoo.thing(t.model,near?'body':'far');if(!p)continue;g=new T.InstancedMesh(p.geo,near?NEAR(p.mat):p.mat,near?48:140);g.frustumCulled=false;g.castShadow=near;g.receiveShadow=true;this.mesh.set(key,g);w.scene.add(g);}if(i>=g.instanceMatrix.count)continue;n.set(key,i+1);g.setMatrixAt(i,m.compose(v.set(o.x,o.y+(o.what==='busstop'?.03:0),o.z),q.setFromAxisAngle(up,o.turn+(t.turn??0)),s.setScalar(o.k*(t.k??1))));}
+  for(const [k,g] of this.mesh){g.count=n.get(k)??0;g.instanceMatrix.needsUpdate=true;}if(need.size)void zoo.need([...need]).then(()=>{this.dirty=true;});}
+}
+/** Houses that are whole models instead of painted fronts. */
+export const HOUSES:Partial<Record<string,string[]>>={cottage:['house:thatch','house:stone','house:brick','house:thatch','house:stone'],bale:['house:villa'],beachhut:['house:beach']};

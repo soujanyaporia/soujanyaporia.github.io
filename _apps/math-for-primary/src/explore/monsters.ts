@@ -1,0 +1,32 @@
+import type {Track} from '../school/curriculum';
+import {BANK,loadOf,paperTry,shuffled,yearKey,type Try} from './jobs';
+import {rnd,type Region} from './plan';
+
+/** Our own monsters. They block the road now and then, and maths turns every one of them into a friend. Nobody is ever hurt. */
+export type Trick='sums'|'quick'|'spot'|'hungry'|'duel';
+export interface Monster {id:string;name:string;boss?:boolean;/** Where it lives, or anywhere. */home?:Region[];trick:Trick;/** What it says when it blocks the road. */says:string;/** What the child has to do. */rule:string;/** What it says as a friend. */thanks:string;/** Right answers needed. */need:number;pay:number;/** Which real model it is, see creatures.ts. */model:string;icon:string}
+export const MONSTERS:Monster[]=[
+ {id:'boulder',name:'Boulder Bob',icon:'🪨',home:['alps','farm','dubai','homes','london'],trick:'sums',need:3,pay:3,says:'I am a rock. Rocks do not move!',rule:'Get 3 answers right to make him roll away.',thanks:'That tickled! Rocks can move after all.',model:'golem'},
+ {id:'slurp',name:'Slurp',icon:'🦛',home:['jungle','bay','paris','harbour'],trick:'hungry',need:4,pay:3,says:'Slurp! I ate all the numbers. Which ones do you want back?',rule:'Pick every number that fits.',thanks:'My tummy feels much better now!',model:'hippo'},
+ {id:'ticktock',name:'Tick-Tock',icon:'⏰',home:['london','newyork','alps','homes'],trick:'quick',need:4,pay:4,says:'Tick, tock! Too slow, too slow!',rule:'Answer 4 before the time runs out on each.',thanks:'You are faster than I am!',model:'clock'},
+ {id:'glitch',name:'Glitch',icon:'🤖',home:['harbour','dubai','newyork','bay'],trick:'spot',need:3,pay:4,says:'Beep! One of my sums is wro-wro-wrong.',rule:'Find the one that does not fit, 3 times.',thanks:'All fixed. Beep beep, thank you!',model:'farmbot'},
+ {id:'frosty',name:'Brr the Yeti',icon:'❄️',home:['alps'],trick:'sums',need:3,pay:3,says:'Brrr! Nobody passes. I am so cold and grumpy.',rule:'Get 3 answers right to warm him up.',thanks:'So warm! Would you like some cocoa?',model:'yeti'},
+ {id:'prickle',name:'Prickle',icon:'🌵',home:['dubai','farm'],trick:'quick',need:4,pay:4,says:'Hands off! I am very, very prickly.',rule:'Answer 4 before the time runs out on each.',thanks:'A hug? For me? Be careful!',model:'cactus'},
+ {id:'inky',name:'Inky',icon:'🐙',home:['beach','bay','harbour'],trick:'hungry',need:4,pay:3,says:'Eight arms, and I am holding too many numbers!',rule:'Pick every number that fits.',thanks:'Phew! Now I have arms free to wave.',model:'octopus'},
+ {id:'mossy',name:'Mossy',icon:'🌳',home:['jungle','dino','paris','farm'],trick:'spot',need:3,pay:4,says:'I have been asleep here for a hundred years.',rule:'Find the one that does not fit, 3 times.',thanks:'I am awake! What a lovely day.',model:'treant'},
+ {id:'puff',name:'Puff the Great',icon:'🐉',boss:true,trick:'duel',need:7,pay:9,says:'I AM PUFF! Can you think faster than I can puff?',rule:'Push the bar all the way to your side. It slides back while you wait.',thanks:'You win! I will only puff bubbles from now on.',model:'golddragon'},
+ {id:'grumble',name:'King Grumble',icon:'🦍',boss:true,trick:'duel',need:7,pay:9,says:'This is MY road. Only clever drivers may pass!',rule:'Push the bar all the way to your side. It slides back while you wait.',thanks:'Hmph. You are clever. Take my road!',model:'gorilla'},
+];
+export const monsterById=(id:string)=>MONSTERS.find(m=>m.id===id);
+/** The five kinds of puzzle. Any monster may bring any of them, so nobody knows what comes next. */
+const PUZZLE:Record<Trick,[rule:string,need:number]>={sums:['Get 3 answers right to clear the road.',3],quick:['Answer 4 before the time runs out on each.',4],spot:['Find the one that does not fit, 3 times.',3],hungry:['Pick every number that fits.',4],duel:['Push the bar all the way to your side. It slides back while you wait.',7]};
+/** Who turns up: anybody, anywhere, though those who live here come more often. New faces come first, and a boss now and then. The puzzle is drawn by lot. */
+export function whoComes(region:Region,met:Record<string,number>,since:number,r:()=>number=Math.random):Monster{const any=<A,>(l:A[])=>l[Math.floor(r()*l.length)];if(since>=6||since>=2&&r()<.22)return any(MONSTERS.filter(m=>m.boss));const all=MONSTERS.filter(m=>!m.boss),here=all.filter(m=>m.home?.includes(region)),pool=r()<.55&&here.length?here:all,fresh=pool.filter(m=>!met[m.id]),m=any(fresh.length&&r()<.6?fresh:pool),trick=r()<.4?m.trick:any(['sums','quick','spot','hungry'] as Trick[]);return trick===m.trick?m:{...m,trick,rule:PUZZLE[trick][0],need:PUZZLE[trick][1]};}
+/** The questions of one meeting. */
+export interface Round {prompt:string;options:string[];right:string[];hint:string;secs?:number;type?:string}
+export function challenge(m:Monster,level:number,track:Track,seed:number):Round[]{const k=yearKey(level,track),r=rnd(seed),any=<A,>(l:readonly A[])=>l[Math.floor(r()*l.length)],fair=(q:Try):Round=>({prompt:q.prompt,options:shuffled(q,r,4),right:[q.answer],hint:q.hint,type:q.type,secs:(q.secs??0)+Math.max(0,q.prompt.length-40)/12}),mix=<A,>(l:A[])=>{const o=[...l];for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;};
+ if(m.trick==='hungry')return Array.from({length:2},(_,i)=>{const l=BANK.SORT[k],s=l[(Math.floor(seed)+i)%l.length][1](r,1);return {prompt:s.prompt.replace(/^Collect/,'Pick').replace(/\. Collect/,'. Pick'),options:mix([...s.good.slice(0,m.need),...s.bad.slice(0,3)]),right:s.good.slice(0,m.need),hint:s.hint};});
+ if(m.trick==='spot')return Array.from({length:m.need},(_,i)=>{const l=BANK.SORT[k],s=l[(Math.floor(seed)+i)%l.length][1](r,1);return {prompt:s.prompt.replace(/^(y = \d+\. )?Collect (the )?/,(_,y='')=>`${y}These should all be `).replace('everything that makes ','equal to ').replace('coins that make ','coins that make ')+'. Which one is wrong?',options:mix([...s.good.slice(0,3),s.bad[0]]),right:[s.bad[0]],hint:s.hint};});
+ const out:Round[]=[],used=new Set<string>();const story=m.trick==='sums';while(out.length<(m.trick==='duel'?40:m.need+6)){const h=m.boss?2:r()<.5?1:0,q=(r()<.72?paperTry(k,story&&r()<.6?'story':'quick',r,h,used):null)??(story&&out.length%3===2?any(BANK.STORY[k])(r,0,loadOf('camp')):any(BANK.QUICK[k])[1](r,m.boss?2:1));if(q.wrong.length>=2&&out[out.length-1]?.prompt!==q.prompt)out.push(fair(q));}return out;}
+/** Seconds for one answer when the clock is against you. */
+export const beat=(level:number)=>9+level*1.6;

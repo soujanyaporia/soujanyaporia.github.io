@@ -7,13 +7,13 @@ import {Emblem} from '../ui/Emblem';
 import type {Track} from '../school/curriculum';
 import {FilmPeek} from './FilmPeek';
 import {Photo,Story,Years,photo} from './Story';
-import {allStars,readRide} from './garage';
+import {readRide} from './garage';
 import {HELLO} from './words';
 import './home.css';
 
 /** What a new visitor sees: the animals stop the car, ask two questions, and drive off with the child. */
 export function Arrival({onGo,resume}:{onGo:(level:number,track:Track,world:ThemeId)=>void;/** Someone who has been here before can go straight back to the road. */resume?:string}){
- const host=useRef<HTMLDivElement>(null),top=useRef<HTMLElement>(null),ask=useRef<HTMLHeadingElement>(null),{progress,scope}=useProgress(),[mineToo]=useState(()=>readRide(scope,allStars(progress)));
+ const host=useRef<HTMLDivElement>(null),top=useRef<HTMLElement>(null),ask=useRef<HTMLHeadingElement>(null),{progress,scope}=useProgress(),[mineToo]=useState(()=>readRide(scope));
  const [level,setLevel]=useState<number|null>(null),[track,setTrack]=useState<Track|null>(null),[live,setLive]=useState(false),step=level===null?'year':level>4&&!track?'path':'world';
  // The picture is there at once. The moving world takes its place when it is ready.
  useEffect(()=>{const el=host.current;if(!el)return;let gone=false,shut=()=>{};const mine=placeOrder();

@@ -7,10 +7,14 @@ export const SESSIONS_KEY = 'math-for-primary.sessions.v1:guest';
 export const LESSONS_KEY = 'math-for-primary.lessons.v1:guest';
 export const PAPER_KEY = 'singapore-maths.practice-paper.v1:guest';
 export const MISSION_PREFIX = 'math-for-primary.missions.v1:guest:';
+/** The big world of the game. It is saved every few seconds, so it says itself when something worth a backup happened. */
+export const WORLD_KEY = 'math-for-primary.world.v1:guest';
+/** Named like a mission, so that an older copy of the app keeps it safe without understanding it. */
+export const WORLD_CHECKPOINT = 'mission:big-world';
 const PAPER_TIME = 'sg_maths_paper_updated_v1';
 const SHARED_MARKER = 'sg_maths_shared_v1';
 export interface StorageLike { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void }
-export function isGuestKey(key: string) { return [PROGRESS_KEY, 'math-for-primary.progress.v1', SESSIONS_KEY, LESSONS_KEY, PAPER_KEY, PAPER_TIME].includes(key) || key.startsWith(MISSION_PREFIX); }
+export function isGuestKey(key: string) { return [PROGRESS_KEY, 'math-for-primary.progress.v1', SESSIONS_KEY, LESSONS_KEY, PAPER_KEY, PAPER_TIME, WORLD_KEY].includes(key) || key.startsWith(MISSION_PREFIX); }
 export function isSharedDevice() { try { return sessionStorage.getItem(SHARED_MARKER) === '1'; } catch { return false; } }
 export function guestStorage(): Storage { return isSharedDevice() ? sessionStorage : localStorage; }
 let muted = 0;
@@ -23,7 +27,7 @@ export const browserKV: StorageLike = {
     if (store.getItem(key) === value) return;
     store.setItem(key, value);
     if (key === PAPER_KEY) store.setItem(PAPER_TIME, String(Date.now()));
-    if (isGuestKey(key)) notifyProgressChange();
+    if (isGuestKey(key) && key !== WORLD_KEY) notifyProgressChange();
   },
   removeItem(key) { (isGuestKey(key) ? guestStorage() : localStorage).removeItem(key); if (isGuestKey(key)) notifyProgressChange(); },
 };

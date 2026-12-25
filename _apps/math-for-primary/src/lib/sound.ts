@@ -1,7 +1,7 @@
 /** Small, locally synthesised game sounds. Audio starts only after interaction. */
 let ctx: AudioContext | null = null;
 const active = new Set<OscillatorNode>();
-let lastTap = 0;
+let lastTap = 0, wood: PeriodicWave | null = null, side = 1;
 
 function audio(): AudioContext | null {
   try {
@@ -21,12 +21,16 @@ function tone(freq: number, start: number, duration: number, type: OscillatorTyp
   if (!c) return;
   const t = c.currentTime + start, osc = c.createOscillator(), gain = c.createGain();
   osc.type = type;
+  // A struck wooden bar instead of a bare whistle: the fourth and tenth overtones, softer than the note itself.
+  if (c.createPeriodicWave) { wood ??= c.createPeriodicWave(new Float32Array(11), new Float32Array([0, 1, .06, 0, .2, 0, 0, 0, 0, 0, .05])); osc.setPeriodicWave(wood); }
   osc.frequency.setValueAtTime(freq, t);
   osc.frequency.exponentialRampToValueAtTime(end, t + duration);
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(peak, t + 0.006);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-  osc.connect(gain).connect(c.destination);
+  // Notes lean a little to the left and to the right in turn.
+  const pan = c.createStereoPanner?.();
+  if (pan) { side = -side; pan.pan.value = side * .28; osc.connect(gain); gain.connect(pan).connect(c.destination); } else osc.connect(gain).connect(c.destination);
   active.add(osc);
   osc.onended = () => { active.delete(osc); osc.disconnect(); gain.disconnect(); };
   osc.start(t); osc.stop(t + duration + 0.02);
@@ -53,3 +57,6 @@ export function playSound(name: SoundName, enabled: boolean): void {
   if (name === 'tap') { const now = Date.now(); if (now - lastTap < 45) return; lastTap = now; }
   try { SOUNDS[name](); } catch { /* A device without audio must still be playable. */ }
 }
+
+/** The one audio context of the page, for longer sounds such as the open world. Null until the child has touched the page. */
+export const audioContext=():AudioContext|null=>audio();

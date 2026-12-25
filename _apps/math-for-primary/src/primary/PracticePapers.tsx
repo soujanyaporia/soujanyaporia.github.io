@@ -26,6 +26,8 @@ import {createPaperAttempt,readPaperAttemptState,writePaperAttempt,paperMarks,up
 import {LevelPicker,PractiseTabs} from './PrimaryHome';
 import {lessonsForActivity} from '../teach/index';
 import {track as trackEvent} from '../analytics';
+import {notePaper} from '../explore/save';
+import {allStars} from '../home/garage';
 import './practicePapers.css';
 
 
@@ -52,7 +54,7 @@ function PaperWorkspace({scope,preset}:{scope:string;preset:PaperPreset}){
  function fromCode(e:FormEvent){e.preventDefault();const request=parsePracticePaperCode(code.trim());if(!request){setError('Check the paper code and try again.');return;}try{open(generatePracticePaper(request));}catch{setError('This paper code cannot be opened in this version. Make a fresh paper instead.');}}
  function answer(value:string){setSaved(s=>s?updatePaperAnswer(s,value):s);setConfirmMark(false);}
  function move(position:number){setSaved(s=>s?movePaperQuestion(s,position):s);setConfirmMark(false);if(questionJump.current)questionJump.current.open=false;}
- function mark(){if(paper&&saved&&!saved.marked){const m=paperMarks(paper,saved.answers);trackEvent('paper_complete',{...paperFacts(paper),answered:m.answered,marks:m.earned,total_marks:m.total,score_percent:Math.round(100*m.earned/m.total)});}setSaved(s=>s?markPaperAttempt(s):s);setConfirmMark(false);window.scrollTo({top:0});}
+ function mark(){if(paper&&saved&&!saved.marked){const m=paperMarks(paper,saved.answers);trackEvent('paper_complete',{...paperFacts(paper),answered:m.answered,marks:m.earned,total_marks:m.total,score_percent:Math.round(100*m.earned/m.total)});notePaper(scope,allStars(progress),`p${paper.request.level}${paper.request.level>=5&&paper.request.track==='foundation'?'f':'s'}.${paper.request.topic}`,m.earned/m.total);}setSaved(s=>s?markPaperAttempt(s):s);setConfirmMark(false);window.scrollTo({top:0});}
  if(setup||!paper||!saved){const names=topics.filter(t=>t.id!=='mixed'),variety=selectedTopic?.repeatedStructurePractice?`This topic has ${selectedTopic.structureCount===1?'one kind of question':`${selectedTopic.structureCount} kinds of question`}, with new numbers each time.`:topic!=='mixed'&&selectedTopic&&selectedTopic.structureCount<=count?'Some kinds of question will come up more than once.':topic==='mixed'?'A mix of topics, with few repeats from your recent papers.':'Different kinds of question on this topic.';
   return <main className="learn-page paper-setup" data-level={level}><PractiseTabs now="papers"/><header className="learn-top"><div><h1>Make a paper</h1><p>Fresh questions with worked answers, to do here or print.</p></div></header>
   {restoreNotice&&<p className="paper-error" role="status">We have new questions, so your last paper has gone. Make a fresh one here.</p>}

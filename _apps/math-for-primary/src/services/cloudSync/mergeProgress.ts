@@ -1,4 +1,6 @@
 import { initialProgress, sanitize, type ProgressState } from '../../state/progress';
+import { cleanSave, mergeWorld } from '../../explore/save';
+import { WORLD_CHECKPOINT } from './storage';
 import { learningRewards } from '../../teach/rewards';
 export interface Checkpoint { updatedAt: number; value: unknown }
 export interface CloudState { format: 1; progress: ProgressState; checkpoints: Record<string, Checkpoint> }
@@ -75,6 +77,8 @@ export function mergeProgress(a: ProgressState, b: ProgressState, today = singap
 export function mergeCloudState(a: CloudState, b: CloudState): CloudState {
   const progress = mergeProgress(a.progress, b.progress);
   const checkpoints = mapJoin(a.checkpoints, b.checkpoints, (x, y) => latest(x, y, x.updatedAt, y.updatedAt));
+  const mine = cleanSave(a.checkpoints[WORLD_CHECKPOINT]?.value), theirs = cleanSave(b.checkpoints[WORLD_CHECKPOINT]?.value);
+  if (mine && theirs) { const value = mergeWorld(mine, theirs); checkpoints[WORLD_CHECKPOINT] = { updatedAt: value.saved, value }; }
   for (const [key, checkpoint] of Object.entries(checkpoints)) {
     const value = checkpoint.value as {completedAt?: number|null; finishedAt?: number|null};
     const completedAt = key.startsWith('lesson:') ? progress.nodes['learn.' + key.slice(7)]?.lastAt : key.startsWith('session:') ? progress.primary.activities[key.slice(8)]?.lastCompletedAt : key.startsWith('mission:') ? progress.nodes['mission.' + key.slice(8)]?.lastAt : undefined;

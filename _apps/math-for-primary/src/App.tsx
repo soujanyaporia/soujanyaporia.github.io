@@ -1,3 +1,5 @@
+import {useLearningClock} from './home/energy';
+import {useProgress} from './state/ProgressContext';
 import { CloudSyncProvider } from './components/cloudSync/CloudSyncContext';
 import {stopSpeaking} from './lib/speech';
 import {useEffect, useState} from 'react';
@@ -86,7 +88,8 @@ function Screen({ route }: { route: Route }) {
     case 'progress':
       return <LearningProgress />;
     case 'legacy-progress': return <ProgressScreen/>;
-    case 'play': case 'game': return <MissionLibrary/>;
+    case 'play': return <PrimaryHome play/>;
+    case 'game': return <MissionLibrary/>;
     case 'review': return <LearnIndex/>;
     case 'rewards': return <LearningProgress/>;
     case 'profile': return <GuestScreen/>;
@@ -96,6 +99,9 @@ function Screen({ route }: { route: Route }) {
 const SCHOOL_ROUTES = ['account', 'school', 'demo', 'curriculum', 'school-start', 'register', 'about', 'coverage', 'guide', 'lab'];
 const loadingLabel = (route: Route) => (route.name === 'activity' ? 'Opening your activity…' : route.name === 'papers' ? 'Preparing your practice paper…' : route.name === 'daily' ? 'Opening daily practice…' : route.name === 'missions' ? 'Opening your mission…' : route.name === 'progress' ? 'Opening your progress…' : route.name === 'teach' ? 'Opening your lesson…' : SCHOOL_ROUTES.includes(route.name) ? 'Opening…' : 'Opening the guided lessons…');
 
+/** Pages whose time fills the battery of the map. */
+const LEARNING:string[]=['teach','activity','daily','papers','missions','lesson','practice-topic','mixed'];
+function LearningClock({learning}:{learning:boolean}){const {scope}=useProgress();useLearningClock(scope,learning);return null;}
 function AccountApp() {
   const [guestEpoch,setGuestEpoch]=useState(0);
   useEffect(()=>{const reset=()=>{setGuestEpoch(n=>n+1);window.location.hash='#/guest';};window.addEventListener('sg-maths-cloud-logout',reset);return()=>window.removeEventListener('sg-maths-cloud-logout',reset);},[]);
@@ -110,7 +116,7 @@ function AccountApp() {
   const focus=['lesson','practice-topic','mixed','activity'].includes(screen.name)||((screen.name==='teach'||screen.name==='missions'||screen.name==='watch')&&!!screen.id);
   const routeKey=JSON.stringify(screen);
   return <ProgressProvider key={user?.id+(user?.mustChange?'change':'ready')+guestEpoch}><SessionProvider><CloudSyncProvider><Experience><div className={`app ${focus?'focus-mode':'has-nav'}`}>
-    {!focus&&<SchoolNav/>}<RouteBoundary resetKey={routeKey}><Suspense fallback={<RouteLoading label={loadingLabel(screen)}/>}><Screen route={screen}/></Suspense></RouteBoundary>
+    <LearningClock learning={LEARNING.includes(screen.name)&&!(screen.name==='teach'&&!('id' in screen&&screen.id))}/>{!focus&&<SchoolNav/>}<RouteBoundary resetKey={routeKey}><Suspense fallback={<RouteLoading label={loadingLabel(screen)}/>}><Screen route={screen}/></Suspense></RouteBoundary>
   </div></Experience></CloudSyncProvider></SessionProvider></ProgressProvider>;
 }
 export function App(){return <AccountProvider><AccountApp/></AccountProvider>;}

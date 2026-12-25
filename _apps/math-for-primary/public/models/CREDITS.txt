@@ -1,2 +1,31 @@
 Trees, plants and rocks: Stylized Nature MegaKit by Quaternius (quaternius.com), CC0 1.0.
 Sky: qwantani_puresky from Poly Haven (polyhaven.com), CC0 1.0.
+Sports cars: adapted from "Car Concept" by Eric Chadwick (DGG) for the Khronos glTF Sample Assets, CC BY 4.0 (creativecommons.org/licenses/by/4.0), which starts from a public-domain model by Unity Fan. Changed: logos and pictures removed, simplified, new colours, wheels, wings and names.
+
+People: adapted from the Microsoft Rocketbox avatar library (github.com/microsoft/Microsoft-Rocketbox), used under this licence:
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+Walls, roads, paving and grass: Poly Haven (polyhaven.com), CC0 1.0: brick_wall_006, red_brick_03, sandstone_blocks_05, plastered_wall, asphalt_04, concrete_pavement, cobblestone_floor_08, grey_roof_tiles_02, clay_roof_tiles_02, dirt_floor, castle_wall_slates, wood_planks_grey, leafy_grass, sparse_grass.
+Animals, dinosaurs, monsters, bicycles, scooter, motorbike, tractor, ice cream van, cars, tram, train, playgrounds, street objects, landmarks, temples, cottages, castles, volcano rocks, sea animals and balloons: Mint free 3D models (mint.gg/free-3d-models), CC0 1.0. Simplified, sized and animated for this app (scripts/build-creatures.mjs).
+Sounds of the open world: OpenGameArt.org, CC0 1.0: Park ambiences (Thimras), Ambient Bird Sounds (isaiah658), AMB Rain Loop 1 (Kresiek The Furry), Beach Ocean Waves (jasinski), Crickets Ambient Noise (Wolfgang_), High traffic road sounds (IgnasD), Bicycle Sounds and Rotating Bicycle Bell (AntumDeluge), Solo Seagull Sound Effects (Rango Mango), Footsteps (GboxMikeFozzy). Cut, balanced and looped by scripts/build-sounds.mjs.
+The child's own car: OpenGameArt.org, CC0 1.0: Car Sound Effects Pack [Low Quality] (GGBotNet): engine, starting, stopping, doors, handbrake; Car (Yaroslav_Novikov): a car driving by. The tyres are made by scripts/build-car-sounds.py.
+Music of the open world, all CC0 1.0. OpenGameArt.org: JRPG Pack 1 Exploration and JRPG Pack 4 Calm (Juhani Junkala, SubspaceAudio), Gone Fishin' (Memoraphile, You're Perfect Studio), Snowfall (Kistol), Chill Lofi Inspired (omfgdude), Next to You (Joth), Medieval: Minstrel Dance (RandomMind), The Field of Dreams (pauliuw), Town Theme RPG (cynicmusic). Internet Archive: The Open Goldberg Variations, J. S. Bach, played by Kimiko Ishizaka.

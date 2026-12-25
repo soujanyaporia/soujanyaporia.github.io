@@ -36,6 +36,7 @@ export function AccountProvider({children}:{children:ReactNode}){
  const register=useCallback(async(schoolName:string,name:string,email:string,password:string)=>{const r=await apiRequest('/register-school',null,'POST',{schoolName,name,email,password});saveToken(r.token);setToken(r.token);accept(r.user,[]);},[accept]);
  const logout=useCallback(async()=>{if(token)try{await api('/logout','POST',{})}catch(e){if(!(e instanceof ApiError&&e.status===401))throw e;}
   // A shared school device should not keep a pupil's cached progress or unfinished activities.
+  // The big world stays: it lives only here, holds no answers or names, and would be lost for good.
   if(user?.role==='student'){const kv=browserStorage();clearCloudCache(kv,user.id);clearSessions(kv,'student:'+user.id);clearMissionRuns(kv,'student:'+user.id);clearAttempts(kv,'student:'+user.id);}
   if(user)clearPaperAttempt(browserStorage(),`${user.role==='student'?'student':'staff'}:${user.id}`);
   forget();setError('');},[api,token,user,forget]);

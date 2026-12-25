@@ -1,0 +1,3 @@
+/** What lies on the real table. The first slice of every pizza points towards the child. */
+export interface Pie {id:string;/** Into how many equal slices it is cut. */n:number;/** Only these slices are there; without it, all. */have?:number[];/** Slices pulled out a little. */out?:number[];/** The fraction written beside it, as [top, bottom]. */name?:[number,number]}
+export interface TableSpec {pies?:Pie[];/** Friends sit round the first pizza, one for each slice. */friends?:boolean;/** Every friend has a slice in front of them. */served?:boolean;/** Single slices laid on top of each other on a board, the largest first: into how many each pizza was cut. */lay?:number[]}

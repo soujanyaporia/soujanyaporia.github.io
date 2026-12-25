@@ -30,6 +30,9 @@ import { useDialogFocus } from '../ui/useDialogFocus';
 import { advanceSession,answerEventId,completeEventId,encodeQuestionKey,isComplete,mergeSameSession,starsFor,type PrimarySession,type RepairItem,type ScoredResult,type SessionDraft } from './session';
 import { checkSession,createSession,questionFromKey } from './sessionQuestions';
 import './primary.css';
+
+/** Back to where the child came from: Six a day, or the lessons. */
+function useWayBack(daily:boolean){return daily?{href:'#/daily',label:'Back to Six a day'}:{href:'#/',label:'Back to lessons'};}
 /** A just-finished activity reopens on its result; after this it starts a fresh set. */
 const RECENT=30*60000;
 type Loaded={kind:'play';session:PrimarySession;questions:Question[];resumed:boolean}|{kind:'changed';session:PrimarySession;reason:'activity'|'generator'|'questions'}|{kind:'unavailable'};
@@ -37,6 +40,7 @@ const plural=(n:number,word:string)=>`${n} ${word}${n===1?'':'s'}`;
 export function PrimaryGame({id}:{id:string}){const activity=activityById(id);return activity?<Loader activity={activity}/>:<main className="school-page"><h1>We could not find that activity.</h1><a href="#/">Back to Home</a></main>;}
 /** Restore the unfinished session exactly, explain honestly when it cannot be restored, or start a new one. */
 function Loader({activity}:{activity:Activity}){
+ const way=useWayBack(activity.kind==='daily');
  const {get,save,remote}=useSessions();
  const [waited,setWaited]=useState(remote!=='checking'),[loaded,setLoaded]=useState<Loaded|null>(null),decided=useRef(false);
  useEffect(()=>{if(remote!=='checking'){setWaited(true);return;}const t=window.setTimeout(()=>setWaited(true),1500);return()=>clearTimeout(t);},[remote]);
@@ -49,12 +53,13 @@ function Loader({activity}:{activity:Activity}){
   start();
  });
  if(!loaded)return <main className="player" data-level={activity.level} aria-busy="true"><div className="route-loading"><span className="route-spinner" aria-hidden="true"/><p role="status">Opening your activity…</p></div></main>;
- if(loaded.kind==='unavailable')return <main className="school-page"><h1>This question set could not open.</h1><p>Your earlier recorded answers are kept. Try a fresh set or choose another activity.</p><div className="completion-actions"><button className="btn-main" onClick={()=>start()}>Try a fresh set</button><a href={activity.kind==='daily'?'#/daily':'#/'}>Choose another activity →</a></div></main>;
- if(loaded.kind==='changed'){const n=loaded.session.results.length;return <main className="player" data-level={activity.level}><section className="notice-card" role="alert"><h1>We have new questions for you!</h1><p>{activity.title} was updated, so it starts from the beginning.{n?` Your ${plural(n,'answer')} still count${n===1?'s':''}.`:''}</p><div className="completion-actions"><button className="btn-main" onClick={()=>start()}>Start</button><a href={activity.kind==='daily'?'#/daily':'#/'}>{activity.kind==='daily'?'Back to Six a day':'Back to Home'}</a></div></section></main>;}
+ if(loaded.kind==='unavailable')return <main className="school-page"><h1>This question set could not open.</h1><p>Your earlier recorded answers are kept. Try a fresh set or choose another activity.</p><div className="completion-actions"><button className="btn-main" onClick={()=>start()}>Try a fresh set</button><a href={way.href}>Choose another activity →</a></div></main>;
+ if(loaded.kind==='changed'){const n=loaded.session.results.length;return <main className="player" data-level={activity.level}><section className="notice-card" role="alert"><h1>We have new questions for you!</h1><p>{activity.title} was updated, so it starts from the beginning.{n?` Your ${plural(n,'answer')} still count${n===1?'s':''}.`:''}</p><div className="completion-actions"><button className="btn-main" onClick={()=>start()}>Start</button><a href={way.href}>{way.label}</a></div></section></main>;}
  return <Game key={loaded.session.id} activity={activity} initial={loaded.session} questions={loaded.questions} resumed={loaded.resumed} onFresh={()=>start()} onRepair={(repair,from)=>start({mode:'repair',repair,repairOf:from})}/>;
 }
 function Panel({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){const ref=useDialogFocus(true,onClose);return <div className="stop-backdrop" onClick={onClose}><div ref={ref} className="stop-panel" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()}><strong>{title}</strong>{children}</div></div>;}
 function Game({activity,initial,questions,resumed,onFresh,onRepair}:{activity:Activity;initial:PrimarySession;questions:Question[];resumed:boolean;onFresh:()=>void;onRepair:(items:RepairItem[],from:string)=>void}){
+ const way=useWayBack(activity.kind==='daily');
  const {user}=useAccount(),{emit,syncStatus}=useProgress(),{save,get}=useSessions();
  const [session,setSession]=useState(initial),ref=useRef(session);
  const [banner,setBanner]=useState(resumed),[panel,setPanel]=useState<null|'leave'|'fresh'>(null);
@@ -90,7 +95,7 @@ function Game({activity,initial,questions,resumed,onFresh,onRepair}:{activity:Ac
   {taught&&<nav className="q-after" aria-label="Help with this idea"><a className="text-link" href={`#/teach/${taught.id}`}>Learn this first: {taught.title}</a></nav>}
   {activity.level>=3&&<Scratchpad storageKey={`${session.id}:${position}`}/>}
   </div><p className="player-note">Diagrams may not be to scale. Made with AI help: check anything that looks wrong with a teacher or parent. <span role="status">{result?'Answer saved. ':working?'Your working is saved. ':''}{syncStatus}</span></p>
-  {panel==='leave'&&<Panel title="Stop for now?" onClose={()=>setPanel(null)}><p>Your place is saved{user?.role==='student'?'':' on this device'}. You will come back to question {position+1}.</p><button onClick={()=>setPanel(null)}>Keep going</button><a href={activity.kind==='daily'?'#/daily':'#/'}>{activity.kind==='daily'?'Back to Six a day':'Back to Home'}</a></Panel>}
+  {panel==='leave'&&<Panel title="Stop for now?" onClose={()=>setPanel(null)}><p>Your place is saved{user?.role==='student'?'':' on this device'}. You will come back to question {position+1}.</p><button onClick={()=>setPanel(null)}>Keep going</button><a href={way.href}>{way.label}</a></Panel>}
   {panel==='fresh'&&<Panel title="Start a new set?" onClose={()=>setPanel(null)}><p>{session.results.length?`The ${plural(session.results.length,'answer')} you have given still count. `:''}The new set starts at question 1.</p><button onClick={()=>{setPanel(null);onFresh();}}>Start a new set</button><button onClick={()=>setPanel(null)}>Keep this one</button></Panel>}
  </main>;
 }
@@ -153,17 +158,18 @@ export function RepairExplain({activity,item,onTry}:{activity:Activity;item:Repa
 function Complete({activity,session,questions,syncStatus,onFresh,onRepair}:{activity:Activity;session:PrimarySession;questions:Question[];syncStatus:string;onFresh:()=>void;onRepair:(items:RepairItem[],from:string)=>void}){
  const results=session.results,clean=results.filter(r=>r.firstTry).length,stars=session.stars??starsFor(results);
  const items:RepairItem[]=results.flatMap((r,i)=>r.firstTry?[]:[{key:questions[i].key,fingerprint:session.fingerprints[i]||'',wrong:r.wrong.map(w=>w.slice(0,200)).slice(-3),revealed:!r.correct}]).slice(0,20);
- const home=activity.kind==='daily'?'#/daily':'#/',repairable=items.length>0;
+ const way=useWayBack(activity.kind==='daily'),home=way.href,repairable=items.length>0;
  return <main className="finish" data-level={activity.level}><CompletionParty/><article className="finish-card"><header className="finish-top"><Emblem happy/><div><h1>{clean===results.length?'Every one, first time':clean>=results.length*.6?'Strong work':'Good effort'}</h1><p>{activity.title}, Primary {activity.level}{activity.track==='foundation'?' Foundation':''}</p></div></header>
   <div className="finish-body"><div className="star-row" role="img" aria-label={`${stars} of 3 stars`}>{[0,1,2].map(i=><span key={i} className={i<stars?'on':''} style={{'--i':i} as CSSProperties}>★</span>)}</div>
    <p>You solved <strong>{clean} of {results.length}</strong> first time without a clue{results.filter(r=>r.correct).length>clean?`, and ${results.filter(r=>r.correct).length-clean} more after another try`:''}.</p>
    {repairable&&<p>{plural(items.length,'question')} {items.length===1?'was':'were'} tricky. Fix-it shows what went wrong, then gives you a new question on the same idea.</p>}
-   <div className="finish-actions">{repairable&&<button className="btn-main" onClick={()=>onRepair(items,session.id)}>Fix {plural(items.length,'tricky question')}</button>}<a className={repairable?'btn-line':'btn-main'} href={home}>{activity.kind==='daily'?'Back to Six a day':'Back to Home'}</a><button className="btn-line" onClick={onFresh}>New questions</button></div>
+   <div className="finish-actions">{repairable&&<button className="btn-main" onClick={()=>onRepair(items,session.id)}>Fix {plural(items.length,'tricky question')}</button>}<a className={repairable?'btn-line':'btn-main'} href={home}>{way.label}</a><button className="btn-line" onClick={onFresh}>New questions</button></div>
    <AnswerReview questions={questions} results={results}/><p className="app-note" role="status">{syncStatus}</p></div></article></main>;
 }
 function RepairDone({activity,session,onFresh}:{activity:Activity;session:PrimarySession;onFresh:()=>void}){
+ const way=useWayBack(activity.kind==='daily');
  const solved=session.results.filter(r=>r.firstTry).length;
- return <main className="finish" data-level={activity.level}><CompletionParty/><article className="finish-card"><header className="finish-top"><Emblem happy/><div><h1>{solved===session.count?'All fixed':'Getting there'}</h1><p>{activity.title}</p></div></header><div className="finish-body"><p>You solved <strong>{solved} of {plural(session.count,'new question')}</strong> first time without a clue. {solved===session.count?'You used the same idea on new numbers.':'Some ideas need more practice. Try a new set when you are ready.'}</p><div className="finish-actions"><a className="btn-main" href={activity.kind==='daily'?'#/daily':'#/'}>{activity.kind==='daily'?'Back to Six a day':'Back to Home'}</a><button className="btn-line" onClick={onFresh}>New questions</button></div></div></article></main>;
+ return <main className="finish" data-level={activity.level}><CompletionParty/><article className="finish-card"><header className="finish-top"><Emblem happy/><div><h1>{solved===session.count?'All fixed':'Getting there'}</h1><p>{activity.title}</p></div></header><div className="finish-body"><p>You solved <strong>{solved} of {plural(session.count,'new question')}</strong> first time without a clue. {solved===session.count?'You used the same idea on new numbers.':'Some ideas need more practice. Try a new set when you are ready.'}</p><div className="finish-actions"><a className="btn-main" href={way.href}>{way.label}</a><button className="btn-line" onClick={onFresh}>New questions</button></div></div></article></main>;
 }
 
 export function AnswerReview({questions,results}:{questions:Question[];results:ScoredResult[]}){

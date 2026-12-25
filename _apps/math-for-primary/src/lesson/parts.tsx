@@ -1,4 +1,4 @@
-import {useEffect,useRef} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Icon} from '../ui/Icon';
 
 export const commas=(s:string)=>/^\d{4,}$/.test(s)?s.replace(/\B(?=(\d{3})+$)/g,','):s;
@@ -14,3 +14,7 @@ export function Keypad({value,set,extra,onEnter}:{value:string;set:(v:string)=>v
 }
 export const Slot=({value,good,unit}:{value:string;good:boolean|null;unit?:string})=><div className={`fl-slot ${value?'':'empty'} ${good===true?'good':good===false?'bad':''}`} aria-live="polite" aria-label={value?`Your answer: ${value}`:'No answer yet'}>{unit==='$'&&<em>$</em>}<span>{value?commas(value):' '}</span>{unit&&unit!=='$'&&<em>{unit}</em>}</div>;
 
+/** How long a child works on one screen before a quiet “Show me” is offered, so nobody is ever trapped. */
+export const STUCK_MS=20000;
+/** True once `ms` have passed since the screen opened. */
+export function useLate(ms=STUCK_MS){const [late,setLate]=useState(false);useEffect(()=>{const t=window.setTimeout(()=>setLate(true),ms);return()=>clearTimeout(t);},[ms]);return late;}

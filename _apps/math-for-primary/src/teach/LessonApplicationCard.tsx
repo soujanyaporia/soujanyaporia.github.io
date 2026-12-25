@@ -9,6 +9,7 @@ import {responseReady} from '../primary/answerFormat';
 import {showQuestionPicture} from '../primary/answerDisplay';
 import {clueLadder,replyTo} from '../primary/coach';
 import {SolutionStudio} from '../media/SolutionStudio';
+import {useLate} from '../lesson/parts';
 
 type Result='first'|'later'|'shown';
 /**
@@ -31,7 +32,7 @@ export function LessonApplication({lesson,seed}:{lesson:Pick<LessonMeta,'id'|'le
 function summary(r:Result[]){const alone=r.filter(x=>x==='first').length;return alone===r.length?'You solved every one on your first try. You can use this idea in a paper.':alone?`You solved ${alone} of ${r.length} on your first try. Try new ones for the rest.`:'These are harder than they look. Read the steps again, then try new ones.';}
 
 export function PaperTry({question:q,level,onDone,onNext,nextLabel}:{question:Question;level:number;onDone:(r:Result)=>void;onNext:()=>void;nextLabel:string}){
- const ladder=useMemo(()=>clueLadder(q),[q]),[answer,setAnswer]=useState(''),[rung,setRung]=useState(0),[tries,setTries]=useState(0),[wrong,setWrong]=useState<string|null>(null),[done,setDone]=useState<Result|null>(null);
+ const ladder=useMemo(()=>clueLadder(q),[q]),[answer,setAnswer]=useState(''),[rung,setRung]=useState(0),[tries,setTries]=useState(0),[wrong,setWrong]=useState<string|null>(null),[done,setDone]=useState<Result|null>(null),late=useLate();
  const finish=(r:Result)=>{setDone(r);onDone(r);};
  const check=()=>{if(correctAnswer(q,answer))finish(tries||rung?'later':'first');else{setTries(t=>t+1);setWrong(answer);}};
  return <div className="paper-try"><QuestionContext question={q}/><h3>{q.prompt}</h3>{q.display&&<div className="math-display">{q.display}</div>}{q.picture&&!q.angleConstruction&&showQuestionPicture(q)&&<PaperMaterials model={q.picture}/>}
@@ -39,6 +40,6 @@ export function PaperTry({question:q,level,onDone,onNext,nextLabel}:{question:Qu
   :<><PaperAnswer question={q} value={answer} onChange={v=>{setAnswer(v);setWrong(null);}} level={level}/>
    {wrong!==null&&<div className="q-reply" role="status"><strong>Not yet</strong><p>{replyTo(q,wrong,tries)}</p></div>}
    {rung>0&&<ol className="clue-list" aria-label="Clues">{ladder.slice(0,rung).map((c,i)=><li key={i}><b>Clue {i+1}</b><span>{c}</span></li>)}</ol>}
-   <div className="finish-actions"><button type="button" className="teach-btn" disabled={!responseReady(q,answer)||wrong!==null} onClick={check}>Check</button>{rung<ladder.length&&<button type="button" className="teach-btn soft" onClick={()=>setRung(n=>n+1)}>{rung?'Another clue':'Give me a clue'}</button>}{(tries>0||rung>0)&&<button type="button" className="teach-btn soft" onClick={()=>{setAnswer('');finish('shown');}}>Show me how</button>}</div></>}
+   <div className="finish-actions"><button type="button" className="teach-btn" disabled={!responseReady(q,answer)||wrong!==null} onClick={check}>Check</button>{rung<ladder.length&&<button type="button" className="teach-btn soft" onClick={()=>setRung(n=>n+1)}>{rung?'Another clue':'Give me a clue'}</button>}{(tries>0||rung>0||late||!ladder.length)&&<button type="button" className="teach-btn soft" onClick={()=>{setAnswer('');finish('shown');}}>Show me how</button>}</div></>}
  </div>;
 }

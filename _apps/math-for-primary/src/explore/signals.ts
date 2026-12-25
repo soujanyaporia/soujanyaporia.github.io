@@ -1,0 +1,26 @@
+import * as T from 'three';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {city,ROAD,WALK,type Region} from './plan';
+import {dropPosts,setPosts} from './posts';
+import type {Open} from './world';
+
+/** Traffic lights that work. Streets that cross take turns; when the child comes, their side is served next, so nobody waits long. */
+export type Light='go'|'slow'|'stop';
+const WHERE:Region[]=['bay','homes','newyork','london','paris','dubai','harbour','hawaii'],CYCLE=16,HALF=CYCLE/2;
+const sides=new Map<number,Map<number,0|1>>();
+/** Streets of a crossing in two groups that never have green together, or nothing where there are no lights. */
+function groups(n:number):Map<number,0|1>|null{const had=sides.get(n);if(had)return had.size?had:null;const C=city(),out=new Map<number,0|1>(),l=C.from[n];if(l.length>2&&l.every(i=>WHERE.includes(C.streets[i].region)&&!C.streets[i].bridge)&&n%5!==0){const ang=l.map(i=>{const s=C.streets[i],m=s.a===n?s.b:s.a;return Math.atan2(C.nodes[m][0]-C.nodes[n][0],C.nodes[m][1]-C.nodes[n][1]);}),a0=ang[0];l.forEach((i,k)=>{const d=Math.abs(Math.cos(ang[k]-a0));out.set(i,d>.707?0:1);});}sides.set(n,out);return out.size?out:null;}
+/** Crossings that somebody has asked for: which group, and since when. */
+const asked=new Map<number,{side:0|1;at:number}>();
+/** The light a driver sees who comes along `street` to the crossing `n`. */
+export function lightAt(n:number,street:number,t:number):Light|null{const g=groups(n),side=g?.get(street);if(side===undefined)return null;const ask=asked.get(n);if(ask&&t-ask.at<12){const k=t-ask.at;return side===ask.side?k>1.6?'go':'stop':k<1?'slow':'stop';}const k=((t+n*3.7)%CYCLE+CYCLE)%CYCLE,mine=side?k-HALF:k;return mine>=0&&mine<HALF-2.4?'go':mine>=0&&mine<HALF-1?'slow':'stop';}
+/** The child is on the way to this crossing. */
+export function ask(n:number,street:number,t:number){const side=groups(n)?.get(street);if(side===undefined)return;const had=asked.get(n);if(had&&had.side===side){if(t-had.at>8)had.at=t-4;return;}if(lightAt(n,street,t)==='go'&&!had){asked.set(n,{side,at:t-4});return;}asked.set(n,{side,at:t});}
+const INK:Record<Light,[number,string]>={go:[2,'#36ff8a'],slow:[1,'#ffb21c'],stop:[0,'#ff3a2c']},DIM=['#3a0d0a','#3b2a08','#0a3018'];
+function pole(){const paint=(g:T.BufferGeometry,ink:string)=>{const c=new T.Color(ink),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);g.setAttribute('color',new T.BufferAttribute(a,3));g.deleteAttribute('uv');return g.index?g.toNonIndexed():g;},l:T.BufferGeometry[]=[paint(new T.CylinderGeometry(.055,.075,3.1,14).translate(0,1.55,0),'#4b5156'),paint(new T.CylinderGeometry(.13,.16,.22,16).translate(0,.11,0),'#3a3f43'),paint(new T.BoxGeometry(.36,1.02,.24).translate(0,3.35,0),'#16191b'),paint(new T.BoxGeometry(.5,1.18,.03).translate(0,3.35,-.13),'#0f1113')];for(let i=0;i<3;i++){const v=new T.CylinderGeometry(.135,.135,.2,20,1,true,-Math.PI*.62,Math.PI*1.24);v.rotateX(Math.PI/2);v.rotateZ(Math.PI);l.push(paint(v.translate(0,3.67-i*.32,.2),'#121416'));}return mergeGeometries(l)!;}
+export class Signals{
+ private posts:T.InstancedMesh;private lens:T.InstancedMesh;private at:{x:number;z:number;turn:number;n:number;s:number}[]=[];private key='';private m=new T.Matrix4();private q=new T.Quaternion();private one=new T.Vector3(1,1,1);private v=new T.Vector3();private shown:Light[]=[];
+ constructor(private w:Open){const max=w.low?36:72;this.posts=new T.InstancedMesh(pole(),new T.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.3,side:T.DoubleSide}),max);this.lens=new T.InstancedMesh(new T.CircleGeometry(.112,22),new T.MeshBasicMaterial({toneMapped:false}),max*3);for(const o of [this.posts,this.lens]){o.count=0;o.frustumCulled=false;w.scene.add(o);}this.posts.castShadow=true;}
+ step(t:number){const {w}=this,C=city(),key=`${Math.round(w.x/24)},${Math.round(w.z/24)}`;if(key!==this.key){this.key=key;const l:typeof this.at=[];C.nodes.forEach(([x,z],n)=>{const d=Math.hypot(x-w.x,z-w.z);if(d>(w.low?110:170))return;const g=groups(n);if(!g)return;for(const s of g.keys()){const S=C.streets[s],o=C.nodes[S.a===n?S.b:S.a],dx=(x-o[0])/S.long,dz=(z-o[1])/S.long,q=WALK+4.9,side=ROAD+.75;l.push({x:x-dx*q+dz*side,z:z-dz*q-dx*side,turn:Math.atan2(-dx,-dz),n,s});}});l.sort((a,b)=>Math.hypot(a.x-w.x,a.z-w.z)-Math.hypot(b.x-w.x,b.z-w.z));this.at=l.slice(0,this.posts.instanceMatrix.count);this.shown=[];this.at.forEach((p,i)=>{this.q.setFromAxisAngle(T.Object3D.DEFAULT_UP,p.turn);this.posts.setMatrixAt(i,this.m.compose(this.v.set(p.x,.1,p.z),this.q,this.one));for(let k=0;k<3;k++)this.lens.setMatrixAt(i*3+k,this.m.compose(this.v.set(p.x+Math.sin(p.turn)*.13,3.77-k*.32,p.z+Math.cos(p.turn)*.13),this.q,this.one));});this.posts.count=this.at.length;this.lens.count=this.at.length*3;this.posts.instanceMatrix.needsUpdate=this.lens.instanceMatrix.needsUpdate=true;dropPosts('signals');setPosts('signals',this.at.map(p=>[p.x,p.z,.11]));}
+  const c=new T.Color();let any=false;this.at.forEach((p,i)=>{const now=lightAt(p.n,p.s,t)??'stop';if(this.shown[i]===now)return;this.shown[i]=now;any=true;const [on,ink]=INK[now];for(let k=0;k<3;k++){c.set(k===on?ink:DIM[k]);if(k===on)c.multiplyScalar(1.6);this.lens.setColorAt(i*3+k,c);}});if(any&&this.lens.instanceColor)this.lens.instanceColor.needsUpdate=true;}
+}

@@ -1,8 +1,7 @@
-import {useMemo,useState} from 'react';
+import {lazy,Suspense,useMemo,useState} from 'react';
 import type {TileState} from '../ui/Mosaic';
 import {World3D,themeKey} from '../game3d/World3D';
 import {Arrival} from '../home/Arrival';
-import {allStars} from '../home/garage';
 import {byTopic} from '../journey/topics';
 import {activitiesFor,type Activity} from './catalog';
 import {CURRICULUM_SKILLS,type Track} from '../school/curriculum';
@@ -21,8 +20,9 @@ import {lessonState,readAttempts,reviewDue} from '../teach/progress';
 import {VOICE} from '../teach/voice';
 import './primary.css';
 import '../home/sheet.css';
+import '../explore/explore.css';
 
-const kv=browserStorage();
+const kv=browserStorage(),Explore=lazy(()=>import('../explore/Explore').then(m=>({default:m.Explore})));
 export {byTopic};
 /** Each lesson's tile for the signed-in pupil or guest on this device. */
 export function useLessonTiles(){
@@ -61,18 +61,19 @@ export function SkillsPage(){
 const PREVIEW:Record<string,Activity['kind']>={WN:'place',AS:'add',MD:'multiply',FACT:'factor',FRAC:'fractionShade',MONEY:'money',DEC:'decimalPlace',PCT:'percent',RATE:'rate',RATIO:'ratio',ALG:'algebra',LENGTH:'length',MEASURE:'unitConvert',TIME:'clock',AREA:'area',VOL:'volume',ANGLE:'angleType',LINES:'parallel',SYM:'symmetry',SHAPE:'shape',SOLID:'solid',CIRCLE:'circle',GRAPH:'barGraph',AVG:'average'};
 /** Has the game greeted this person since the page was opened? */
 let greeted=false;
-/** Home is the game: one road through the year, with every lesson on it. Someone new is welcomed first. */
-export function PrimaryHome({welcome=false}:{welcome?:boolean}){
+/** The app opens on the lessons: one road through the year. Play is the big map. Someone new is welcomed first, whichever door they take. */
+export function PrimaryHome({welcome=false,play=false}:{welcome?:boolean;play?:boolean}){
  const {user}=useAccount(),{progress,scope,emit}=useProgress(),now=useLevel(),known=!!user||!!progress.primary?.selection||progress.totals.attempted>0,[arriving,setArriving]=useState(false);
  if((welcome||!known)&&!arriving)return <Arrival resume={known?`P${now.level}${now.track==='foundation'?' Foundation':''}`:undefined} onGo={(level,track,world)=>{try{kv?.setItem(themeKey(scope),world);}catch{/* Only a preference. */}setArriving(true);greeted=true;window.scrollTo(0,0);emit({id:crypto.randomUUID(),at:Date.now(),kind:'primary_selection',level,track});if(welcome)window.location.hash='#/';}}/>;
- return <Road arriving={arriving}/>;
+ return <Road arriving={arriving&&!play} play={play}/>;
 }
-function Road({arriving}:{arriving:boolean}){
+function Road({arriving,play}:{arriving:boolean;play:boolean}){
  const {user}=useAccount(),{progress,scope}=useProgress(),{level,track,select}=useLevel(),tile=useLessonTiles(),[hello]=useState(()=>{const first=!greeted;greeted=true;return first;});
  const lessons=lessonsForLevel(level,track),stateOf=new Map(lessons.map(l=>[l.id,tile(l)])),topics=new Set(topicPracticeChoices(activitiesFor(level,track)).map(t=>t.code));
  const next=lessons.find(l=>stateOf.get(l.id)==='started')??lessons.find(l=>stateOf.get(l.id)==='new')??lessons.find(l=>stateOf.get(l.id)==='due')??lessons[lessons.length-1],name=user?.name||progress.profile.name;
  const key=lessons.map(l=>stateOf.get(l.id)).join(),zones=useMemo(()=>byTopic(lessons).map(g=>({code:g.code,title:g.title,practise:topics.has(g.code)?practiceTopicHref(level,track,g.code):null,levels:g.lessons.map(l=>({id:l.id,title:l.title,idea:VOICE.get(l.id)?.idea??l.objective,state:stateOf.get(l.id)!,stars:progress.nodes[`learn.${l.id}`]?.bestStars??0}))})),[level,track,key]);
+ if(play)return <main className="home game-home" data-level={level}><h1 className="sr-only">{name?`Hello, ${name}. `:''}Primary {level}{track==='foundation'?' Foundation':''} maths</h1><Suspense fallback={<section className="game"/>}><Explore level={level} track={track} lesson={{id:next.id,title:next.title}} picker={<LevelPicker level={level} track={track} onSelect={select}/>}/></Suspense></main>;
  return <main className="home game-home" data-level={level}><h1 className="sr-only">{name?`Hello, ${name}. `:''}Primary {level}{track==='foundation'?' Foundation':''} maths</h1>
-  <World3D key={`${level}:${track}`} year={`${level}:${track}`} zones={zones} next={next.id} scope={scope} kv={kv} yearName={`P${level}`} arriving={arriving} won={allStars(progress)} aloud={level<=2} hello={hello?`${name&&name!=='Explorer'?`Welcome back, ${name}!`:'Welcome back!'} Ready to drive on?`:undefined} picker={<LevelPicker level={level} track={track} onSelect={select}/>}/>
+  <World3D key={`${level}:${track}`} year={`${level}:${track}`} zones={zones} next={next.id} scope={scope} kv={kv} yearName={`P${level}`} arriving={arriving} aloud={level<=2} hello={hello?`${name&&name!=='Explorer'?`Welcome back, ${name}!`:'Welcome back!'} Ready to drive on?`:undefined} picker={<LevelPicker level={level} track={track} onSelect={select}/>}/>
  </main>;
 }

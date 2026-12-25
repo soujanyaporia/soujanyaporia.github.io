@@ -8,7 +8,7 @@ export type KitName=typeof KIT[number];
 export type Plant=KitName|'palm'|(string&{});
 export type RGB=[number,number,number];
 export interface Tint {from:KitName;dark:RGB;light:RGB}
-export interface Ride {group:T.Group;wheels:T.Object3D[];heads:T.Object3D[]}
+export interface Ride {group:T.Group;wheels:T.Object3D[];heads:T.Object3D[];/** Somebody on foot takes a step: how far through it, or null when standing. */act?:(phase:number|null)=>void;/** Two wheels: leans into bends. Pedals and feet go round, one foot comes down when it waits. */bike?:(o:{pedal:number;stop:number;steer:number})=>void;/** Size of the wheels, so that they turn as fast as the road goes by. */r?:number;/** Front wheels, which turn with the steering. */steer?:{o:T.Object3D;base:number}[];/** Where parcels go: height, how far back, and how large. */rack?:[number,number,number];/** Lamps that work, and where the exhaust comes out. */fork?:T.Object3D;lamps?:import('../../explore/finish').Lamps}
 export interface Place {
  /** Its file of ready-made sculptures in public/models/clay. */
  clay:string;

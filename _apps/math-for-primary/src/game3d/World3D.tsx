@@ -6,7 +6,10 @@ import {useDialogFocus} from '../ui/useDialogFocus';
 import type {World} from './real/world';
 import {THEMES,themeOf,type ThemeId} from './themes';
 import {Photo} from '../home/Story';
-import {DRIVERS,PAINTS,readRide,saveRide,type Ride} from '../home/garage';
+import {allStars,readRide,saveRide,type Ride} from '../home/garage';
+import {Shop} from '../explore/Shop';
+import {buy,readWorld,wallet,writeWorld,type WorldSave} from '../explore/save';
+import type {Mood} from './real/mood';
 import {speak} from '../lib/speech';
 import {recordingFor} from '../media/narration';
 import {useProgress} from '../state/ProgressContext';
@@ -21,12 +24,16 @@ export const themeKey=(s:string)=>`math-for-primary.game-world.v1:${s}`,spotKey=
 const read=(kv:KV|null,k:string)=>{try{return kv?.getItem(k)??null;}catch{return null;}},write=(kv:KV|null,k:string,v:string)=>{try{kv?.setItem(k,v);}catch{/* Only a preference. */}};
 const whole=(s:string)=>s.replace(/(\d) (?=\d{3})/g,'$1\u00a0');
 export const still=()=>document.documentElement.dataset.motion==='reduced'||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+/** The animal who drives when nobody was chosen. */
+const LOCAL:Record<ThemeId,WorldSave['who']>={singapore:'otter',alps:'fox',paris:'cat',london:'corgi',newyork:'raccoon',dubai:'fennec',dino:'dino'};
+/** A different day each visit. Someone new sees the sun first, and snow stays away from warm places. */
+function moodFor(id:ThemeId,first:boolean):Mood{if(first)return {time:'day',weather:'clear'};const a=Math.random(),b=Math.random(),cold=['newyork','london','paris','alps'].includes(id);return {time:a<.5?'day':a<.75?'sunset':'night',weather:b<.55||id==='dubai'?'clear':cold&&b<.8?'snow':id==='alps'?'snow':'rain'};}
 /** The whole year as one road through a 3D world. Every stop is a lesson, and every stop is open. */
-export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false,hello,won,aloud=false}:{yearName:string;/** Open with the hello view and a drive past the sights. */arriving?:boolean;/** A short greeting for someone who has been here before. */hello?:string;/** All the stars this child has won, in every year. */won:number;/** Read lesson names aloud, for children who are learning to read. */aloud?:boolean;/** The year buttons, shown in the menu on small screens. */picker:ReactNode;zones:Zone[];/** The lesson to do next. */next:string;scope:string;kv:KV|null;/** Changes when the year or path changes. */year:string}){
- const {progress:{settings:{sound:sounds}}}=useProgress(),levels=useMemo(()=>zones.flatMap(z=>z.levels),[zones]),nextAt=Math.max(0,levels.findIndex(l=>l.id===next)),looks=levels.map(l=>l.state).join();
+export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false,hello,modes,aloud=false}:{yearName:string;/** Open with the hello view and a drive past the sights. */arriving?:boolean;/** A short greeting for someone who has been here before. */hello?:string;/** Lessons or Explore. */modes?:ReactNode;/** Read lesson names aloud, for children who are learning to read. */aloud?:boolean;/** The year buttons, shown in the menu on small screens. */picker:ReactNode;zones:Zone[];/** The lesson to do next. */next:string;scope:string;kv:KV|null;/** Changes when the year or path changes. */year:string}){
+ const {progress}=useProgress(),sounds=progress.settings.sound,[world,setWorld]=useState(()=>readWorld(scope,allStars(progress))),keepWorld=(q:WorldSave)=>{const w={...q,saved:Date.now()};setWorld(w);writeWorld(scope,w,true);},won=wallet(progress,world),levels=useMemo(()=>zones.flatMap(z=>z.levels),[zones]),nextAt=Math.max(0,levels.findIndex(l=>l.id===next)),looks=levels.map(l=>l.state).join();
  const [themeId,setTheme]=useState<ThemeId>(()=>themeOf(read(kv,themeKey(scope))).id),theme=themeOf(themeId);
  const box=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),game=useRef<World|null>(null);
- const [pick,setPick]=useState(nextAt),[list,setList]=useState(false),[garage,setGarage]=useState(false),[ride,setRide]=useState<Ride>(()=>readRide(scope,won)),mine0=useRef(ride),[menu,setMenu]=useState(false),[flat,setFlat]=useState(false),[ready,setReady]=useState(false),[step,setStep]=useState(0),toured=useRef(false),[touring,setTouring]=useState(arriving),[greet,setGreet]=useState(!!hello);
+ const [pick,setPick]=useState(nextAt),[list,setList]=useState(false),[garage,setGarage]=useState(false),[ride,setRide]=useState<Ride>(()=>readRide(scope)),mine0=useRef(ride),[menu,setMenu]=useState(false),[flat,setFlat]=useState(false),[ready,setReady]=useState(false),[step,setStep]=useState(0),toured=useRef(false),[touring,setTouring]=useState(arriving),[greet,setGreet]=useState(!!hello);
  useEffect(()=>{if(!greet||!ready)return;const t=window.setTimeout(()=>setGreet(false),4200);return()=>clearTimeout(t);},[greet,ready]);
  const listRef=useDialogFocus(list,()=>setList(false)),menuRef=useDialogFocus(menu,()=>setMenu(false));
  useEffect(()=>{const el=box.current,on=host.current;if(!el||!on)return;let gone=false,shut=()=>{};const mine=placeOrder();setReady(false);setStep(0);
@@ -34,13 +41,13 @@ export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false
   import('./real').then(m=>{Object.assign(m.wear,mine0.current);return m.openWorld(mine,theme.id,still(),zones.map(z=>z.levels.length),state);}).then(({world:g,canvas,close})=>{if(gone){close();return;}
    game.current=g;void g.dress(mine0.current.who,mine0.current.color);(window as unknown as {__game?:unknown}).__game=g;on.prepend(canvas);const kept=read(kv,`${spotKey(scope)}:${year}`),saved=Number(kept),from=kept!==null&&Number.isInteger(saved)&&saved>=0&&saved<levels.length?saved:nextAt;
    const fit=()=>{const w=el.clientWidth,h=el.clientHeight;g.lift=h>w?.2:.2;g.size(w,h);};fit();const ro=new ResizeObserver(fit);ro.observe(el);g.start(from,nextAt);g.hello(false,true);if(arriving&&!toured.current){g.park();setTouring(true);}write(kv,`${spotKey(scope)}:${year}`,String(nextAt));
-   let shown=false;setPick(nextAt);g.onStep=setStep;g.onArrive=()=>setTouring(false);g.onFrame=()=>{if(!shown){shown=true;setReady(true);}};
+   let shown=false;setPick(nextAt);g.mood(moodFor(theme.id,arriving||!!hello&&!progress.totals.attempted));g.onStep=setStep;g.onArrive=()=>setTouring(false);g.onFrame=()=>{if(!shown){shown=true;setReady(true);}};
    shut=()=>{ro.disconnect();close();game.current=null;};g.ready.then(()=>{if(gone)return;g.run();if(arriving&&!toured.current){toured.current=true;window.setTimeout(()=>{if(!gone)g.leave();},still()?0:700);}}).catch(()=>{if(!gone)setFlat(true);});
   }).catch(()=>{if(!gone)setFlat(true);});
   return()=>{gone=true;shut();};
  },[theme,year,looks,nextAt]);
  // The garage: the camera turns to the faces while the child chooses.
- const choose=(r:Ride)=>{setRide(r);mine0.current=r;saveRide(scope,r);void game.current?.dress(r.who,r.color);},openGarage=(on:boolean)=>{setGarage(on);setGreet(false);game.current?.hello(on);},garageRef=useDialogFocus(garage,()=>openGarage(false));
+ const choose=(r:Ride)=>{setRide(r);mine0.current=r;saveRide(scope,r);void game.current?.dress(r.who,r.color);},openGarage=(on:boolean)=>{setGarage(on);setGreet(false);game.current?.hello(on);};
  // Pull the road with a finger and the car rides along; a flick rolls on. The arrows and arrow keys go one stop at a time.
  const go=(i:number)=>{const to=Math.max(0,Math.min(levels.length-1,i));setGreet(false);setTouring(false);setPick(to);game.current?.drive(to);if(aloud&&sounds&&recordingFor(levels[to].title))speak(levels[to].title);};
  const hand=useRef<{x:number;y:number;at:number;speed:number}|null>(null),roll=useRef(0);
@@ -55,7 +62,8 @@ export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false
    onPointerUp={()=>{const h=hand.current;hand.current=null;if(h)settle(pull(performance.now()-h.at<90?h.speed*260:0));}} onPointerCancel={()=>{if(hand.current){hand.current=null;settle(pull(0));}}}
    onWheel={e=>{const k=pull(e.deltaY*.03);clearTimeout(roll.current);roll.current=window.setTimeout(()=>settle(k),220);}}/>
   {!flat&&<div className={`game-poster ${ready?'is-gone':''}`} aria-hidden={ready} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/${theme.id}.jpg)`}}><Photo id={theme.id} eager/><p role="status">{ready?'':`Off to ${theme.name}`}</p><span hidden={ready}><i style={{width:`${Math.round(8+step*92)}%`}}/></span></div>}
-  <div className="game-side"><span className="game-stars" role="img" aria-label={`${stars} stars`}>★ {stars}</span><button type="button" onClick={()=>setList(true)}><Icon name="book" size={22}/><span>All lessons</span></button><button type="button" onClick={()=>openGarage(true)}><Icon name="star" size={22}/><span>My car</span></button><button type="button" onClick={()=>setMenu(true)}><Icon name="map" size={22}/><span>{yearName}</span><span className="game-big">{theme.name}</span></button></div>
+  {modes&&<div className="explore-top">{modes}</div>}
+  <div className="game-side"><span className="game-stars" role="img" aria-label={`${stars} stars`}>★ {stars}</span><button type="button" onClick={()=>setList(true)}><Icon name="book" size={22}/><span>All lessons</span></button><button type="button" onClick={()=>openGarage(true)}><Icon name="star" size={22}/><span>Garage</span></button><button type="button" onClick={()=>setMenu(true)}><Icon name="map" size={22}/><span>{yearName}</span><span className="game-big">{theme.name}</span></button></div>
   {hello&&greet&&ready&&!flat&&<p className="game-hello" role="status">{hello}</p>}
   <div className="ride" onKeyDown={e=>{if(e.key==='ArrowRight')go(pick+1);if(e.key==='ArrowLeft')go(pick-1);}}>
    <button type="button" className="ride-arrow" aria-label="Lesson before" disabled={pick===0} onClick={()=>go(pick-1)}><Icon name="back" size={34}/></button>
@@ -68,10 +76,7 @@ export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false
   {list&&<div className="game-shade" onClick={()=>setList(false)}><div ref={listRef} className="game-card wide all" role="dialog" aria-modal="true" aria-labelledby="game-list-title" onClick={e=>e.stopPropagation()}>
    <button type="button" className="game-x" aria-label="Close" onClick={()=>setList(false)}><Icon name="close" size={26}/></button><h2 id="game-list-title">All lessons</h2>
    {zones.map(q=><section key={q.code}><h3>{q.title}<span>{q.levels.filter(done).length} of {q.levels.length} done</span></h3><ol>{q.levels.map(v=>{const at=levels.indexOf(v);return <li key={v.id}><button type="button" className={`is-${v.state}`} aria-current={at===pick?'true':undefined} onClick={()=>{setList(false);go(at);}}><b aria-hidden="true">{done(v)?'★':at+1}</b><span>{whole(v.title)}</span><i className="sr-only">, {TILE_WORDS[v.state]}</i></button></li>;})}</ol>{q.practise&&<a className="all-more" href={q.practise}>Practise {q.title.toLowerCase()}</a>}</section>)}</div></div>}
-  {garage&&<div className="garage" ref={garageRef} role="dialog" aria-modal="true" aria-labelledby="garage-title"><button type="button" className="game-x" aria-label="Close" onClick={()=>openGarage(false)}><Icon name="close" size={26}/></button><h2 id="garage-title">Who drives?</h2><p>You have <b>★ {won}</b>. More stars bring more friends and colours.</p>
-   <ul className="garage-pets"><li><button type="button" aria-pressed={ride.who===null} onClick={()=>choose({...mine0.current,who:null})}><Icon name="map" size={44}/><span>A local</span></button></li>{DRIVERS.map(d=>{const shut=d.stars>won;return <li key={d.id}><button type="button" disabled={shut} aria-pressed={ride.who===d.id} aria-label={shut?`${d.name}, needs ${d.stars} stars`:d.name} onClick={()=>choose({...mine0.current,who:d.id})}><img src={`${import.meta.env.BASE_URL}friends/${d.id}.webp`} alt="" width="86" height="86" loading="lazy"/><span>{shut?`★ ${d.stars}`:d.name}</span></button></li>;})}</ul>
-   <h3>Paint</h3><ul className="garage-paints">{PAINTS.map(c=>{const shut=c.stars>won;return <li key={c.id}><button type="button" disabled={shut} aria-pressed={ride.color===c.id} aria-label={shut?`${c.name}, needs ${c.stars} stars`:c.name} style={{background:c.id}} onClick={()=>choose({...mine0.current,color:ride.color===c.id?null:c.id})}>{shut&&<span>★{c.stars}</span>}</button></li>;})}</ul>
-   <button type="button" className="garage-go" onClick={()=>openGarage(false)}>Let’s drive!</button></div>}
+  {garage&&<Shop save={{...world,who:ride.who??LOCAL[theme.id],color:ride.color??''}} stars={won} vehicles={false} onClose={()=>openGarage(false)} onPick={w=>{choose({who:w.who??ride.who,color:w.color??ride.color});keepWorld({...world,...w});}} onBuy={(id,price)=>{const n=buy(progress,world,id,price);if(!n)return;const paint=id.startsWith('#');keepWorld({...n,...(paint?{color:id}:{who:id as WorldSave['who']})});choose(paint?{...ride,color:id}:{...ride,who:id as WorldSave['who']});}}/>}
   {menu&&<div className="game-shade" onClick={()=>setMenu(false)}><div ref={menuRef} className="game-card wide" role="dialog" aria-modal="true" aria-labelledby="game-menu-title" onClick={e=>e.stopPropagation()}>
    <button type="button" className="game-x" aria-label="Close" onClick={()=>setMenu(false)}><Icon name="close" size={22}/></button><div className="game-years"><h2>Your year</h2>{picker}</div><h2 id="game-menu-title">Pick a world</h2><p>Your lessons and stars come with you.</p>
    <div className="game-worlds">{THEMES.map(t=><button key={t.id} type="button" aria-pressed={t.id===themeId} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/big/${t.id}.webp)`}} onClick={()=>{setTheme(t.id);write(kv,themeKey(scope),t.id);setMenu(false);}}><span><strong>{t.name}</strong><small>{t.line}</small></span></button>)}</div></div></div>}

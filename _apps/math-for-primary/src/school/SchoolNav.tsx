@@ -20,8 +20,8 @@ function More({children}:{children:ReactNode}){
 export function SchoolNav(){
  const {user,connection}=useAccount(),{syncStatus,status,progress}=useProgress(),route=useRoute(),staff=!!user&&user.role!=='student',name=user?.name||progress.profile.name;
  const main:Link[]=[
-  {label:'Home',to:'#/welcome',icon:'home',active:route.name==='welcome'},
-  {label:'Play',to:'#/',icon:'map',active:['home','teach'].includes(route.name)&&!(route.name==='teach'&&!route.id)},
+  {label:'Lessons',to:'#/',icon:'book',active:['home','welcome','teach'].includes(route.name)&&!(route.name==='teach'&&!route.id)},
+  {label:'Play',to:'#/play',icon:'map',active:route.name==='play'},
   {label:'Practise',to:'#/daily',icon:'target',active:['daily','papers','skills','missions'].includes(route.name)},
   {label:'My stars',to:'#/progress',icon:'star',active:route.name==='progress'},
  ];

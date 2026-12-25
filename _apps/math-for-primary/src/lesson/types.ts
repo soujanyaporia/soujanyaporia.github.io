@@ -1,5 +1,6 @@
 import type {Tool} from '../teach/model';
 import type {Film,Picture} from '../stage/types';
+import type {TableSpec} from './tableTypes';
 
 /** A hill between two round numbers. The ball rolls to the nearer end; the top is exactly halfway. */
 export interface HillSpec {lo:number;hi:number}
@@ -15,6 +16,11 @@ export type Beat=({
  hint?:string;
  /** What the picture turns into once the child has done it. */
  then?:Picture;
+ /** The real table instead of a drawing. The drawing stays for devices that cannot show it. On a `slide` it follows the number. */
+ table?:TableSpec|((v:number)=>TableSpec);
+ thenTable?:TableSpec;
+ /** On a `slide` with a table: what is counted, for one and for more. Shown between a minus and a plus button. */
+ count?:[one:string,many:string];
 }&(
  /** Drag along the picture to change a number; the picture follows the finger. The best way to meet an idea. */
  |{k:'slide';min:number;max:number;step?:number;start:number;goal:number;pic:(v:number)=>Picture;/** What to say when it is not there yet. */off?:(v:number)=>string}

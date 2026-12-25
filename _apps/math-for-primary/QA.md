@@ -1,5 +1,13 @@
 # Current checkpoint — paper variety across P1–P6, 5 November 2026
 
+## 25 December 2026: Google search and old addresses
+
+**Found:** Google had indexed 6 pages on the whole domain. Two were old addresses (`/math-for-primary/`, `/math-for-primary/lessons/`), and the new `/singapore-primary-maths/lessons/` and year pages were "unknown to Google". On its 22 December crawl Google read the old lessons page and its canonical link, yet chose the old address. Its renderer had run the redirect script, which fired every time, and filed the new page's content under the old address. Every submitted sitemap showed "Couldn't fetch" with no "Last read", the root ones since 29 October, although they return 200 `application/xml` and parse. Reports online describe the same on other `*.github.io` sites, with no confirmed cause.
+
+**Changed (live in `d9804b0`, GitHub build, tests and deploy succeeded):** `scripts/build-redirects.mjs` now writes an instant meta refresh to the full new address first, then the canonical link. The script that keeps a saved `#/` route or search runs only when the address has one. `scripts/check-redirects.mjs` fails the build if an unconditional script redirect returns. Checked in the browser on the live site: `/math-for-primary/#/teach/p1s-wn-01` opens `/singapore-primary-maths/#/teach/p1s-wn-01`, and `/math-for-primary/lessons/` opens the new lessons page.
+
+**Search Console:** the maths sitemap was submitted, the root sitemaps were resubmitted, and the dead `/math-for-primary/sitemap.xml` entry was removed. Analytics property "sporia.info - GA4" is linked to the Search Console property. Indexing was requested for the new lessons index, P1 to P6, and the old lessons page. The old home page, both Foundation year pages and the new home page are still to request (daily limit reached). Indexing outcomes are not yet known.
+
 ## 24 December 2026: paper library, school papers and lesson review
 
 - 443 new question types (P1 13, P2 24, P3 30, P4 91, P5 39, P6 246). By the 60-paper sample, types that cover 91% of questions now have a generator, up from 75% (P6: 46% to 86%). This counts a type as covered when it has a generator; a rare variant inside it may still be missing.

@@ -24,6 +24,7 @@ The board is 160 × 90. Fill it and centre it (`centre(...)` helps). Big shapes,
 
 ## Screens (`k`)
 `slide` drag a number, `pic(v)` redraws (needs `goal`, `off(v)` reply) · `tap` parts of a picture · `drag` pieces into boxes (pieces must start outside the boxes; a box must be big enough) · `watch` (at most 3) · `choose` 2 to 4 options · `type` a number (`answer` must be a plain number or fraction like 3/4; reply to 2 to 4 likely slips) · `many` tap every card that fits · `make` any older hands-on tool from `src/teach/model.ts` (written columns, protractor and so on) when it teaches better.
+Nobody is ever stuck: after 2 wrong tries or 20 seconds on a screen, a quiet “Show me” puts the answer in place and offers Next (drag pieces are moved into their boxes; `flow.test.ts` checks every drag screen). Moved pieces are drawn on top of the boxes, and the whole picture holds the finger on iPad.
 9 to 14 screens, at least 3 hands-on (aim for 5), no two of the same kind more than twice in a row. All maths must be right: work out every number yourself, twice.
 
 ## Twins

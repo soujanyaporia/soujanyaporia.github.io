@@ -1,4 +1,4 @@
 .stage{display:block;width:100%;overflow:visible;font-family:var(--font);user-select:none;-webkit-user-select:none}.stage text{font-family:inherit}
-.stage.can-slide{cursor:grab;touch-action:none}.stage.can-slide:active{cursor:grabbing}.stage .is-drag{cursor:grab;touch-action:none}.stage .is-tap{cursor:pointer}.stage .is-tap:focus-visible{outline:0}.stage .is-tap:focus-visible>*{stroke:#14233a;stroke-width:.8}
+.stage.can-slide{cursor:grab;touch-action:none}.stage.can-slide:active{cursor:grabbing}/* Safari on iPad ignores touch-action on shapes inside an SVG, so the whole picture must hold the finger or the page scrolls instead. */.stage.can-drag{touch-action:none;-webkit-touch-callout:none}.stage .is-drag{cursor:grab;touch-action:none}.stage .is-tap{cursor:pointer}.stage .is-tap:focus-visible{outline:0}.stage .is-tap:focus-visible>*{stroke:#14233a;stroke-width:.8}
 .stage .ring{fill:none;stroke:#14233a;stroke-width:1.1}.stage .is-good .ring{stroke:#1f8a56;stroke-width:1.5}
 .stage .ring.on-line{stroke:#ffb81f;stroke-width:4.2;opacity:.75}
