@@ -44,7 +44,7 @@ function build(w:World){
  for(let i=0;i<3;i++){const b=group(mesh(new T.SphereGeometry(1,24,14,0,6.283,Math.PI/2,Math.PI/2).scale(.8,.55,2),gloss(['#b5302a','#2c5f8c','#e0a63a'][i]),0,.4,0),mesh(new T.CylinderGeometry(.8,.8,.05,30).scale(1,1,2.5),matt('#c99a62',.7),0,.36,0));b.scale.setScalar(1.3);w.sail(b,i);}
 }
 export const alps:Place={
- clay:'alps', lawn:['#7ab548',['#569a34','#93cb55','#b6d96a','#6aa83f','#8cc452']],hills:[7,20,30],road:'cobble',shore:'#c9c3b4',lamp:'lantern',lampColour:'#3f3a36',water:0x1f9aa6,fog:'#d3e6f3',haze:[190,1050],
+ hello:[0.6,1.5],clay:'alps', lawn:['#7ab548',['#569a34','#93cb55','#b6d96a','#6aa83f','#8cc452']],hills:[7,20,30],road:'cobble',shore:'#c9c3b4',lamp:'lantern',lampColour:'#3f3a36',water:0x1f9aa6,fog:'#d3e6f3',haze:[190,1050],
  tints:{larch:{from:'CommonTree_3',dark:[.3,.36,.05],light:[.72,.74,.18]}},
  plants:{shade:[['Pine_2','CommonTree_1','Pine_5'],.7],groves:['Pine_2','Pine_4','Pine_5','Pine_4','larch','CommonTree_3'],groveCount:46,belt:['Pine_4','Pine_5','Pine_2'],beltCount:400,beds:[['Flower_3_Group',.62,1],['Flower_4_Group',.6,1],['Bush_Common_Flowers',.7,.7],['Grass_Common_Tall',.6,1],['Fern_1',.2,.4],['Flower_3_Group',.7,1]],grass:1.2},
  free:(t,o,r)=>!((o>8.8&&o<13.2)||(t>.805&&t<.995&&o<31)||(t>.66&&t<.815&&o>13&&o<33&&r()<.9)||(t>.08&&t<.24&&o>13&&o<34&&r()<.8)||(t>.43&&t<.475&&o<34)||(t>=0&&t<.075&&o>14&&o<31)||(t>.58&&t<.67&&o>18&&o<34)),

@@ -36,6 +36,7 @@ const MissionLibrary = lazyScreen(() => import('./playground/Missions').then(m =
 const MissionScreen = lazyScreen(() => import('./playground/Missions').then(m => m.MissionScreen));
 const WatchLibrary = lazyScreen(() => import('./media/Watch').then(m => m.WatchLibrary));
 const WatchLesson = lazyScreen(() => import('./media/WatchLesson').then(m => m.WatchLesson));
+const Parents = lazyScreen(() => import('./home/Parents').then(m => m.Parents));
 const LearningProgress = lazyScreen(() => import('./screens/LearningProgress').then(m => m.LearningProgress));
 const HomeScreen = lazyScreen(() => foundations().then((m) => m.HomeScreen));
 const LearnScreen = lazyScreen(() => foundations().then((m) => m.LearnScreen));
@@ -66,9 +67,10 @@ function Screen({ route }: { route: Route }) {
     case 'lab': return <MathLab key={route.tool ?? 'all'} tool={route.tool} />;
     case 'guide': return <LessonGuide key={route.id} id={route.id} />;
     case 'coverage': return <Coverage />;
+    case 'parents': return <Parents />;
     default:
-    case 'home':
-      return <PrimaryHome />;
+    case 'home': case 'welcome':
+      return <PrimaryHome welcome={route.name==='welcome'} />;
     case 'learn':
       return <LearnScreen />;
     case 'lesson':

@@ -9,6 +9,8 @@ export type RewardsTab = 'quests' | 'chests' | 'shop' | 'stickers';
 
 export type Route =
   | { name: 'home' }
+  | { name: 'welcome' }
+  | { name: 'parents' }
   | { name: 'guest' | 'account' | 'school' | 'demo' | 'curriculum' | 'foundations' | 'school-start' | 'register' | 'coverage' | 'daily' | 'skills' }
   | { name: 'papers';level?:number;track?:'standard'|'foundation';topic?:string }
   | { name: 'about'; section?: string }
@@ -53,6 +55,8 @@ export function parseRoute(hash: string): Route {
     case 'activity': return parts[1]?{name:'activity',id:parts[1]}:{name:'home'};
     case 'about': case 'privacy': return parts[1]?{name:'about',section:parts[1]}:{name:'about'};
     case 'coverage': return {name:'coverage'};
+    case 'welcome': return {name:'welcome'};
+    case 'parents': return {name:'parents'};
     case 'teach': return parts[1]?(parts[2]==='challenge'||parts[2]==='review'?{name:'teach',id:parts[1],mode:parts[2]}:{name:'teach',id:parts[1]}):{name:'teach'};
     case 'guide': return parts[1]?{name:'guide',id:parts[1]}:{name:'teach'};
     case 'legacy-progress': return {name:'legacy-progress'};

@@ -9,6 +9,8 @@ import { ToolView } from '../teach/tools/Tools';
 import { ACTIVITIES, activitiesFor } from '../primary/catalog';
 import { CURRICULUM, CURRICULUM_SKILLS, type Track } from '../school/curriculum';
 import { PUBLIC_BASE, SITE_URL, gradePath, guidePath } from './paths';
+import { topicPath, topicSlugs } from './topics';
+import { Story } from '../home/Story';
 import { lessonSearchTopic } from './metadata';
 
 const NAME = 'Singapore Primary Maths';
@@ -22,11 +24,6 @@ const paths: { level: number; track: Track; intro: string }[] = [
   { level: 5, track: 'foundation', intro: 'Revisit whole numbers, fractions and decimals with smaller steps. Connect rate, money, measurement, angles and graphs to concrete pictures before practising.' },
   { level: 6, track: 'foundation', intro: 'Build on fractions and decimals, then explore percentages, area, volume, angles and averages. Use the models and worked examples to check the meaning of each calculation.' },
 ];
-const topicSlugs: Record<WorldId, string> = {
-  'number-kingdom': 'whole-numbers', 'operation-station': 'addition-subtraction-multiplication-division',
-  'fraction-forest': 'fractions', 'decimal-depths': 'decimals', 'measurement-metro': 'measurement-time-money',
-  'geometry-galaxy': 'geometry', 'data-city': 'data-graphs', 'ratio-realm': 'ratio-rate-percentage', 'algebra-academy': 'algebra',
-};
 const topicIntroductions: Record<WorldId, string> = {
   'number-kingdom': 'Use counters and place-value models to connect quantities with written numbers. Start with counting and comparing, then move to rounding, factors, multiples and order of operations.',
   'operation-station': 'Explore what joining, taking away, equal groups and fair sharing mean. Number bonds, arrays and bar models connect these ideas to addition, subtraction, multiplication and division.',
@@ -39,7 +36,6 @@ const topicIntroductions: Record<WorldId, string> = {
   'algebra-academy': 'Use a letter to represent an unknown quantity. A balance model shows why both sides of an equation must stay equal while you find the missing value.',
 };
 const gradeName = (level: number, track = 'standard') => `Primary ${level}${track === 'foundation' ? ' Foundation' : ''}`;
-const topicPath = (world: WorldId) => `${PUBLIC_BASE}topics/${topicSlugs[world]}/`;
 const absolute = (path: string) => `https://soujanyaporia.github.io${path}`;
 const list = (values: string[]) => <ul>{values.map((value, i) => <li key={i}>{value}</li>)}</ul>;
 const paragraph = (text?: string) => text ? <p>{text}</p> : null;
@@ -53,8 +49,9 @@ function TopicLinks() {
 function ContentNote() {
   return <aside className="resource-note"><h2>About these lessons</h2><p>Made with the help of AI. Questions, explanations and diagrams can contain mistakes; a qualified teacher has not reviewed every item. Use these resources with a teacher or parent and check anything that looks wrong.</p><p>The app maps selected objectives from the <a href={CURRICULUM.source}>MOE Primary Mathematics syllabus, updated {CURRICULUM.revision}</a>. It is an independent resource, not an official or MOE-endorsed assessment. Automated checks do not establish teaching effectiveness.</p><p>Developed by <a href="https://soujanyaporia.github.io/">Soujanya Poria</a>. <a href={`${PUBLIC_BASE}#/about`}>About, privacy and AI</a>.</p></aside>;
 }
+/** The same page a new visitor scrolls in the app, readable before any JavaScript runs. */
 export function HomeDirectory() {
-  return <section className="resource-home" id="public-maths-resources" aria-labelledby="resource-home-title"><p className="resource-eyebrow">Lessons to read, explore and practise</p><h2 id="resource-home-title">Free Singapore primary maths lessons</h2><p>Explore {LESSONS.length} visual lessons and {ACTIVITIES.length} maths activities for Primary 1–6. Read explanations and worked examples, then open the interactive lesson for guided practice. Guest learning needs no sign-in. Primary 5 and Primary 6 include separate Standard and Foundation paths.</p><h3>Browse by primary level</h3><GradeLinks/><h3>Browse by topic</h3><TopicLinks/><p><a href={`${PUBLIC_BASE}lessons/`}>Browse all lesson guides</a> · <a href={`${PUBLIC_BASE}#/lab`}>Explore the Math Lab</a></p></section>;
+  return <section className="resource-home" id="public-maths-resources"><Story/></section>;
 }
 function LessonLinks({ lessons }: { lessons: Lesson[] }) {
   return <ul className="resource-lesson-list">{lessons.map(l => <li key={l.id}><a href={guidePath(l.id)}>{l.title}</a><span>{l.objectives[0]} · About {l.minutes} minutes</span></li>)}</ul>;

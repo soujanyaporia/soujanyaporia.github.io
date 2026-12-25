@@ -1,6 +1,8 @@
-import {useMemo} from 'react';
+import {useMemo,useState} from 'react';
 import type {TileState} from '../ui/Mosaic';
-import {World3D} from '../game3d/World3D';
+import {World3D,themeKey} from '../game3d/World3D';
+import {Arrival} from '../home/Arrival';
+import {allStars} from '../home/garage';
 import {byTopic} from '../journey/topics';
 import {activitiesFor,type Activity} from './catalog';
 import {CURRICULUM_SKILLS,type Track} from '../school/curriculum';
@@ -11,14 +13,16 @@ import {resumePosition} from './session';
 import {browserStorage} from './sessionStore';
 import {activityBand} from './progress';
 import {TopicPreview} from './TopicPreview';
-import {practiceTopicHref,topicPracticeChoices} from './topicPractice';
+import {PRACTICE_TOPIC_NAMES,practiceTopicHref,topicPracticeChoices} from './topicPractice';
+import {themeOf} from '../game3d/themes';
+import {Photo} from '../home/Story';
 import {lessonsForLevel,type LessonMeta} from '../teach/index';
 import {lessonState,readAttempts,reviewDue} from '../teach/progress';
 import {VOICE} from '../teach/voice';
 import './primary.css';
+import '../home/sheet.css';
 
 const kv=browserStorage();
-const skillTitle=(a:Activity)=>CURRICULUM_SKILLS.find(s=>s.id===a.skillIds[0])?.title??a.title;
 export {byTopic};
 /** Each lesson's tile for the signed-in pupil or guest on this device. */
 export function useLessonTiles(){
@@ -34,26 +38,41 @@ export function useLevel(){
  const track:Track=level<5?'standard':chosen?.track??(classes[0]?.track==='foundation'?'foundation':'standard');
  return {level,track,select:(n:number,t:Track)=>emit({id:crypto.randomUUID(),at:Date.now(),kind:'primary_selection',level:n,track:n<5?'standard':t})};
 }
+/** The top of every page outside the game: the child's own world, so that it still feels like one place. */
+export function Band(){
+ const {scope}=useProgress();return <div className="band" aria-hidden="true"><Photo id={themeOf(kv?.getItem(themeKey(scope))).id} eager/></div>;
+}
 /** Practice in one place. The same tabs sit on top of each kind. */
 export function PractiseTabs({now}:{now:'daily'|'papers'|'skills'|'missions'}){
- return <nav className="practise-tabs" aria-label="Kinds of practice">{([['daily','Daily six'],['skills','One skill'],['missions','Puzzles'],['papers','Papers']] as const).map(([k,t])=><a key={k} href={`#/${k}`} aria-current={k===now?'page':undefined}>{t}</a>)}</nav>;
+ return <><Band/><nav className="practise-tabs" aria-label="Kinds of practice">{([['daily','Six a day'],['skills','One skill'],['missions','Puzzles'],['papers','Papers']] as const).map(([k,t])=><a key={k} href={`#/${k}`} aria-current={k===now?'page':undefined}>{t}</a>)}</nav></>;
 }
-/** One skill at a time: eight questions on a single idea. */
+/** One skill at a time, in the order of the syllabus. Every skill of the year is here. */
 export function SkillsPage(){
  const {progress}=useProgress(),{unfinished}=useSessions(),{level,track,select}=useLevel();
- const activities=activitiesFor(level,track),records=progress.primary?.activities??{},skills=activities.filter(a=>a.kind!=='paper'&&a.kind!=='daily'),openBy=new Map(unfinished.map(s=>[s.activityId,s]));
- return <main className="learn-page" data-level={level}><PractiseTabs now="skills"/><header className="learn-top"><div><h1>One skill</h1><p>Eight questions on a single idea.</p></div><div className="level-row"><LevelPicker level={level} track={track} onSelect={select}/></div></header>
-   <ul className="skill-list">{skills.map(a=>{const s=openBy.get(a.id),r=records[a.id];return <li key={a.id}><a href={`#/activity/${a.id}`}><TopicPreview kind={a.kind}/><span><strong>{a.title}</strong><small>{s?`Carry on at question ${resumePosition(s)+1}`:r?.attempts?activityBand(r):skillTitle(a)}</small></span></a></li>;})}</ul>
+ const activities=activitiesFor(level,track),records=progress.primary?.activities??{},skills=activities.filter(a=>a.kind!=='daily'&&(a.kind!=='paper'||a.onlySkill)),openBy=new Map(unfinished.map(s=>[s.activityId,s]));
+ const groups=new Map<string,Activity[]>();for(const a of skills){const code=a.skillIds[0].split('.')[2];groups.set(code,[...(groups.get(code)??[]),a]);}
+ const order=[...new Set(CURRICULUM_SKILLS.filter(s=>s.level===level&&s.track===track).map(s=>s.id.split('.')[2]))];
+ return <main className="learn-page" data-level={level}><PractiseTabs now="skills"/><header className="learn-top"><div><h1>One skill</h1><p>Pick the one thing you want to get better at.</p></div><div className="level-row"><LevelPicker level={level} track={track} onSelect={select}/></div></header>
+   {[...groups].sort((a,b)=>(order.indexOf(a[0])+99)%99-(order.indexOf(b[0])+99)%99).map(([code,list])=><section className="skill-group" key={code} aria-labelledby={`skills-${code}`}><h2 id={`skills-${code}`}>{PRACTICE_TOPIC_NAMES[code]??code}</h2>
+   <ul className="skill-list">{list.map(a=>{const s=openBy.get(a.id),r=records[a.id];return <li key={a.id}><a href={`#/activity/${a.id}`}><TopicPreview kind={a.onlySkill?PREVIEW[code]??'place':a.kind}/><span><strong>{a.title}</strong>{(s||r?.attempts)?<small>{s?`Carry on at question ${resumePosition(s)+1}`:activityBand(r!)}</small>:null}</span></a></li>;})}</ul></section>)}
   </main>;
 }
-/** Home is the game: one road through the year, with every lesson on it. */
-export function PrimaryHome(){
- const {user}=useAccount(),{progress,scope}=useProgress(),{level,track,select}=useLevel(),tile=useLessonTiles();
+/** A small picture for skills that have no game of their own. */
+const PREVIEW:Record<string,Activity['kind']>={WN:'place',AS:'add',MD:'multiply',FACT:'factor',FRAC:'fractionShade',MONEY:'money',DEC:'decimalPlace',PCT:'percent',RATE:'rate',RATIO:'ratio',ALG:'algebra',LENGTH:'length',MEASURE:'unitConvert',TIME:'clock',AREA:'area',VOL:'volume',ANGLE:'angleType',LINES:'parallel',SYM:'symmetry',SHAPE:'shape',SOLID:'solid',CIRCLE:'circle',GRAPH:'barGraph',AVG:'average'};
+/** Has the game greeted this person since the page was opened? */
+let greeted=false;
+/** Home is the game: one road through the year, with every lesson on it. Someone new is welcomed first. */
+export function PrimaryHome({welcome=false}:{welcome?:boolean}){
+ const {user}=useAccount(),{progress,scope,emit}=useProgress(),now=useLevel(),known=!!user||!!progress.primary?.selection||progress.totals.attempted>0,[arriving,setArriving]=useState(false);
+ if((welcome||!known)&&!arriving)return <Arrival resume={known?`P${now.level}${now.track==='foundation'?' Foundation':''}`:undefined} onGo={(level,track,world)=>{try{kv?.setItem(themeKey(scope),world);}catch{/* Only a preference. */}setArriving(true);greeted=true;window.scrollTo(0,0);emit({id:crypto.randomUUID(),at:Date.now(),kind:'primary_selection',level,track});if(welcome)window.location.hash='#/';}}/>;
+ return <Road arriving={arriving}/>;
+}
+function Road({arriving}:{arriving:boolean}){
+ const {user}=useAccount(),{progress,scope}=useProgress(),{level,track,select}=useLevel(),tile=useLessonTiles(),[hello]=useState(()=>{const first=!greeted;greeted=true;return first;});
  const lessons=lessonsForLevel(level,track),stateOf=new Map(lessons.map(l=>[l.id,tile(l)])),topics=new Set(topicPracticeChoices(activitiesFor(level,track)).map(t=>t.code));
  const next=lessons.find(l=>stateOf.get(l.id)==='started')??lessons.find(l=>stateOf.get(l.id)==='new')??lessons.find(l=>stateOf.get(l.id)==='due')??lessons[lessons.length-1],name=user?.name||progress.profile.name;
  const key=lessons.map(l=>stateOf.get(l.id)).join(),zones=useMemo(()=>byTopic(lessons).map(g=>({code:g.code,title:g.title,practise:topics.has(g.code)?practiceTopicHref(level,track,g.code):null,levels:g.lessons.map(l=>({id:l.id,title:l.title,idea:VOICE.get(l.id)?.idea??l.objective,state:stateOf.get(l.id)!,stars:progress.nodes[`learn.${l.id}`]?.bestStars??0}))})),[level,track,key]);
  return <main className="home game-home" data-level={level}><h1 className="sr-only">{name?`Hello, ${name}. `:''}Primary {level}{track==='foundation'?' Foundation':''} maths</h1>
-  <div className="game-year"><LevelPicker level={level} track={track} onSelect={select}/></div>
-  <World3D key={`${level}:${track}`} year={`${level}:${track}`} zones={zones} next={next.id} scope={scope} kv={kv} yearName={`P${level}`} picker={<LevelPicker level={level} track={track} onSelect={select}/>}/>
+  <World3D key={`${level}:${track}`} year={`${level}:${track}`} zones={zones} next={next.id} scope={scope} kv={kv} yearName={`P${level}`} arriving={arriving} won={allStars(progress)} aloud={level<=2} hello={hello?`${name&&name!=='Explorer'?`Welcome back, ${name}!`:'Welcome back!'} Ready to drive on?`:undefined} picker={<LevelPicker level={level} track={track} onSelect={select}/>}/>
  </main>;
 }

@@ -1,8 +1,10 @@
 import {PAPER_PATTERNS} from './paperCatalog';
+import {foundationPatterns} from './foundationPapers';
+import {SKILL_NAMES} from './skillNames';
 import {dailyActivity} from './dailyCalendar';
 import type { Track, Strand } from '../school/curriculum';
 export type GameKind = 'count'|'place'|'compare'|'order'|'pattern'|'ordinal'|'add'|'subtract'|'bond'|'missing'|'groups'|'share'|'money'|'moneyChange'|'length'|'clock'|'duration'|'shape'|'shapePattern'|'pictureGraph'|'oddEven'|'multiply'|'divide'|'fractionShade'|'fractionCompare'|'fractionAdd'|'unitConvert'|'solid'|'remainder'|'fractionEquivalent'|'fractionSimplify'|'fractionSubtract'|'perimeter'|'area'|'angleType'|'parallel'|'barGraph'|'round'|'factor'|'multiple'|'mixedFraction'|'fractionSet'|'decimalPlace'|'decimalCompare'|'decimalRound'|'decimalAdd'|'decimalMultiply'|'symmetry'|'net'|'lineGraph'|'pieChart'|'operations'|'fractionMultiply'|'fractionDecimal'|'percent'|'discount'|'rate'|'triangleArea'|'volume'|'angleFacts'|'triangleAngle'|'quadrilateral'|'fractionDivide'|'reversePercent'|'percentChange'|'ratio'|'ratioShare'|'algebra'|'equation'|'circle'|'volumeMissing'|'average'|'story'|'decimalDivide'|'paper'|'daily';
-export interface Activity { id:string; level:number; track:Track; strand:Strand; kind:GameKind; title:string; objective:string; skillIds:string[]; parameter?:string; canonicalPatternId?:string; icon:string }
+export interface Activity { id:string; level:number; track:Track; strand:Strand; kind:GameKind; title:string; objective:string; skillIds:string[]; parameter?:string; /** A mixed set on this one skill. */ onlySkill?:string; canonicalPatternId?:string; icon:string }
 const N:Strand='Number & Algebra',G:Strand='Measurement & Geometry',S:Strand='Statistics';
 // Every row is a distinct, playable activity. References link to the versioned MOE map.
 type Entry=[GameKind,string,string,string?];
@@ -49,5 +51,10 @@ export const ACTIVITIES:Activity[]=Object.entries(sets).flatMap(([key,sections])
 // Original, picture-led practice. Keep these metadata-only so the account service can share the catalogue.
 for(const p of PAPER_PATTERNS)ACTIVITIES.push({...p,id:`p${p.level}s-paper-${p.parameter}`,track:'standard',kind:'paper'});
 for(let level=1;level<=6;level++){const patterns=PAPER_PATTERNS.filter(p=>p.level===level);ACTIVITIES.push({id:`p${level}s-paper-mixed`,level,track:'standard',strand:'Number & Algebra',kind:'paper',parameter:'mixed',title:'Mixed practice',objective:'Six original questions with worked steps.',skillIds:[...new Set(patterns.flatMap(p=>p.skillIds))],icon:'✦'});}
+for(const level of [5,6]){const patterns=foundationPatterns(level);for(const p of patterns)ACTIVITIES.push({...p,id:`p${level}f-paper-${p.parameter}`,track:'foundation',kind:'paper'});
+ ACTIVITIES.push({id:`p${level}f-paper-mixed`,level,track:'foundation',strand:'Number & Algebra',kind:'paper',parameter:'mixed',title:'Mixed practice',objective:'Six original questions with worked steps.',skillIds:[...new Set(patterns.flatMap(p=>p.skillIds))],icon:'✦'});}
+// Every syllabus skill can be practised by itself. Skills without a game of their own get a set of school-paper questions.
+for(const [id,title] of SKILL_NAMES){const [year,path]=id.split('.'),level=Number(year[1]),track:Track=path==='F'?'foundation':'standard',own=ACTIVITIES.filter(a=>a.level===level&&a.track===track&&a.parameter!=='mixed'&&a.skillIds.includes(id));
+ if(own.length>1&&own.every(a=>a.kind==='paper'||a.skillIds[0]!==id))ACTIVITIES.push({id:`p${level}${path.toLowerCase()}-skill-${id.split('.').slice(2).join('-').toLowerCase()}`,level,track,strand:own[0].strand,kind:'paper',parameter:'mixed',onlySkill:id,title,objective:id,skillIds:[id],icon:own[0].icon});}
 export function activitiesFor(level:number,track:Track){return ACTIVITIES.filter(a=>a.level===level&&a.track===(level<5?'standard':track));}
 export function activityById(id:string){return ACTIVITIES.find(a=>a.id===id)??dailyActivity(id,ACTIVITIES);}

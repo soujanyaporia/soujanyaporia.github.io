@@ -18,7 +18,7 @@ import {LevelPicker,useLevel,PractiseTabs} from '../primary/PrimaryHome';
 import './missions.css';
 export function MissionLibrary(){
  const {progress,scope}=useProgress(),{level,track,select}=useLevel();
- return <main className="learn-page" data-level={level}><PractiseTabs now="missions"/><header className="learn-top"><div><h1>Puzzles</h1><p>Build the answer with your hands. Four puzzles in each.</p></div><div className="level-row"><LevelPicker level={level} track={track} onSelect={select}/></div></header>
+ return <main className="learn-page puzzles" data-level={level}><PractiseTabs now="missions"/><header className="learn-top"><div><h1>Puzzles</h1><p>Build the answer with your hands. Four puzzles in each.</p></div><div className="level-row"><LevelPicker level={level} track={track} onSelect={select}/></div></header>
   <ol className="lesson-rows">{missionsFor(level,track).map((m,i)=>{const n=progress.nodes[`mission.${m.id}`],run=readRun(browserStorage(),scope,m),open=run&&!run.finishedAt;return <li key={m.id} className="lesson-row"><span className={`lesson-tile ${n?.bestStars===3?'is-mastered':n?.completions?'is-learned':open?'is-started':''}`} aria-hidden="true">{n?.bestStars===3?'★':n?.completions?'✓':i+1}</span><div><h3><a href={`#/missions/${m.id}`}>{m.title}</a></h3><p>{m.about}</p></div><div className="lesson-row-side"><TopicPreview kind={m.preview}/><span>{open?`Puzzle ${run.round+1} of 4`:n?.completions?`${n.bestStars} of 3 stars`:''}</span></div></li>;})}</ol>
   <nav className="home-more" aria-label="More"><a href="#/lab"><Icon name="bulb" size={20}/>Play freely in the Maths Lab</a></nav></main>;
 }

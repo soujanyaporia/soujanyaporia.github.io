@@ -35,7 +35,7 @@ function houses(w:World){const pal=[['#e9a7a0','#fff4e6','#2f7d78'],['#8fc7bd','
   w.stand(skyline(31,6,[10,64]),.9,84,0,.62);}
 
 export const singapore:Place={
- clay:'singapore', lawn:['#71a843',['#4d8a30','#8cc052','#a5cf66','#5c9838','#7fb548']],hills:[3,11,16],road:'asphalt',shore:'quay',water:0x1590a8,fog:'#cfe6f2',
+ hello:[0.7,1.5],clay:'singapore', lawn:['#71a843',['#4d8a30','#8cc052','#a5cf66','#5c9838','#7fb548']],hills:[3,11,16],road:'asphalt',shore:'quay',water:0x1590a8,fog:'#cfe6f2',
  // Trumpet trees turn Singapore’s roads pink after a dry spell.
  tints:{trumpet:{from:'CommonTree_5',dark:[.55,.16,.3],light:[1,.62,.74]}},
  plants:{water:['palm',.5,3],shade:[['CommonTree_1','CommonTree_3','trumpet'],.72],groves:['TwistedTree_1','TwistedTree_3','CommonTree_1','CommonTree_3','CommonTree_5','palm','trumpet'],belt:['CommonTree_3','CommonTree_5'],beds:[['Bush_Common',.7,.5],['Bush_Common_Flowers',.8,1],['Fern_1',.24,.5],['Plant_1_Big',.42,.4],['Flower_3_Group',.62,1],['Flower_4_Group',.58,1],['Grass_Common_Short',.75,1.4]]},

@@ -3,10 +3,11 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/lexend';
 import '@fontsource-variable/gabarito';
 import './styles/base.css';
-import './seo/home';
+import { dropPublicDirectory } from './seo/home';
 import { App } from './App';
 import './styles/app.css';
 
+dropPublicDirectory();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

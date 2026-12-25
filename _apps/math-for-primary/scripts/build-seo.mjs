@@ -25,7 +25,7 @@ try {
 <link rel="canonical" href="${canonical}"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Singapore Primary Maths"><meta property="og:locale" content="en_SG">
 <meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:url" content="${canonical}">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">
+<meta property="og:image" content="${SITE_URL}worlds/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">
 <meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="${PUBLIC_BASE}favicon.svg">
 ${styleLinks}<link rel="stylesheet" href="${PUBLIC_BASE}resources.css">
 ${page.schema.map(schema => `<script type="application/ld+json">${json(schema)}</script>`).join('\n')}
@@ -38,7 +38,10 @@ ${page.schema.map(schema => `<script type="application/ld+json">${json(schema)}<
   const indexPath = resolve(root, 'dist/index.html');
   let index = await readFile(indexPath, 'utf8');
   if (!index.includes('<!-- public-maths-directory -->')) throw new Error('Homepage directory placeholder is missing');
-  index = index.replace('<!-- public-maths-directory -->', homeDirectoryHtml())
+  // The first page looks right before the app starts: its own styles travel inside the page.
+  const base = await readFile(resolve(root, 'src/styles/base.css'), 'utf8'), levels = base.match(/^\[data-level='\d'\].*$/gm).join('');
+  const first = `:root{--font:'Lexend Variable',Lexend,system-ui,-apple-system,sans-serif}body{margin:0;font-family:var(--font)}.known .arrive .photo,.known .resource-home{display:none}` + levels + (await readFile(resolve(root, 'src/home/home.css'), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n/g, '');
+  index = index.replace('<!-- public-maths-directory -->', homeDirectoryHtml()).replace('</head>', `<style>${first}</style>\n</head>`)
     .replace('</head>', `<script type="application/ld+json">${json(homeSchema)}</script>\n</head>`);
   await writeFile(indexPath, index);
   // No artificial lastmod dates: URLs enter the sitemap only when their real HTML is built.

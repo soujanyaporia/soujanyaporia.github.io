@@ -4,58 +4,76 @@ import {Icon} from '../ui/Icon';
 import {TILE_WORDS,type TileState} from '../ui/Mosaic';
 import {useDialogFocus} from '../ui/useDialogFocus';
 import type {World} from './real/world';
-import {placeAt} from './real/places';
 import {THEMES,themeOf,type ThemeId} from './themes';
+import {Photo} from '../home/Story';
+import {DRIVERS,PAINTS,readRide,saveRide,type Ride} from '../home/garage';
+import {speak} from '../lib/speech';
+import {recordingFor} from '../media/narration';
+import {useProgress} from '../state/ProgressContext';
 import './world3d.css';
 
 export interface Level {id:string;title:string;idea:string;state:TileState;stars:number}
 export interface Zone {code:string;title:string;levels:Level[];practise:string|null}
 /** Counts requests for a world, in the order they were made. */
 let asked=0;
-const themeKey=(s:string)=>`math-for-primary.game-world.v1:${s}`,spotKey=(s:string)=>`math-for-primary.game-spot.v1:${s}`;
+export const placeOrder=()=>++asked;
+export const themeKey=(s:string)=>`math-for-primary.game-world.v1:${s}`,spotKey=(s:string)=>`math-for-primary.game-spot.v1:${s}`;
 const read=(kv:KV|null,k:string)=>{try{return kv?.getItem(k)??null;}catch{return null;}},write=(kv:KV|null,k:string,v:string)=>{try{kv?.setItem(k,v);}catch{/* Only a preference. */}};
 const whole=(s:string)=>s.replace(/(\d) (?=\d{3})/g,'$1\u00a0');
-const still=()=>document.documentElement.dataset.motion==='reduced'||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+export const still=()=>document.documentElement.dataset.motion==='reduced'||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 /** The whole year as one road through a 3D world. Every stop is a lesson, and every stop is open. */
-export function World3D({zones,next,scope,kv,year,yearName,picker}:{yearName:string;/** The year buttons, shown in the menu on small screens. */picker:ReactNode;zones:Zone[];/** The lesson to do next. */next:string;scope:string;kv:KV|null;/** Changes when the year or path changes. */year:string}){
- const levels=useMemo(()=>zones.flatMap(z=>z.levels),[zones]),nextAt=Math.max(0,levels.findIndex(l=>l.id===next)),looks=levels.map(l=>l.state).join();
+export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false,hello,won,aloud=false}:{yearName:string;/** Open with the hello view and a drive past the sights. */arriving?:boolean;/** A short greeting for someone who has been here before. */hello?:string;/** All the stars this child has won, in every year. */won:number;/** Read lesson names aloud, for children who are learning to read. */aloud?:boolean;/** The year buttons, shown in the menu on small screens. */picker:ReactNode;zones:Zone[];/** The lesson to do next. */next:string;scope:string;kv:KV|null;/** Changes when the year or path changes. */year:string}){
+ const {progress:{settings:{sound:sounds}}}=useProgress(),levels=useMemo(()=>zones.flatMap(z=>z.levels),[zones]),nextAt=Math.max(0,levels.findIndex(l=>l.id===next)),looks=levels.map(l=>l.state).join();
  const [themeId,setTheme]=useState<ThemeId>(()=>themeOf(read(kv,themeKey(scope))).id),theme=themeOf(themeId);
- const box=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),labels=useRef<HTMLOListElement>(null),game=useRef<World|null>(null);
- const [zone,setZone]=useState(0),[card,setCard]=useState<number|null>(null),[menu,setMenu]=useState(false),[flat,setFlat]=useState(false),[away,setAway]=useState(false),[ready,setReady]=useState(false),[step,setStep]=useState(0),[place,setPlace]=useState(''),want=useRef<number|null>(null);
- const cardRef=useDialogFocus(card!==null,()=>setCard(null)),menuRef=useDialogFocus(menu,()=>setMenu(false));
- useEffect(()=>{const el=box.current,on=host.current;if(!el||!on)return;let gone=false,shut=()=>{};const mine=++asked;setReady(false);setStep(0);
+ const box=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),game=useRef<World|null>(null);
+ const [pick,setPick]=useState(nextAt),[list,setList]=useState(false),[garage,setGarage]=useState(false),[ride,setRide]=useState<Ride>(()=>readRide(scope,won)),mine0=useRef(ride),[menu,setMenu]=useState(false),[flat,setFlat]=useState(false),[ready,setReady]=useState(false),[step,setStep]=useState(0),toured=useRef(false),[touring,setTouring]=useState(arriving),[greet,setGreet]=useState(!!hello);
+ useEffect(()=>{if(!greet||!ready)return;const t=window.setTimeout(()=>setGreet(false),4200);return()=>clearTimeout(t);},[greet,ready]);
+ const listRef=useDialogFocus(list,()=>setList(false)),menuRef=useDialogFocus(menu,()=>setMenu(false));
+ useEffect(()=>{const el=box.current,on=host.current;if(!el||!on)return;let gone=false,shut=()=>{};const mine=placeOrder();setReady(false);setStep(0);
   const state=levels.map((l,i)=>i===nextAt?'next' as const:l.state==='mastered'?'star' as const:['learned','due'].includes(l.state)?'done' as const:'open' as const);
-  import('./real').then(m=>m.openWorld(mine,theme.id,still(),zones.map(z=>z.levels.length),state)).then(({world:g,canvas,close})=>{if(gone){close();return;}
-   game.current=g;(window as unknown as {__game?:unknown}).__game=g;on.prepend(canvas);const kept=read(kv,`${spotKey(scope)}:${year}`),saved=Number(kept),from=kept!==null&&Number.isInteger(saved)&&saved>=0&&saved<levels.length?saved:nextAt;
-   const fit=()=>g.size(el.clientWidth,el.clientHeight);fit();const ro=new ResizeObserver(fit);ro.observe(el);g.start(from,nextAt);write(kv,`${spotKey(scope)}:${year}`,String(nextAt));
-   let last=-1,spot='',shown=false;g.onStep=setStep;g.onArrive=()=>{if(want.current!==null){setCard(want.current);want.current=null;}};
-   g.onFrame=()=>{if(!shown){shown=true;setReady(true);}const n=g.landNow,p=placeAt(theme.id,g.along);if(n!==last){last=n;setZone(n);}if(p!==spot){spot=p;setPlace(p);}
-    const ls=labels.current?.children;if(ls)for(let i=0;i<ls.length;i++){const v=g.spot(i,.2),li=ls[i] as HTMLElement,s=li.style;s.visibility=v.shown?'visible':'hidden';if(v.shown){s.transform=`translate(${v.x.toFixed(1)}px,${v.y.toFixed(1)}px) scale(${v.scale.toFixed(2)})`;li.classList.toggle('is-here',g.on(i));}}};
-   shut=()=>{ro.disconnect();close();game.current=null;};g.ready.then(()=>{if(!gone)g.run();}).catch(()=>{if(!gone)setFlat(true);});
+  import('./real').then(m=>{Object.assign(m.wear,mine0.current);return m.openWorld(mine,theme.id,still(),zones.map(z=>z.levels.length),state);}).then(({world:g,canvas,close})=>{if(gone){close();return;}
+   game.current=g;void g.dress(mine0.current.who,mine0.current.color);(window as unknown as {__game?:unknown}).__game=g;on.prepend(canvas);const kept=read(kv,`${spotKey(scope)}:${year}`),saved=Number(kept),from=kept!==null&&Number.isInteger(saved)&&saved>=0&&saved<levels.length?saved:nextAt;
+   const fit=()=>{const w=el.clientWidth,h=el.clientHeight;g.lift=h>w?.2:.2;g.size(w,h);};fit();const ro=new ResizeObserver(fit);ro.observe(el);g.start(from,nextAt);g.hello(false,true);if(arriving&&!toured.current){g.park();setTouring(true);}write(kv,`${spotKey(scope)}:${year}`,String(nextAt));
+   let shown=false;setPick(nextAt);g.onStep=setStep;g.onArrive=()=>setTouring(false);g.onFrame=()=>{if(!shown){shown=true;setReady(true);}};
+   shut=()=>{ro.disconnect();close();game.current=null;};g.ready.then(()=>{if(gone)return;g.run();if(arriving&&!toured.current){toured.current=true;window.setTimeout(()=>{if(!gone)g.leave();},still()?0:700);}}).catch(()=>{if(!gone)setFlat(true);});
   }).catch(()=>{if(!gone)setFlat(true);});
   return()=>{gone=true;shut();};
  },[theme,year,looks,nextAt]);
- // Drag, wheel or arrow keys to look along the road.
- const drag=useRef<{y:number;x:number;moved:number}|null>(null);
- const pan=(d:number)=>{game.current?.pan(d);setAway(true);};
- const go=(i:number)=>{const g=game.current;if(!g||flat){setCard(i);return;}want.current=i;setAway(false);g.drive(i);};
- const l=card===null?null:levels[card],z=l&&zones.find(q=>q.levels.includes(l)),here=zones[Math.min(zone,zones.length-1)],doneIn=here.levels.filter(q=>['learned','mastered','due'].includes(q.state)).length,stars=levels.reduce((n,q)=>n+q.stars,0),nextLevel=levels[nextAt];
- return <section className={`game ${flat?'is-flat':''}`} ref={box} aria-label={`${theme.name}: your maths journey`}>
-  <div className="game-view" ref={host} tabIndex={0} role="application" aria-label="The road through your world. Use the arrow keys to look ahead." onKeyDown={e=>{const d={ArrowUp:6,ArrowRight:6,ArrowDown:-6,ArrowLeft:-6}[e.key];if(d){e.preventDefault();pan(d);}}}
-   onPointerDown={e=>{drag.current={x:e.clientX,y:e.clientY,moved:0};e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{const d=drag.current;if(!d)return;const m=(e.clientY-d.y)-(e.clientX-d.x)*.5;d.x=e.clientX;d.y=e.clientY;d.moved+=Math.abs(m);pan(m*.06);}} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onWheel={e=>pan(-e.deltaY*.02)}/>
-  {!flat&&<div className={`game-poster ${ready?'is-gone':''}`} aria-hidden={ready} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/${theme.id}.jpg)`}}><p role="status">{ready?'':`Off to ${theme.name}`}</p><span><i style={{width:`${Math.round(8+step*92)}%`}}/></span></div>}
-  <ol className="game-stops" ref={labels} aria-label="Lessons along the road">{levels.map((q,i)=><li key={q.id} style={{visibility:flat?'visible':'hidden'}}><button type="button" className={`is-${q.state} ${i===nextAt?'is-next':''}`} onClick={()=>go(i)}><b aria-hidden="true">{q.state==='mastered'?'★':q.state==='learned'?'✓':q.state==='due'?'↻':i+1}</b><span>{whole(q.title)}</span><i className="sr-only">, {TILE_WORDS[q.state]}</i></button></li>)}</ol>
-  <div className="game-place"><strong>{here.title}</strong><span>{place||theme.name}</span><span className="game-bar" role="img" aria-label={`${doneIn} of ${here.levels.length} lessons done`}>{here.levels.map(q=><i key={q.id} className={['learned','mastered','due'].includes(q.state)?'on':''}/>)}</span></div>
-  <div className="game-side"><span className="game-stars" role="img" aria-label={`${stars} stars`}>★ {stars}</span><button type="button" onClick={()=>setMenu(true)}><Icon name="map" size={22}/><span className="game-small">{yearName}</span><span className="game-big">Worlds</span></button></div>
-  <div className="game-go">{away&&!flat&&<button type="button" className="game-back" onClick={()=>{game.current?.back();setAway(false);}}>Back to me</button>}{!(away&&!flat)&&<button type="button" className="game-start" onClick={()=>go(nextAt)}><strong>{nextLevel.state==='started'?'CARRY ON':'GO!'}</strong><span>{whole(nextLevel.title)}</span></button>}</div>
-  {l&&z&&<div className="game-shade" onClick={()=>setCard(null)}><div ref={cardRef} className="game-card" role="dialog" aria-modal="true" aria-labelledby="game-card-title" onClick={e=>e.stopPropagation()}>
-   <button type="button" className="game-x" aria-label="Close" onClick={()=>setCard(null)}><Icon name="close" size={22}/></button>
-   <p>{z.title}, stop {z.levels.indexOf(l)+1}</p><h2 id="game-card-title">{whole(l.title)}</h2><div className="game-three" role="img" aria-label={`${l.stars} of 3 stars`}>{[1,2,3].map(n=><i key={n} className={n<=l.stars?'on':''}>★</i>)}</div><p>{l.idea}</p>
-   <a className="game-play" href={`#/teach/${l.id}${l.state==='due'?'/review':''}`}>{l.state==='started'?'Carry on':l.state==='due'?'Look again':l.state==='new'?'Start':'Play again'}</a>
-   <div className="game-more"><a href={`#/watch/${l.id}`}>Watch first</a>{['learned','mastered','due'].includes(l.state)&&<a href={`#/teach/${l.id}/challenge`}>Harder one</a>}{z.practise&&<a href={z.practise}>Practise more</a>}</div></div></div>}
+ // The garage: the camera turns to the faces while the child chooses.
+ const choose=(r:Ride)=>{setRide(r);mine0.current=r;saveRide(scope,r);void game.current?.dress(r.who,r.color);},openGarage=(on:boolean)=>{setGarage(on);setGreet(false);game.current?.hello(on);},garageRef=useDialogFocus(garage,()=>openGarage(false));
+ // Pull the road with a finger and the car rides along; a flick rolls on. The arrows and arrow keys go one stop at a time.
+ const go=(i:number)=>{const to=Math.max(0,Math.min(levels.length-1,i));setGreet(false);setTouring(false);setPick(to);game.current?.drive(to);if(aloud&&sounds&&recordingFor(levels[to].title))speak(levels[to].title);};
+ const hand=useRef<{x:number;y:number;at:number;speed:number}|null>(null),roll=useRef(0);
+ const pull=(d:number)=>{const g=game.current;if(!g||touring)return;setGreet(false);const k=g.pull(d);setPick(p=>p===k?p:k);return k;};
+ const settle=(k:number|undefined)=>{if(k!==undefined)game.current?.drive(k);};
+ useEffect(()=>()=>clearTimeout(roll.current),[]);
+ const l=levels[Math.min(pick,levels.length-1)],z=zones.find(q=>q.levels.includes(l))!,stars=levels.reduce((n,q)=>n+q.stars,0),done=(q:Level)=>['learned','mastered','due'].includes(q.state);
+ return <section className={`game ${garage?'is-garage':''} ${flat?'is-flat':''} ${touring?'is-touring':''}`} ref={box} aria-label={`${theme.name}: your maths journey`}>
+  <div className="game-view" ref={host} aria-hidden="true"
+   onPointerDown={e=>{hand.current={x:e.clientX,y:e.clientY,at:performance.now(),speed:0};e.currentTarget.setPointerCapture(e.pointerId);}}
+   onPointerMove={e=>{const h=hand.current;if(!h)return;const now=performance.now(),d=((e.clientY-h.y)-(e.clientX-h.x)*.7)*.075;h.speed=h.speed*.6+d/Math.max(8,now-h.at)*.4;h.x=e.clientX;h.y=e.clientY;h.at=now;pull(d);}}
+   onPointerUp={()=>{const h=hand.current;hand.current=null;if(h)settle(pull(performance.now()-h.at<90?h.speed*260:0));}} onPointerCancel={()=>{if(hand.current){hand.current=null;settle(pull(0));}}}
+   onWheel={e=>{const k=pull(e.deltaY*.03);clearTimeout(roll.current);roll.current=window.setTimeout(()=>settle(k),220);}}/>
+  {!flat&&<div className={`game-poster ${ready?'is-gone':''}`} aria-hidden={ready} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/${theme.id}.jpg)`}}><Photo id={theme.id} eager/><p role="status">{ready?'':`Off to ${theme.name}`}</p><span hidden={ready}><i style={{width:`${Math.round(8+step*92)}%`}}/></span></div>}
+  <div className="game-side"><span className="game-stars" role="img" aria-label={`${stars} stars`}>★ {stars}</span><button type="button" onClick={()=>setList(true)}><Icon name="book" size={22}/><span>All lessons</span></button><button type="button" onClick={()=>openGarage(true)}><Icon name="star" size={22}/><span>My car</span></button><button type="button" onClick={()=>setMenu(true)}><Icon name="map" size={22}/><span>{yearName}</span><span className="game-big">{theme.name}</span></button></div>
+  {hello&&greet&&ready&&!flat&&<p className="game-hello" role="status">{hello}</p>}
+  <div className="ride" onKeyDown={e=>{if(e.key==='ArrowRight')go(pick+1);if(e.key==='ArrowLeft')go(pick-1);}}>
+   <button type="button" className="ride-arrow" aria-label="Lesson before" disabled={pick===0} onClick={()=>go(pick-1)}><Icon name="back" size={34}/></button>
+   <div className="ride-card" key={l.id}><p className="ride-where"><b>{z.title}</b><span>{z.levels.indexOf(l)+1} of {z.levels.length}</span>{aloud&&recordingFor(l.title)&&<button type="button" className="ride-say" aria-label="Read it to me" onClick={()=>speak(l.title)}><Icon name="speaker" size={26}/></button>}</p>
+    <h2 aria-live="polite">{whole(l.title)}</h2>
+    {l.stars>0&&<div className="ride-stars" role="img" aria-label={`${l.stars} of 3 stars`}>{[1,2,3].map(n=><i key={n} className={n<=l.stars?'on':''}>★</i>)}</div>}
+    <div className="ride-do"><a className="ride-start" href={`#/teach/${l.id}${l.state==='due'?'/review':''}`}>{l.state==='started'?'Carry on':l.state==='due'?'Look again':done(l)?'Play again':'Start'}</a><a className="ride-watch" href={`#/watch/${l.id}`}><Icon name="play" size={24} filled/>Watch first</a>{done(l)&&<a className="ride-watch" href={`#/teach/${l.id}/challenge`}>Harder one</a>}</div></div>
+   <button type="button" className="ride-arrow is-next" aria-label="Next lesson" disabled={pick===levels.length-1} onClick={()=>go(pick+1)}><Icon name="back" size={34}/></button>
+  </div>
+  {list&&<div className="game-shade" onClick={()=>setList(false)}><div ref={listRef} className="game-card wide all" role="dialog" aria-modal="true" aria-labelledby="game-list-title" onClick={e=>e.stopPropagation()}>
+   <button type="button" className="game-x" aria-label="Close" onClick={()=>setList(false)}><Icon name="close" size={26}/></button><h2 id="game-list-title">All lessons</h2>
+   {zones.map(q=><section key={q.code}><h3>{q.title}<span>{q.levels.filter(done).length} of {q.levels.length} done</span></h3><ol>{q.levels.map(v=>{const at=levels.indexOf(v);return <li key={v.id}><button type="button" className={`is-${v.state}`} aria-current={at===pick?'true':undefined} onClick={()=>{setList(false);go(at);}}><b aria-hidden="true">{done(v)?'★':at+1}</b><span>{whole(v.title)}</span><i className="sr-only">, {TILE_WORDS[v.state]}</i></button></li>;})}</ol>{q.practise&&<a className="all-more" href={q.practise}>Practise {q.title.toLowerCase()}</a>}</section>)}</div></div>}
+  {garage&&<div className="garage" ref={garageRef} role="dialog" aria-modal="true" aria-labelledby="garage-title"><button type="button" className="game-x" aria-label="Close" onClick={()=>openGarage(false)}><Icon name="close" size={26}/></button><h2 id="garage-title">Who drives?</h2><p>You have <b>★ {won}</b>. More stars bring more friends and colours.</p>
+   <ul className="garage-pets"><li><button type="button" aria-pressed={ride.who===null} onClick={()=>choose({...mine0.current,who:null})}><Icon name="map" size={44}/><span>A local</span></button></li>{DRIVERS.map(d=>{const shut=d.stars>won;return <li key={d.id}><button type="button" disabled={shut} aria-pressed={ride.who===d.id} aria-label={shut?`${d.name}, needs ${d.stars} stars`:d.name} onClick={()=>choose({...mine0.current,who:d.id})}><img src={`${import.meta.env.BASE_URL}friends/${d.id}.webp`} alt="" width="86" height="86" loading="lazy"/><span>{shut?`★ ${d.stars}`:d.name}</span></button></li>;})}</ul>
+   <h3>Paint</h3><ul className="garage-paints">{PAINTS.map(c=>{const shut=c.stars>won;return <li key={c.id}><button type="button" disabled={shut} aria-pressed={ride.color===c.id} aria-label={shut?`${c.name}, needs ${c.stars} stars`:c.name} style={{background:c.id}} onClick={()=>choose({...mine0.current,color:ride.color===c.id?null:c.id})}>{shut&&<span>★{c.stars}</span>}</button></li>;})}</ul>
+   <button type="button" className="garage-go" onClick={()=>openGarage(false)}>Let’s drive!</button></div>}
   {menu&&<div className="game-shade" onClick={()=>setMenu(false)}><div ref={menuRef} className="game-card wide" role="dialog" aria-modal="true" aria-labelledby="game-menu-title" onClick={e=>e.stopPropagation()}>
-   <button type="button" className="game-x" aria-label="Close" onClick={()=>setMenu(false)}><Icon name="close" size={22}/></button><div className="game-years"><h3>Your year</h3>{picker}</div><h2 id="game-menu-title">Pick a world</h2><p>Your lessons and stars come with you.</p>
-   <div className="game-worlds">{THEMES.map(t=><button key={t.id} type="button" aria-pressed={t.id===themeId} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/${t.id}.jpg)`}} onClick={()=>{setTheme(t.id);write(kv,themeKey(scope),t.id);setMenu(false);}}><span><strong>{t.name}</strong><small>{t.line}</small></span></button>)}</div>
-   <h3>Jump to a place</h3><div className="game-jump">{zones.map((q,i)=><button key={q.code} type="button" onClick={()=>{setMenu(false);setAway(true);game.current?.see(i);}}>{q.title}</button>)}</div></div></div>}
+   <button type="button" className="game-x" aria-label="Close" onClick={()=>setMenu(false)}><Icon name="close" size={22}/></button><div className="game-years"><h2>Your year</h2>{picker}</div><h2 id="game-menu-title">Pick a world</h2><p>Your lessons and stars come with you.</p>
+   <div className="game-worlds">{THEMES.map(t=><button key={t.id} type="button" aria-pressed={t.id===themeId} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/big/${t.id}.webp)`}} onClick={()=>{setTheme(t.id);write(kv,themeKey(scope),t.id);setMenu(false);}}><span><strong>{t.name}</strong><small>{t.line}</small></span></button>)}</div></div></div>}
  </section>;
 }

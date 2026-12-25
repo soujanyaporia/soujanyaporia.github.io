@@ -20,11 +20,13 @@ function More({children}:{children:ReactNode}){
 export function SchoolNav(){
  const {user,connection}=useAccount(),{syncStatus,status,progress}=useProgress(),route=useRoute(),staff=!!user&&user.role!=='student',name=user?.name||progress.profile.name;
  const main:Link[]=[
+  {label:'Home',to:'#/welcome',icon:'home',active:route.name==='welcome'},
   {label:'Play',to:'#/',icon:'map',active:['home','teach'].includes(route.name)&&!(route.name==='teach'&&!route.id)},
   {label:'Practise',to:'#/daily',icon:'target',active:['daily','papers','skills','missions'].includes(route.name)},
   {label:'My stars',to:'#/progress',icon:'star',active:route.name==='progress'},
  ];
  const explore:Link[]=[
+  {label:'My child’s week',to:'#/parents',icon:'chart',active:route.name==='parents'},
   {label:'List of all lessons',to:'#/teach',icon:'book',active:route.name==='teach'&&!route.id},
   {label:'Maths Lab',to:'#/lab',icon:'bulb',active:route.name==='lab'},
  ];
@@ -32,7 +34,7 @@ export function SchoolNav(){
  const panel=<>{explore.map(link)}<hr/><div className="small-links"><a href="#/curriculum">Syllabus</a><a href={`${PUBLIC_BASE}lessons/`}>Lesson guides</a><a href="#/about">About &amp; help</a><a href={staff?'#/school':'#/school-start'}>{staff?'My school':'For schools'}</a>{!user&&<a href="#/account">School sign in</a>}</div><hr/><div className="shell-prefs"><SoundToggle/><MotionToggle/></div></>;
  return <>
   <header className="shell-bar"><div className="shell-inner">
-   <a className="shell-brand" href="#/" aria-label="Singapore Primary Maths, home"><Emblem/><span>Singapore<span>Primary Maths</span></span></a>
+   <a className="shell-brand" href="#/welcome" aria-label="Singapore Primary Maths, home"><Emblem/><span>Singapore<span>Primary Maths</span></span></a>
    <nav className="shell-nav" aria-label="Main navigation">{main.map(link)}<More>{panel}</More></nav>
    <div className="shell-end">
     {user?.role==='student'&&!user.mustChange&&<span className={`shell-sync sync-${status.state}`} role="status">{status.state==='expired'||status.state==='error'?<a href="#/account">{syncStatus}</a>:syncStatus}</span>}

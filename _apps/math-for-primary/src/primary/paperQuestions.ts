@@ -5,6 +5,8 @@ import type {Activity} from './catalog';
 import type {Picture,Proof,Question} from './generate';
 import type {PaperPicture} from './paperPicture';
 import {PAPER_PATTERNS} from './paperCatalog';
+import {foundationPatterns} from './foundationPapers';
+import {makeFoundationQuestion} from './library/foundation';
 import {makeP3PaperQuestion} from './paperP3';
 import {CORPUS_PATTERNS} from './corpusPaperCatalog';
 import {makeCorpusPaperQuestion} from './corpusPaperQuestions';
@@ -18,7 +20,7 @@ const cards=(heading:string,items:Extract<PaperPicture,{layout:'cards'}>['cards'
 /** A mixed set visits the available task configurations, independently of the order questions are opened. */
 export function paperParameter(activity:Activity,seed:number,index=0):string{
  if(activity.parameter&&activity.parameter!=='mixed')return activity.parameter;
- const patterns=PAPER_PATTERNS.filter(p=>p.level===activity.level);
+ const every=activity.track==='foundation'?foundationPatterns(activity.level):PAPER_PATTERNS.filter(p=>p.level===activity.level),patterns=activity.onlySkill?every.filter(p=>p.skillIds.includes(activity.onlySkill!)):every;
  if(!patterns.length)throw new Error(`No paper practice for P${activity.level}`);
  const offset=hashString(`${activity.id}:${seed}:paper-mix-v1`)%patterns.length;
  return patterns[((offset+index)%patterns.length+patterns.length)%patterns.length].parameter;
@@ -27,6 +29,7 @@ export function paperParameter(activity:Activity,seed:number,index=0):string{
 /** Fresh illustrations and wording, based on mathematical structures observed in school papers. */
 export function makePaperQuestion(activity:Activity,seed:number,index=0):Question{
  const parameter=paperParameter(activity,seed,index);
+ if(parameter.startsWith('own-'))return {...makeFoundationQuestion(parameter.slice(4),seed,index),key:`${activity.id}:${seed}:${index}`};
  if(adaptedPattern(parameter))return makeAdaptedPaperQuestion({...activity,parameter},seed,index);
  if(CORPUS_PATTERNS.some(p=>p.parameter===parameter))return makeCorpusPaperQuestion({...activity,parameter},seed,index);
  if(parameter.startsWith('p3-'))return makeP3PaperQuestion({...activity,parameter},seed,index);

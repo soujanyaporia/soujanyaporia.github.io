@@ -27,7 +27,8 @@ describe('On-demand original practice papers',()=>{
     expect(JSON.stringify(q),where).not.toMatch(/NaN|Infinity|undefined/);
     if(q.proof!==undefined&&!q.numberSentence&&numberValue(q.answer)!==null)expect(numberValue(q.answer),where).toBeCloseTo(proofValue(q.proof),5);
     if(q.choices)expect(q.choices.filter(choice=>correctAnswer(q,choice)),where).toHaveLength(1);
-    if(track==='foundation')expect(['paper','ratio','ratioShare','algebra','equation','circle','reversePercent','percentChange'],where).not.toContain(item.activity.kind);
+    if(track==='foundation'&&item.activity.kind==='paper')expect(item.activity.skillIds.every(id=>/^P[56]\.F\./.test(id)),where).toBe(true);
+    if(track==='foundation')expect(['ratio','ratioShare','algebra','equation','circle','reversePercent','percentChange'],where).not.toContain(item.activity.kind);
    }
   }
  },60000);

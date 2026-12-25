@@ -27,5 +27,7 @@ export interface Place {
  free(t:number,o:number,r:()=>number):boolean;
  /** Little round islands to plant: place, side, size. */
  isles?:[number,number,number][];
+ /** Where the car stops to say hello: how far round (0 to 1), and which side the camera stands. */
+ hello:[t:number,side:number];
  build(w:World):void;ride():Ride;pal(star:boolean):T.Group;
 }

@@ -60,3 +60,21 @@ a.resource-button { display: inline-block; border-radius: 12px; padding: 12px 20
   .resource-panel { break-inside: auto; }
   .resource-body { background: white; }
 }
+/* The reading pages match the app: sky background, white rounded sheets, big coloured buttons. */
+.resource-body { background: #dcecf8; font-size: 18px; }
+.resource-header { max-width: none; background: #fff; border: 0; border-radius: 0 0 32px 32px; padding: 18px clamp(20px,5vw,60px); box-shadow: 0 6px 0 rgba(20,35,58,.1); }
+.resource-header>a { font-weight: 800; font-size: 1.15rem; }
+.resource-header nav a:last-child { background: #1f7f52; color: #fff; border-radius: 99px; padding: 12px 24px; font-weight: 700; text-decoration: none; box-shadow: 0 5px 0 #0f5636; }
+.resource-main { max-width: 1000px; background: #fff; border-radius: 44px; margin: 34px auto 60px; padding: clamp(24px,5vw,56px); box-shadow: 0 12px 0 rgba(20,35,58,.1); box-sizing: border-box; }
+.resource-main h1 { font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
+.resource-main h2 { font-weight: 800; }
+.resource-panel { background: #f1f6fa; border: 0; border-radius: 32px; }
+.resource-card { border: 0; border-radius: 28px; background: #fff4d3; box-shadow: 0 7px 0 #ecd595; }
+.resource-card:nth-child(4n+2) { background: #ffe8e1; box-shadow: 0 7px 0 #f0c3b4; }
+.resource-card:nth-child(4n+3) { background: #d9f6ec; box-shadow: 0 7px 0 #a5dfcb; }
+.resource-card:nth-child(4n) { background: #e0f0ff; box-shadow: 0 7px 0 #b1d3f2; }
+.resource-main .resource-card { color: #14233a; }
+.resource-card span { color: #33465c; }
+.resource-main a.resource-button,a.resource-button { background: #1f7f52; color: #fff; border-radius: 26px; padding: 18px 34px; font-size: 1.25rem; font-weight: 800; box-shadow: 0 7px 0 #0f5636; }
+.resource-main details { border: 0; border-radius: 24px; background: #f1f6fa; }
+@media (max-width: 1060px) { .resource-main { margin: 20px 12px 40px; border-radius: 32px; } }

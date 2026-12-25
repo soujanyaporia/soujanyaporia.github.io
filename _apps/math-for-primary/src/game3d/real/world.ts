@@ -5,7 +5,7 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {Water} from 'three/examples/jsm/objects/Water.js';
 import {coarse,fuse,gloss,many,matt,mesh,paint,put,ripples,rng,speckle,steel,thin,tube,v3} from './kit';
 import {forgetBeasts} from './beasts';
-import {forget} from './cast';
+import {forget,HOME,wear} from './cast';
 import {KIT,type Place,type Plant,type Ride} from './place';
 import type {Moving} from './landmarks';
 import {fetchClay,unzip} from './sculpt';
@@ -23,7 +23,7 @@ export class World{
  at=0;cam=0;onFrame:()=>void=()=>{};onArrive:()=>void=()=>{};stats={corners:0,built:0,calls:0,ms:0,steps:[] as number[]};
  private gl:T.WebGLRenderer;scene=new T.Scene();private eye=new T.PerspectiveCamera(46,1,.5,900);private sun=new T.DirectionalLight('#fff0d2',4.2);
  end=ring.getLength();private pads:number[]=[];private starts:number[]=[];private goal=0;private camGoal=0;private follow=true;private next=0;private done=true;private raf=0;private last=0;private w=1;private h=1;private dead=false;private built=false;private loading=false;private state:Look[]=[];private marks=new T.Group();onStep:(done:number)=>void=()=>{};lost=false;private dpr=1;private slow=0;
- low:boolean;wind={value:0};private ride!:Ride;private beacon=new T.Group();moving:Moving[]=[];boats:{g:T.Group;r:number;a:number;v:number}[]=[];private pals:T.Group[]=[];private small=new T.Group();private near:{mid:T.Vector3;close:T.Object3D[];far:T.Object3D[]}[]=[];private water:T.Mesh|null=null;private ripple!:T.DataTexture;private look=v3(0,0,0);
+ low:boolean;wind={value:0};private ride!:Ride;private beacon=new T.Group();moving:Moving[]=[];boats:{g:T.Group;r:number;a:number;v:number}[]=[];private pals:T.Group[]=[];private small=new T.Group();private near:{mid:T.Vector3;close:T.Object3D[];far:T.Object3D[]}[]=[];private water:T.Mesh|null=null;private ripple!:T.DataTexture;private look=v3(0,0,0);private greet=0;private face=0;private leap=false;/** The hello view: ahead of the car, to its side, up; then where to look. */shot=[6.4,-1.5,2.5,-.6,1.8];/** How far the car stands from the middle of a wide screen. */lean=-.2;/** Raises the picture by this part of the screen, to keep the car clear of the lesson card. */lift=0;private tour=false;
  ready:Promise<void>=Promise.resolve();
  /** `place` says what this world looks like. */
  constructor(cv:HTMLCanvasElement,private still:boolean,private place:Place){
@@ -31,20 +31,20 @@ export class World{
   this.gl=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});this.gl.toneMapping=T.ACESFilmicToneMapping;this.gl.toneMappingExposure=.96;this.gl.shadowMap.enabled=true;this.gl.shadowMap.type=T.PCFShadowMap;
   cv.addEventListener('webglcontextlost',()=>{this.lost=true;});
   this.dpr=Math.min(this.low?1.5:1.75,devicePixelRatio||1);}
- point(s:number,side=0,up=0){const t=Math.min(1,Math.max(0,s/this.end)),p=ring.getPointAt(t%1),d=ring.getTangentAt(t%1);return p.add(v3(d.z*side,up,-d.x*side));}/* side>0 is the land side */
- heading(s:number){const d=ring.getTangentAt((s/this.end+1)%1);return Math.atan2(d.x,d.z);}
+ point(s:number,side=0,up=0){const t=((s/this.end)%1+1)%1,p=ring.getPointAt(t%1),d=ring.getTangentAt(t%1);return p.add(v3(d.z*side,up,-d.x*side));}/* side>0 is the land side */
+ heading(s:number){const d=ring.getTangentAt(((s/this.end)%1+1)%1);return Math.atan2(d.x,d.z);}
  /** Put out the stops for a year. The place itself is built only once. */
  lay(counts:number[],state:Look[]){const n=state.length,a=26,b=this.end-26,gap=(b-a)/Math.max(1,n-1);this.pads=state.map((_,i)=>a+i*gap);let k=0;this.starts=counts.map(c=>{const s=k?this.pads[k]-gap/2:0;k+=c;return s;});this.state=state;
   if(this.built)this.stops();else if(!this.loading){const t0=performance.now();this.loading=true;this.ready=this.load().then(()=>{this.stats.built=Math.round(performance.now()-t0);this.built=!this.dead;});this.ready.catch(()=>{});}return this.ready;}
  private needs(){const p=this.place.plants,names=new Set<string>([p.water?.[0]??'',...p.shade[0],...p.groves,...p.belt,...p.beds.map(b=>b[0]),'Grass_Common_Short','Rock_Medium_1','Rock_Medium_2']);for(const [k,t] of Object.entries(this.place.tints??{}))if(names.has(k))names.add(t.from);return KIT.filter(k=>names.has(k));}
  private async load(){const began=performance.now();
   const S=this.scene,loader=new GLTFLoader(),pl:Record<string,T.Mesh[]>={},pm=new T.PMREMGenerator(this.gl);
-  const [sky,light]=await Promise.all([new T.TextureLoader().loadAsync(`${BASE}models/sky/sky.webp`),new HDRLoader().loadAsync(`${BASE}models/sky/light.hdr`),fetchClay(`${BASE}models/clay/${this.place.clay}.bin.gz`).catch(()=>{/* It is sculpted here instead. */}),...this.needs().map(async n=>{const g=await loader.parseAsync(await unzip(`${BASE}models/nature/${n}.glb.gz`),`${BASE}models/nature/`),ms:T.Mesh[]=[];g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if((o as T.Mesh).isMesh)ms.push(o as T.Mesh);});pl[n]=ms;})]);
+  const [sky,light]=await Promise.all([new T.TextureLoader().loadAsync(`${BASE}models/sky/sky.webp`),new HDRLoader().loadAsync(`${BASE}models/sky/light.hdr`),fetchClay(`${BASE}models/clay/${this.place.clay}.bin.gz`).catch(()=>{/* It is sculpted here instead. */}),this.costume(),...this.needs().map(async n=>{const g=await loader.parseAsync(await unzip(`${BASE}models/nature/${n}.glb.gz`),`${BASE}models/nature/`),ms:T.Mesh[]=[];g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if((o as T.Mesh).isMesh)ms.push(o as T.Mesh);});pl[n]=ms;})]);
   if(this.dead)return;this.stats.steps.push(Math.round(performance.now()-began));
   sky.mapping=light.mapping=T.EquirectangularReflectionMapping;sky.colorSpace=T.SRGBColorSpace;S.background=sky;S.environment=pm.fromEquirectangular(light).texture;S.environmentIntensity=1.45;S.backgroundIntensity=1.45;light.dispose();pm.dispose();S.fog=new T.Fog(this.place.fog,...(this.place.haze??[110,560] as [number,number]));
   this.sun.castShadow=true;const q=this.low?1024:2048,c=this.sun.shadow.camera;this.sun.shadow.mapSize.set(q,q);c.left=c.bottom=-46;c.right=c.top=46;c.near=20;c.far=320;this.sun.shadow.bias=-.0006;this.sun.shadow.normalBias=.06;S.add(this.sun,this.sun.target,new T.HemisphereLight('#eaf4ff','#b9c79a',.8));
   // Build in short steps, so the page never freezes.
-  let tick=performance.now();const lap=()=>{const n=performance.now();this.stats.steps.push(Math.round(n-tick));tick=n;};const breathe=()=>new Promise<void>(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0);}),jobs=[()=>this.ground(),()=>this.bay(),()=>this.street(),()=>this.plant(pl),()=>this.landmarks(),()=>{this.ride=this.place.ride();this.ride.group.scale.setScalar(.95);S.add(this.ride.group);},()=>{S.add(this.small,this.marks);this.stops();}];
+  let tick=performance.now();const lap=()=>{const n=performance.now();this.stats.steps.push(Math.round(n-tick));tick=n;};const breathe=()=>new Promise<void>(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0);}),jobs=[()=>this.ground(),()=>this.bay(),()=>this.street(),()=>this.plant(pl),()=>this.landmarks(),()=>{this.worn=`${wear.who}:${wear.color}`;this.ride=this.place.ride();this.ride.group.scale.setScalar(.95);S.add(this.ride.group);},()=>{S.add(this.small,this.marks);this.stops();}];
   for(let i=0;i<jobs.length;i++){jobs[i]();lap();this.onStep((i+1)/(jobs.length+1));await breathe();if(this.dead)return;}
   this.aim();await this.gl.compileAsync(S,this.eye);lap();
  }
@@ -116,12 +116,24 @@ export class World{
  // ---- Controls, the same as the older worlds.
  start(from:number,next:number){this.next=this.pads[next]??0;this.at=this.still?this.next:this.pads[from]??0;this.goal=this.next;this.cam=this.camGoal=this.at;this.follow=true;this.done=false;}
  drive(to:number){this.goal=this.pads[to];this.follow=true;this.done=false;if(this.still)this.at=this.goal;}
- pan(d:number){this.follow=false;this.camGoal=Math.max(4,Math.min(this.end-10,this.camGoal+d));if(this.still)this.cam=this.camGoal;}
+ /** Pull the car along the road by hand. Returns the stop it is nearest to. */
+ pull(d:number){const p=this.pads;this.follow=true;this.done=false;this.goal=Math.max(p[0]-6,Math.min(p[p.length-1]+6,this.goal+d));if(this.still)this.at=this.goal;let k=0;p.forEach((s,i)=>{if(Math.abs(s-this.goal)<Math.abs(p[k]-this.goal))k=i;});return k;}
  see(k:number){this.follow=false;this.camGoal=this.starts[k]+10;}
  back(){this.follow=true;}
+ /** Wait at the prettiest view, before the first stop, so that setting off is a drive past the sights. */
+ park(){const [t,side]=this.place.hello,lamp=4+11*Math.round((t*this.end+1.6)/11);this.at=this.goal=this.cam=this.camGoal=lamp-5.6-this.end;this.shot[1]=side;this.follow=true;this.done=true;this.hello(true,true);}
+ /** Set off from the hello view to the next stop. */
+ leave(){this.hello(false);this.tour=true;this.goal=this.next;this.done=false;if(this.still)this.at=this.cam=this.goal;}
+ /** Fetch the chosen animal when it lives in another world. */
+ private async costume(){const home=wear.who&&HOME[wear.who];if(home&&home!==this.place.clay)await fetchClay(`${BASE}models/clay/${home}.bin.gz`).catch(()=>{/* It is sculpted here instead. */});}
+ private worn='';
+ /** Change the driver and the paint. */
+ async dress(who:typeof wear.who,color:string|null){wear.who=who;wear.color=color;await this.ready;if(this.dead||this.worn===`${who}:${color}`)return;await this.costume();if(this.dead||wear.who!==who||wear.color!==color)return;this.worn=`${who}:${color}`;this.scene.remove(this.ride.group);this.ride=this.place.ride();this.ride.group.scale.setScalar(.95);this.scene.add(this.ride.group);}
+ /** Turn the camera to look at the faces in the car (true), or swing round behind it to drive (false). */
+ hello(on:boolean,now=false){this.greet=on?1:0;if(now||this.still){this.face=this.greet;this.leap=true;}}
  get landNow(){let k=0;this.starts.forEach((s,i)=>{if(this.cam+4>=s)k=i;});return k;}
  /** How far round the bay we are looking, 0 to 1. */
- get along(){return Math.min(1,(this.cam+14)/this.end);}
+ get along(){return (((this.cam+14)/this.end)%1+1)%1;}
  size(w:number,h:number){this.w=w;this.h=h;this.gl.setPixelRatio(this.dpr);this.gl.setSize(w,h,false);this.eye.aspect=w/h;this.eye.fov=h>w?60:52;this.eye.updateProjectionMatrix();}
  private project(p:T.Vector3):View{const d=p.distanceTo(this.eye.position);p.project(this.eye);return {x:(p.x*.5+.5)*this.w,y:(.5-p.y*.5)*this.h,shown:this.built&&p.z<1&&d>7&&d<46&&Math.abs(p.x)<1.02&&Math.abs(p.y)<1.05,scale:Math.min(1.05,Math.max(.62,17/d))};}
  spot(i:number,up=0){return this.project(this.point(this.pads[i],0,up));}
@@ -130,12 +142,21 @@ export class World{
  gate(_k:number):View{return {x:0,y:0,shown:false,scale:1};}
  /** Stop drawing, but keep everything. */
  rest(){cancelAnimationFrame(this.raf);this.raf=0;this.onFrame=()=>{};this.onArrive=()=>{};this.onStep=()=>{};}
+ /** Stop drawing for a moment. */
+ pause(){cancelAnimationFrame(this.raf);this.raf=0;}
  run(){if(this.raf)return;this.last=performance.now();const f=(t:number)=>{if(this.dead)return;this.raf=requestAnimationFrame(f);if(document.hidden||!this.built)return;const dt=Math.min(.05,(t-this.last)/1000);this.last=t;this.step(dt,t/1000);};this.raf=requestAnimationFrame(f);}
  stop(){this.dead=true;forget();forgetBeasts();cancelAnimationFrame(this.raf);this.scene.traverse(o=>{const m=o as T.Mesh;if(!m.isMesh)return;m.geometry.dispose();for(const q of [m.material].flat()){for(const v of Object.values(q))if(v instanceof T.Texture)v.dispose();q.dispose();}});this.gl.dispose();this.gl.forceContextLoss();}
  /** Draw one frame. Also used by checks when the page is hidden. */
- step(dt:number,t:number){const began=performance.now(),far=this.goal-this.at,v=Math.sign(far)*Math.min(Math.abs(far),dt*(4+Math.min(30,Math.abs(far)*1.25)));this.at+=v;if(!this.done&&Math.abs(this.goal-this.at)<.02){this.done=true;this.onArrive();}
+ step(dt:number,t:number){const began=performance.now(),far=this.goal-this.at,v=Math.sign(far)*Math.min(Math.abs(far),dt*(4+Math.min(this.tour?46:60,Math.abs(far)*(this.tour?1.25:2.4)))*(this.tour?Math.max(.04,1-this.face):1));this.at+=v;if(!this.done&&Math.abs(this.goal-this.at)<.02){this.done=true;this.tour=false;this.onArrive();}
   if(this.follow)this.camGoal=this.at;this.cam+=(this.camGoal-this.cam)*Math.min(1,dt*4);const move=!this.still;
-  const tall=this.h>this.w,s=this.cam,p=this.point(s-(tall?16:18),tall?-1:-1.6,tall?11.5:9.6),aim=this.point(s+(tall?12:21),tall?-1:-1,tall?2:4.4);if(dt===0||this.look.lengthSq()===0){this.eye.position.copy(p);this.look.copy(aim);}else{const k=Math.min(1,dt*7);this.eye.position.lerp(p,k);this.look.lerp(aim,k);}this.eye.up.copy(UP);this.eye.lookAt(this.look);
+  const tall=this.h>this.w,s=this.cam,p=this.point(s-(tall?16:18),tall?-1:-1.6,tall?11.5:9.6),aim=this.point(s+(tall?12:21),tall?-1:-1,tall?2:4.4);
+  this.face+=Math.sign(this.greet-this.face)*Math.min(Math.abs(this.greet-this.face),dt*.5);const f=this.face,e=f*f*(3-2*f);
+  // Hello: stand on the road in front of the car. On the way back the camera swings round over the water.
+  if(e>0){const a=this.at,sway=this.still?0:Math.sin(t*.35)*.5;const q=this.shot;p.lerp(this.point(a+q[0]*(tall?1.25:1),q[1]*(tall?.5:1)+sway,q[2]*(tall?1.2:1)),e);const m=Math.sin(e*Math.PI);p.add(this.point(a,-10*m).sub(this.point(a)));p.y-=m*1.2;aim.lerp(this.point(a+q[3],0,q[4]),e);}
+  this.marks.visible=e<.35;
+  // On a wide screen the car sits on the right, and the words go on the left. On a phone it sits high, and the words go below.
+  {const x=tall?0:this.lean*this.w*e,y=this.h*(this.lift*(1-e)+(tall?.2:0)*e);if(x||y)this.eye.setViewOffset(this.w,this.h,x,y,this.w,this.h);else if(this.eye.view?.enabled)this.eye.clearViewOffset();}
+  if(dt===0||this.look.lengthSq()===0||this.leap){this.leap=false;this.eye.position.copy(p);this.look.copy(aim);}else{const k=Math.min(1,dt*7);this.eye.position.lerp(p,k);this.look.lerp(aim,k);}this.eye.up.copy(UP);this.eye.lookAt(this.look);
   const c=this.point(s+18,0);this.sun.target.position.copy(c);this.sun.position.copy(c).addScaledVector(SUN,150);
   const r=this.ride.group,q=this.point(this.at,0,.17+(Math.abs(v)>.001&&move?Math.sin(t*22)*.012:0));r.position.copy(q);r.rotation.set(0,this.heading(this.at)+(v<-.001?Math.PI:0),0);for(const w of this.ride.wheels)w.rotation.x+=Math.abs(v)/.42;if(move)this.ride.heads.forEach((h,i)=>{h.rotation.y=Math.sin(t*.8+i*2)*.28;h.rotation.z=Math.sin(t*2.1+i)*.03;});
   const n=this.point(this.next,0,.3);this.beacon.position.copy(n);if(move)this.beacon.scale.setScalar(1+.07*Math.sin(t*3));

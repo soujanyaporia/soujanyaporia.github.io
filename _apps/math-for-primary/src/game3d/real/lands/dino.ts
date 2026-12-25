@@ -32,7 +32,7 @@ function build(w:World){
  const ropes:T.Matrix4[]=[];for(let i=0;i<46;i++){const p=w.point((.56+i*.0022)*w.end,8.400,.1);ropes.push(put(p.x,p.y,p.z));}w.scene.add(many(new T.CylinderGeometry(.13,.16,2.5,8).translate(0,1.1,0),timber(),ropes));for(const y of [.8,1.5,2.1])w.scene.add(tube(Array.from({length:46},(_,i)=>w.point((.56+i*.0022)*w.end,8.400,y)),.035,steel('#c9cfd3',.3),160,5));
 }
 export const dino:Place={
- clay:'dino', lawn:['#5f9a3f',['#3f7a2a','#7db34a','#96c45c','#4d8833','#8f8a4a']],hills:[5,15,24],road:'dirt',shore:'#e3cf9d',lamp:null,water:0x15a08f,fog:'#cfe8e0',haze:[120,760],
+ hello:[0.68,-1.5],clay:'dino', lawn:['#5f9a3f',['#3f7a2a','#7db34a','#96c45c','#4d8833','#8f8a4a']],hills:[5,15,24],road:'dirt',shore:'#e3cf9d',lamp:null,water:0x15a08f,fog:'#cfe8e0',haze:[120,760],
  tints:{jungle:{from:'CommonTree_3',dark:[.03,.17,.04],light:[.2,.5,.13]},fire:{from:'CommonTree_5',dark:[.5,.12,.03],light:[1,.45,.14]}},
  plants:{water:['palm',.62,3],shade:[['palm','jungle','TwistedTree_1'],.66],groves:['TwistedTree_1','TwistedTree_3','palm','jungle','palm','fire'],groveCount:66,belt:['jungle','CommonTree_3','palm'],beltCount:360,beds:[['Fern_1',.36,1],['Fern_1',.5,.7],['Plant_1_Big',.62,1],['Bush_Common',.9,.8],['Flower_4_Group',.8,.7],['Mushroom_Common',2.4,.5]],grass:1.1},
  free:(t,o,r)=>!((t>.03&&t<.075&&o>4&&o<12)||(t>.262&&t<.385&&o>5.6&&o<36)||(t>.55&&t<.665&&o>5.6&&o<26)||(t>.675&&t<.81&&o>5.6&&o<26)||(t>.095&&t<.215&&o>5.6&&o<25)||(t>.42&&t<.53&&o>5.6&&o<38)||(t>.85&&t<.97&&o>5.6&&o<23)||(t>.22&&t<.258&&o>5.6&&o<20)||(t>.36&&t<.6&&o>46)||(o<9&&r()<.4)),

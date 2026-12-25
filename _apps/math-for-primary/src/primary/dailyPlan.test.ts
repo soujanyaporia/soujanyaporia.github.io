@@ -47,8 +47,7 @@ describe('Paced daily practice',()=>{
    for(const a of topics.flatMap(t=>t.activities))expect(encountered.has(a.id),`${level} ${track}: ${a.id}`).toBe(true);
    for(const topic of topics){const first=firstDayForTopic(level,track,topic.code,ACTIVITIES);expect(dailyPlanDay(level,track,first,ACTIVITIES)!.topic.code).toBe(topic.code);}
    // A year holds about 690 paper types. A year with fewer meets them all; P6 has more, and the rest come up in papers and lesson climbs.
-   if(track==='standard'){const types=ACTIVITIES.filter(a=>a.level===level&&a.kind==='paper'&&a.parameter!=='mixed'),missed=types.filter(a=>!encountered.has(a.id));expect(missed.length,`P${level}: ${missed.slice(0,5).map(a=>a.id)}`).toBeLessThanOrEqual(Math.max(0,types.length-650));}
-   else expect([...encountered].some(id=>id.includes('-paper-'))).toBe(false);
+   {const types=ACTIVITIES.filter(a=>a.level===level&&a.track===track&&a.kind==='paper'&&a.parameter!=='mixed'),missed=types.filter(a=>!encountered.has(a.id));expect(missed.length,`P${level} ${track}: ${missed.slice(0,5).map(a=>a.id)}`).toBeLessThanOrEqual(Math.max(0,types.length-650));}
   }
  });
  it('resumes unfinished work before choosing the first uncompleted day, independently by path',()=>{

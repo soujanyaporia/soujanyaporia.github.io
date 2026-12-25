@@ -9,6 +9,7 @@ import {answerEventId,completeEventId,nodeId,questionKey,reviewNodeId,type Climb
 import {ToolView} from '../teach/tools/Tools';
 import {roundDone} from '../teach/Play';
 import {recordingFor} from '../media/narration';
+import {Win} from '../home/Win';
 import {speak,stopSpeaking} from '../lib/speech';
 import {Stage} from '../stage/Stage';
 import type {Picture} from '../stage/types';
@@ -23,6 +24,8 @@ import './flow.css';
 
 type Practice=typeof import('./Practise');
 const fresh:ClimbState={level:0,run:0,miss:0,n:0,top:0,seen:[],over:false};
+/** Who waits with the child in each year. */
+const FRIEND=['otter','otter','fox','cat','raccoon','corgi','fennec'];
 /** How many right answers move a child up a step, and how many steps most lessons have. */
 const UP=2,STEPS=5;
 interface Saved {v:1;attempt:string;seed:number;at:number;climb:ClimbState|null}
@@ -88,10 +91,10 @@ function Play({lesson,flow,mode}:{lesson:Lesson;flow:FlowLesson;mode:LessonMode}
  const step=(shown=false)=>{if(teaching){const b=flow.beats[s.at];if(!['watch'].includes(b.k))evidence(`beat-${s.at}`,true);save({...s,at:s.at+1});}else{evidence(`climb-${climb.n}`,!shown);const n=P!.climbNext(climb,shown?'shown':result.current.first?'first':'helped',steps,q!.paper?q!.paper.prompt:q!.item!.prompt+(q!.item!.display??''));if(n.over){finish(n);return;}save({...s,climb:n});}clear();};
  const press=()=>{if(sheet?.good)step(!!result.current.shown);else act.current?.();},hintList=teaching?[flow.beats[s.at].hint].filter(Boolean) as string[]:q?.item?[...q.item.hints,...q.item.steps.slice(-1)]:[],hint=hints?hintList[Math.min(hints,hintList.length)-1]??null:null;
  useEffect(()=>{if(!sheet?.good)return;const k=(e:KeyboardEvent)=>{if(e.key==='Enter'){e.preventDefault();step(!!result.current.shown);}};const t=window.setTimeout(()=>window.addEventListener('keydown',k),350);return()=>{clearTimeout(t);window.removeEventListener('keydown',k);};});
- if(done){const stars=climb.top>=steps?3:climb.top>=steps/2?2:1;return <main className="fl fl-end"><div className="fl-stars" role="img" aria-label={`${stars} of 3 stars`}>{[1,2,3].map(n=><i key={n} className={n<=stars?'on':''} style={{animationDelay:`${n*.18}s`}}>★</i>)}</div><p>Now you can</p><h1>{flow.can}</h1><a className="fl-go good" href="#/">Drive on</a>{stars<3&&<button type="button" className="fl-text" onClick={()=>{save({v:1,attempt:newSessionId(),seed:freshSeed(),at:flow.beats.length,climb:fresh});setDone(false);clear();}}>Climb again for more stars</button>}</main>;}
+ if(done){const stars=climb.top>=steps?3:climb.top>=steps/2?2:1;return <Win lesson={lesson} can={flow.can} stars={stars} again={stars<3?()=>{save({v:1,attempt:newSessionId(),seed:freshSeed(),at:flow.beats.length,climb:fresh});setDone(false);clear();}:undefined}/>;}
  const key=teaching?`b${s.at}`:`c${climb.n}`;let view:ReactNode;
  if(teaching)view=<BeatView key={key} beat={flow.beats[s.at]} report={report} hint={hint}/>;
- else if(!P||!q){view=<p className="fl-story" role="status">Getting your questions ready…</p>;}
+ else if(!P||!q){view=<div className="fl-wait" role="status"><img src={`${import.meta.env.BASE_URL}friends/${FRIEND[lesson.level]??'otter'}.webp`} alt="" width="180" height="180"/><p>Getting your questions ready…</p></div>;}
  else if(q.item)view=<P.ItemView key={key} item={q!.item} report={report} hint={hint} model={flow.picture?.(q!.item.prompt+' '+(q!.item.display??''))??null}/>;
  else view=<div className="fl-paper"><P.PaperTry key={key} question={q!.paper!} level={lesson.level} onDone={r=>{result.current={first:r==='first',answer:q!.paper!.answer};sound(r==='shown'?'retry':'correct');result.current.first=r==='first';(result.current as {shown?:boolean}).shown=r==='shown';}} onNext={()=>step(!!(result.current as {shown?:boolean}).shown)} nextLabel="Next"/></div>;
  return <main className={`fl ${teaching?'':'is-climb'}`}>

@@ -1,3 +1,4 @@
+import SAVED_TOPICS from './paperTopics.json';
 import {hashString,Rng} from '../engine/random';
 import {solutionFrames} from '../media/solution';
 import type {Track} from '../school/curriculum';
@@ -54,6 +55,10 @@ function topicBank(pool:Activity[],activities:Activity[]):TopicBank{
 
 /** Honest topics from the selected catalogue, including explicitly tagged prerequisite review. */
 export function practicePaperTopics(level:number,track:Track,activities:Activity[]=ACTIVITIES):PracticePaperTopic[]{
+ // Working this out takes seconds on a phone, so the usual answer is saved ahead of time by scripts/build-paper-topics.mjs.
+ return (activities===ACTIVITIES?(SAVED_TOPICS as Record<string,PracticePaperTopic[]>)[`${level}:${track}`]:undefined)??measurePaperTopics(level,track,activities);
+}
+export function measurePaperTopics(level:number,track:Track,activities:Activity[]=ACTIVITIES):PracticePaperTopic[]{
  const all=sourcesFor(level,track,activities);
  if(!all.length)return [];
  const groups=new Map<string,Activity[]>();

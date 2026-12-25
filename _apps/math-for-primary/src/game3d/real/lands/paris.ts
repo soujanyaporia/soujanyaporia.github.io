@@ -52,7 +52,7 @@ function build(w:World){
  // Clipped hedges and gravel in front of the tower.
  const hedge=matt('#3f7f3c',.95),at:T.Matrix4[]=[];for(let i=0;i<26;i++)for(const o of [10.500,13.500]){const p=w.point((.262+i*.0042)*w.end,o,.2);at.push(put(p.x,p.y,p.z,1,w.heading((.262+i*.0042)*w.end)));}w.scene.add(many(new RoundedBoxGeometry(.9,1,1.9,3,.25).translate(0,.5,0),hedge,at));void put;}
 export const paris:Place={
- clay:'paris', lawn:['#7fb24e',['#5a9638','#93c55a','#aad06c','#6aa443']],hills:[4,10,16],road:'cobble',shore:'quay',stone:'#fff1da',lamp:'lantern',lampColour:'#26413a',water:0x3f8f8c,fog:'#dfe9ef',
+ hello:[0.44,1.5],clay:'paris', lawn:['#7fb24e',['#5a9638','#93c55a','#aad06c','#6aa443']],hills:[4,10,16],road:'cobble',shore:'quay',stone:'#fff1da',lamp:'lantern',lampColour:'#26413a',water:0x3f8f8c,fog:'#dfe9ef',
  tints:{blossom:{from:'CommonTree_5',dark:[.6,.3,.38],light:[1,.8,.86]},plane:{from:'CommonTree_3',dark:[.12,.26,.05],light:[.45,.62,.2]}},
  plants:{water:['blossom',.62,2],shade:[['plane','CommonTree_1','plane'],.72],groves:['plane','CommonTree_1','CommonTree_3','blossom','CommonTree_5'],belt:['plane','CommonTree_3'],beltCount:300,beds:[['Flower_3_Group',.62,1],['Flower_4_Group',.62,1],['Bush_Common_Flowers',.8,1],['Bush_Common',.7,.7],['Grass_Common_Short',.7,1]]},
  free:(t,o)=>!((t>.255&&t<.385&&o>9&&o<58)||(t>.41&&t<.47&&o>7.5&&o<40)||(t>.54&&t<.69&&o>7.5&&o<62)||(t>.7&&t<.79&&o>26&&o<70)||(t>.815&&o>7.5&&o<24)||(t<.01&&o>7.5&&o<24)||(t>.06&&t<.18&&o>23&&o<40)||(t>.475&&t<.53&&o>22&&o<40)),

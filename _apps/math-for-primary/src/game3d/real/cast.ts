@@ -44,8 +44,11 @@ export function pet(who:keyof typeof PETS,sit=false,scarf='#f2b632'){
 /** Worlds are thrown away when a child leaves them, and their shapes with them. */
 export const forget=()=>{skins.clear();baked.clear();};
 export const pal=(who:keyof typeof PETS)=>(star:boolean)=>pet(who,false,star?'#ffc02e':'#35b46f');
+/** The driver and paint a child has chosen. Empty means the animal and colour of the place. `HOME` is the file each animal is stored in. */
+export const wear:{who:keyof typeof PETS|null;color:string|null}={who:null,color:null};
+export const HOME:Record<keyof typeof PETS,string>={otter:'singapore',fox:'alps',cat:'paris',corgi:'london',raccoon:'newyork',fennec:'dubai',dino:'dino'};
 /** An open-top tour car, about four units long. */
-export function car(who:keyof typeof PETS='otter',color='#e8432f',top?:'taxi'|'rack'){
+export function car(local:keyof typeof PETS='otter',paintIt='#e8432f',top?:'taxi'|'rack'){const who=wear.who??local,color=wear.color??paintIt;
  const g=new T.Group(),b=new Clay().box([0,.72,0],[.98,.34,2.08],.3,'#ffffff',.1).box([0,.98,1.25],[.78,.2,.8],.2,'#ffffff',.24).box([0,1.02,-1.45],[.82,.24,.62],.22,'#ffffff',.2).egg([.84,.72,1.28],[.3,.44,.62],'#ffffff',.16,{pair:true}).egg([.84,.74,-1.3],[.32,.48,.68],'#ffffff',.16,{pair:true})
   .box([0,1.22,-.2],[.7,.62,.86],.18,'#ffffff',.05,{op:'cut'}).own((x,y,z)=>Math.max(Math.hypot(y-.44,z-1.28)-.5,.72-Math.abs(x)),'#ffffff',.04,'cut').own((x,y,z)=>Math.max(Math.hypot(y-.44,z+1.3)-.5,.72-Math.abs(x)),'#ffffff',.04,'cut').box([0,.12,0],[1.4,.2,2.6],.02,'#ffffff',.04,{op:'cut'}).bake('car',[-1.3,.2,-2.35],[1.3,1.6,2.35],.034);
  const paintwork=gloss(color);g.add(mesh(b,paintwork));

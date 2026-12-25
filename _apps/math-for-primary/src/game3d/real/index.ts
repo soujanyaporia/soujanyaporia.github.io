@@ -1,6 +1,7 @@
 import type {ThemeId} from '../themes';
 import type {Place} from './place';
 import {World,type Look} from './world';
+export {wear} from './cast';
 
 /** Only the chosen world is fetched. */
 const LANDS:Record<ThemeId,()=>Promise<Place>>={
