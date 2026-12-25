@@ -1,3 +1,4 @@
+import {MARKS} from './marks';
 import * as T from 'three';
 import {mesh,paint} from '../game3d/real/kit';
 import {zoo} from './creatures';
@@ -11,9 +12,11 @@ import type {Spot} from './plan';
 
 /** Clay animals and statues come as ready-made files; each is fetched the first time a place needs it. */
 const CLAY:Record<string,string>={merlion:'singapore',liberty:'newyork'},ANIMALS:Record<string,string[]>={camels:['camel'],cows:['cow','highland'],trex:['trex'],longneck:['brachiosaurus'],horns:['triceratops'],plates:['stegosaurus']},got=new Map<string,Promise<unknown>>();
-export async function buildPlace(s:Spot,paint:T.Material):Promise<Moving>{const c=CLAY[s.id];if(c){if(!got.has(c))got.set(c,fetchClay(`${import.meta.env.BASE_URL}models/clay/${c}.bin.gz`).catch(()=>{got.delete(c);}));await got.get(c);}if(ANIMALS[s.id])await zoo()?.need(ANIMALS[s.id]);const site=SITES[s.id];if(site){await zoo()?.need([...new Set([...site.big.map(q=>q[0]),...(site.herd?.[0]??[])])]);const real=(await import('./builders')).realPlace(s,site);if(real)return real;}return (await import('./builders')).build(s,paint);}
+/** Landmarks stay built while the child is about, so that coming back costs nothing. */
+const stood=new Map<string,Moving>();
+export async function buildPlace(s:Spot,paint:T.Material):Promise<Moving>{const mark=MARKS[s.id];if(mark)try{const had=stood.get(s.id);if(had)return had;const make=await mark();await new Promise(r=>setTimeout(r,0));const {build}=await import('./builders'),v=build(s,paint,make());stood.set(s.id,v);return v;}catch(e){console.error('landmark',s.id,e);}const c=CLAY[s.id];if(c){if(!got.has(c))got.set(c,fetchClay(`${import.meta.env.BASE_URL}models/clay/${c}.bin.gz`).catch(()=>{got.delete(c);}));await got.get(c);}if(ANIMALS[s.id])await zoo()?.need(ANIMALS[s.id]);const site=SITES[s.id];if(site){await zoo()?.need([...new Set([...site.big.map(q=>q[0]),...(site.herd?.[0]??[])])]);const real=(await import('./builders')).realPlace(s,site);if(real)return real;}return (await import('./builders')).build(s,paint);}
 /** After the world is closed the clay is forgotten, so it must be fetched again. */
-export const forgetPlaces=()=>{got.clear();faces.clear();geos.clear();boards.clear();};
+export const forgetPlaces=()=>{stood.clear();got.clear();faces.clear();geos.clear();boards.clear();};
 
 const faces=new Map<string,T.Texture>(),geos=new Map<string,T.BufferGeometry>(),AWN:Record<Shop['kind'],string>={food:'#e8432f',clothes:'#8a63e8',fruit:'#2f9d62',petrol:'#2f7fe0',market:'#f28c28',toys:'#ff7eb0',pets:'#3cb8b0'};
 /** A striped awning and a round picture over the door, so that a shop is easy to see from the road. */

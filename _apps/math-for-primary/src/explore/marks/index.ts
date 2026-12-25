@@ -1,0 +1,33 @@
+import type {Moving} from '../../game3d/real/landmarks';
+
+/** Landmarks coded from scratch, one file each. A file is fetched only when a child comes near its place. */
+export const MARKS:Record<string,()=>Promise<()=>Moving>>={
+ hotel:()=>import('../sands').then(m=>m.sands),
+ wheel:()=>import('./singapore-wheel').then(m=>m.wheel),
+ museum:()=>import('./singapore-lotus').then(m=>m.lotus),
+ empire:()=>import('./newyork-empire').then(m=>m.empire),
+ bigben:()=>import('./london-bigben').then(m=>m.bigben),
+ shard:()=>import('./london-shard').then(m=>m.shard),
+ chrysler:()=>import('./newyork-chrysler').then(m=>m.chrysler),
+ gherkin:()=>import('./london-gherkin').then(m=>m.gherkin),
+ trees:()=>import('./singapore-grove').then(m=>m.grove),
+ merlion:()=>import('./singapore-merlion').then(m=>m.merlion),
+ domes:()=>import('./singapore-domes').then(m=>m.domes),
+ liberty:()=>import('./newyork-liberty').then(m=>m.liberty),
+ oneworld:()=>import('./newyork-oneworld').then(m=>m.oneworld),
+ station:()=>import('./newyork-station').then(m=>m.station),
+ theatre:()=>import('./newyork-theatre').then(m=>m.theatre),
+ eiffel:()=>import('./paris-eiffel').then(m=>m.eiffel),
+ arch:()=>import('./paris-arch').then(m=>m.arch),
+ louvre:()=>import('./paris-louvre').then(m=>m.louvre),
+ hill:()=>import('./paris-church').then(m=>m.hill),
+ khalifa:()=>import('./dubai-khalifa').then(m=>m.khalifa),
+ sail:()=>import('./dubai-sail').then(m=>m.sail),
+ frame:()=>import('./dubai-frame').then(m=>m.frame),
+ ring:()=>import('./dubai-ring').then(m=>m.ring),
+ souk:()=>import('./dubai-souk').then(m=>m.souk),
+ paul:()=>import('./london-paul').then(m=>m.paul),
+ palace:()=>import('./london-palace').then(m=>m.palace),
+ pagoda:()=>import('./asia-lantern').then(m=>m.pagoda),
+ market:()=>import('./asia-market').then(m=>m.market),
+};

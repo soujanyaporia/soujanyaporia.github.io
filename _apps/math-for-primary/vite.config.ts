@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(),{name:'legacy-maths-url',configureServer(server){server.middlewares.use(legacyRedirect);},configurePreviewServer(server){server.middlewares.use(legacyRedirect);}}],
   base: '/singapore-primary-maths/',
   worker: {format:'es'},
-  server: {
+  server: { watch: { ignored: ['**/.generated/**', '**/.recovery/**'] },
     // `host: true` lets an iPad on the same Wi-Fi open the dev server.
     host: true,
     port: 5174,

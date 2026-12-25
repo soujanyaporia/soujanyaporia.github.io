@@ -5,7 +5,6 @@ import {surface,type Surface} from './surfaces';
 import {THINGS} from './things';
 import {merlion} from '../game3d/real/cast';
 import {fuse,glass,mesh,paint} from '../game3d/real/kit';
-import {sands} from './sands';
 import {flyer,lotus,superTree,type Moving} from '../game3d/real/landmarks';
 import {church} from '../game3d/real/lands/alps';
 import {frame,khalifa,museum,sail} from '../game3d/real/lands/dubai';
@@ -42,7 +41,7 @@ const pond=(r:number)=>`C 0 0 0 ${r} ${r} .16 #cbb98f;C 0 .08 0 ${r-.8} ${r-.8} 
 const MAKE:Record<string,Make>={
  // Singapore
  merlion:(_,m)=>{const g=new T.Group(),l=merlion();l.scale.setScalar(1.45);l.position.y=1.1;g.add(l);return with_({group:g.add(mesh(draw(`${pond(7.5)};C 0 .1 0 2.6 2.2 1.1 #e9e4d8;${rep(9,i=>`S 0 ${o(8.4-i*i*.115)} ${o(2.6+i*.55)} .24 .3 .34 #dff5fc`)}`).geometry(),m))},m,...ring(6,8,'orchid'));},
- hotel:()=>sands(),museum:()=>lotus(),wheel:()=>flyer(),
+ museum:()=>lotus(),wheel:()=>flyer(),
  trees:(_,m)=>{const g=new T.Group();[[0,0,24],[-11,5,17],[11,4,19],[-7,-11,20],[9,-11,16],[1,13,13]].forEach(([x,z,h],i)=>{const t=superTree(h,i+2);t.group.position.set(x,0,z);g.add(t.group);});return with_({group:g},m,...ring(10,17,'orchid'));},
  domes:(_,m)=>{const g=new T.Group();for(const [x,z,a,b,c] of [[-7,0,11,9,8],[9,3,8,12,7]]){const d=mesh(new T.SphereGeometry(1,28,14,0,6.2832,0,1.5708),glass('#bfe6ee'),x,0,z);d.scale.set(a,b,c);g.add(d);}g.add(mesh(draw(`${rep(7,i=>`R ${o(-15+i*2.7)} 0 0 ${o(Math.sqrt(Math.max(1,64-(i*2.7-8)**2)))} .16 ${K}`)};S 9 0 3 5 9 4 #4f9a45;S 8 7 4 2 2 2 #6fb555;S 10 5 5 2 2 2 #7fc060;S -8 0 1 6 4 5 #5fa84f;S -5 3 3 1.4 1.2 1.4 ${P};S -10 3 2 1.4 1.2 1.4 ${Y}`).geometry(),m));return g;},
  market:()=>market(),
@@ -144,8 +143,8 @@ const MAKE:Record<string,Make>={
 };
 /** A round white marker with the place’s picture, high enough to be seen over the roofs. */
 const sign=(icon:string)=>{const map=paint(256,320,c=>{c.shadowColor='rgba(10,30,50,.35)';c.shadowBlur=12;c.fillStyle='#ffffff';c.beginPath();c.arc(128,124,104,0,6.2832);c.fill();c.beginPath();c.moveTo(84,206);c.lineTo(128,300);c.lineTo(172,206);c.fill();c.shadowBlur=0;c.fillStyle='#ffe9a8';c.beginPath();c.arc(128,124,90,0,6.2832);c.fill();c.font='118px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#16324f';c.fillText(icon,128,132);}),s=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,fog:false}));s.scale.set(4.2,5.2,1);return s;};
-export function build(s:Spot,m:T.Material):Moving{const made=(MAKE[s.id]??(()=>kit(m,shop(K,U,'#5d5148'))))(s,m),v:Moving='group' in made?made:{group:made as T.Group},g=new T.Group(),floor=draw(`C 0 -.1 0 ${o(s.r*.86)} ${o(s.r*.84)} .16 ${{bay:'#e6dfd0',homes:'#dfe6cf',newyork:'#d3d0c8',london:'#d9d2c2',paris:'#eadfc4',dubai:'#e9cf9c',alps:'#e8f0f6',dino:'#b9a878',beach:'#f1dda4',jungle:'#94ad6a',farm:'#a9c96e',harbour:'#c4c8c6',country:'#a9c96e',volcano:'#8d7f78',bali:'#d9d2c2',nusa:'#e6d6a6',hawaii:'#ecd9a4'}[s.region]}`);
- if(!v.tick)fuse(v.group);const pin=sign(s.icon);const base=mesh(floor.geometry(),m,0,0,0,false);base.receiveShadow=true;g.add(base,v.group,pin);const bob=(t:number)=>{pin.position.set(s.r*.72,7.2+Math.sin(t*1.8)*.35,s.r*.72);};bob(0);if('position' in v.group&&!(v.tick&&s.id==='balloons'))v.group.position.y+=.05;
+export function build(s:Spot,m:T.Material,mark?:Moving):Moving{const made=mark??(MAKE[s.id]??(()=>kit(m,shop(K,U,'#5d5148'))))(s,m),v:Moving='group' in made?made:{group:made as T.Group},g=new T.Group(),floor=draw(`C 0 -.1 0 ${o(s.r*.86)} ${o(s.r*.84)} .16 ${{bay:'#e6dfd0',homes:'#dfe6cf',newyork:'#d3d0c8',london:'#d9d2c2',paris:'#eadfc4',dubai:'#e9cf9c',alps:'#e8f0f6',dino:'#b9a878',beach:'#f1dda4',jungle:'#94ad6a',farm:'#a9c96e',harbour:'#c4c8c6',country:'#a9c96e',volcano:'#8d7f78',bali:'#d9d2c2',nusa:'#e6d6a6',hawaii:'#ecd9a4'}[s.region]}`);
+ if(!v.tick&&!mark)fuse(v.group);const pin=sign(s.icon);const base=mesh(floor.geometry(),m,0,0,0,false);base.receiveShadow=true;g.add(base,v.group,pin);const bob=(t:number)=>{pin.position.set(s.r*.72,7.2+Math.sin(t*1.8)*.35,s.r*.72);};bob(0);if('position' in v.group&&!(v.tick&&s.id==='balloons'))v.group.position.y+=.05;
  g.traverse(q=>{const w=q as T.Mesh;if(w.isMesh){w.receiveShadow=true;}});return {group:g,tick:t=>{v.tick?.(t);bob(t);}};}
 export const placeIds=Object.keys(MAKE);
 

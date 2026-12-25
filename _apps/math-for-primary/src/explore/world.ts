@@ -1,3 +1,4 @@
+import {OPEN,floored,stands} from './floors';
 import * as T from 'three';
 import {fernClump,flowerBed,petalsOf} from './blooms';
 import {CarFx} from './carfx';
@@ -222,7 +223,9 @@ export class Open{
   // Water, walls and big things push the car gently aside. Nothing is ever broken.
   const bridge=near.street>=0&&city().streets[near.street].bridge&&nearestStreet(nx,nz).d<WALK-1.4;let hit=false;if(!bridge&&shore(nx,nz)<2.6){hit=true;const e=2,gx=shore(nx+e,nz)-shore(nx-e,nz),gz=shore(nx,nz+e)-shore(nx,nz-e),l=Math.hypot(gx,gz)||1,k=2.8-shore(nx,nz);nx+=gx/l*Math.min(k,3);nz+=gz/l*Math.min(k,3);}
   const pad=this.foot?.6:1.5;for(const b of buildingsNear(nx,nz))if(inside(b,nx,nz,pad)){hit=true;const c=Math.cos(b.turn),q=Math.sin(b.turn),dx=nx-b.x,dz=nz-b.z,u=dx*c-dz*q,v=dx*q+dz*c,pu=b.w/2+pad-Math.abs(u),pv=b.d/2+pad-Math.abs(v);if(pu<pv){const m=Math.sign(u||1)*pu;nx+=m*c;nz-=m*q;}else{const m=Math.sign(v||1)*pv;nx+=m*q;nz+=m*c;}}
-  for(const s of this.sites.values()){const [cx,cz]=s.spot.at,R=s.spot.r*(this.foot?.5:.6),d=Math.hypot(nx-cx,nz-cz);if(d<R){hit=true;nx=cx+(nx-cx)/(d||1)*R;nz=cz+(nz-cz)/(d||1)*R;}}
+  // The walls, columns and pools of a landmark stop a child where they really stand; beside them one can slide along.
+  for(const s of this.sites.values()){if(!floored(s.spot))continue;const k=this.foot?0:reach*.8,shut=(x:number,z:number)=>[-k,0,k].some(e=>stands(s.spot,x+Math.sin(this.dir)*e,z+Math.cos(this.dir)*e));if(!shut(nx,nz)||shut(this.x,this.z))continue;hit=true;if(!shut(nx,this.z))nz=this.z;else if(!shut(this.x,nz))nx=this.x;else{nx=this.x;nz=this.z;}}
+  for(const s of this.sites.values()){if(this.foot&&OPEN.has(s.spot.id))continue;const [cx,cz]=s.spot.at,R=s.spot.r*(this.foot?.5:.6),d=Math.hypot(nx-cx,nz-cz);if(d<R){hit=true;nx=cx+(nx-cx)/(d||1)*R;nz=cz+(nz-cz)/(d||1)*R;}}
   // Trunks, lamps, benches and pillars: the ride slides along them and never through.
   for(let again=0;again<2;again++)for(const [px,pz,r] of postsNear(nx,nz,5))for(const k of this.foot?[0]:[-reach,0,reach]){const ax=nx+Math.sin(this.dir)*k-px,az=nz+Math.cos(this.dir)*k-pz,l=Math.hypot(ax,az),m=r+(this.foot?.32:two?.36:.95)-l;if(m<=0)continue;hit=true;nx+=ax/(l||1)*m;nz+=az/(l||1)*m;}
   // The last word: if the nose or the tail would touch anybody, the car stays where it is.
@@ -236,7 +239,7 @@ export class Open{
  summon(model:string,big:number,near:()=>void){this.monster?.remove();const q=this.field.ahead();this.monster=new Blocker(this,model,q.x,q.z,big,near);}
  private from:P2=[0,0];private pushes=false;
  /** Water, houses, places and squares: nothing there moves out of the way. */
- private blocked(x:number,z:number){const pad=this.foot?.6:1.5,st=nearestStreet(x,z);if(!(st.street>=0&&city().streets[st.street].bridge&&st.d<WALK-1.4)&&shore(x,z)<2.8)return true;if(buildingsNear(x,z).some(b=>inside(b,x,z,pad)))return true;for(const s of this.sites.values())if(Math.hypot(x-s.spot.at[0],z-s.spot.at[1])<s.spot.r*(this.foot?.5:.6))return true;if(!this.foot)for(const p of plazas()){if(Math.abs(x-p.at[0])>18||Math.abs(z-p.at[1])>18)continue;const c=Math.cos(p.turn),q=Math.sin(p.turn),dx=x-p.at[0],dz=z-p.at[1];if(Math.abs(dx*c-dz*q)<17.6&&Math.abs(dx*q+dz*c)<12.6)return true;}return false;}
+ private blocked(x:number,z:number){const pad=this.foot?.6:1.5,st=nearestStreet(x,z);if(!(st.street>=0&&city().streets[st.street].bridge&&st.d<WALK-1.4)&&shore(x,z)<2.8)return true;if(buildingsNear(x,z).some(b=>inside(b,x,z,pad)))return true;for(const s of this.sites.values()){if(stands(s.spot,x,z))return true;if(!(this.foot&&OPEN.has(s.spot.id))&&Math.hypot(x-s.spot.at[0],z-s.spot.at[1])<s.spot.r*(this.foot?.5:.6))return true;}if(!this.foot)for(const p of plazas()){if(Math.abs(x-p.at[0])>18||Math.abs(z-p.at[1])>18)continue;const c=Math.cos(p.turn),q=Math.sin(p.turn),dx=x-p.at[0],dz=z-p.at[1];if(Math.abs(dx*c-dz*q)<17.6&&Math.abs(dx*q+dz*c)<12.6)return true;}return false;}
  /** How much of the way from the child to a point is free of walls: the camera comes closer rather than look through a house. */
  private parkedCars=new Parked(this);private lawn:Lawn|null=null;private flatGround=new Map<number,number>();
  /** The ground as it is drawn. */
