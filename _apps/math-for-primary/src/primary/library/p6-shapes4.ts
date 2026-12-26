@@ -141,14 +141,21 @@ function rectangleInQuadrant(m:Maker){
  const [a0,b0,c0]=m.r.pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]]),k=c0>=17||c0===13?m.r.int(1,2):m.r.int(1,4),sw=m.r.int(0,1)===1,a=(sw?b0:a0)*k,b=(sw?a0:b0)*k,R=c0*k,given=m.variant(2)===1;
  const O:Pt=[0,0],A:Pt=[a,0],Bp:Pt=[a,b],C:Pt=[0,b];
  const items:FigureItem[]=[{k:'sector',c:O,r:R,from:0,to:90,fill:'a'},poly([O,A,Bp,C],'b'),line([A,C],true),text(O,'O',-9,-9),text(A,'A',4,-12),text(Bp,'B',10,8),text(C,'C',-10,4),
-  ...(given?[side([0,0],[0,R],`${R} cm`,false),side([0,0],[a,0],`${a} cm`,true)]:[side([0,0],[a,0],`${a} cm`,true),side([a,0],[a,b],`${b} cm`,true)])];
- return m.ask({ask:'Find the length of AC.',answer:R,unit:'cm',
-  context:['OABC is a rectangle inside a quadrant with centre O.','B is on the curved edge.',given?`The radius of the quadrant is ${R} cm and OA = ${a} cm.`:`OA = ${a} cm and AB = ${b} cm.`],
-  picture:figure(`A quadrant with centre O. Rectangle OABC is inside it, with corner B on the curved edge. The diagonal AC is dashed. ${given?`The radius of the quadrant is ${R} centimetres and OA is ${a} centimetres.`:`OA is ${a} centimetres and AB is ${b} centimetres.`}`,items),
-  clue:'The two diagonals of a rectangle are equal. One diagonal, OB, is a radius of the quadrant.',start:given?'AC is equal to OB. Which length in the question is OB?':`First find OB. It is the long side of a right-angled triangle OAB.`,
-  steps:given?[['The diagonals of a rectangle are equal, so AC = OB.','OB is a radius of the quadrant.'],['So AC is equal to the radius.',`AC = ${R} cm`]]
-   :[['Find OB using the right-angled triangle OAB, where OB × OB = OA × OA + AB × AB.',`${a} × ${a} + ${b} × ${b} = ${a*a+b*b}`],['Find OB.',`OB = ${R} cm`],['The diagonals of a rectangle are equal.',`AC = OB = ${R} cm`]],
+  ...(given?[side([0,0],[0,R],`${R} cm`,false),side([0,0],[a,0],`${a} cm`,true)]:[side([0,0],[a,0],`${a} cm`,true),text([a/2,b/2],`${R} cm`,8,8)])];
+ if(given)return m.ask({ask:'Find the length of AC.',answer:R,unit:'cm',
+  context:['OABC is a rectangle inside a quadrant with centre O.','B is on the curved edge.',`The radius of the quadrant is ${R} cm and OA = ${a} cm.`],
+  picture:figure(`A quadrant with centre O. Rectangle OABC is inside it, with corner B on the curved edge. The diagonal AC is dashed. The radius of the quadrant is ${R} centimetres and OA is ${a} centimetres.`,items),
+  clue:'The two diagonals of a rectangle are equal. One diagonal, OB, is a radius of the quadrant.',start:'AC is equal to OB. Which length in the question is OB?',
+  steps:[['The diagonals of a rectangle are equal, so AC = OB.','OB is a radius of the quadrant.'],['So AC is equal to the radius.',`AC = ${R} cm`]],
   slips:[{value:a+b,slip:'the two sides were added',say:'The diagonal is across the rectangle, so it is shorter than the 2 sides added together.'}]});
+ // Finding a diagonal from two sides needs Pythagoras, which primary pupils do not learn: give the diagonal and ask for the quadrant.
+ const area=Number((3.14*R*R/4).toFixed(3));
+ return m.ask({ask:'Find the area of the quadrant. Take π = 3.14.',answer:area,unit:'cm²',
+  context:['OABC is a rectangle inside a quadrant with centre O.','B is on the curved edge.',`AC = ${R} cm and OA = ${a} cm.`],
+  picture:figure(`A quadrant with centre O. Rectangle OABC is inside it, with corner B on the curved edge. The diagonal AC is dashed and is ${R} centimetres long. OA is ${a} centimetres.`,items),
+  clue:'The two diagonals of a rectangle are equal. The other diagonal, OB, is a radius of the quadrant.',start:'OB = AC, and OB goes from the centre to the curved edge.',
+  steps:[['The diagonals of a rectangle are equal, so OB = AC.',`OB = ${R} cm`],['OB is a radius. A quadrant is a quarter of a circle.',`1/4 × 3.14 × ${R} × ${R} = ${area} cm²`]],
+  slips:[{value:Number((3.14*R*R).toFixed(3)),slip:'the area of the whole circle was found',say:'A quadrant is a quarter of a circle. Divide by 4.'},{value:Number((3.14*a*a/4).toFixed(3)),slip:'OA was used as the radius',say:'OA is a side of the rectangle. The radius is OB, which is as long as AC.'}]});
 }
 
 /* 8. A border with a letter in it */

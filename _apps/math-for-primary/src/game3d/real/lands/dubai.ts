@@ -1,7 +1,5 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {camel} from '../beasts';
-import {car,pal} from '../cast';
 import {gloss,many,matt,mesh,paint,put,rng,speckle,steel,tower,tube,v3,wrap} from '../kit';
 import {skyline} from '../landmarks';
 import type {Place} from '../place';
@@ -33,7 +31,6 @@ function build(w:World){
  w.isle(.565,-27,12,'#d9c08a','#efe2c4');w.stand(sail(),.565,-27,-.2,.64,.15);w.stand(frame(),.67,20,-Math.PI/2,.8,.2);w.stand(skyline(71,9,[18,80]),.62,96,0,.62);
  // Dunes with a line of camels.
  const sand=matt('#ffffff',.98,{map:speckle('#e3bf83',['#c99a5a','#f2d8a6','#d8ae70'],4)}),r=rng(8);for(let i=0;i<17;i++){const s=new T.SphereGeometry(1,40,16,0,6.283,0,1.57),p=s.attributes.position as T.BufferAttribute;for(let j=0;j<p.count;j++)p.setX(j,p.getX(j)+p.getY(j)*.45);s.computeVertexNormals();const d=mesh(s,sand,0,0,0);d.receiveShadow=true;const k=9+r()*9,g=group(d);d.scale.set(k*1.5,2.4+r()*4.200,k);w.stand(g,.715+r()*.14,31+r()*36,r()*6,1,-.3);}
- for(let i=0;i<6;i++)w.stand(camel(w.wind),.765+i*.0145,12+Math.sin(i*1.3)*1.2,Math.PI*0-.06*i,1.05-(i===4?.4:0),.2);for(let i=0;i<4;i++)w.stand(camel(w.wind),.73+i*.03,20+i*2.200,i*1.7,1,.6);
  oldTown(w);['#fff6e4','#e9573c','#f2c14e','#ffffff'].forEach((c,i)=>w.sail(dhow(c),i));
  // Bright balloons over the desert.
  for(let i=0;i<5;i++){const c=[['#e9573c','#ffe08a'],['#2f9d95','#fff6e4'],['#7a4fb0','#f7b3c8'],['#2f6fb5','#ffffff'],['#e0a526','#c23b4a']][i],b=new T.Group(),m=matt('#ffffff',.6,{map:paint(256,64,q=>{for(let k=0;k<16;k++){q.fillStyle=c[k%2];q.fillRect(k*16,0,16,64);}})}),shape=Array.from({length:22},(_,k)=>{const t=k/21;return new T.Vector2(Math.max(.02,3.4*Math.sin(Math.PI*Math.pow(t,.8))**.8*(t<.12?.55:1)),t*8.6);});b.add(mesh(new T.LatheGeometry(shape,32),m),mesh(new RoundedBoxGeometry(1.1,.9,1.1,3,.15),matt('#9a6a3c',.9),0,-1.8,0));for(const x of [-.5,.5])for(const z of [-.5,.5])b.add(tube([v3(x,-1.4,z),v3(x*1.6,.4,z*1.6)],.03,matt('#5b3d22'),1,4));w.scene.add(b);const p=w.point((.68+i*.055)*w.end,42+i*9,0);w.moving.push({group:b,tick:t=>b.position.set(p.x+Math.sin(t*.09+i)*6,24+i*5+Math.sin(t*.35+i*2)*1.4,p.z+Math.cos(t*.07+i)*5)});b.position.set(p.x,26+i*5,p.z);}
@@ -43,5 +40,5 @@ export const dubai:Place={
  tints:{desert:{from:'CommonTree_5',dark:[.2,.24,.08],light:[.55,.6,.28]}},
  plants:{water:['palm',.62,2],shade:[['palm'],.78],groves:['palm','palm','desert'],groveCount:34,belt:['palm'],beltCount:60,beds:[['Bush_Common_Flowers',.85,1],['Plant_1_Big',.5,.8],['Flower_3_Group',.7,1],['Bush_Common',.8,.7],['Rock_Medium_1',.4,.12]],grass:.22},
  free:(t,o)=>!((t>.255&&t<.345&&o>9)||(t>.37&&t<.44&&o>8&&o<46)||(t>.64&&t<.7&&o>8&&o<34)||(t>.71&&t<.86&&o>5.6&&o<48)||(t>.85&&t<.995&&o>7.5&&o<46)||(o>46&&t>.12&&t<.5)),
- isles:[[.565,-27,10]],build,ride:()=>car('fennec','#f7f3ea'),pal:pal('fennec'),
+ isles:[[.565,-27,10]],build,
 };

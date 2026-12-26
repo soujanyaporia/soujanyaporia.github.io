@@ -6,8 +6,7 @@ import {useDialogFocus} from '../ui/useDialogFocus';
 import type {World} from './real/world';
 import {THEMES,themeOf,type ThemeId} from './themes';
 import {Photo} from '../home/Story';
-import {allStars,readRide,saveRide,type Ride} from '../home/garage';
-import {Shop} from '../explore/Shop';
+import {PAINTS,allStars,readRide,saveRide,type Ride} from '../home/garage';
 import {buy,readWorld,wallet,writeWorld,type WorldSave} from '../explore/save';
 import type {Mood} from './real/mood';
 import {speak} from '../lib/speech';
@@ -24,8 +23,6 @@ export const themeKey=(s:string)=>`math-for-primary.game-world.v1:${s}`,spotKey=
 const read=(kv:KV|null,k:string)=>{try{return kv?.getItem(k)??null;}catch{return null;}},write=(kv:KV|null,k:string,v:string)=>{try{kv?.setItem(k,v);}catch{/* Only a preference. */}};
 const whole=(s:string)=>s.replace(/(\d) (?=\d{3})/g,'$1\u00a0');
 export const still=()=>document.documentElement.dataset.motion==='reduced'||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-/** The animal who drives when nobody was chosen. */
-const LOCAL:Record<ThemeId,WorldSave['who']>={singapore:'otter',alps:'fox',paris:'cat',london:'corgi',newyork:'raccoon',dubai:'fennec',dino:'dino'};
 /** A different day each visit. Someone new sees the sun first, and snow stays away from warm places. */
 function moodFor(id:ThemeId,first:boolean):Mood{if(first)return {time:'day',weather:'clear'};const a=Math.random(),b=Math.random(),cold=['newyork','london','paris','alps'].includes(id);return {time:a<.5?'day':a<.75?'sunset':'night',weather:b<.55||id==='dubai'?'clear':cold&&b<.8?'snow':id==='alps'?'snow':'rain'};}
 /** The whole year as one road through a 3D world. Every stop is a lesson, and every stop is open. */
@@ -40,10 +37,10 @@ export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false
   const state=levels.map((l,i)=>i===nextAt?'next' as const:l.state==='mastered'?'star' as const:['learned','due'].includes(l.state)?'done' as const:'open' as const);
   import('./real').then(m=>{Object.assign(m.wear,mine0.current);return m.openWorld(mine,theme.id,still(),zones.map(z=>z.levels.length),state);}).then(({world:g,canvas,close})=>{if(gone){close();return;}
    game.current=g;void g.dress(mine0.current.who,mine0.current.color);(window as unknown as {__game?:unknown}).__game=g;on.prepend(canvas);const kept=read(kv,`${spotKey(scope)}:${year}`),saved=Number(kept),from=kept!==null&&Number.isInteger(saved)&&saved>=0&&saved<levels.length?saved:nextAt;
-   const fit=()=>{const w=el.clientWidth,h=el.clientHeight;g.lift=h>w?.2:.2;g.size(w,h);};fit();const ro=new ResizeObserver(fit);ro.observe(el);g.start(from,nextAt);g.hello(false,true);if(arriving&&!toured.current){g.park();setTouring(true);}write(kv,`${spotKey(scope)}:${year}`,String(nextAt));
+   const fit=()=>{const w=el.clientWidth,h=el.clientHeight;g.lift=h>w?.2:.18;g.size(w,h);};fit();const ro=new ResizeObserver(fit);ro.observe(el);g.start(from,nextAt);g.hello(false,true);if(arriving&&!toured.current){g.park();setTouring(true);}write(kv,`${spotKey(scope)}:${year}`,String(nextAt));
    let shown=false;setPick(nextAt);g.mood(moodFor(theme.id,arriving||!!hello&&!progress.totals.attempted));g.onStep=setStep;g.onArrive=()=>setTouring(false);g.onFrame=()=>{if(!shown){shown=true;setReady(true);}};
-   shut=()=>{ro.disconnect();close();game.current=null;};g.ready.then(()=>{if(gone)return;g.run();if(arriving&&!toured.current){toured.current=true;window.setTimeout(()=>{if(!gone)g.leave();},still()?0:700);}}).catch(()=>{if(!gone)setFlat(true);});
-  }).catch(()=>{if(!gone)setFlat(true);});
+   shut=()=>{ro.disconnect();close();game.current=null;};g.ready.then(()=>{if(gone)return;g.run();if(arriving&&!toured.current){toured.current=true;window.setTimeout(()=>{if(!gone)g.leave();},still()?0:700);}}).catch(e=>{if(!gone){console.warn('The 3D world could not open',e);setFlat(true);}});
+  }).catch(e=>{if(!gone){console.warn('The 3D world could not open',e);setFlat(true);}});
   return()=>{gone=true;shut();};
  },[theme,year,looks,nextAt]);
  // The garage: the camera turns to the faces while the child chooses.
@@ -76,9 +73,16 @@ export function World3D({zones,next,scope,kv,year,yearName,picker,arriving=false
   {list&&<div className="game-shade" onClick={()=>setList(false)}><div ref={listRef} className="game-card wide all" role="dialog" aria-modal="true" aria-labelledby="game-list-title" onClick={e=>e.stopPropagation()}>
    <button type="button" className="game-x" aria-label="Close" onClick={()=>setList(false)}><Icon name="close" size={26}/></button><h2 id="game-list-title">All lessons</h2>
    {zones.map(q=><section key={q.code}><h3>{q.title}<span>{q.levels.filter(done).length} of {q.levels.length} done</span></h3><ol>{q.levels.map(v=>{const at=levels.indexOf(v);return <li key={v.id}><button type="button" className={`is-${v.state}`} aria-current={at===pick?'true':undefined} onClick={()=>{setList(false);go(at);}}><b aria-hidden="true">{done(v)?'★':at+1}</b><span>{whole(v.title)}</span><i className="sr-only">, {TILE_WORDS[v.state]}</i></button></li>;})}</ol>{q.practise&&<a className="all-more" href={q.practise}>Practise {q.title.toLowerCase()}</a>}</section>)}</div></div>}
-  {garage&&<Shop save={{...world,who:ride.who??LOCAL[theme.id],color:ride.color??''}} stars={won} vehicles={false} onClose={()=>openGarage(false)} onPick={w=>{choose({who:w.who??ride.who,color:w.color??ride.color});keepWorld({...world,...w});}} onBuy={(id,price)=>{const n=buy(progress,world,id,price);if(!n)return;const paint=id.startsWith('#');keepWorld({...n,...(paint?{color:id}:{who:id as WorldSave['who']})});choose(paint?{...ride,color:id}:{...ride,who:id as WorldSave['who']});}}/>}
+  {garage&&<Garage world={world} stars={won} color={ride.color} onClose={()=>openGarage(false)} onPick={c=>{choose({...ride,color:c});keepWorld({...world,color:c});}} onBuy={(id,price)=>{const n=buy(progress,world,id,price);if(!n)return;keepWorld({...n,color:id});choose({...ride,color:id});}}/>}
   {menu&&<div className="game-shade" onClick={()=>setMenu(false)}><div ref={menuRef} className="game-card wide" role="dialog" aria-modal="true" aria-labelledby="game-menu-title" onClick={e=>e.stopPropagation()}>
    <button type="button" className="game-x" aria-label="Close" onClick={()=>setMenu(false)}><Icon name="close" size={22}/></button><div className="game-years"><h2>Your year</h2>{picker}</div><h2 id="game-menu-title">Pick a world</h2><p>Your lessons and stars come with you.</p>
    <div className="game-worlds">{THEMES.map(t=><button key={t.id} type="button" aria-pressed={t.id===themeId} style={{backgroundImage:`url(${import.meta.env.BASE_URL}worlds/big/${t.id}.webp)`}} onClick={()=>{setTheme(t.id);write(kv,themeKey(scope),t.id);setMenu(false);}}><span><strong>{t.name}</strong><small>{t.line}</small></span></button>)}</div></div></div>}
  </section>;
+}
+/** Paint for the car. The pelican drives, as in the open world; paint is won with stars and kept with the open world's things. */
+function Garage({world,stars,color,onPick,onBuy,onClose}:{world:WorldSave;stars:number;color:string|null;onPick:(c:string)=>void;onBuy:(id:string,price:number)=>void;onClose:()=>void}){
+ const box=useDialogFocus(true,onClose),on=color??world.color;
+ return <div className="garage shop" ref={box} role="dialog" aria-modal="true" aria-labelledby="shop-title"><button type="button" className="game-x" aria-label="Close" onClick={onClose}><Icon name="close" size={26}/></button><h2 id="shop-title">Garage</h2><p>You have <b>★ {stars}</b> to spend.</p>
+  <h3>Paint</h3><ul className="garage-paints">{PAINTS.map(c=>{const mine=world.owned.includes(c.id),can=stars>=c.stars;return <li key={c.id}><button type="button" className={mine?'':can?'can-buy':'too-dear'} aria-pressed={on===c.id} style={{background:c.id}} aria-label={mine?c.name:can?`Buy ${c.name} for ${c.stars} stars`:`${c.name}, ${c.stars} stars. You need ${c.stars-stars} more`} aria-disabled={!mine&&!can} onClick={()=>mine?onPick(c.id):can?onBuy(c.id,c.stars):undefined}><span>{mine?c.name:`★ ${c.stars}`}</span></button></li>;})}</ul>
+  <button type="button" className="garage-go" onClick={onClose}>Let’s drive!</button></div>;
 }

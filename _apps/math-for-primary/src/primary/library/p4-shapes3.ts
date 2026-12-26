@@ -60,7 +60,7 @@ const PATTERNS:Pattern[]=[
      slips:[{value:A/b,slip:'the square’s area was divided by the breadth',say:`The rectangle’s area is ${k} times the square’s area. Find it before dividing.`},{value:k*s,slip:'the side of the square was multiplied by the number',say:'Use the area of the square, not its side.'}]});
    }
    if(v===1){
-    const [w,k,s,b,L]=m.until(()=>{const [w,k]=m.r.pick([['one half',2],['one third',3],['one quarter',4]] as [string,number][]),s=m.r.int(4,12),b=m.r.int(2,8);return [w,k,s,b,(s*s/k)/b] as [string,number,number,number,number];},([,k,s,,L])=>(s*s)%k===0&&Number.isInteger(L)&&L>=2&&L<=30);
+    const [w,k,s,b,L]=m.until(()=>{const [w,k]=m.r.pick([['one half',2],['one third',3],['one quarter',4]] as [string,number][]),s=m.r.int(4,12),b=m.r.int(2,8);return [w,k,s,b,(s*s/k)/b] as [string,number,number,number,number];},([,k,s,b,L])=>(s*s)%k===0&&Number.isInteger(L)&&L>b&&L<=30);
     const A=s*s,R=A/k;
     return m.ask({ask:'Find the length of the rectangle.',answer:L,unit:'cm',
      context:['A square and a rectangle are drawn side by side.',`The side of the square is ${s} cm.`,`The area of the rectangle is ${w} of the area of the square.`,`The breadth of the rectangle is ${b} cm.`],
@@ -83,7 +83,7 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(3);
    const draw=(L:number,B:number,w:number,h:number,labels:FigureItem[],what:string)=>{const dx=L-w,dy=B-h;return figure(what,[box(0,0,L,B,'a'),box(dx,dy,L,B,'b'),box(dx,dy,w,h,'shade'),...labels]);};
    if(v===0){
-    const [L,B,w,h]=m.until(()=>{const L=m.r.int(9,16),B=m.r.int(6,10);return [L,B,m.r.int(3,L-3),m.r.int(2,B-2)];},([L,B,w,h])=>w<L&&h<B),P=4*(L+B)-2*(w+h);
+    const [L,B,w,h]=m.until(()=>{const L=m.r.int(9,16),B=m.r.int(6,10);return [L,B,m.r.int(3,L-3),m.r.int(2,B-2)];},([L,B,w,h])=>w<L&&h<B&&L>B&&w>h),P=4*(L+B)-2*(w+h);
     return m.ask({ask:'Find the perimeter of the whole figure.',answer:P,unit:'cm',
      context:[`Two identical rectangles overlap. Each is ${L} cm long and ${B} cm wide.`,`The shaded overlap is a rectangle ${w} cm long and ${h} cm wide.`],
      picture:draw(L,B,w,h,[below(0,L,0,`${L} cm`),leftOf(0,0,B,`${B} cm`),below(L-w,L,B-h,`${w} cm`),rightOf(L,B-h,B,`${h} cm`)],`Two identical rectangles, each ${L} cm by ${B} cm, overlapping at a corner. The shaded overlap is ${w} cm long and ${h} cm wide.`),
@@ -92,7 +92,7 @@ const PATTERNS:Pattern[]=[
      slips:[{value:4*(L+B),slip:'the hidden edges were not taken away',say:'The edges of the overlap inside the figure are not part of the outside. Take them away.'},{value:4*(L+B)-(w+h),slip:'only 1 of each hidden edge was taken away',say:'Each rectangle hides 2 edges of the overlap, so 4 edges are hidden in all.'}]});
    }
    if(v===1){
-    const [L,B,X,Y]=m.until(()=>{const L=m.r.int(9,16),B=m.r.int(6,10);return [L,B,m.r.int(L+3,2*L-3),m.r.int(B+2,2*B-2)];},([L,B,X,Y])=>X<2*L&&Y<2*B),w=2*L-X,h=2*B-Y,P=2*(w+h);
+    const [L,B,X,Y]=m.until(()=>{const L=m.r.int(9,16),B=m.r.int(6,10);return [L,B,m.r.int(L+3,2*L-3),m.r.int(B+2,2*B-2)];},([L,B,X,Y])=>X<2*L&&Y<2*B&&L>B),w=2*L-X,h=2*B-Y,P=2*(w+h);
     return m.ask({ask:'Find the perimeter of the shaded overlap.',answer:P,unit:'cm',
      context:[`Two identical rectangles overlap. Each is ${L} cm long and ${B} cm wide.`,`The whole figure is ${X} cm wide and ${Y} cm tall.`],
      picture:figure(`Two identical rectangles, each ${L} cm by ${B} cm, overlapping at a corner. The whole figure is ${X} cm wide and ${Y} cm tall. The overlap is shaded.`,[box(0,0,L,B,'a'),box(L-w,B-h,L,B,'b'),box(L-w,B-h,w,h,'shade'),below(0,L,0,`${L} cm`),leftOf(0,0,B,`${B} cm`),above(0,X,Y,`${X} cm`),rightOf(X,0,Y,`${Y} cm`)]),
@@ -100,7 +100,7 @@ const PATTERNS:Pattern[]=[
      steps:[['Two lengths added are longer than the figure. The extra is the overlap’s length.',`${L} + ${L} − ${X} = ${w} cm`],['Do the same for the heights to find the overlap’s width.',`${B} + ${B} − ${Y} = ${h} cm`],['Find the perimeter of the overlap.',`2 × (${w} + ${h}) = ${P} cm`]],
      slips:[{value:w+h,slip:'only half the perimeter was found',say:'That is length plus width. A perimeter goes all the way round.'},{value:2*(X+Y)-2*(w+h),slip:'the perimeter of the figure was found',say:'The question asks for the perimeter of the shaded overlap only.'}]});
    }
-   const [b,k,w,h]=m.until(()=>{const b=m.r.int(3,7),k=m.r.pick([2,3,4]);return [b,k,m.r.int(2,k*b-2),m.r.int(1,b-1)];},([b,k,w,h])=>w<k*b&&h<b),L=k*b,B=b,A=L*B,P=4*(L+B)-2*(w+h);
+   const [b,k,w,h]=m.until(()=>{const b=m.r.int(3,7),k=m.r.pick([2,3,4]);return [b,k,m.r.int(2,k*b-2),m.r.int(1,b-1)];},([b,k,w,h])=>w<k*b&&h<b&&w>h),L=k*b,B=b,A=L*B,P=4*(L+B)-2*(w+h);
    return m.ask({ask:'Find the perimeter of the whole figure.',answer:P,unit:'cm',
     context:[`Two identical rectangles overlap. The area of each rectangle is ${A} cm².`,`The length of each rectangle is ${k} times its breadth.`,`The shaded overlap is ${w} cm long and ${h} cm wide.`],
     picture:draw(L,B,w,h,[below(L-w,L,B-h,`${w} cm`),rightOf(L,B-h,B,`${h} cm`)],`Two identical rectangles, each of area ${A} cm², overlapping at a corner. The shaded overlap is ${w} cm long and ${h} cm wide.`),
@@ -342,7 +342,7 @@ const PATTERNS:Pattern[]=[
 
  {id:'p4-s3-fold-and-cut',family:'read:p4-079',from:[106696],title:'Area of paper left after folding and cutting a corner',objective:'Count the layers of the folded paper, since a cut through every layer takes a piece out of each one.',skillIds:['P4.S.AREA.01','P4.S.AREA.02'],
   make:m=>{
-   const twice=m.variant(2)===0,layers=twice?4:2,hx=m.r.int(4,10),hy=m.r.int(4,9),L=2*hx,B=twice?2*hy:hy,fh=twice?hy:B,a=m.r.int(1,Math.max(1,Math.floor(hx/2))+1),b=m.r.int(1,Math.max(1,Math.floor(fh/2))+1),cut=a*b,rest=L*B-layers*cut;
+   const twice=m.variant(2)===0,layers=twice?4:2,[hx,hy]=m.until(()=>[m.r.int(4,10),m.r.int(4,9)],([x,y])=>x>y),L=2*hx,B=twice?2*hy:hy,fh=twice?hy:B,a=m.r.int(1,Math.max(1,Math.floor(hx/2))+1),b=m.r.int(1,Math.max(1,Math.floor(fh/2))+1),cut=a*b,rest=L*B-layers*cut;
    const fold=twice?'in half, and then in half again, so that the folds are at right angles':'in half once';
    const pic=figure(`The folded paper, ${hx} cm long and ${fh} cm wide. A shaded rectangle ${a} cm by ${b} cm is cut off at the bottom left corner. ${twice?'The folds are along the top and the right side.':'The fold is along the right side.'}`,[box(0,0,hx,fh,'a'),box(0,0,a,b,'shade'),rightOf(hx,0,fh,`${fh} cm`),above(0,hx,fh,`${hx} cm`),below(0,a,0,`${a} cm`),leftOf(0,0,b,`${b} cm`),txt([hx,fh/2],'fold',-22,0)]);
    return m.ask({ask:'Find the area of the paper that is left when it is opened out.',answer:rest,unit:'cm²',
@@ -367,12 +367,12 @@ const PATTERNS:Pattern[]=[
 
  {id:'p4-s3-two-rectangles-shared-side',family:'read:p4-081',from:[17956],title:'A shared side from two areas and a difference in breadth',objective:'Use the difference in area and the difference in breadth to find a shared length, then the rest of the figure.',skillIds:['P4.S.AREA.01','P4.S.AREA.02'],
   make:m=>{
-   const v=m.variant(2),[l,bq,d]=m.until(()=>[m.r.int(4,12),m.r.int(2,6),m.r.int(1,4)],([l,bq,d])=>l+bq*2+d<=24),br=bq+d,H=bq+br,Aq=l*bq,Ar=l*br,P=2*(l+H+H),SA=H*H;
+   const v=m.variant(2),[l,bq,d]=m.until(()=>[m.r.int(4,12),m.r.int(2,6),m.r.int(1,4)],([l,bq,d])=>l+bq*2+d<=24&&l>bq+d),br=bq+d,H=bq+br,Aq=l*bq,Ar=l*br,P=2*(l+H+H),SA=H*H;
    const pic=figure('A big rectangle made of rectangle Q on top of rectangle R on the left, and a square S on the right. Q and R have the same length. The square is as tall as Q and R together.',[box(0,br,l,bq,'a'),box(0,0,l,br,'b'),box(l,0,H,H,'c'),txt([l/2,br+bq/2],'Q'),txt([l/2,br/2],'R'),txt([l+H/2,H/2],'S')]);
-   const ctx=['Rectangle ABCD is made of square S and rectangles Q and R.','Q and R have the same length. Q is above R. The square is as tall as Q and R together.',`The area of Q is ${Aq} cm² and the area of R is ${Ar} cm².`,`The breadth of R is ${d} cm more than the breadth of Q.`];
+   const ctx=['A big rectangle is made of square S and rectangles Q and R.','Q and R have the same length. Q is above R. The square is as tall as Q and R together.',`The area of Q is ${Aq} cm² and the area of R is ${Ar} cm².`,`The breadth of R is ${d} cm more than the breadth of Q.`];
    const steps:Step[]=[['Q and R have the same length. The difference in their areas comes from the difference in breadth.',`${Ar} − ${Aq} = ${Ar-Aq} cm²`],['Divide by the difference in breadth to find the shared length.',`${Ar-Aq} ÷ ${d} = ${l} cm`],['Find the breadths of Q and R.',`${Aq} ÷ ${l} = ${bq} cm, ${Ar} ÷ ${l} = ${br} cm`],['The square’s side is the breadth of Q and R together.',`${bq} + ${br} = ${H} cm`]];
    const clue='The extra area of R comes from its extra breadth. Divide that extra area by the extra breadth.';
-   if(v===0)return m.ask({ask:'Find the perimeter of rectangle ABCD.',answer:P,unit:'cm',context:ctx,picture:pic,clue,start:`The areas of Q and R differ by ${Ar} − ${Aq}, and the breadths differ by ${d} cm.`,steps:[...steps,['Rectangle ABCD is as long as '+l+' + '+H+' and as tall as '+H+'. Find its perimeter.',`2 × (${l+H} + ${H}) = ${P} cm`]],
+   if(v===0)return m.ask({ask:'Find the perimeter of the big rectangle.',answer:P,unit:'cm',context:ctx,picture:pic,clue,start:`The areas of Q and R differ by ${Ar} − ${Aq}, and the breadths differ by ${d} cm.`,steps:[...steps,['The big rectangle is as long as '+l+' + '+H+' and as tall as '+H+'. Find its perimeter.',`2 × (${l+H} + ${H}) = ${P} cm`]],
     slips:[{value:l,slip:'the shared length was given',say:'That is only the length of Q and R. Find the whole rectangle’s perimeter.'},{value:2*(l+H),slip:'the perimeter of Q and R together was given',say:'The big rectangle also includes the square on the right.'}]});
    return m.ask({ask:'Find the area of square S.',answer:SA,unit:'cm²',context:ctx,picture:pic,clue,start:`The areas of Q and R differ by ${Ar} − ${Aq}, and the breadths differ by ${d} cm.`,steps:[...steps,['Find the area of the square.',`${H} × ${H} = ${SA} cm²`]],
     slips:[{value:H,slip:'the side of the square was given',say:'That is the side. The question asks for the area.'},{value:Aq+Ar,slip:'the areas of Q and R were added',say:'Q and R are not the square. Find the square’s side first, then multiply it by itself.'}]});

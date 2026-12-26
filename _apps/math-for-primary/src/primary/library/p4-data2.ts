@@ -130,7 +130,8 @@ const PATTERNS:Pattern[]=[
  {id:'p4-d2-flat-line',family:'read:p4-038',from:[12610,12615],title:'The flat part of a line graph',objective:'Find where a line graph is flat, meaning nothing changes, and use it to find a period of rest or the change between two times.',skillIds:['P4.S.GRAPH.02'],
   make:m=>{
    const times=['0800','0900','1000','1100','1200','1300'],v=m.variant(3),fuel=m.r.int(0,1)===0,s=m.r.pick([5,10]);
-   const len=v===1?1:m.r.int(1,2),at=m.r.int(1,4-len+1),nm=m.r.pick(NAMES);
+   // The rest is on the way: the line rises again after the flat part.
+   const len=v===1?1:m.r.int(1,2),at=m.r.int(1,4-len),nm=m.r.pick(NAMES);
    const g=m.until(()=>times.slice(1).map((_,i)=>i>=at&&i<at+len?0:m.r.int(1,3)),x=>{const total=sum(x);return total<=10&&(!fuel||total<=8);});
    const vals:number[]=[];if(fuel){let t=sum(g)+m.r.int(1,2);vals.push(t);for(const d of g){t-=d;vals.push(t);}}else{let t=0;vals.push(0);for(const d of g){t+=d;vals.push(t);}}
    const val=vals.map(x=>x*s),flat=g.map((d,i)=>d===0?i:-1).filter(i=>i>=0);

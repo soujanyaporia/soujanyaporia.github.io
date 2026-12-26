@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {applyPrimary,initialPrimary} from '../primary/progress';
 import {initialProgress} from '../state/progress';
 import {dayGoals,GOALS,nextGoals,reached} from './goals';
-import {buy,cleanSave,earned,freshSave,mergeWorld,wallet,type WorldSave} from './save';
+import {buy,cleanSave,earned,freshSave,fuelFor,hasTank,mergeWorld,someFuel,wallet,type WorldSave} from './save';
 import {makePassport,readPassport} from '../primary/passport';
 
 const child=(x:Partial<WorldSave>={}):WorldSave=>({...freshSave(0),...x});
@@ -14,5 +14,11 @@ describe('what a child keeps in the big world',()=>{
  it('joins two devices without losing anything, in either order',()=>{const a=child({gems:[1,2],owned:['tour','jeep'],pay:20,spent:60,saved:10,jobs:{'3:a:easy':{medal:2,time:50,tries:3,wins:1}},log:{'2026-12-25':[2,3]}}),b=child({gems:[2,3],owned:['tour','taxi'],pay:30,spent:20,saved:20,vehicle:'taxi',jobs:{'3:a:easy':{medal:2,time:44,tries:1,wins:1},'3:b:hard':{medal:1,time:90,tries:1,wins:1}},log:{'2026-12-25':[5,6]}}),m=mergeWorld(a,b);expect(m).toEqual(mergeWorld(b,a));expect(mergeWorld(m,m)).toEqual(m);expect(m).toMatchObject({gems:[1,2,3],pay:30,spent:60,vehicle:'taxi',log:{'2026-12-25':[5,6]}});expect(m.jobs['3:a:easy']).toEqual({medal:2,time:44,tries:3,wins:1});});
  it('counts what was done, and pays each milestone once',()=>{const w=child({n:{wins:5,coins:12}});expect(reached(w).map(g=>g.id)).toEqual(['wins-1','wins-5','coins-10']);expect(reached({...w,goals:['wins-1','wins-5','coins-10']})).toEqual([]);expect(nextGoals({...w,goals:['wins-1','wins-5']}).find(g=>g.what==='wins')?.need).toBe(15);expect(new Set(GOALS.map(g=>g.id)).size).toBe(GOALS.length);
   const day='2026-12-25',fresh={...w,today:{day,from:{...w.n},paid:[]}},three=dayGoals(day,fresh);expect(three).toHaveLength(3);expect(three.every(g=>!g.done)).toBe(true);const did={...fresh,n:Object.fromEntries(three.map(g=>[g.what,(w.n[g.what]??0)+g.need]))};expect(dayGoals(day,did).every(g=>g.done)).toBe(true);expect(new Set(three.map(g=>g.what)).size).toBe(3);});
+ it('keeps the petrol of every car alone, and a new car comes with a random tank',()=>{expect(freshSave(0).tanks).toEqual({});expect(hasTank('rosso')).toBe(true);expect(hasTank('bicycle')).toBe(false);expect(hasTank('roadbike')).toBe(false);
+  expect(someFuel(()=>0)).toBe(20);expect(someFuel(()=>.999)).toBe(95);for(let i=0;i<200;i++){const n=someFuel();expect(n).toBeGreaterThanOrEqual(20);expect(n).toBeLessThanOrEqual(95);}
+  const a=fuelFor(child(),'jeep',()=>.5);expect(a.tanks).toEqual({jeep:58});expect(fuelFor(a,'jeep',()=>0)).toBe(a);const b=fuelFor(a,'taxi',()=>0);expect(b.tanks).toEqual({jeep:58,taxi:20});expect(fuelFor(b,'bicycle')).toBe(b);
+  /* A save from before: its one level belongs to the car in use. A bicycle has none. */expect(cleanSave({v:1,vehicle:'taxi',fuel:42.37})!.tanks).toEqual({taxi:42.4});expect(cleanSave({v:1,vehicle:'bicycle',fuel:42})!.tanks).toEqual({});expect(cleanSave({v:1,vehicle:'jeep'})!.tanks).toEqual({});
+  expect(cleanSave({v:1,vehicle:'taxi',fuel:10,tanks:{jeep:150,taxi:-3,bicycle:50,'<b>':9,rosso:'full',van:33}})!.tanks).toEqual({jeep:100,taxi:0,van:33});
+  const x=child({tanks:{jeep:10,taxi:70},saved:5}),y=child({tanks:{jeep:90},saved:9}),m=mergeWorld(x,y);expect(m.tanks).toEqual({jeep:90,taxi:70});expect(mergeWorld(y,x)).toEqual(m);expect(cleanSave(JSON.parse(JSON.stringify(m)))!.tanks).toEqual(m.tanks);});
  it('travels in the learning passport',async()=>{const w=child({pay:9,owned:['tour','bicycle']}),open=await readPassport(await makePassport(initialProgress(),[],{world:w}));expect(open.world).toEqual(cleanSave(w));expect((await readPassport(await makePassport(initialProgress(),[]))).world).toBeNull();});
 });

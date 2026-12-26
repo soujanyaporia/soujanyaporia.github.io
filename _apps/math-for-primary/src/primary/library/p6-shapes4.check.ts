@@ -66,7 +66,9 @@ const checks:Record<string,Check>={
   return only(found);
  },
  'p6-shapes4-rectangle-in-quadrant':q=>{
-  const r=polys(q).find(p=>p.fill==='b')!.p,[,A,,C]=r;return fix(Math.hypot(A[0]-C[0],A[1]-C[1]));
+  const r=polys(q).find(p=>p.fill==='b')!.p,[,A,,C]=r,d=Math.hypot(A[0]-C[0],A[1]-C[1]);
+  if(/area/.test(q.prompt)){const [ac]=nums(ctx(q,2));if(Math.abs(ac-d)>1e-6)throw Error('AC does not match the drawing');return fix(3.14*d*d/4);}
+  return fix(d);
  },
  'p6-shapes4-border-letter':q=>{
   if(q.choices){

@@ -2,7 +2,7 @@ import * as T from 'three';
 import {zoo} from './creatures';
 import type {Site} from './sites';
 import {surface,type Surface} from './surfaces';
-import {THINGS} from './things';
+import {THINGS,placed} from './things';
 import {merlion} from '../game3d/real/cast';
 import {fuse,glass,mesh,paint} from '../game3d/real/kit';
 import {flyer,lotus,superTree,type Moving} from '../game3d/real/landmarks';
@@ -23,7 +23,7 @@ const kit=(m:T.Material,notes:string,...turning:{notes:string;at:[number,number,
 /** Small things set around a place. */
 const around=(...list:[string,number,number,number?,number?][])=>{const q=draw('C 0 -.5 0 .1 .1 .1 #888888');for(const [w,x,z,turn=0,k=1.4] of list)if(!THINGS[w])q.add(prop(w),x,.05,z,turn,k);return q;};
 /** Real objects join a place as soon as their models are here. */
-const furnish=(g:T.Group,list:[string,number,number,number?,number?][])=>{const l=list.filter(q=>THINGS[q[0]]),z=zoo();if(!l.length||!z)return;void z.need([...new Set(l.map(q=>THINGS[q[0]].model))]).then(()=>{for(const [w,x,y,turn=0,k=1.4] of l){const t=THINGS[w],p=z.thing(t.model,'body');if(!p)continue;const o=mesh(p.geo,p.mat,x,.05,y);o.userData.shared=true;o.rotation.y=turn+(t.turn??0);o.scale.setScalar(Math.max(1,k*.82)*(t.k??1));g.add(o);}});};
+const furnish=(g:T.Group,list:[string,number,number,number?,number?][])=>{if(list.some(q=>THINGS[q[0]]))g.add(placed(list));};
 const with_=(a:Moving|T.Object3D,m:T.Material,...list:[string,number,number,number?,number?][]):Moving=>{const v='group' in a?a:{group:new T.Group().add(a)} as Moving,g=new T.Group();g.add(v.group,mesh(around(...list).geometry(),m));furnish(g,list);return {group:g,tick:v.tick};};
 const ring=(n:number,R:number,what:string,k=1.4):[string,number,number,number,number][]=>Array.from({length:n},(_,i)=>{const a=(i+.5)/n*6.2832;return [what,Math.sin(a)*R,Math.cos(a)*R,a,k];});
 const win=(x:number,y:number,z:number,w=1.2,h=1.4,ink='#8fd0e8')=>`B ${x} ${y} ${z} ${w+.3} ${h+.3} .1 ${K};B ${x} ${o(y+.15)} ${o(z+.05)} ${w} ${h} .1 ${ink}`;
@@ -144,7 +144,7 @@ const MAKE:Record<string,Make>={
 /** A round white marker with the place’s picture, high enough to be seen over the roofs. */
 const sign=(icon:string)=>{const map=paint(256,320,c=>{c.shadowColor='rgba(10,30,50,.35)';c.shadowBlur=12;c.fillStyle='#ffffff';c.beginPath();c.arc(128,124,104,0,6.2832);c.fill();c.beginPath();c.moveTo(84,206);c.lineTo(128,300);c.lineTo(172,206);c.fill();c.shadowBlur=0;c.fillStyle='#ffe9a8';c.beginPath();c.arc(128,124,90,0,6.2832);c.fill();c.font='118px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#16324f';c.fillText(icon,128,132);}),s=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false,fog:false}));s.scale.set(4.2,5.2,1);return s;};
 export function build(s:Spot,m:T.Material,mark?:Moving):Moving{const made=mark??(MAKE[s.id]??(()=>kit(m,shop(K,U,'#5d5148'))))(s,m),v:Moving='group' in made?made:{group:made as T.Group},g=new T.Group(),floor=draw(`C 0 -.1 0 ${o(s.r*.86)} ${o(s.r*.84)} .16 ${{bay:'#e6dfd0',homes:'#dfe6cf',newyork:'#d3d0c8',london:'#d9d2c2',paris:'#eadfc4',dubai:'#e9cf9c',alps:'#e8f0f6',dino:'#b9a878',beach:'#f1dda4',jungle:'#94ad6a',farm:'#a9c96e',harbour:'#c4c8c6',country:'#a9c96e',volcano:'#8d7f78',bali:'#d9d2c2',nusa:'#e6d6a6',hawaii:'#ecd9a4'}[s.region]}`);
- if(!v.tick&&!mark)fuse(v.group);const pin=sign(s.icon);const base=mesh(floor.geometry(),m,0,0,0,false);base.receiveShadow=true;g.add(base,v.group,pin);const bob=(t:number)=>{pin.position.set(s.r*.72,7.2+Math.sin(t*1.8)*.35,s.r*.72);};bob(0);if('position' in v.group&&!(v.tick&&s.id==='balloons'))v.group.position.y+=.05;
+ if(!v.tick&&!mark)fuse(v.group);const pin=sign(s.icon);/* A coded landmark brings its own ground. */if(!mark){const base=mesh(floor.geometry(),m,0,0,0,false);base.receiveShadow=true;g.add(base);}g.add(v.group,pin);const bob=(t:number)=>{pin.position.set(s.r*.72,7.2+Math.sin(t*1.8)*.35,s.r*.72);};bob(0);if('position' in v.group&&!(v.tick&&s.id==='balloons'))v.group.position.y+=.05;
  g.traverse(q=>{const w=q as T.Mesh;if(w.isMesh){w.receiveShadow=true;}});return {group:g,tick:t=>{v.tick?.(t);bob(t);}};}
 export const placeIds=Object.keys(MAKE);
 

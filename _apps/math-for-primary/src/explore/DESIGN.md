@@ -67,3 +67,18 @@ Backup from before: `.recovery/before-explore`.
 - **Traffic**: real everyday cars (`REALCARS` in `life.ts`), finished sports cars close by (`fullStreet`), `lights.ts` for all lamps, `cabin.ts` for the glass of buses and vans. Buses are solid; there is no ghost state any more.
 - **Night** (`night.ts`): stars, Milky Way, moon. **Marina Bay** (`sands.ts`) is coded from scratch with `mason.ts` and `stuff.ts`; all landmarks shall follow.
 
+
+## Added 25-26 Dec 2026
+- Screen: only the map, the goal card, play time, petrol and the action buttons stay on screen; everything else is in the pause menu (`Menu.tsx`, Esc or P). The world pauses while it is open, and while the map rests.
+- Play limits (`src/home/energy.ts`): 30 minutes in one go (refilled by 15 minutes of learning) and at most 60 minutes a day; the Grown-ups page is locked by a PIN.
+- Petrol: every own car keeps its own tank (`tanks` in `save.ts`), random 20-95 the first time; a lent car gets a new random level each time.
+- Quality (`pace.ts`): nine steps, taken only while pictures stay slow (the machine under pressure), given back when they come quickly again; a page in the background does not count.
+- Camera (`orbit.ts`): V views (Behind, Close, High, Street level), J/L swing, right-drag, wheel, two fingers; `world.facing` is where it looks (arrow, sounds, steering by finger).
+- The child's ride is at true size (scale 1). Street buildings come from `houses.ts` (`faces.ts` is legacy); street objects from `furniture.ts`.
+- Coded landmarks stand on level ground (`level()` in `world.ts`), and are named on the world map with a Landmarks list (`MapSheet.tsx`).
+- Sound: `mend` repairs loop seams on load, `ceiling` keeps peaks under -3 dBFS, the world fades 1 s after the game stops calling it; levels checked with `.generated/soundcheck.js`.
+
+## Loading without waiting
+- `thrift.ts` must stay the first import of `world.ts`: it lets materials that differ only in numbers share one program. Numbers in a material's `onBeforeCompile` text cost nothing now; a new *kind* of text costs a program (up to a second on a first visit).
+- `curtain.ts` shows everything new by a simple stand-in until its true material is ready. Whatever must not be missing in the first picture and is not a standard material gets `userData.must`. Code that reads `mesh.material` of something new may meet the stand-in: the true one is in `mesh.userData.real` until then.
+- Every place on the map is coded (`marks/`), with a floor map in `floors.json` that must be made again when its walls change.

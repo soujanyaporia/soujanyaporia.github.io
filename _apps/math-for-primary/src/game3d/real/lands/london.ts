@@ -1,6 +1,5 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {car,pal} from '../cast';
 import {fuse,glass,gloss,many,matt,mesh,paint,put,rng,steel,tower,tube,v3,wrap} from '../kit';
 import {flyer,skyline} from '../landmarks';
 import type {Place} from '../place';
@@ -46,5 +45,5 @@ export const london:Place={
  tints:{plane:{from:'CommonTree_3',dark:[.1,.24,.05],light:[.4,.6,.2]},autumn:{from:'CommonTree_5',dark:[.45,.2,.03],light:[.95,.62,.16]}},
  plants:{shade:[['plane','CommonTree_1','autumn'],.7],groves:['TwistedTree_1','plane','CommonTree_1','autumn','CommonTree_3'],belt:['plane','CommonTree_3','CommonTree_1'],beltCount:320,beds:[['Flower_3_Group',.62,1],['Flower_4_Group',.62,1],['Bush_Common_Flowers',.8,1],['Bush_Common',.7,.8],['Grass_Common_Short',.7,1]]},
  free:(t,o)=>!((o>8.6&&o<13.9)||(t>.27&&t<.415&&o>13&&o<42)||(t>.44&&t<.53&&o>13&&o<44)||(t>.09&&t<.24&&o>18&&o<62)||(t>.815&&o>13&&o<30)||(t>.71&&t<.8&&o>13&&o<54)),
- build,ride:()=>car('corgi','#1f5a48'),pal:pal('corgi'),
+ build,
 };

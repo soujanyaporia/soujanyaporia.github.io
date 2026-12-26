@@ -1,5 +1,5 @@
 import {define,type Maker,type Pattern} from './define';
-import {NAMES,num,plain,type Slip} from '../core/kit';
+import {NAMES,num,type Slip} from '../core/kit';
 
 /** Primary 3: steady rates, undoing two steps, stocks that meet or run out, pair totals with a link, digit cards, unit chains and equal values. */
 const MUL='P3.S.MD.03',DIV='P3.S.MD.04',AS='P3.S.AS.01',TABLES='P3.S.MD.01',WN='P3.S.WN.03',MONEY='P3.S.MONEY.01';
@@ -82,7 +82,7 @@ const PATTERNS:Pattern[]=[
      slips:[s((An-Bn)/x,`the gap was divided by what is sold of ${A}`,'The gap shrinks by the difference between what is sold each day, not by one of them.'),s(An-Bn,'the gap was used as the days','That is the gap in kg. How many days does it take to close it?')]});
    }
    const n=name(m),u=m.r.int(4,8),g=m.r.int(1,u-2),j=m.r.int(2,6),S=u+j*(u-g);
-   return m.ask({ask:`On which day of June does ${n} use up all the eggs? Give the day of the month as a number.`,answer:2+j,context:[`On the evening of 1 June, ${n} has ${S} eggs.`,`Every morning from 2 June, ${n} cooks ${u} eggs.`,`Every evening, ${n}'s hens lay ${g} more eggs.`],
+   return m.ask({ask:`On which day of June does ${n} use up all the eggs? Give the day of the month as a number.`,answer:2+j,context:[`On the evening of 1 June, ${n} has ${S} eggs.`,`Every morning from 2 June, ${n} cooks ${u} eggs.`,`Every evening, ${n}'s hens lay ${g} ${g===1?'egg':'eggs'}.`],
     clue:'After each whole day, the eggs go down by the same amount: the eggs cooked in the morning less the eggs laid in the evening.',start:`Each whole day the eggs go down by ${u} − ${g}. Stop when the eggs left are just enough for one morning (${u}).`,
     steps:[['Find how much the eggs go down in one whole day.',`${u} − ${g} = ${u-g}`],[`On 2 June, before cooking, there are ${S} eggs. Find how many eggs must go before there are only ${u} left for one morning.`,`${S} − ${u} = ${S-u}`],['Find the number of whole days that takes.',`${S-u} ÷ ${u-g} = ${j}`],[`${j} whole days after 2 June is 2 + ${j}, and the last ${u} eggs are cooked that morning.`,`2 + ${j} = ${2+j}`]],
     slips:[s(1+j,'one day too few was counted',`The eggs are cooked in the morning of the day after ${j} whole days from 2 June.`),s(3+j,'one day too many was counted','The eggs are used up on the morning when there are just enough left.')]});
@@ -247,14 +247,15 @@ const PATTERNS:Pattern[]=[
    const ctx=[`${n} had some ${th}.`,`Each day, ${n} ${verb} the same amount of ${th}.`,`At the end of the ${ord(e)} day, ${n} had ${num(left)} ml left.`,`At the end of the ${ord(e+1)} day, ${n} had ${num(left-d)} ml left.`];
    void pl;
    if(v===0){
-    return m.pair({ask:`(a) How much ${th} did ${n} use each day? (b) How much ${th} did ${n} have at first? Give your answers in ml.`,context:ctx,
+    return m.pair({ask:`(a) How much ${th} did ${n} ${verb==='drank'?'drink':'use'} each day? (b) How much ${th} did ${n} have at first? Give your answers in ml.`,context:ctx,
      clue:'The amount left goes down by the same amount each day. The drop between two days in a row is the amount used in one day.',start:`The amount left dropped from ${num(left)} ml to ${num(left-d)} ml in one day.`,
      steps:[['(a) Find the drop in one day.',`${num(left)} − ${num(left-d)} = ${d}`],[`(b) In ${e} days, ${n} used this much.`,`${e} × ${d} = ${num(e*d)}`],[`Add what was left at the end of day ${e}.`,`${num(e*d)} + ${num(left)} = ${num(start)}`]]},[d,start],['(a) ml each day','(b) ml at first']);
    }
-   return m.ask({ask:`How much ${th} did ${n} have at first? Give your answer in litres.`,answer:start/1000,unit:'ℓ',context:ctx,
+   // Primary 3 has no decimals yet: give the start in litres and millilitres.
+   const L=Math.floor(start/1000),M=start%1000;
+   return m.pair({ask:`How much ${th} did ${n} have at first? Give your answer in litres and millilitres.`,context:ctx,
     clue:'The drop between two days in a row is the amount used in one day. Multiply it by the days gone, then add what was left.',start:`The amount left dropped from ${num(left)} ml to ${num(left-d)} ml in one day.`,
-    steps:[['Find the amount used in one day.',`${num(left)} − ${num(left-d)} = ${d}`],[`Find the amount used in ${e} days.`,`${e} × ${d} = ${num(e*d)}`],['Add what was left at the end of that day.',`${num(e*d)} + ${num(left)} = ${num(start)} ml`],['Change millilitres to litres.',`${num(start)} ml = ${plain(start/1000)} ℓ`]],
-    slips:[s(d/1000,'the amount used in a day was given',`That is how much was used each day. Find how much there was at first.`),s((left+d)/1000,'only one day was added back',`${n} used the same amount in each of ${e} days.`)]});
+    steps:[['Find the amount used in one day.',`${num(left)} − ${num(left-d)} = ${d}`],[`Find the amount used in ${e} days.`,`${e} × ${d} = ${num(e*d)}`],['Add what was left at the end of that day.',`${num(e*d)} + ${num(left)} = ${num(start)} ml`],['1000 ml is 1 ℓ. Change the millilitres to litres and millilitres.',`${num(start)} ml = ${L} ℓ ${M} ml`]]},[L,M],['Litres (ℓ)','Millilitres (ml)']);
   }},
  {id:'p3-equal-spending-combined-left',family:'read:p3-085',from:[104462],title:'Both spend the same amount: compare what they had at first',objective:'Add back what both spent to the money left together, then use what one child had to find and compare what they had at first.',skillIds:[MONEY,AS],
   make:m=>{
@@ -266,7 +267,7 @@ const PATTERNS:Pattern[]=[
   }},
  {id:'p3-equal-value-sets',family:'read:p3-086',from:[109044],title:'Equal value of two sets: find the other price',objective:'Use the known price to find what its set costs, then divide by the other count to find its price and compare.',skillIds:[MUL,DIV,MONEY],
   make:m=>{
-   const v=m.variant(3),pair=m.r.pick([{d:'pairs of shorts',ds:'pair of shorts',c:'T-shirts',cs:'T-shirt'},{d:'notebooks',ds:'notebook',c:'pens',cs:'pen'},{d:'storybooks',ds:'storybook',c:'rulers',cs:'ruler'},{d:'toy cars',ds:'toy car',c:'balloons',cs:'balloon'}]);
+   const v=m.variant(3),pair=m.r.pick([{d:'pairs of shorts',ds:'pair of shorts',c:'T-shirts',cs:'T-shirt'},{d:'school bags',ds:'school bag',c:'pencil cases',cs:'pencil case'},{d:'storybooks',ds:'storybook',c:'comic books',cs:'comic book'},{d:'mugs',ds:'mug',c:'plates',cs:'plate'}]);
    const g=(a:number,b:number):number=>b?g(b,a%b):a;
    const [dn,cn,t]=m.until(()=>[m.r.int(2,6),m.r.int(3,9),m.r.int(1,3)],([x,y,k])=>x<y&&g(x,y)===1&&x*y*k<=120),V=dn*cn*t,pd=V/dn,pc=V/cn;
    const base={context:[`${dn} ${pair.d} cost as much as ${cn} ${pair.c}.`],clue:'The two sets cost the same. Find the cost of one set from the price you know, then divide by the number in the other set.'};

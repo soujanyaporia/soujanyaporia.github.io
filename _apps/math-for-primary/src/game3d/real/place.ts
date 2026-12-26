@@ -29,5 +29,5 @@ export interface Place {
  isles?:[number,number,number][];
  /** Where the car stops to say hello: how far round (0 to 1), and which side the camera stands. */
  hello:[t:number,side:number];
- build(w:World):void;ride():Ride;pal(star:boolean):T.Group;
+ build(w:World):void;
 }

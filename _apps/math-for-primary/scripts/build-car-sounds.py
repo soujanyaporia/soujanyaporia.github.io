@@ -50,15 +50,15 @@ def swell(n,every,deep):k=max(2,int(n/R/every));p=1+deep*rng.uniform(-1,1,k);x=n
 # Rubber on the road: a wide, low hush with a little hum in it, different on the left and on the right.
 road=[]
 for _ in range(2):a=noise(5.3);a=band(a,140,900,.8)+.45*band(a,420,640,.3)+.12*band(a,1200,3600,.8);o,_q=seam(a*swell(len(a),.22,.14),.3);road.append(loud(o,-22))
-m=min(map(len,road));save('road',[seam(r[:m],.2)[0][:m-int(.27*R)] for r in road],88,True)
+m=min(map(len,road));s2=[seam(r[:m],.2)[0] for r in road];k=min(map(len,s2));save('road',[x[:k] for x in s2],88,True)
 # Tyres that hold on in a hard turn or while braking: the hush gets a voice, but never a scream.
 g=[]
 for _ in range(2):a=noise(3.3);a=band(a,380,1500,.6)+1.1*band(a,690,820,.12)*swell(len(a),.05,.5);o,_q=seam(a,.2);g.append(loud(o,-22))
-m=min(map(len,g));save('grip',[seam(r[:m],.2)[0][:m-int(.27*R)] for r in g],80,True)
+m=min(map(len,g));s2=[seam(r[:m],.2)[0] for r in g];k=min(map(len,s2));save('grip',[x[:k] for x in s2],80,True)
 # The boost: a rush of burning gas, low and wide, with a flutter in it.
 j=[]
 for _ in range(2):a=noise(3.3);a=(band(a,60,420,.7)*1.5+.5*band(a,420,2600,.9))*swell(len(a),.035,.45);o,_q=seam(a,.25);j.append(loud(o,-17))
-m=min(map(len,j));save('jet',[seam(r[:m],.2)[0][:m-int(.27*R)] for r in j],80,True)
+m=min(map(len,j));s2=[seam(r[:m],.2)[0] for r in j];k=min(map(len,s2));save('jet',[x[:k] for x in s2],80,True)
 def shot(name,src,db,start=0,secs=9,lo=45,hi=9000):
     a=band(read(src),lo,hi)[int(start*R):int((start+secs)*R)].copy();i=int(.006*R);o=int(.08*R);a[:i]*=np.linspace(0,1,i);a[-o:]*=np.linspace(1,0,o)**2;a=loud(a,db,.8);save(name,[a],64)
 shot('start','Car_Engine_Start_Up',-21);shot('off','Car_Engine_Turning_Off',-25);shot('door1','Car_Door_Open',-24);shot('door2','Car_Door_Close',-21);shot('brake','Car_Parking_Brake',-25)

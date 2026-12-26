@@ -23,7 +23,7 @@ const lesson:FlowLesson={
   {k:'many',say:'Tap every fact that comes from 4 × 6 = 24.',cards:['6 × 4 = 24','24 ÷ 4 = 6','24 ÷ 6 = 4','24 × 4 = 6','4 + 6 = 24'],ok:[0,1,2],wrong:{3:'24 × 4 is much bigger than 6.',4:'4 + 6 is 10.'},after:'One rectangle gives four facts.',hint:'Think of 4 rows of 6.'},
   {k:'drag',say:'Build 8 × 4 from 4 × 4. Drag one more block.',pic:[...arr(4,4,4),...[box('z',80,62,36,30,'pale','',{flat:true,line:true}),box('p',28,30,22,22,'orange','4 × 4',{size:8}),box('q',134,30,22,22,'grey','4 + 4',{size:8})]],move:['p','q'],into:{z:['p']},wrong:'Adding 4 and 4 is not another 4 rows.',then:arr(8,4,4,'16 + 16 = 32'),after:'Double 4 rows: 16 + 16 = 32.',hint:'8 rows is 4 rows twice.'},
   {k:'type',say:'Double it: 8 × 7, from 4 × 7 = 28.',pic:arr(8,7,4,'4 × 7 = 28'),answer:'56',wrong:{'32':'Double 28, not add 4.','48':'28 + 28 = 56.'},then:arr(8,7,4,'28 + 28 = 56'),after:'56.',hint:'28 and 28.'},
-  {k:'type',story:'A theatre has 36 seats in 4 equal rows.',say:'How many seats in each row?',pic:work(['36 ÷ 4'],16),answer:'9',wrong:{'8':'4 × 8 = 32.','40':'That is add.'},then:work(['4 × 9 = 36','36 ÷ 4 = 9']),after:'9 seats.',hint:'4 times what is 36?'},
+  {k:'type',story:'A classroom has 36 chairs in 4 equal rows.',say:'How many chairs in each row?',pic:work(['36 ÷ 4'],16),answer:'9',wrong:{'8':'4 × 8 = 32.','40':'That is add.'},then:work(['4 × 9 = 36','36 ÷ 4 = 9']),after:'9 chairs.',hint:'4 times what is 36?'},
  ],
  film:{scenes:[
   {say:'Aisha knows five sevens are thirty five. But what is six sevens?',pic:arr(5,7,5,'5 × 7 = 35')},

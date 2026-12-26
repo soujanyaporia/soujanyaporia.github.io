@@ -197,7 +197,7 @@ const cardsDealt:Pattern['make']=m=>{
  const ans=whole*per+rest;
  const names=order.slice(0,-1).join(', ')+' and '+order[P-1];
  return m.ask({ask:`How many ${colour} cards does ${order[who]} take?`,answer:ans,
-  context:[`A deck has ${N} cards. From the top, there are ${b} blue card${b===1?'':'s'}, then ${r} red cards, and this repeats until the cards run out.`,`${names} take turns to take the top card of the deck, in this order, starting with ${order[0]}. They carry on until the deck is finished.`],
+  context:[`A deck has ${N} cards. From the top, there ${b===1?'is':'are'} ${b} blue card${b===1?'':'s'}, then ${r} red cards, and this repeats until the cards run out.`,`${names} take turns to take the top card of the deck, in this order, starting with ${order[0]}. They carry on until the deck is finished.`],
   clue:'The colours repeat after one number of cards and the turns repeat after another. Both start again together after the lowest common multiple of the two numbers.',
   start:`Find the smallest number of cards after which the colours and the turns both start again.`,
   steps:[['Find when both patterns start again.',`LCM of ${L} and ${P} = ${cycle}`],[`Find how many whole groups of ${cycle} cards there are.`,`${N} ÷ ${cycle} = ${whole} remainder ${N-whole*cycle}`],[`In one group of ${cycle} cards, ${order[who]} takes ${per} ${colour} cards.`,`${whole} × ${per} = ${whole*per}`],[`Look at the ${N-whole*cycle} cards left over. ${order[who]} takes ${rest} ${colour} card${rest===1?'':'s'} of them.`],['Add.',`${whole*per} + ${rest} = ${ans}`]],

@@ -295,7 +295,7 @@ const PATTERNS:Pattern[]=[
    const [items,total]=m.until(()=>{const it=m.r.shuffle([...SHOP]).slice(0,k).map(([n,lo,hi])=>[n,m.r.int(lo,hi)] as [string,number]);return [it,m.r.int(10,20)] as [[string,number][],number];},
     ([it,t])=>{const ps=it.map(x=>x[1]);return new Set(ps).size===k&&best(ps,t)>=3&&t%Math.min(...ps)!==0;});
    const ps=items.map(x=>x[1]),ans=best(ps,total);
-   return m.ask({ask:'What is the most number of items that can be bought?',answer:ans,unit:'items',
+   return m.ask({ask:'What is the greatest number of items that can be bought?',answer:ans,unit:'items',
     context:[`${who} has $${total} and spends all of it on stationery.`,'The same item can be bought more than once.'],
     picture:table('Prices',['Item','Price'],items.map(([n,p])=>[n,`$${p}`])),
     clue:'Cheap items let you buy more. Check combinations that use up exactly all the money.',start:`The cheapest item costs $${Math.min(...ps)}. Try to use it a lot, and add other items to spend exactly $${total}.`,

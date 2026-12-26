@@ -1,6 +1,5 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {car,pal} from '../cast';
 import {fuse,glass,gloss,many,matt,mesh,paint,put,rng,steel,tower,tube,v3,wrap} from '../kit';
 import {skyline} from '../landmarks';
 import type {Place} from '../place';
@@ -42,5 +41,5 @@ export const newyork:Place={
  tints:{gold:{from:'CommonTree_3',dark:[.55,.27,.02],light:[1,.76,.16]},flame:{from:'CommonTree_5',dark:[.48,.09,.02],light:[1,.4,.1]},rust:{from:'CommonTree_1',dark:[.4,.14,.03],light:[.86,.44,.13]},rain_red:{from:'TwistedTree_1',dark:[.4,.06,.03],light:[.95,.3,.12]}},
  plants:{shade:[['gold','flame','rust'],.72],groves:['gold','flame','rust','rain_red','CommonTree_3','gold'],groveCount:66,belt:['gold','rust','flame','CommonTree_3'],beltCount:330,beds:[['Bush_Common_Flowers',.8,1],['Flower_3_Group',.6,1],['Bush_Common',.8,.9],['Grass_Common_Short',.7,1.2],['Flower_4_Group',.6,.8]]},
  free:(t,o)=>!((t>.12&&t<.27&&o>17)||(t>.285&&t<.42&&o>9.500)||(t>.44&&t<.56&&o>40)||(t>.81&&o>7.5&&o<24)||(t>.705&&t<.805&&o>9&&o<44)||(t>.86&&o>44)),
- isles:[[.455,-30,7.6]],build,ride:()=>car('raccoon','#f7b91c','taxi'),pal:pal('raccoon'),
+ isles:[[.455,-30,7.6]],build,
 };

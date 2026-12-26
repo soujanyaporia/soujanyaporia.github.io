@@ -100,7 +100,7 @@ const checks:Record<string,Check>={
  'p3-daily-amount-two-remainders':q=>{
   const [e,left]=nums(ctx(q,2)),[,left2]=nums(ctx(q,3)),daily=left-left2;let start=left;for(let i=0;i<e;i++)start+=daily;
   if(/\(a\)/.test(q.prompt))return duo(daily,start);
-  return start/1000;
+  return duo(Math.floor(start/1000),start%1000);
  },
  'p3-equal-spending-combined-left':q=>{
   const sp=nums(ctx(q,0))[0],T=nums(ctx(q,1))[0],a=nums(ctx(q,2))[0],hits:number[]=[];

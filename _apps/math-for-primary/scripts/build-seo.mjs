@@ -4,6 +4,8 @@ import { createServer } from 'vite';
 
 // Read the actual lesson catalogue at build time. No duplicated lesson copy or browser-only crawl.
 const root = resolve(import.meta.dirname, '..');
+// SEO_DIST lets a trial build be checked without touching dist.
+const dist = resolve(root, process.env.SEO_DIST ?? 'dist');
 const server = await createServer({ root, server: { middlewareMode: true }, appType: 'custom' });
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
@@ -12,7 +14,7 @@ try {
   const { PUBLIC_BASE, SITE_URL } = await server.ssrLoadModule('/src/seo/paths.ts');
   const { loaderScript } = await server.ssrLoadModule('/src/analytics.ts');
   const pages = publicPages();
-  const styles = (await readdir(resolve(root, 'dist/assets'))).filter(name => name.endsWith('.css')).sort();
+  const styles = (await readdir(resolve(dist, 'assets'))).filter(name => name.endsWith('.css')).sort();
   const styleLinks = styles.map(name => `<link rel="stylesheet" href="${PUBLIC_BASE}assets/${name}">`).join('\n');
   const seen = new Set();
   for (const page of pages) {
@@ -31,11 +33,11 @@ ${styleLinks}<link rel="stylesheet" href="${PUBLIC_BASE}resources.css">
 ${page.schema.map(schema => `<script type="application/ld+json">${json(schema)}</script>`).join('\n')}
 <script>${loaderScript(page.path)}</script>
 </head><body class="resource-body">${page.html}</body></html>\n`;
-    const file = resolve(root, 'dist', page.path.slice(PUBLIC_BASE.length), 'index.html');
+    const file = resolve(dist, page.path.slice(PUBLIC_BASE.length), 'index.html');
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);
   }
-  const indexPath = resolve(root, 'dist/index.html');
+  const indexPath = resolve(dist, 'index.html');
   let index = await readFile(indexPath, 'utf8');
   if (!index.includes('<!-- public-maths-directory -->')) throw new Error('Homepage directory placeholder is missing');
   // The first page looks right before the app starts: its own styles travel inside the page.
@@ -46,7 +48,7 @@ ${page.schema.map(schema => `<script type="application/ld+json">${json(schema)}<
   await writeFile(indexPath, index);
   // No artificial lastmod dates: URLs enter the sitemap only when their real HTML is built.
   const urls = [SITE_URL, ...pages.map(page => `https://soujanyaporia.github.io${page.path}`)];
-  await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
+  await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`SEO: built ${pages.length} readable public pages; sitemap contains ${urls.length} canonical URLs.`);
 } finally {
   await server.close();

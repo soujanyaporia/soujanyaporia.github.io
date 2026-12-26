@@ -5,7 +5,7 @@ import {work} from './shared-bignumbers';
 /** Twin of p5s-wn-03: same film, its own numbers. The idea: rows are counted before adding; brackets join first. */
 const lesson:FlowLesson={
  ...base,
- can:'work out sums with brackets in the right order',
+ can:'work out questions with brackets in the right order',
  beats:[
   {k:'slide',say:'Slide to build 4 + 2 × 3.',min:1,max:4,start:1,goal:2,pic:v=>loose(4,v,3,`4 + ${v} × 3`),off:v=>`That is ${v} ${v===1?'row':'rows'}. 2 × 3 needs 2.`,then:loose(4,2,3,'4 + 6 = 10'),after:'2 rows of 3, then 4 more: 10.',hint:'2 × 3 is 2 rows of 3.'},
   {k:'slide',say:'Now (4 + 2) × 3. Slide the rows.',min:1,max:5,start:1,goal:3,pic:v=>joined(4,2,v,`(4 + 2) × ${v}`),off:v=>`That is × ${v}. We want × 3.`,then:joined(4,2,3,'6 × 3 = 18'),after:'Brackets join 4 and 2 first: 18.',hint:'3 rows.'},

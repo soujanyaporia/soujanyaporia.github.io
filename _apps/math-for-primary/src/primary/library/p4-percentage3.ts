@@ -45,13 +45,14 @@ const PATTERNS:Pattern[]=[
  {id:'p4-coins-that-can-be-made',family:'read:p4-030',from:[115720,113517],title:'Which amount can or cannot be made with a number of coins',objective:'Start with all coins of the smaller value, then add the same difference for each coin swapped, to see which totals are possible.',skillIds:['P4.S.DEC.05','P3.S.MONEY.01'],
   make:m=>{
    const v=m.variant(2),[a]=two(m.r),[s,b]=m.r.pick([[5,20],[10,50],[20,50]]),n=m.r.int(5,9),d=b-s,base=s*n,top=b*n;
-   const poss=[],imp=[];for(let c=base;c<=top;c+=5){if((c-base)%d===0)poss.push(c);else if(c%5===0)imp.push(c);}
-   const ps=m.r.shuffle(poss),is=m.r.shuffle(imp),ans=v?ps[0]:is[0],wrong=(v?is:ps).slice(0,3),listed=[...Array(n+1).keys()].map(k=>base+d*k);
+   // At least one coin of each kind, so neither all-small nor all-big totals are possible.
+   const poss=[],imp=[];for(let c=base+5;c<top;c+=5){if((c-base)%d===0)poss.push(c);else imp.push(c);}
+   const ps=m.r.shuffle(poss),is=m.r.shuffle(imp),ans=v?ps[0]:is[0],wrong=(v?is:ps).slice(0,3),listed=[...Array(n-1).keys()].map(k=>base+d*(k+1));
    const ex=v?(ans-base)/d:0;
-   return m.choose({ask:v?'Which of these amounts can be the total value of the coins?':'Which of these amounts cannot be the total value of the coins?',answer:F(ans),context:[`${a} has ${n} coins in a purse.`,`Each coin is a ${s}-cent coin or a ${b}-cent coin.`],
+   return m.choose({ask:v?'Which of these amounts can be the total value of the coins?':'Which of these amounts cannot be the total value of the coins?',answer:F(ans),context:[`${a} has ${n} coins in a purse.`,`Each coin is a ${s}-cent coin or a ${b}-cent coin. There is at least one coin of each kind.`],
     clue:'Start with all the smaller coins. Each swap for a bigger coin adds the same amount.',start:`All ${n} coins of ${s} cents make ${n} × ${s} = ${base} cents. Swapping one coin adds ${b} − ${s} = ${d} cents.`,
-    steps:[[`If all ${n} coins are ${s}-cent coins, the total is:`,`${n} × ${s} = ${base} cents`],[`Each ${s}-cent coin swapped for a ${b}-cent coin adds:`,`${b} − ${s} = ${d} cents`],['So the totals that can be made, in cents, are:',listed.join(', ')],v?[`${F(ans)} is ${ans} cents. It can be made with ${ex} swaps.`,`${base} + ${d} × ${ex} = ${ans}`]:[`${F(ans)} is ${ans} cents. It is not in the list, so it cannot be made.`,`${ans} is not in the list`]],
-    slips:[{value:F(wrong[0]),slip:v?'a total that cannot be made was chosen':'a total that can be made was chosen',say:v?`Check ${wrong[0]} cents: start from ${base} cents and add ${d} cents at a time. Do you reach it?`:`${wrong[0]} cents is in the list ${base}, ${base+d}, ${base+2*d}, and so on. Look for one that is not.`}]},wrong.map(F));
+    steps:[[`If all ${n} coins were ${s}-cent coins, the total would be:`,`${n} × ${s} = ${base} cents`],[`Each ${s}-cent coin swapped for a ${b}-cent coin adds:`,`${b} − ${s} = ${d} cents`],['There is at least one coin of each kind, so make at least 1 swap and at most '+(n-1)+'. The totals, in cents, are:',listed.join(', ')],v?[`${F(ans)} is ${ans} cents. It can be made with ${ex} swaps.`,`${base} + ${d} × ${ex} = ${ans}`]:[`${F(ans)} is ${ans} cents. It is not in the list, so it cannot be made.`,`${ans} is not in the list`]],
+    slips:[{value:F(wrong[0]),slip:v?'a total that cannot be made was chosen':'a total that can be made was chosen',say:v?`Check ${wrong[0]} cents: start from ${base} cents and add ${d} cents at a time. Do you reach it?`:`${wrong[0]} cents is in the list ${base+d}, ${base+2*d}, ${base+3*d}, and so on. Look for one that is not.`}]},wrong.map(F));
   }},
  {id:'p4-fewest-boxes-or-notes',family:'read:p4-046',from:[19049,111711],title:'The fewest boxes or notes for an exact amount',objective:'Use as many of the biggest size as still lets the rest be made exactly, then count how many pieces are used.',skillIds:['P4.S.MD.03','P3.S.MONEY.01'],
   make:m=>{
@@ -63,7 +64,7 @@ const PATTERNS:Pattern[]=[
    const context=money?[`${a} has plenty of $${A}, $${B} and $${C} notes.`,`${a} wants to pay exactly $${T}.`]:[`${thing[0].toUpperCase()+thing.slice(1)} are sold in boxes of ${A}, ${B} and ${C}.`,`${a} bought exactly ${T} ${thing}.`];
    const w=money?'$':'',left=T-na*A,piece=money?'notes':'boxes';
    const first:[string,string]=v===0?[`Try the most ${A}-${money?'dollar notes':'boxes'} first: ${f} of them. This leaves ${T-f*A}, which cannot be made from ${B}s and ${C}s. Use one fewer.`,`${f-1} × ${w}${A} = ${w}${na*A}`]:[`Use as many ${w}${A} ${piece} as you can while the rest can still be made exactly.`,`${na} × ${w}${A} = ${w}${na*A}`];
-   return m.ask({ask:money?`What is the fewest number of notes ${a} can use?`:`What is the least number of boxes ${a} could have bought?`,answer:best,unit,context,
+   return m.ask({ask:money?`What is the least number of notes ${a} can use?`:`What is the least number of boxes ${a} could have bought?`,answer:best,unit,context,
     clue:'Use the biggest size as often as you can. If what is left cannot be made, use one fewer of the biggest size.',start:`Start with the ${w}${A} ${piece}. How many can you use so that the rest can still be made exactly?`,
     steps:[first,[`${w}${left} is left. Make it with ${w}${B} and ${w}${C} ${piece}, using as few as possible.`,`${nb} × ${w}${B} + ${nc} × ${w}${C} = ${w}${nb*B+nc*C}`],['Count all the pieces used.',`${na} + ${nb} + ${nc} = ${best}`]],
     slips:[{value:Math.ceil(T/A),slip:'only the biggest size was counted',say:`The biggest size alone does not make exactly ${w}${T}. Use the smaller sizes too.`}]});
@@ -118,7 +119,7 @@ const PATTERNS:Pattern[]=[
   }},
  {id:'p4-family-package-extra-members',family:'read:p4-068',from:[48666,34720],title:'A package for a set group, then rates for extra people',objective:'Use the package price for the group it covers, then price each extra person at the extra rate, checking which day the package is sold.',skillIds:DEC,
   make:m=>{
-   const v=m.variant(3),[a]=two(m.r),aw=m.r.int(200,290)*10,ae=aw+m.r.int(20,40)*10,cw=Math.round(aw/20)*10,ce=cw+m.r.int(10,20)*10,pk=2*ae+2*ce-m.r.int(40,100)*10,ea=ae+m.r.int(10,30)*10,ec=ce+m.r.int(10,20)*10;
+   const v=m.variant(3),[a]=two(m.r),aw=m.r.int(200,290)*10,ae=aw+m.r.int(20,40)*10,cw=Math.round(aw/20)*10,ce=cw+m.r.int(10,20)*10,pk=2*ae+2*ce-m.r.int(40,100)*10,ea=ae-m.r.int(10,30)*10,ec=ce-m.r.int(5,10)*10;
    const pic=table('Entrance fees to a water park',['Ticket','Weekdays','Weekends'],[['Adult',F(aw),F(ae)],['Child',F(cw),F(ce)],['Family package (2 adults and 2 children)','Not sold',F(pk)],['Each additional adult','Not sold',F(ea)],['Each additional child','Not sold',F(ec)]]);
    if(v===1){
     const j=m.r.int(1,5),ch=2+j,paid=pk+j*ec,day=m.r.pick(['Saturday','Sunday']);
@@ -129,13 +130,13 @@ const PATTERNS:Pattern[]=[
    }
    if(v===2){
     const ad=m.r.int(2,4),ch=m.r.int(1,4),day=m.r.pick(['Monday','Wednesday','Thursday','Friday']),tot=ad*aw+ch*cw;
-    return m.ask({ask:`How much did ${a} pay in all?`,answer:tot/100,unit:'dollars',context:[`${a} took ${ad} adults and ${ch} ${ch===1?'child':'children'} to the water park on a ${day}.`],picture:pic,
+    return m.ask({ask:`How much did ${a} pay in all?`,answer:tot/100,unit:'dollars',context:[`${a} bought tickets for ${ad} adults and ${ch} ${ch===1?'child':'children'} at the water park on a ${day}.`],picture:pic,
      clue:'Look at which day it is. The package is sold only on weekends.',start:`${day} is a weekday. Use the Weekdays column.`,
      steps:[['Find the cost of the adults.',`${ad} × ${F(aw)} = ${F(ad*aw)}`],['Find the cost of the children.',`${ch} × ${F(cw)} = ${F(ch*cw)}`],['Add.',`${F(ad*aw)} + ${F(ch*cw)} = ${F(tot)}`]],
      slips:[{value:(ad*ae+ch*ce)/100,slip:'the Weekends column was used',say:`${day} is a weekday. Use the Weekdays column.`}]});
    }
    const ad=m.r.int(2,4),ch=m.r.int(2,4),[A1,ch2]=ad===2&&ch===2?[3,2]:[ad,ch],day=m.r.pick(['Saturday','Sunday']),tot=pk+(A1-2)*ea+(ch2-2)*ec;
-   return m.ask({ask:`How much did ${a} pay in all?`,answer:tot/100,unit:'dollars',context:[`${a} took ${A1} adults and ${ch2} children to the water park on a ${day}.`,'The group used the Family package and paid the additional prices for the others.'],picture:pic,
+   return m.ask({ask:`How much did ${a} pay in all?`,answer:tot/100,unit:'dollars',context:[`${a} bought tickets for ${A1} adults and ${ch2} children at the water park on a ${day}.`,'The group used the Family package and paid the additional prices for the others.'],picture:pic,
     clue:'The package covers 2 adults and 2 children. Charge the extra people at the additional prices.',start:`Find how many adults and how many children are more than the package covers.`,
     steps:[['Start with the package price.',F(pk)],...(A1>2?[[`Additional adults: ${A1} − 2 = ${A1-2}.`,`${A1-2} × ${F(ea)} = ${F((A1-2)*ea)}`] as [string,string]]:[]),...(ch2>2?[[`Additional children: ${ch2} − 2 = ${ch2-2}.`,`${ch2-2} × ${F(ec)} = ${F((ch2-2)*ec)}`] as [string,string]]:[]),['Add them all.',`Total = ${F(tot)}`]],
     slips:[{value:(A1*ae+ch2*ce)/100,slip:'the package was not used',say:'The group used the Family package. It covers 2 adults and 2 children.'},{value:(pk+A1*ea+ch2*ec)/100,slip:'the people in the package were charged again',say:'The package covers 2 adults and 2 children. Only charge the others.'}]});
@@ -184,7 +185,7 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(2),[a]=two(m.r),adult=m.r.int(60,90)*50,child=m.r.int(24,40)*50,g=m.r.pick([2,3]);
    const {A,C}=m.until(()=>({A:m.r.int(5,12),C:m.r.int(2,7)}),z=>{const f=Math.floor(z.A/g);return v?f>=z.C:f>=1&&f<z.C;});
    const free=Math.min(Math.floor(A/g),C),pay=C-free,total=A*adult+pay*child;
-   return m.ask({ask:`How much does ${a} have to pay in all?`,answer:total/100,unit:'dollars',context:[`A restaurant sells a buffet dinner. An adult pays ${F(adult)}. A child pays ${F(child)}.`,`For every ${g} adults, 1 child eats for free.`,`${a} has dinner there with ${A} adults and ${C} children.`],
+   return m.ask({ask:`How much does ${a} have to pay in all?`,answer:total/100,unit:'dollars',context:[`A restaurant sells a buffet dinner. An adult pays ${F(adult)}. A child pays ${F(child)}.`,`For every ${g} adults, 1 child eats for free.`,`${a} pays for the dinner of ${A} adults and ${C} children.`],
     clue:'Find how many children eat for free. Then charge the other children and all the adults.',start:`Find how many complete groups of ${g} there are in ${A} adults.`,
     steps:[['Find the free children.',v?`${A} ÷ ${g} = ${Math.floor(A/g)} complete groups, but there are only ${C} children, so ${C} are free`:`${A} ÷ ${g} = ${free} complete groups, so ${free} children are free`],...(pay>0?[[`Find how many children pay.`,`${C} − ${free} = ${pay}`] as [string,string],[`Find the cost of the children who pay.`,`${pay} × ${F(child)} = ${F(pay*child)}`] as [string,string]]:[]),['Find the cost of the adults.',`${A} × ${F(adult)} = ${F(A*adult)}`],['Add.',`Total = ${F(total)}`]],
     slips:[{value:(A*adult+C*child)/100,slip:'no child was free',say:`For every ${g} adults, 1 child eats free. Count the groups.`},{value:(A*adult+Math.max(0,C-Math.ceil(A/g))*child)/100,slip:'an incomplete group of adults was counted',say:`Only a complete group of ${g} adults gets a free child.`}]});

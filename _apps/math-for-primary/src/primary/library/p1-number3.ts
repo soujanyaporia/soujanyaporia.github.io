@@ -79,7 +79,7 @@ const PATTERNS:Pattern[]=[
    const L=m.until(()=>m.r.int(16,39),L=>{let top=0;for(let x=L-1;x>0;x--)if(x%g===r){top=x;break;}return top>=10&&top<L-1;});
    let top=0;for(let x=L-1;x>0;x--)if(x%g===r){top=x;break;}
    const list:number[]=[];for(let x=top;x>=r&&list.length<4;x-=g)list.unshift(x);
-   return m.ask({ask:`What is the most number of ${thing} that ${N} can have?`,answer:top,unit:thing,
+   return m.ask({ask:`What is the greatest number of ${thing} that ${N} can have?`,answer:top,unit:thing,
     context:[`${N} has fewer than ${L} ${thing}. ${N} puts them in groups of ${g}${withLeft?` and has ${r} left over`:' with none left over'}.`],
     clue:`Make a list of the numbers that fit the groups. Then pick the greatest one that is less than ${L}.`,start:withLeft?`Count in groups of ${g} and add the ${r} left over each time.`:`Count in groups of ${g}, starting from ${g}.`,
     steps:[[withLeft?`List the numbers that are some groups of ${g} and ${r} more.`:`List the numbers you say when counting in ${g}s.`,list.join(', ')],[`The next one is ${top+g}, which is not less than ${L}.`],[`The greatest one less than ${L} is ${top}.`,`${top}`]],

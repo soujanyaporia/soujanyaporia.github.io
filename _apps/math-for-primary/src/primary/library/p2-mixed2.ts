@@ -1,6 +1,6 @@
 import {define,type Pattern} from './define';
 import {figure,rect,table,type FigureItem} from './figure';
-import {NAMES,two,fraction,money} from '../core/kit';
+import {NAMES,two,money} from '../core/kit';
 
 const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const cap=(s:string)=>s[0].toUpperCase()+s.slice(1);
@@ -84,20 +84,20 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(3),[a,b]=two(m.r),food=m.r.pick(['pie','cake','pizza','loaf of bread','chocolate bar']),d=m.r.int(5,12);
    if(v===1){
     const [x,y]=m.until(()=>[m.r.int(2,d-2),m.r.int(1,d-3)],t=>t[0]>t[1]&&t[0]+t[1]<=d);
-    return m.ask({ask:`What fraction of the ${food} did ${a} eat more than ${b}?`,answer:fraction(x-y,d),context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${y}/${d} of the same ${food}.`],extra:{requireSimplified:true},
+    return m.ask({ask:`What fraction of the ${food} did ${a} eat more than ${b}?`,answer:`${x-y}/${d}`,context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${y}/${d} of the same ${food}.`],
      clue:'The parts are the same size, so take the numerators away from each other and keep the denominator.',start:`Look at the numerators ${x} and ${y}. The denominators are the same.`,
-     steps:[[`${a} ate ${x} parts and ${b} ate ${y} parts. Find the difference.`,`${x} − ${y} = ${x-y}`],['Each part is the same size.',`${fraction(x-y,d)}`]],
-     slips:[{value:fraction(x+y,d),slip:'the fractions were added',say:'To find how much more, take the smaller fraction away from the larger one.'}]});
+     steps:[[`${a} ate ${x} parts and ${b} ate ${y} parts. Find the difference.`,`${x} − ${y} = ${x-y}`],['Each part is the same size.',`${x-y}/${d}`]],
+     slips:[{value:`${x+y}/${d}`,slip:'the fractions were added',say:'To find how much more, take the smaller fraction away from the larger one.'}]});
    }
    const x=m.r.int(1,Math.floor((d-2)/2)),k=m.until(()=>m.r.int(1,d-2),t=>2*x+t<=d-1);
-   if(v===0)return m.ask({ask:`What fraction of the ${food} was left?`,answer:fraction(d-2*x-k,d),context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${k}/${d} more of the ${food} than ${a}.`],extra:{requireSimplified:true},
+   if(v===0)return m.ask({ask:`What fraction of the ${food} was left?`,answer:`${d-2*x-k}/${d}`,context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${k}/${d} more of the ${food} than ${a}.`],
     clue:'First find what fraction of the whole the second person ate. Then take both away from the whole.',start:`${b} ate ${x}/${d} and ${k}/${d} more. The whole ${food} is ${d}/${d}.`,
-    steps:[[`Find the fraction ${b} ate.`,`${x}/${d} + ${k}/${d} = ${x+k}/${d}`],['Find the fraction they ate together.',`${x}/${d} + ${x+k}/${d} = ${2*x+k}/${d}`],['Take it away from the whole.',`${d}/${d} − ${2*x+k}/${d} = ${fraction(d-2*x-k,d)}`]],
-    slips:[{value:fraction(d-x-k,d),slip:`only ${a}'s share and the extra were taken away`,say:`${b} ate ${x}/${d} plus ${k}/${d} more, which is ${x+k}/${d}. Take away ${a}'s share too.`},{value:fraction(2*x+k,d),slip:'the fraction eaten was given',say:'That is the fraction they ate. The question asks for what was left.'}]});
-   return m.ask({ask:`What fraction of the ${food} did ${b} eat?`,answer:fraction(x+k,d),context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${k}/${d} more of the same ${food} than ${a}.`],extra:{requireSimplified:true},
+    steps:[[`Find the fraction ${b} ate.`,`${x}/${d} + ${k}/${d} = ${x+k}/${d}`],['Find the fraction they ate together.',`${x}/${d} + ${x+k}/${d} = ${2*x+k}/${d}`],['Take it away from the whole.',`${d}/${d} − ${2*x+k}/${d} = ${d-2*x-k}/${d}`]],
+    slips:[{value:`${d-x-k}/${d}`,slip:`only ${a}'s share and the extra were taken away`,say:`${b} ate ${x}/${d} plus ${k}/${d} more, which is ${x+k}/${d}. Take away ${a}'s share too.`},{value:`${2*x+k}/${d}`,slip:'the fraction eaten was given',say:'That is the fraction they ate. The question asks for what was left.'}].filter(sl=>sl.value!==`${d-2*x-k}/${d}`)});
+   return m.ask({ask:`What fraction of the ${food} did ${b} eat?`,answer:`${x+k}/${d}`,context:[`${a} ate ${x}/${d} of a ${food}.`,`${b} ate ${k}/${d} more of the same ${food} than ${a}.`],
     clue:'More means add. The parts are the same size, so add the numerators.',start:`${b} ate what ${a} ate and ${k}/${d} more.`,
-    steps:[[`${b} ate ${k}/${d} more, so add ${k} to the numerator.`,`${x} + ${k} = ${x+k}`],['Keep the denominator.',`${x}/${d} + ${k}/${d} = ${fraction(x+k,d)}`]],
-    slips:[{value:fraction(k,d),slip:'only the extra was given',say:`${b} ate ${k}/${d} more than ${a}, so start from what ${a} ate.`}]});
+    steps:[[`${b} ate ${k}/${d} more, so add ${k} to the numerator.`,`${x} + ${k} = ${x+k}`],['Keep the denominator.',`${x}/${d} + ${k}/${d} = ${x+k}/${d}`]],
+    slips:[{value:`${k}/${d}`,slip:'only the extra was given',say:`${b} ate ${k}/${d} more than ${a}, so start from what ${a} ate.`}]});
   }},
 
  {id:'p2-mixed2-half-of-half',family:'read:p2-033',from:[78125],title:'Cut a piece again: what fraction of the whole?',objective:'Cut one equal part into smaller equal parts and name each small piece as a fraction of the whole.',skillIds:['P2.S.FRAC.01','P2.S.FRAC.02'],
@@ -116,11 +116,11 @@ const PATTERNS:Pattern[]=[
    const [a,b]=two(m.r),food=m.r.pick(['pizza','cake','pie','tray of brownies']),d=m.r.pick([6,8,10,12]);
    const [f,t]=m.until(()=>[m.r.int(1,3),m.r.int(3,d-2)],x=>{const br=d-x[0]-x[1];return br>=1&&x[1]-br>=2&&(x[1]-br)%2===0;});
    const br=d-f-t,g=(t-br)/2,c=m.r.pick(NAMES.filter(n=>n!==a&&n!==b));
-   return m.ask({ask:`What fraction of the ${food} should ${a} give to ${b} so that they have equal shares?`,answer:fraction(g,d),extra:{requireSimplified:true},
+   return m.ask({ask:`What fraction of the ${food} should ${a} give to ${b} so that they have equal shares?`,answer:`${g}/${d}`,
     context:[`${c} put ${f}/${d} of a ${food} aside.`,`${a} took ${t}/${d} of the ${food}. ${b} took the rest.`],
     clue:'Find what fraction each person has. Whatever one gives, the other gets, so the gap shrinks by two times that amount.',start:`Take ${c}'s ${f}/${d} and ${a}'s ${t}/${d} from the whole ${d}/${d} to find ${b}'s share.`,
-    steps:[[`Find ${b}'s share.`,`${d}/${d} − ${f}/${d} − ${t}/${d} = ${br}/${d}`],[`Find how much more ${a} has.`,`${t}/${d} − ${br}/${d} = ${t-br}/${d}`],['Giving half of the difference makes the shares equal.',`${t-br}/${d} ÷ 2 = ${fraction(g,d)}`]],
-    slips:[{value:fraction(t-br,d),slip:'the whole difference was given away',say:`If ${a} gave the whole difference, ${b} would have more. Give half of it.`},{value:fraction(br,d),slip:`${b}'s share was given`,say:`That is how much ${b} has now. Find half of the difference.`}]});
+    steps:[[`Find ${b}'s share.`,`${d}/${d} − ${f}/${d} − ${t}/${d} = ${br}/${d}`],[`Find how much more ${a} has.`,`${t}/${d} − ${br}/${d} = ${t-br}/${d}`],['Giving half of the difference makes the shares equal.',`${t-br}/${d} ÷ 2 = ${g}/${d}`]],
+    slips:[{value:`${t-br}/${d}`,slip:'the whole difference was given away',say:`If ${a} gave the whole difference, ${b} would have more. Give half of it.`},{value:`${br}/${d}`,slip:`${b}'s share was given`,say:`That is how much ${b} has now. Find half of the difference.`}].filter(sl=>sl.value!==`${g}/${d}`)});
   }},
 
  {id:'p2-mixed2-bottles-container',family:'read:p2-035',from:[38740],title:'Bottles to fill a container',objective:'Use the filled parts of a container to find the bottles for one part, then the bottles needed to fill the rest.',skillIds:['P2.S.FRAC.01','P2.S.MD.02'],
@@ -128,9 +128,9 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(3),parts=m.r.int(4,9),filled=m.r.int(2,parts-1),per=m.r.int(2,4),bottles=filled*per,liquid=m.r.pick(['orange juice','milk','apple juice','soup']),empty=parts-filled;
    const pic={type:'fraction' as const,parts,filled};
    const base={picture:pic,context:[`The container is divided into ${NUM[parts]} equal parts. The picture shows how much is filled.`,`${bottles} bottles of ${liquid} fill the shaded part.`]};
-   if(v===0)return m.ask({ask:'What fraction of the container is not filled?',answer:fraction(empty,parts),extra:{requireSimplified:true},...base,
+   if(v===0)return m.ask({ask:'What fraction of the container is not filled?',answer:`${empty}/${parts}`,...base,
     clue:'Count the parts that are not shaded.',start:`The container has ${parts} equal parts and ${filled} are shaded.`,
-    steps:[['Take the shaded parts from all the parts.',`${parts} − ${filled} = ${empty}`],['Write the empty parts over all the parts.',`${fraction(empty,parts)}`]],
+    steps:[['Take the shaded parts from all the parts.',`${parts} − ${filled} = ${empty}`],['Write the empty parts over all the parts.',`${empty}/${parts}`]],
     slips:[{value:`${filled}/${parts}`,slip:'the filled fraction was given',say:'That is the filled part. The question asks about the part that is not filled.'}]});
    if(v===1)return m.ask({ask:'How many more bottles of the same size are needed to fill the container?',answer:empty*per,unit:'bottles',...base,
     clue:'Find how many bottles fill one part. Then count the empty parts.',start:`${bottles} bottles fill ${filled} parts. Share them equally among the parts.`,
@@ -147,8 +147,8 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(3),min=m.r.pick([5,10,20,25,35,40,50,55]),ap=m.r.pick(['a.m.','p.m.']);
    if(v===0){
     const h=m.r.int(1,11);
-    return m.pair({ask:'(a) How many minutes past the hour is it? (b) How many minutes to the next hour is it?',context:[`The time is ${h}:${String(min).padStart(2,'0')} ${ap}`],
-     clue:'Minutes past is the minutes part of the time. The minutes to the next hour fill the rest of 60 minutes.',start:`The minutes part of ${h}:${String(min).padStart(2,'0')} is ${min}. One hour is 60 minutes.`,
+    return m.pair({ask:'(a) How many minutes past the hour is it? (b) How many minutes to the next hour is it?',context:[`The time is ${h}.${String(min).padStart(2,'0')} ${ap}`],
+     clue:'Minutes past is the minutes part of the time. The minutes to the next hour fill the rest of 60 minutes.',start:`The minutes part of ${h}.${String(min).padStart(2,'0')} is ${min}. One hour is 60 minutes.`,
      steps:[['The minutes part tells how many minutes past the hour.',`${min}`],['Find how many more minutes make an hour.',`60 − ${min} = ${60-min}`]]},[min,60-min],[`(a) Minutes past ${h} o'clock`,`(b) Minutes to ${h+1} o'clock`]);
    }
    if(v===1){
@@ -158,11 +158,11 @@ const PATTERNS:Pattern[]=[
      steps:[['Count the minutes past the hour.',`${min}`],['Find how many more minutes make an hour.',`60 − ${min} = ${60-min}`]]},[min,60-min],['(a) Minutes past the hour','(b) Minutes to the next hour']);
    }
    const past=m.r.pick([true,false]),h=past?m.r.int(2,11):m.r.int(3,11),shown=past?h:h-1,mm=past?min:60-min;
-   const answer=`${shown}:${String(mm).padStart(2,'0')} ${ap}`;
-   const wrong=[past?`${h}:${String(60-min).padStart(2,'0')} ${ap}`:`${h}:${String(min).padStart(2,'0')} ${ap}`,past?`${h+1}:${String(min).padStart(2,'0')} ${ap}`:`${h}:${String(60-min).padStart(2,'0')} ${ap}`,`${past?h-1:h-2}:${String(mm).padStart(2,'0')} ${ap}`];
+   const answer=`${shown}.${String(mm).padStart(2,'0')} ${ap}`;
+   const wrong=[past?`${h}.${String(60-min).padStart(2,'0')} ${ap}`:`${h}.${String(min).padStart(2,'0')} ${ap}`,past?`${h+1}.${String(min).padStart(2,'0')} ${ap}`:`${h}.${String(60-min).padStart(2,'0')} ${ap}`,`${past?h-1:h-2}.${String(mm).padStart(2,'0')} ${ap}`];
    const when=ap==='a.m.'?'in the morning':'in the afternoon';
    return m.choose({ask:'What time is this, written in figures?',answer,context:[`The bell rang at ${min} minutes ${past?'past':'to'} ${h} o'clock ${when}.`],
-    clue:past?'Past means after the hour. Write the hour, then a colon, then the minutes.':'To means before the next hour. The time is in the hour before, and the minutes are 60 minus the minutes to.',
+    clue:past?'Past means after the hour. Write the hour, then a dot, then the minutes.':'To means before the next hour. The time is in the hour before, and the minutes are 60 minus the minutes to.',
     start:past?`The hour is ${h}. The minutes past are ${min}.`:`The time is before ${h} o'clock, so the hour is ${h-1}.`,
     steps:past?[['Past means after the hour, so the hour stays the same.',`${h}`],['Write the hour, then the minutes past, then a.m. or p.m.',answer]]:[['The time is in the hour before.',`${h} − 1 = ${h-1}`],['Find the minutes past that hour.',`60 − ${min} = ${60-min}`],['Write the time.',answer]]},wrong);
   }},
@@ -176,7 +176,7 @@ const PATTERNS:Pattern[]=[
    const target=[['B',d.b],['C',d.c],['E',E]][pick] as [string,number];
    const rows:[string,number][]=[[L[0],d.a],[L[1],0],[L[2],0],[L[3],d.dd],[L[4],0]];
    return m.ask({ask:`How many circles should be drawn for ${team} ${target[0]}?`,answer:target[1],
-    context:[`The picture graph shows the number of ${thing} scored by 5 teams. Each circle stands for ${key} ${thing}.`,`Rows with no circles are not drawn yet. The total number of ${thing} scored by all 5 teams is ${total}.`,`${L[4]} scored ${d.e*key} more ${thing} than ${L[1]}. ${L[2]} scored the least number of ${thing}.`],
+    context:[`The picture graph shows the number of ${thing} scored by 5 teams. Each circle stands for ${key} ${thing}.`,`Rows with no circles are not drawn yet. Every team will have at least 1 circle. The total number of ${thing} scored by all 5 teams is ${total}.`,`${L[4]} scored ${d.e*key} more ${thing} than ${L[1]}. ${L[2]} scored the least number of ${thing}.`],
     picture:graph(`${thing} scored by 5 teams`,rows),
     clue:'Take the circles already drawn away from the total. The rest is shared by the three teams with no circles.',start:`Divide the total by ${key} to find how many circles all 5 rows have together.`,
     steps:[['Find the circles in all 5 rows.',`${total} ÷ ${key} = ${total/key}`],['Take away the circles already drawn. The rest are in the three empty rows.',`${total/key} − ${d.a} − ${d.dd} = ${total/key-d.a-d.dd}`],[`${L[4]} has ${d.e} more ${d.e===1?'circle':'circles'} than ${L[1]}. Take these away, and ${L[1]}, ${L[1]} and ${L[2]} are left.`,`${total/key-d.a-d.dd} − ${d.e} = ${total/key-d.a-d.dd-d.e}`],[`${L[2]} has the fewest circles, fewer than every other row. Try numbers that fit: only one works.`,`${L[1]} = ${d.b}, ${L[2]} = ${d.c}, ${L[4]} = ${E}`],['Read off the row asked about.',`${target[1]}`]],
@@ -248,7 +248,7 @@ const PATTERNS:Pattern[]=[
 
  {id:'p2-mixed2-unit-price-gap',family:'read:p2-024',from:[21163],title:'How much more does one cost than one?',objective:'Divide each pack price by the number of items to find the price of one, then find the difference.',skillIds:['P2.S.MD.02','P2.S.MONEY.02'],
   make:m=>{
-   const [x,y]=m.r.pick([['file','book'],['pen','ruler'],['toy car','toy ball'],['notebook','folder'],['apple pie','cookie']]);
+   const [x,y]=m.r.pick([['file','book'],['pen','ruler'],['toy car','toy ball'],['notebook','folder'],['storybook','comic book']]);
    const d=m.until(()=>({u:m.r.int(2,12),w:m.r.int(1,10),n:m.r.int(2,6),k:m.r.int(2,6)}),s=>s.u>s.w&&s.n*s.u<=60&&s.k*s.w<=60&&s.n!==s.k);
    const dear={name:x,n:d.n,u:d.u},cheap={name:y,n:d.k,u:d.w},flip=m.variant(2)===1,A=flip?cheap:dear,B=flip?dear:cheap;
    return m.ask({ask:`How much more does 1 ${dear.name} cost than 1 ${cheap.name}?`,answer:d.u-d.w,unit:'dollars',
@@ -260,8 +260,10 @@ const PATTERNS:Pattern[]=[
 
  {id:'p2-mixed2-affordable-pairs',family:'read:p2-037',from:[32228],title:'How many pairs of items can be bought?',objective:'List the pairs of different items, add their prices, and count the pairs that cost no more than the money available.',skillIds:['P2.S.MONEY.02','P2.S.AS.01'],
   make:m=>{
-   const who=m.r.pick(NAMES),n=m.r.pick([4,5]),pool=m.r.shuffle(['sofa','table','lamp','chair','shelf','cupboard','bed','desk']).slice(0,n);
-   const d=m.until(()=>({p:pool.map(()=>m.r.int(4,38)*5),b:m.r.int(10,28)*5}),s=>{if(new Set(s.p).size<n)return false;let c=0,tot=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){tot++;if(s.p[i]+s.p[j]<=s.b)c++;}return c>=2&&c<=tot-2;});
+   // Cheaper kinds of furniture get the lower prices.
+   const ORDER=['lamp','chair','shelf','desk','table','cupboard','bed','sofa'],who=m.r.pick(NAMES),n=m.r.pick([4,5]),kinds=m.r.shuffle([...ORDER]).slice(0,n).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+   const d=m.until(()=>({p:kinds.map(()=>m.r.int(4,38)*5),b:m.r.int(10,28)*5}),s=>{if(new Set(s.p).size<n)return false;let c=0,tot=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){tot++;if(s.p[i]+s.p[j]<=s.b)c++;}return c>=2&&c<=tot-2;});
+   const sorted=[...d.p].sort((a,b)=>a-b),pool=d.p.map(p=>kinds[sorted.indexOf(p)]);
    let count=0;const fits:string[]=[],all:string[]=[];
    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const sum=d.p[i]+d.p[j];all.push(`${pool[i]} and ${pool[j]}: ${d.p[i]} + ${d.p[j]} = ${sum}`);if(sum<=d.b){count++;fits.push(`${pool[i]} and ${pool[j]}`);}}
    return m.ask({ask:`In how many different ways can ${who} choose 2 different items to buy?`,answer:count,unit:'ways',

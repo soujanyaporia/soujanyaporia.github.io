@@ -125,7 +125,7 @@ const PATTERNS:Pattern[]=[
   make:m=>{
    const v=m.variant(4),it=m.r.pick([{s:'vase',p:'vases',i:'flowers'},{s:'box',p:'boxes',i:'pens'},{s:'bag',p:'bags',i:'apples'},{s:'basket',p:'baskets',i:'oranges'},{s:'tray',p:'trays',i:'eggs'},{s:'plate',p:'plates',i:'cookies'}]);
    const a=m.r.int(2,5),b=m.r.int(a+1,6),n=m.r.int(3,9),k=v>=2?m.r.int(1,3):0,T=a*n+b*(n+k);
-   const ctx=[`Each red ${it.s} has ${a} ${it.i}. Each blue ${it.s} has ${b} ${it.i}.`,k?`There are ${k} more blue ${k===1?it.s:it.p} than red ${it.p}.`:`There are the same number of red ${it.p} and blue ${it.p}.`,`There are ${T} ${it.i} in all.`];
+   const ctx=[`Each red ${it.s} has ${a} ${it.i}. Each blue ${it.s} has ${b} ${it.i}.`,k?`There ${k===1?'is':'are'} ${k} more blue ${k===1?it.s:it.p} than red ${it.p}.`:`There are the same number of red ${it.p} and blue ${it.p}.`,`There are ${T} ${it.i} in all.`];
    const steps:[string,string][]=k?[[`The ${cnt(k,'extra blue '+it.s,'extra blue '+it.p)} hold ${it.i} that are not in a pair.`,`${k} × ${b} = ${k*b}`],['Take them away from the total.',`${T} − ${k*b} = ${T-k*b}`],[`The rest is made of pairs. Each pair holds ${a} + ${b} = ${a+b} ${it.i}. Divide.`,`${T-k*b} ÷ ${a+b} = ${n}`]]:[[`Think of one red and one blue ${it.s} as a pair. Add what they hold.`,`${a} + ${b} = ${a+b}`],['Find how many pairs make the total.',`${T} ÷ ${a+b} = ${n}`]];
    const red=v===0||v===2,ans=v===1?b*n:red?n:n+k;
    const ask=v===1?`How many ${it.i} are in the blue ${it.p}?`:red?`How many red ${it.p} are there?`:`How many blue ${it.p} are there?`;
@@ -156,7 +156,7 @@ const PATTERNS:Pattern[]=[
  {id:'p2-times-as-long-picture',family:'read:p2-010',from:[38444,14877],title:'How many times as long from a picture',objective:'Read two lengths from a ruler or two heights from stacked squares, then divide to find how many times as much one is as the other.',skillIds:['P2.S.MD.01','P2.S.MEASURE.01'],
   make:m=>{
    if(m.variant(2)===0){
-    const r=m.r.pick([2,3,4,5]),s=m.until(()=>m.r.int(1,7),x=>x*r<=12),L=s*r,[n1,n2]=m.r.shuffle(['pencil','ribbon','crayon','straw','eraser','key','stick','spoon']).slice(0,2);
+    const r=m.r.pick([2,3,4,5]),s=m.until(()=>m.r.int(1,7),x=>x*r<=12),L=s*r,[n1,n2]=m.r.shuffle(['ribbon','straw','stick','string','paper strip','rope']).slice(0,2);
     const swap=m.r.int(0,1)===1,rows=swap?[[n2,s],[n1,L]]:[[n1,L],[n2,s]];
     const items:FigureItem[]=[{k:'line',p:[[0,0],[12.4,0]]}];
     for(let i=0;i<=12;i++)items.push({k:'line',p:[[i,0],[i,0.5]]},{k:'text',at:[i,-0.9],t:String(i)});
@@ -170,8 +170,8 @@ const PATTERNS:Pattern[]=[
    for(let j=0;j<s*r;j++)items.push({k:'poly',p:rect(0,j,1,1),fill:'a'});
    for(let j=0;j<s;j++)items.push({k:'poly',p:rect(3,j,1,1),fill:'b'});
    items.push({k:'text',at:[0.5,-0.8],t:`Tower ${A}`},{k:'text',at:[3.5,-0.8],t:`Tower ${B}`});
-   return m.ask({ask:`Tower ${A} is how many times as tall as Tower ${B}?`,context:['Every square is the same size.'],picture:figure(`Two towers of equal squares. Tower ${A} has ${s*r} squares. Tower ${B} has ${s} squares.`,items),answer:r,unit:'times',
-    clue:'Count the squares in each tower. Divide the taller count by the shorter count.',start:`Tower ${A} has ${s*r} squares. Tower ${B} has ${s} squares.`,
+   return m.ask({ask:`Tower ${A} is how many times as tall as Tower ${B}?`,context:['Every square is the same size.'],picture:figure(`Two towers of equal squares. Tower ${A} has ${s*r} squares. Tower ${B} has ${s} ${s===1?'square':'squares'}.`,items),answer:r,unit:'times',
+    clue:'Count the squares in each tower. Divide the taller count by the shorter count.',start:`Tower ${A} has ${s*r} squares. Tower ${B} has ${s} ${s===1?'square':'squares'}.`,
     steps:[[`Count the squares in Tower ${A}.`,`${s*r}`],[`Count the squares in Tower ${B}.`,`${s}`],['Divide the first by the second.',`${s*r} ÷ ${s} = ${r}`]],slips:[{value:s*r-s,slip:'the numbers of squares were subtracted',say:'"Times as tall" asks how many of the short tower fit into the tall one. Divide.'}]});
   }},
 
@@ -316,7 +316,7 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(2),n=m.r.pick([3,4,5,10]),have=m.until(()=>m.r.int(11,59),x=>x%n!==0),need=n-have%n,[P]=two(m.r);
    if(v===0){
     const it=m.r.pick(['stickers','cards','marbles','beads','stamps']);
-    return m.ask({ask:`What is the smallest number of more ${it} ${P} needs so each friend can be given the same number?`,context:[`${P} has ${have} ${it} to give to ${n} friends.`,`${P} wants to give the same number to each friend, with none left over.`],answer:need,
+    return m.ask({ask:`What is the smallest number of extra ${it} ${P} needs so that each friend gets the same number?`,context:[`${P} has ${have} ${it} to give to ${n} friends.`,`${P} wants to give the same number to each friend, with none left over.`],answer:need,
      clue:`The total must be in the ${n} times table. Find the next number in the table after the one you have.`,start:`Count up in ${n}s until you pass ${have}.`,
      steps:[[`Find the first number in the ${n} times table that is bigger than ${have}.`,`${have+need}`],['Take away the number she has.',`${have+need} − ${have} = ${need}`]],slips:[{value:have%n,slip:'the number left over was given',say:`That is the number left over now. Find how many more make a full group of ${n}.`},{value:n,slip:'a whole group was added',say:`You do not need a whole group of ${n}. Only enough to fill the last group.`}]});
    }

@@ -1,11 +1,12 @@
 """Audit the deployed HTML graph, not just the page generator's data structures."""
 import json
+import os
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1] / 'dist'
+ROOT = Path(__file__).resolve().parents[1] / os.environ.get('SEO_DIST', 'dist')
 BASE = 'https://soujanyaporia.github.io/singapore-primary-maths/'
 BASE_PATH = urlsplit(BASE).path
 

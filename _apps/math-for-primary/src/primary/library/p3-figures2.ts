@@ -39,7 +39,7 @@ const PATTERNS:Pattern[]=[
      clue:'Add one whole group, find how many whole groups there are, then deal with the numbers left over.',start:`Add the numbers in one group: ${block.join(' + ')}.`,
      steps:[['Add the numbers in one group.',`${block.join(' + ')} = ${S}`],['Find the number of whole groups and the numbers left over.',`${N} ÷ ${L} = ${q} remainder ${rem}`],['Add all the whole groups.',`${q} × ${S} = ${q*S}`],
       ...(rem?[['Add the numbers left over at the start of the next group.',`${pre.join(' + ')} = ${p}`] as [string,string]]:[]),['Add them together.',`${q*S} + ${p} = ${q*S+p}`]],
-     slips:[{value:q*S,slip:'the numbers left over were not added',say:`There are ${rem} more numbers after the whole groups. Add them too.`},{value:(q+1)*S,slip:'the last group was counted whole',say:'The last group is not complete. Add only the numbers that are there.'}].filter(()=>rem>0)});
+     slips:[{value:q*S,slip:'the numbers left over were not added',say:`There ${rem===1?'is 1 more number':`are ${rem} more numbers`} after the whole groups. Add ${rem===1?'it':'them'} too.`},{value:(q+1)*S,slip:'the last group was counted whole',say:'The last group is not complete. Add only the numbers that are there.'}].filter(()=>rem>0)});
    }
    if(v===4){
     const L=m.r.int(4,5),block='ABCDE'.split('').slice(0,L),hole=m.r.int(L+1,2*L-2),seq=range(3*L).map(i=>block[i%L]),ans=seq[hole],shown=seq.map((x,i)=>i===hole?'☐':x);
@@ -91,9 +91,10 @@ const PATTERNS:Pattern[]=[
   }},
  {id:'p3-doubling-days',family:'read:p3-008',from:[55992,90392],title:'Amounts that double each day or week',objective:'Double the amount each period to find one period, a running total, or the period when a total is reached.',skillIds:[MD3,AS],
   make:m=>{
-   const v=m.variant(4),[who]=two(m.r),a=m.r.pick([1,2,3,5]),n=m.r.int(4,7),amt=(k:number)=>a*2**(k-1),tot=(k:number)=>a*(2**k-1);
-   const per=v%2===0?'week':'day',perPl=per+'s';
-   if(v===0)return m.ask({ask:`How much does ${who} save in the ${ord(n)} ${per}?`,answer:amt(n),unit:'dollars',context:[`${who} saves $${a} in the 1st ${per}. In each ${per} after that, ${who} saves twice as much as in the ${per} before.`],
+   // A child saves at most $64 in one day or week.
+   const v=m.variant(4),[who]=two(m.r),[a,n]=m.until(()=>[m.r.pick([1,2,3,5]),m.r.int(4,7)],([a,n])=>a*2**(n-1)<=64),amt=(k:number)=>a*2**(k-1),tot=(k:number)=>a*(2**k-1);
+   const per=v%2===0?'week':'day',perPl=per+'s',at=per==='day'?'on':'in';
+   if(v===0)return m.ask({ask:`How much does ${who} save in the ${ord(n)} ${per}?`,answer:amt(n),unit:'dollars',context:[`${who} saves $${a} ${at} the 1st ${per}. ${at==='on'?'On':'In'} each ${per} after that, ${who} saves twice as much as ${at} the ${per} before.`],
     clue:'Double the amount each time, starting from the 1st one.',start:`The 1st ${per} is $${a}. The 2nd ${per} is 2 × $${a}.`,
     steps:range(n).map(i=>[i===0?`The 1st ${per}.`:`Double the ${ord(i)} ${per}.`,i===0?`$${a}`:`${amt(i)} × 2 = ${amt(i+1)}`] as [string,string]),
     slips:[{value:a*n,slip:'the same amount was added each time',say:'The amount doubles each time. It does not go up by the same amount.'},{value:amt(n-1),slip:'one doubling too few',say:`Keep doubling until you reach the ${ord(n)} ${per}.`}]});
@@ -110,7 +111,7 @@ const PATTERNS:Pattern[]=[
     clue:'Find the amount for each day by doubling, then add them all.',start:`The 1st day is $${a}. The 2nd day is $${2*a}.`,
     steps:[['Find the amount each day by doubling.',range(n).map(i=>amt(i+1)).join(', ')],['Add the amounts.',`${range(n).map(i=>amt(i+1)).join(' + ')} = ${tot(n)}`]],
     slips:[{value:amt(n),slip:'only the last day was given',say:`That is the amount on the ${ord(n)} day only. Add all ${n} days.`}]});
-   return m.ask({ask:`How many ${perPl} does ${who} take to save $${tot(n)} in total?`,answer:n,unit:perPl,context:[`${who} saves $${a} in the 1st ${per}. In each ${per} after that, ${who} saves twice as much as in the ${per} before.`],
+   return m.ask({ask:`How many ${perPl} does ${who} take to save $${tot(n)} in total?`,answer:n,unit:perPl,context:[`${who} saves $${a} ${at} the 1st ${per}. ${at==='on'?'On':'In'} each ${per} after that, ${who} saves twice as much as ${at} the ${per} before.`],
     clue:`Write the amount for each ${per} and keep adding until the total reaches the target.`,start:`After 1 ${per}, the total is $${a}. Work out the amount for the 2nd ${per} and add it on.`,
     steps:[['Find the total after each period.',range(n).map(i=>`$${tot(i+1)}`).join(', ')],[`The total is $${tot(n)} after ${n} ${perPl}.`,`${n} ${perPl}`]],
     slips:[{value:amt(n),slip:'the amount for one period was given',say:'That is the money saved in one period. Count the periods needed for the total.'},{value:n-1,slip:'one period too few',say:'Check that the total reaches the target exactly.'}]});

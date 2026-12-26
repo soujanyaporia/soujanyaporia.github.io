@@ -14,11 +14,12 @@ const checks:Record<string,Check>={
  },
  'p4-bonus-per-complete-block':q=>{
   const [r,B,g]=nums(words(q)),pay=(n:number)=>{let t=0,sets=0;for(let i=1;i<=n;i++){t+=cents(r);if(i%g===0){sets++;t+=cents(B);}}void sets;return t;};
-  if(/\(a\)/.test(q.prompt)){const [,E]=nums(q.prompt),n=only(range(2000).filter(n=>pay(n)===cents(E)));return JSON.stringify([String(pay(g)/100),String(n)]);}
+  // Running totals for 0…2000 items, built one item at a time (the same simulation, without starting again for each count).
+  if(/\(a\)/.test(q.prompt)){const [,E]=nums(q.prompt),run:number[]=[0];for(let i=1;i<=2000;i++)run.push(run[i-1]+cents(r)+(i%g===0?cents(B):0));const n=only(range(2000).filter(n=>run[n]===cents(E)));return JSON.stringify([String(pay(g)/100),String(n)]);}
   return pay(nums(q.prompt)[0])/100;
  },
  'p4-coins-that-can-be-made':q=>{
-  const [n,s,b]=nums(words(q)),ok=(o:string)=>range(n).some(k=>(n-k)*s+k*b===cents(nums(o)[0])),can=/can be/.test(q.prompt)&&!/cannot/.test(q.prompt);
+  const [n,s,b]=nums(words(q)),ok=(o:string)=>range(n).some(k=>k>0&&k<n&&(n-k)*s+k*b===cents(nums(o)[0])),can=/can be/.test(q.prompt)&&!/cannot/.test(q.prompt);
   return only((q.choices??[]).filter(o=>ok(o)===can));
  },
  'p4-fewest-boxes-or-notes':q=>{

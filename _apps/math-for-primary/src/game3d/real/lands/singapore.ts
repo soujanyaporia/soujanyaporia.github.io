@@ -1,14 +1,15 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {car,merlion,pal} from '../cast';
+import {merlion} from '../cast';
 import {fuse,glass,gloss,matt,mesh,paint,rng,steel,tube,v3} from '../kit';
-import {bumboat,flyer,helix,hotel,lotus,skyline,superTree} from '../landmarks';
+import {bumboat,flyer,helix,lotus,skyline,superTree} from '../landmarks';
+import {sands} from '../../../explore/sands';
 import type {Place} from '../place';
 import type {World} from '../world';
 
 function build(w:World){
-  // The hotel’s long side runs along the road; its straight side faces the bay.
-  w.stand(hotel(),.345,27,0,.7);w.stand(skyline(4,13,[24,92]),.185,52);w.stand(skyline(11,10,[20,80]),.2,92,0,1.12);w.stand(skyline(23,7,[16,60]),.42,96,0,.9);
+  // The hotel of the open world (explore/sands.ts), smaller: its long side runs along the road, its straight side faces the bay.
+  w.stand(sands(),.345,30,-Math.PI/2,.42);w.stand(skyline(4,13,[24,92]),.185,52);w.stand(skyline(11,10,[20,80]),.2,92,0,1.12);w.stand(skyline(23,7,[16,60]),.42,96,0,.9);
   // Two round islands in the bay carry the museum and the Merlion.
   w.isle(.445,-22,11.5);w.stand(lotus(),.445,-22,0,.86,.2);
   w.isle(.045,-13,5);const m=w.stand(merlion(),.045,-13,-Math.PI/2-.9,1.15,.7);const base=mesh(new T.CylinderGeometry(2,2.3,.9,40),matt('#e7e3d8',.7),0,-.4,-.3);m.add(base);jet(w,m);
@@ -40,5 +41,5 @@ export const singapore:Place={
  tints:{trumpet:{from:'CommonTree_5',dark:[.55,.16,.3],light:[1,.62,.74]}},
  plants:{water:['palm',.5,3],shade:[['CommonTree_1','CommonTree_3','trumpet'],.72],groves:['TwistedTree_1','TwistedTree_3','CommonTree_1','CommonTree_3','CommonTree_5','palm','trumpet'],belt:['CommonTree_3','CommonTree_5'],beds:[['Bush_Common',.7,.5],['Bush_Common_Flowers',.8,1],['Fern_1',.24,.5],['Plant_1_Big',.42,.4],['Flower_3_Group',.62,1],['Flower_4_Group',.58,1],['Grass_Common_Short',.75,1.4]]},
  free:(t,o,r)=>!((t>.27&&t<.415&&o>7.5&&o<50)||(t>.11&&t<.245&&o>30)||(t>.58&&t<.66&&o>12&&o<46)||(t>.82&&t<.98&&o>7.5&&o<21)||(t>.68&&t<.81&&o>13&&o<35&&r()<.8)),
- isles:[[.445,-22,9.6],[.045,-13,3.4]],build,ride:()=>car('otter'),pal:pal('otter'),
+ isles:[[.445,-22,9.6],[.045,-13,3.4]],build,
 };

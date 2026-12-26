@@ -140,7 +140,7 @@ dubai|camels|Camel Camp|🐪|24
 dubai|ring|Museum of Tomorrow|💫|20
 dubai|souk|Spice Market|🧂|18
 dubai|oasis|The Oasis|🌴|22
-dubai|fort|Old Fort|🏯|20
+dubai|fort|Old Fort|🏰|20
 dubai|racing|Race Track|🏁|32
 alps|church|Village Church|⛪|18
 alps|cows|Cow Meadow|🐄|26
@@ -211,7 +211,7 @@ volcano|helipad|Rescue Helicopter|🚁|16
 volcano|fossils|Fossil Field|🦴|18
 volcano|dragon2|Dragon’s Rock|🐲|18
 bali|seatemple|Sea Temple|🛕|28
-bali|heaven|Heaven’s Gate|⛩️|20
+bali|heaven|Heaven’s Gate|☁️|20
 bali|terraces|Rice Terraces|🌾|32
 bali|thousand|Temple of a Thousand Steps|🗿|32
 bali|kampung|Bamboo Village|🎋|24

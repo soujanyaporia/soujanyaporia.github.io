@@ -4,6 +4,8 @@ import {relief,surface} from './surfaces';
 
 /** What landmarks are made of. Everything polished mirrors the street around the child. */
 export const POLISHED:{set:Set<T.MeshStandardMaterial>|null}={set:null};
+/** The land around the place that is being built: its own meadow takes the same green. */
+export const HERE={soil:new T.Color('#86ba4c')};
 export const polish=<M extends T.MeshStandardMaterial>(m:M)=>{POLISHED.set?.add(m);return m;};
 const HASH='float hb(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}';
 /** Glass walls with a furnished room behind every pane: curtains, a bed, lamps, some still awake at night. The texture measures are metres. */
@@ -16,7 +18,7 @@ vec3 within(vec2 at,vec3 d,out float light){vec2 cell=vec2(${f(o.wide)},${f(o.hi
  else if(k==far.y)c=d.y>0.?vec3(.84,.82,.78):mix(vec3(.42,.3,.2),vec3(.5,.46,.42),step(.5,q2));else c=wall*.55;
  ${o.office?'':`{/* The bed stands in the room. */float u=(${f(deep*.45)})/max(.02,d.z);vec3 b=vec3(p,0.)+d*u;if(u<k&&b.y<.62&&abs(b.x-cell.x*.5)<.95&&b.y>.1)c=mix(vec3(.86,.84,.8),vec3(.5,.42,.36),step(b.y,.3));}`}
  float lamp=exp(-dot(h-vec3(cell.x*.16,.95,${f(deep*.9)}),h-vec3(cell.x*.16,.95,${f(deep*.9)}))*1.6)+exp(-dot(h-vec3(cell.x*.84,.95,${f(deep*.9)}),h-vec3(cell.x*.84,.95,${f(deep*.9)}))*1.6);${o.office?'lamp=step(k,far.y+.001)*step(0.,d.y)*step(.35,fract(h.z*.6))*step(abs(fract(h.x*.9)-.5),.22);':''}
- c*=mix(vec3(.2)+lamp*.8,vec3(1.,.86,.66)*(.5+lamp*2.4),light*(1.-uDay))*mix(1.,.55,h.z/${f(deep)});c*=mix(1.,1.7,uDay*(1.-smoothstep(0.,3.,h.z)));
+ c*=mix(vec3(.2)+lamp*.8*mix(1.,light,1.-uDay),vec3(1.,.86,.66)*(.5+lamp*2.4),light*(1.-uDay))*mix(1.,.55,h.z/${f(deep)});c*=mix(1.,1.7,uDay*(1.-smoothstep(0.,3.,h.z)));
  // Sheer curtains and heavy ones, each pulled as far as the guest likes.
  vec2 g=p/cell;float open=.12+.8*q2,cloth=max(step(g.x,.5-open*.5),step(.5+open*.5,g.x)),fold=.8+.2*sin(at.x*26.);vec3 cur=mix(vec3(.86,.83,.77),vec3(.52,.42,.36),step(.8,q))*fold;c=mix(c,cur*mix(vec3(.1,.11,.14)+vec3(.62,.5,.34)*light,vec3(.62),uDay),cloth*.9);return c;}`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
  {vec3 ray=normalize(vSpot-cameraPosition),n=normalize(vSide);float face=clamp(-dot(ray,n),0.,1.),near=1.-smoothstep(150.,330.,distance(vSpot,cameraPosition)),mirror=mix(.16,1.,pow(1.-face,2.4));vec3 d=vec3(dot(ray,vAlong),ray.y,max(.02,-dot(ray,n)));float light;vec3 c=within(vAt,d,light);vec3 flat_=mix(vec3(.05,.06,.08),vec3(.7,.55,.36),light*(1.-uDay))*mix(1.,.5,uDay);
@@ -30,4 +32,4 @@ const tiled=(t:T.Texture|null|undefined,n:number)=>{if(!t)return null;const c=t.
 /** Photographed stone, wood or paving, laid in metres. */
 export const laid=(what:Parameters<typeof surface>[0],size:number,color='#ffffff',rough=.85)=>{let r:T.Texture|null=null;try{r=tiled(relief(what as Parameters<typeof relief>[0]),size);}catch{/* Smooth. */}return new T.MeshStandardMaterial({color,map:tiled(surface(what),size),normalMap:r,roughness:rough});};
 /** Something that shines at night and is merely bright by day. */
-export function shining(color:string,night=3,day=.25){const m=new T.MeshStandardMaterial({color:'#e9ecee',emissive:color,emissiveIntensity:1,roughness:.4});m.onBeforeCompile=s=>{s.uniforms.uDay=DAY;s.fragmentShader='uniform float uDay;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance*=mix(${night.toFixed(2)},${day.toFixed(2)},uDay);`);};m.customProgramCacheKey=()=>`shining${night}${day}`;return m;}
+export function shining(color:string,night=3,day=.25){/* A lamp should look bright, not burn a white hole into the picture: strong ones are held back. */night=night>1.6?1.6+(night-1.6)*.36:night;const m=new T.MeshStandardMaterial({color:'#e9ecee',emissive:color,emissiveIntensity:1,roughness:.4});m.onBeforeCompile=s=>{s.uniforms.uDay=DAY;s.fragmentShader='uniform float uDay;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance*=mix(${night.toFixed(2)},${day.toFixed(2)},uDay);`);};m.customProgramCacheKey=()=>`shining${night}${day}`;return m;}

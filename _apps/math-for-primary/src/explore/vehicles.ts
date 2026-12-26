@@ -54,6 +54,8 @@ function cape(l:[number,number,number,number][],ink:string){const N=22,M=30,p:nu
 /** Puts the clothes on an animal. */
 export function dress(o:T.Object3D,wear:Outfit){for(const slot of ['hat','face','back'] as const){const w=wearById(wear[slot]);if(w&&slot==='hat'){const h=hat(w.id,.42);h.position.set(0,2,.02);o.add(h);}else if(w)o.add(mesh(draw(w.look).geometry(),new T.MeshStandardMaterial({vertexColors:true,roughness:.55})));}}
 /** The child's animal on its own two feet. */
+/** Astride a big bird, leaning forward and holding on, as on a fast motorbike; dressed as always. The hips are at the origin. */
+export function astride(wear:Outfit,me:Figure|null):T.Group|null{const who=me?.on?.('superbike')??me;if(!who)return null;clothe(who,wear);if('pose' in who)(who as {pose:(p:number,s:number)=>void}).pose(0,0);const g=new T.Group();who.group.position.set(0,-.86,.12);g.add(who.group);return g;}
 export function walker(who:DriverId,wear:Outfit,me:Figure|null=null):Ride{if(me){clothe(me,wear);return {group:me.group,wheels:[],heads:[],act:me.act};}const g=new T.Group(),p=pet(who);dress(p,wear);g.add(p);return {group:g,wheels:[],heads:[]};}
 function bare(id:string,who:DriverId,color:string):Ride{
  if(isTwo(id))return twoWheels(id,who,color);if(isReal(id))return realCar(id,who,color);if(SHAPES[id])return supercar(id,who,color);const n=NOTES[id];

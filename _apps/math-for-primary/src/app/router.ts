@@ -50,7 +50,7 @@ export function parseRoute(hash: string): Route {
     case 'papers':{
       const path=/^p([1-6])([sf])$/.exec(parts[1]??'');
       if(!path||path[2]==='f'&&Number(path[1])<5)return {name:'papers'};
-      return {name:'papers',level:Number(path[1]),track:path[2]==='f'?'foundation':'standard',topic:/^[A-Z]+$/.test(parts[2]??'')?parts[2]:'mixed'};
+      return {name:'papers',level:Number(path[1]),track:path[2]==='f'?'foundation':'standard',/** Without a topic the screen offers whole school-style papers. */topic:!parts[2]?undefined:/^[A-Z]+$/.test(parts[2])?parts[2]:'mixed'};
     }
     case 'activity': return parts[1]?{name:'activity',id:parts[1]}:{name:'home'};
     case 'about': case 'privacy': return parts[1]?{name:'about',section:parts[1]}:{name:'about'};
@@ -94,7 +94,7 @@ export function href(route: Route): string {
     case 'home':
       return '#/';
     case 'activity': return `#/activity/${encodeURIComponent(route.id)}`;
-    case 'papers': return route.level?`#/papers/p${route.level}${route.track==='foundation'?'f':'s'}/${encodeURIComponent(route.topic??'mixed')}`:'#/papers';
+    case 'papers': return route.level?`#/papers/p${route.level}${route.track==='foundation'?'f':'s'}${route.topic?`/${encodeURIComponent(route.topic)}`:''}`:'#/papers';
     case 'about': return route.section ? `#/about/${encodeURIComponent(route.section)}` : '#/about';
     case 'teach': return route.id ? `#/teach/${encodeURIComponent(route.id)}${route.mode && route.mode !== 'learn' ? '/' + route.mode : ''}` : '#/teach';
     case 'guide': return `#/guide/${encodeURIComponent(route.id)}`;

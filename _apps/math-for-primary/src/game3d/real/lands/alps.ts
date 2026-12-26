@@ -1,7 +1,5 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import {cow} from '../beasts';
-import {car,pal} from '../cast';
 import {glass,gloss,many,matt,mesh,paint,put,rng,steel,tube,v3} from '../kit';
 import type {Place} from '../place';
 import {group,mountains} from '../town';
@@ -38,7 +36,6 @@ function build(w:World){
  mountains(w,{seed:5,base:92,peaks:[[.27,215,175],[.36,178,150],[.17,165,140],[.5,150,130],[.05,120,120],[.72,118,130]],low:'#5c8f45',rock:'#8b8d95',snow:'#ffffff',snowline:50});
  const make=chalets();for(let i=0;i<13;i++)w.stand(make(i),.815+i*.0142,18.5+(i%3)*1.2,-Math.PI/2+(i%2?.06:-.05),1.02);for(const [t,o,q,k] of [[.02,24,.3,2],[.05,20,-.2,5],[.085,27,.1,1],[.2,30,.3,4],[.6,28,-.2,7],[.655,24,.2,3],[.86,37,.1,6],[.9,39,0,9],[.94,36,-.2,8]])w.stand(make(k),t,o,-Math.PI/2+q,1.02,.25);
  w.stand(church(),.135,25,-Math.PI/2-.25,1.05,.2);cableCar(w);railway(w);
- const r=rng(4);for(let i=0;i<15;i++){const m=i<10;w.stand(cow(w.wind,i),m?.68+r()*.12:.09+r()*.13,16+r()*13,r()*6.28,.95,.22);}
  // Fences round the pasture.
  const posts:T.Matrix4[]=[],wood=matt('#94714c',.9);for(let i=0;i<=70;i++){const p=w.point((.67+i*.002)*w.end,13.6,.25);posts.push(put(p.x,p.y,p.z));}w.scene.add(many(new T.CylinderGeometry(.09,.1,1.5,8).translate(0,.55,0),wood,posts));for(const y of [.62,1.08])w.scene.add(tube(Array.from({length:71},(_,i)=>w.point((.67+i*.002)*w.end,13.6,.2+y)),.055,wood,200,6));
  for(let i=0;i<3;i++){const b=group(mesh(new T.SphereGeometry(1,24,14,0,6.283,Math.PI/2,Math.PI/2).scale(.8,.55,2),gloss(['#b5302a','#2c5f8c','#e0a63a'][i]),0,.4,0),mesh(new T.CylinderGeometry(.8,.8,.05,30).scale(1,1,2.5),matt('#c99a62',.7),0,.36,0));b.scale.setScalar(1.3);w.sail(b,i);}
@@ -48,5 +45,5 @@ export const alps:Place={
  tints:{larch:{from:'CommonTree_3',dark:[.3,.36,.05],light:[.72,.74,.18]}},
  plants:{shade:[['Pine_2','CommonTree_1','Pine_5'],.7],groves:['Pine_2','Pine_4','Pine_5','Pine_4','larch','CommonTree_3'],groveCount:46,belt:['Pine_4','Pine_5','Pine_2'],beltCount:400,beds:[['Flower_3_Group',.62,1],['Flower_4_Group',.6,1],['Bush_Common_Flowers',.7,.7],['Grass_Common_Tall',.6,1],['Fern_1',.2,.4],['Flower_3_Group',.7,1]],grass:1.2},
  free:(t,o,r)=>!((o>8.8&&o<13.2)||(t>.805&&t<.995&&o<31)||(t>.66&&t<.815&&o>13&&o<33&&r()<.9)||(t>.08&&t<.24&&o>13&&o<34&&r()<.8)||(t>.43&&t<.475&&o<34)||(t>=0&&t<.075&&o>14&&o<31)||(t>.58&&t<.67&&o>18&&o<34)),
- build,ride:()=>car('fox','#d02c26','rack'),pal:pal('fox'),
+ build,
 };

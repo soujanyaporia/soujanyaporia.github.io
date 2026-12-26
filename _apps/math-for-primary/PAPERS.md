@@ -69,3 +69,16 @@ have one possible answer from what is shown. Use Singapore words and units (cm²
 The check file: `checks[id] = q => answer`. `q` is only what the pupil sees. Read the numbers from the words, table or
 drawing (`nums`, `angleOf`) and solve by another method: count, try every value, simulate. Do not import the question file
 or repeat its formula. Throw if there is more than one answer.
+
+## Moving demonstrations
+
+Every question has one. Nothing is filmed: `src/demo/` reads the question's own `steps` and draws them with the pupil's numbers.
+
+- `maths.ts` reads each equation and picks a picture (bars joining, equal groups, sharing, area, angles, per cent, clock and so on).
+  It draws only when the arithmetic is true. Anything else is shown as words.
+- `scenes.ts` turns the steps into screens. `Models.tsx` draws them. `DemoPlayer.tsx` plays them. `DemoCard.tsx` holds the buttons.
+- `similar.ts` finds another question of the same kind, for “Watch one like this” before a pupil answers.
+- To help it, write each step as one short sentence and one complete equation: `['Find 1 unit.', '42 ÷ 2 = 21']`. Keep numbers out of
+  the sentence, because a sentence with changing numbers cannot have a recorded voice.
+- After adding question types, record the new sentences (free, on this Mac): `node scripts/plan-demo-voices.mjs`, then
+  `.tools/natural-voice/bin/python scripts/record-demo-voices.py`, then the same command with `--publish`.

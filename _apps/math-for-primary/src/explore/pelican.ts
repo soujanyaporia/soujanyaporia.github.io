@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {paint} from '../game3d/real/kit';
-import {CRANKS,TWO,type Figure,type Rider,type Two} from './people';
+import {CRANKS,TWO,type Figure,type Rider,type Two} from './two';
 
 /**
  * A great white pelican, made only of code: a body drawn as one smooth tube along the spine, several hundred single feathers laid

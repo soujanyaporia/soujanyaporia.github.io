@@ -8,7 +8,7 @@ import {correctAnswer,type Question} from '../primary/generate';
 import {responseReady} from '../primary/answerFormat';
 import {showQuestionPicture} from '../primary/answerDisplay';
 import {clueLadder,replyTo} from '../primary/coach';
-import {SolutionStudio} from '../media/SolutionStudio';
+import {DemoCard,DemoLike} from '../demo/DemoCard';
 import {useLate} from '../lesson/parts';
 
 type Result='first'|'later'|'shown';
@@ -36,10 +36,10 @@ export function PaperTry({question:q,level,onDone,onNext,nextLabel}:{question:Qu
  const finish=(r:Result)=>{setDone(r);onDone(r);};
  const check=()=>{if(correctAnswer(q,answer))finish(tries||rung?'later':'first');else{setTries(t=>t+1);setWrong(answer);}};
  return <div className="paper-try"><QuestionContext question={q}/><h3>{q.prompt}</h3>{q.display&&<div className="math-display">{q.display}</div>}{q.picture&&!q.angleConstruction&&showQuestionPicture(q)&&<PaperMaterials model={q.picture}/>}
-  {done?<><PaperMarkedAnswer question={q} value={answer} correct={done!=='shown'}/><SolutionStudio question={q}/><button type="button" className="teach-btn" onClick={onNext}>{nextLabel}</button></>
+  {done?<><PaperMarkedAnswer question={q} value={answer} correct={done!=='shown'}/><DemoCard question={q} missed={done==='shown'} where="lesson"/><button type="button" className="teach-btn" onClick={onNext}>{nextLabel}</button></>
   :<><PaperAnswer question={q} value={answer} onChange={v=>{setAnswer(v);setWrong(null);}} level={level}/>
    {wrong!==null&&<div className="q-reply" role="status"><strong>Not yet</strong><p>{replyTo(q,wrong,tries)}</p></div>}
    {rung>0&&<ol className="clue-list" aria-label="Clues">{ladder.slice(0,rung).map((c,i)=><li key={i}><b>Clue {i+1}</b><span>{c}</span></li>)}</ol>}
-   <div className="finish-actions"><button type="button" className="teach-btn" disabled={!responseReady(q,answer)||wrong!==null} onClick={check}>Check</button>{rung<ladder.length&&<button type="button" className="teach-btn soft" onClick={()=>setRung(n=>n+1)}>{rung?'Another clue':'Give me a clue'}</button>}{(tries>0||rung>0||late||!ladder.length)&&<button type="button" className="teach-btn soft" onClick={()=>{setAnswer('');finish('shown');}}>Show me how</button>}</div></>}
+   <div className="finish-actions"><button type="button" className="teach-btn" disabled={!responseReady(q,answer)||wrong!==null} onClick={check}>Check</button>{rung<ladder.length&&<button type="button" className="teach-btn soft" onClick={()=>setRung(n=>n+1)}>{rung?'Another clue':'Give me a clue'}</button>}{(tries>0||rung>0||late||!ladder.length)&&<button type="button" className="teach-btn soft" onClick={()=>{setAnswer('');finish('shown');}}>Show me how</button>}</div><DemoLike question={q} where="lesson" strong={tries>0}/></>}
  </div>;
 }

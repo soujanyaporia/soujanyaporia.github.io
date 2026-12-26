@@ -7,8 +7,11 @@ export function paint(w:number,h:number,draw:(c:CanvasRenderingContext2D)=>void,
 /** Soft speckle, for ground that never looks flat. */
 export const speckle=(base:string,spots:string[],seed=1,n=5200,s=512)=>paint(s,s,c=>{const r=rng(seed);c.fillStyle=base;c.fillRect(0,0,s,s);for(let i=0;i<n;i++){c.globalAlpha=.06+r()*.2;c.fillStyle=spots[Math.floor(r()*spots.length)];const x=r()*s,y=r()*s,q=1+r()**3*16;for(const dx of [-s,0,s])for(const dy of [-s,0,s]){c.beginPath();c.ellipse(x+dx,y+dy,q,q*(.4+r()*.6),r()*3,0,7);c.fill();}}c.globalAlpha=1;});
 /** Ripples as a normal map: whole waves only, so it tiles. */
-export function ripples(size=256){const d=new Uint8Array(size*size*4),r=rng(9),w=Array.from({length:34},()=>{const f=1+Math.floor(r()*13),a=r()*6.283;return {x:Math.round(Math.cos(a)*f),y:Math.round(Math.sin(a)*f),p:r()*6.283,k:1/(1+f*.55)};});
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){let nx=0,ny=0;for(const q of w){const c=Math.cos((q.x*x+q.y*y)/size*6.28319+q.p)*q.k;nx+=c*q.x*.055;ny+=c*q.y*.055;}const l=Math.hypot(nx,ny,1),i=(y*size+x)*4;d[i]=(nx/l*.5+.5)*255;d[i+1]=(ny/l*.5+.5)*255;d[i+2]=(1/l*.5+.5)*255;d[i+3]=255;}
+const waves=new Map<number,T.DataTexture>();
+/** Small waves, always the same ones: worked out once, then every pond gets its own copy to stretch and move. */
+export function ripples(size=256){let made=waves.get(size);if(!made)waves.set(size,made=ripple(size));const t=made.clone();t.needsUpdate=true;return t;}
+function ripple(size:number){const d=new Uint8Array(size*size*4),r=rng(9),w=Array.from({length:34},()=>{const f=1+Math.floor(r()*13),a=r()*6.283;return {x:Math.round(Math.cos(a)*f),y:Math.round(Math.sin(a)*f),p:r()*6.283,k:1/(1+f*.55)};}).map(q=>({...q,c:Float64Array.from({length:size},(_,i)=>Math.cos(i/size*6.283185307+q.p)*q.k)}));
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){let nx=0,ny=0;for(const q of w){const c=q.c[(((q.x*x+q.y*y)%size)+size)%size];nx+=c*q.x*.055;ny+=c*q.y*.055;}const l=Math.hypot(nx,ny,1),i=(y*size+x)*4;d[i]=(nx/l*.5+.5)*255;d[i+1]=(ny/l*.5+.5)*255;d[i+2]=(1/l*.5+.5)*255;d[i+3]=255;}
  const t=new T.DataTexture(d,size,size,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;}
 /** A wall of windows. Glass is a mirror to the sky; frames and floors are matt. */
 export function facade(o:{glass:string;frame:string;cols:number;rows:number;gap?:number;floor?:number;seed?:number;green?:boolean}){const W=512,H=512,r=rng(o.seed??3),cw=W/o.cols,rh=H/o.rows,g=o.gap??3,f=o.floor??6;const lit:[number,number][]=[];

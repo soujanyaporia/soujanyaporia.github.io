@@ -31,7 +31,7 @@ export const questionCount=(f:SchoolFormat)=>f.rows.reduce((s,r)=>s+r[1].length,
 export const totalMarks=(f:SchoolFormat)=>f.rows.flatMap(r=>r[1]).reduce((a,b)=>a+b,0);
 
 /** Percentage of questions on each group of skill codes, from the papers read question by question. */
-const SHARES:Record<number,[codes:string,share:number][]>={
+export const SHARES:Record<number,[codes:string,share:number][]>={
  1:[['AS',32],['WN',21],['MD',15],['MONEY',8],['SHAPE SYM SOLID',8],['GRAPH',6],['TIME',5],['LENGTH MEASURE',5]],
  2:[['MEASURE LENGTH',20],['MD',18],['AS',13],['MONEY',12],['WN',9],['SHAPE SYM SOLID',9],['FRAC',8],['TIME',6],['GRAPH',5]],
  3:[['MD',19],['MONEY',14],['WN',14],['MEASURE LENGTH',13],['AS',11],['FRAC',8],['TIME',6],['GRAPH',6],['AREA',5],['ANGLE LINES SHAPE',4]],

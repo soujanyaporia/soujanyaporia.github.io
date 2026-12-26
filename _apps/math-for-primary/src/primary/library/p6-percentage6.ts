@@ -1,5 +1,7 @@
 import {define,type Pattern} from './define';
 import {table} from './figure';
+/** Money in an answer box: two decimals unless it is whole dollars. */
+const cash=(v:number)=>Number.isInteger(v)?String(v):v.toFixed(2);
 import {NAMES,fraction,gcd,num,plain,type Slip} from '../core/kit';
 
 /** Dollars from a whole number of cents: $12, $3.50. */
@@ -134,7 +136,7 @@ const PATTERNS:Pattern[]=[
     clue:'Count how many days were the special day. Take what was bought on those days away, then treat the rest as one kind of pack.',start:`Day 1 is ${DAYS[s]}. Count the ${DAYS[e]}s in ${D} days.`,
     steps:[[`Count the ${DAYS[e]}s in the ${D} days.`,`${ne} ${DAYS[e]}s`],[`Find the money spent on ${colours[2]} packs.`,`${ne} × ${fc(k)} = ${fc(ne*k)}`],['(a) Take it away from the total.',`${fc(T)} − ${fc(ne*k)} = ${fc(two)}`],
      [`Find the number of days with ${colours[0]} and ${colours[1]} packs, then the packs.`,`${D} − ${ne} = ${D-ne} days. ${D-ne} × ${q} = ${P} packs`],[`Suppose all ${P} packs were ${colours[0]}.`,`${P} × ${fc(r)} = ${fc(P*r)}`],['Find how much more was really spent, and the difference in price.',`${fc(two)} − ${fc(P*r)} = ${fc(two-P*r)}. ${fc(b)} − ${fc(r)} = ${fc(b-r)}`],[`(b) Each ${colours[1]} pack adds the difference.`,`${fc(two-P*r)} ÷ ${fc(b-r)} = ${B}`]]},
-    [two/100,B],[`(a) Money on ${colours[0]} and ${colours[1]} ($)`,`(b) ${colours[1][0].toUpperCase()+colours[1].slice(1)} packs`],true);
+    [cash(two/100),B],[`(a) Money on ${colours[0]} and ${colours[1]} ($)`,`(b) ${colours[1][0].toUpperCase()+colours[1].slice(1)} packs`],true);
   }},
 
  {id:'p6-pct6-settle-up',family:'read:p6-037',from:[84461,52756],title:'Settling up after a cost is shared equally',objective:'Find each fair share, work out who paid too much or too little, and use a known repayment to find the other repayment or the total cost.',skillIds:['P6.S.RATIO.03','P5.S.RATE.02'],
@@ -178,7 +180,7 @@ const PATTERNS:Pattern[]=[
      context:[rule],picture:table('Dinner bill (before service charge and GST)',['Item','Number','Price of each'],rows.map(x=>[x.name,x.qty,fc(x.price)])),
      clue:'Add up all the items first. Then add the service charge, then the GST on the new total.',start:`Find the cost of each item: number × price of each.`,
      steps:[['Add up the cost of the items.',`${rows.map(x=>`${x.qty} × ${fc(x.price)}`).join(' + ')} = ${fc(S)}`],['Find the service charge, 10%.',`10% of ${fc(S)} = ${fc(svc)}`],['Add it on.',`${fc(S)} + ${fc(svc)} = ${fc(sub)}`],['Find the GST, 9%, on this amount.',`9% of ${fc(sub)} = ${fc(gst)}`],['(a) Add the GST.',`${fc(sub)} + ${fc(gst)} = ${fc(T)}`],roundUp?[`(b) Share among ${n}, then round up to a whole number of dollars.`,`${fc(T)} ÷ ${n} = $${(T/100/n).toFixed(4)}, so $${each}`]:[`(b) Share among ${n}.`,`${fc(T)} ÷ ${n} = ${fc(T/n)}`]]},
-     [T/100,each],['(a) Total bill ($)','(b) Each friend pays ($)'],true);
+     [cash(T/100),cash(each)],['(a) Total bill ($)','(b) Each friend pays ($)'],true);
    }
    if(v===2){
     const z=bill(),rows=z.rows,S=rows.reduce((t,x)=>t+x.qty*x.price,0),T=S*1199/1000,last=rows[3],known=S-last.qty*last.price;
@@ -252,7 +254,7 @@ const PATTERNS:Pattern[]=[
     context:[`A club made ${items} to sell for charity. Each ${mat} made ${k} ${items}. The club used ${used} ${mats}.`,`For every ${M} ${mats} used, ${d} ${items} were damaged and could not be sold.`,`Each ${item} that was not damaged was sold for ${c} cents.`],
      clue:'Find how many batches of material were used. Each batch makes the same number of items and has the same number damaged.',start:`${used} ${mats} is ${used} ÷ ${M} = ${n} batches of ${M}.`,
      steps:[['Find the number of batches.',`${used} ÷ ${M} = ${n}`],['(a) Find the damaged items.',`${n} × ${d} = ${n*d}`],['Find the items made.',`${used} × ${k} = ${used*k}`],['Find the items sold.',`${used*k} − ${n*d} = ${sold}`],['(b) Find the money collected.',`${sold} × ${c} cents = ${num(money)} cents = ${fc(money)}`]]},
-    [n*d,money/100],['(a) '+items[0].toUpperCase()+items.slice(1)+' damaged','(b) Money collected ($)'],true);
+    [n*d,cash(money/100)],['(a) '+items[0].toUpperCase()+items.slice(1)+' damaged','(b) Money collected ($)'],true);
   }},
 
  {id:'p6-pct6-cheapest-promotion',family:'read:p6-071',from:[20378,20402],title:'Cheapest shop for a set number of items',objective:'Price the same number of items under three different promotions, using complete deals and leftovers, and compare the totals.',skillIds:['P5.S.PCT.04'],
@@ -303,8 +305,8 @@ const PATTERNS:Pattern[]=[
    const v=m.variant(2),[r1,r2]=m.r.pick([[10,20],[15,20],[10,25],[20,30],[15,25],[10,30]]),A=m.r.pick(NAMES);
    const sale=`1st item at ${r1}% discount. 2nd item at ${r2}% discount. The 2nd item must cost the same as or less than the 1st item.`;
    if(!v){
-    const kind=m.r.pick(['watches','kettles','lamps','school bags']),P=m.until(()=>m.r.int(4,60)*10,p=>p*(r1+r2)/100*100%1===0),D=P*(r1+r2)/100;
-    return m.ask({ask:`What was the price of one ${kind.replace(/s$/,'')} before the discount?`,answer:P,unit:'dollars',
+    const kind=m.r.pick(['watches','bicycles','sewing machines','office chairs']),P=m.until(()=>m.r.int(10,60)*10,p=>p*(r1+r2)/100*100%1===0),D=P*(r1+r2)/100;
+    return m.ask({ask:`What was the price of one ${kind.replace(/(ch|sh)es$/,'$1').replace(/s$/,'')} before the discount?`,answer:P,unit:'dollars',
      context:[`A shop has a sale. ${sale}`,`${A} bought 2 ${kind} of the same price. ${A} received a total discount of ${fc(Math.round(D*100))}.`],
      clue:'Both items cost the same. Add the two discount percentages to see what percentage of one price the total discount is.',start:`The first item gets ${r1}% off and the second gets ${r2}% off.`,
      steps:[['Add the two percentages.',`${r1}% + ${r2}% = ${r1+r2}%`],[`The total discount is ${r1+r2}% of the price of one.`,`${r1+r2}% of the price = ${fc(Math.round(D*100))}`],['Find 1% and then 100%.',`${fc(Math.round(D*100))} ÷ ${r1+r2} × 100 = ${fc(P*100)}`]],

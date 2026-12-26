@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {palmTree} from '../../game3d/real/kit';
+import {palmTree} from '../palms';
 import type {Moving} from '../../game3d/real/landmarks';
 import {Mason,type V3} from '../mason';
 import {laid,plates,polish,rooms,shining} from '../stuff';

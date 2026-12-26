@@ -65,7 +65,7 @@ const PATTERNS:Pattern[]=[
    const d=[2,3,4][m.variant(3)],word=['half','one third','one quarter'][d-2],[who]=names(m,1);
    const cups=m.r.pick([true,false]);
    const [k,x,F]=m.until(()=>{const k=m.r.int(2,9),x=m.r.pick([50,100,125,150,200,250]);const F=cups?k*x:m.r.pick([100,150,200,250,300,400,500]);return [k,x,F];},([,,F])=>F*d<=2400&&F*d>=300);
-   const vessel=m.r.pick(['jug','bottle','tank','pail']);
+   const vessel=m.r.pick(['jug','bottle','flask','pail']);
    const context=cups?[`${who} pours ${k} cups of water into an empty ${vessel}.`,`Each cup holds ${x} mℓ. The ${vessel} is then exactly ${word} full.`]:[`${who} pours ${F} mℓ of water into an empty ${vessel}.`,`The ${vessel} is then exactly ${word} full.`];
    const steps:[string,string?][]=[...(cups?[[`Find the amount of water in the ${vessel}.`,`${k} × ${x} = ${F} mℓ`] as [string,string]]:[[`${F} mℓ of water makes ${word} of the ${vessel}.`] as [string]]),[d===2?`This is half the ${vessel}, so the whole is twice as much.`:`This is 1 of ${d} equal parts, so the whole is ${d} times as much.`,`${d} × ${F} = ${d*F} mℓ`]];
    return m.ask({ask:`What is the capacity of the ${vessel}?`,answer:d*F,unit:'mℓ',context,

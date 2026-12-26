@@ -7,7 +7,7 @@ import {shownAnswer,showQuestionPicture} from './answerDisplay';
 import {NumberSentence} from './NumberSentence';
 import {numberEntry,answerInputMode,answerLimit,typingExample} from './answerFormat';
 import {lessonsForActivity} from '../teach/index';
-import { SolutionStudio } from '../media/SolutionStudio';
+import {DemoCard,DemoLike} from '../demo/DemoCard';
 import { Scratchpad } from '../ui/Scratchpad';
 import { useEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode } from 'react';
 import { activityById,type Activity,type GameKind } from './catalog';
@@ -91,7 +91,7 @@ function Game({activity,initial,questions,resumed,onFresh,onRepair}:{activity:Ac
   <div className="player-body">
   {banner&&<div className="resume-banner" role="status"><span><strong>Welcome back.</strong> You are on question {position+1} of {session.count}{session.draft?', with your working still here':''}.</span><span className="resume-actions"><button onClick={()=>setBanner(false)}>Carry on</button>{!repair&&<button onClick={()=>setPanel('fresh')}>Start a new set</button>}</span></div>}
   {repair&&!result&&draft.stage==='explain'?<RepairExplain activity={activity} item={session.repair[position]} onTry={()=>{setBanner(false);setDraft({...draft,stage:'try',at:Date.now()});}}/>:
-   <Round key={q.key} kind={activityById(q.sourceActivityId??'')?.kind??activity.kind} q={q} level={activity.level} result={result} draft={draft} last={position===session.count-1} repair={repair} onDraft={setDraft} onScore={r=>{setBanner(false);score(position,r);}} onNext={()=>{change(s=>advanceSession(s,position));window.scrollTo({top:0});}}/>}
+   <Round key={q.key} activityId={activity.id} kind={activityById(q.sourceActivityId??'')?.kind??activity.kind} q={q} level={activity.level} result={result} draft={draft} last={position===session.count-1} repair={repair} onDraft={setDraft} onScore={r=>{setBanner(false);score(position,r);}} onNext={()=>{change(s=>advanceSession(s,position));window.scrollTo({top:0});}}/>}
   {taught&&<nav className="q-after" aria-label="Help with this idea"><a className="text-link" href={`#/teach/${taught.id}`}>Learn this first: {taught.title}</a></nav>}
   {activity.level>=3&&<Scratchpad storageKey={`${session.id}:${position}`}/>}
   </div><p className="player-note">Diagrams may not be to scale. Made with AI help: check anything that looks wrong with a teacher or parent. <span role="status">{result?'Answer saved. ':working?'Your working is saved. ':''}{syncStatus}</span></p>
@@ -99,12 +99,11 @@ function Game({activity,initial,questions,resumed,onFresh,onRepair}:{activity:Ac
   {panel==='fresh'&&<Panel title="Start a new set?" onClose={()=>setPanel(null)}><p>{session.results.length?`The ${plural(session.results.length,'answer')} you have given still count. `:''}The new set starts at question 1.</p><button onClick={()=>{setPanel(null);onFresh();}}>Start a new set</button><button onClick={()=>setPanel(null)}>Keep this one</button></Panel>}
  </main>;
 }
-interface RoundProps {kind:GameKind;q:Question;level:number;result:ScoredResult|null;draft:SessionDraft;last:boolean;repair:boolean;onDraft:(d:SessionDraft,typing?:boolean)=>void;onScore:(r:ScoredResult)=>void;onNext:()=>void}
-function Round({q,kind,level,result,draft,last,repair,onDraft,onScore,onNext}:RoundProps){
+interface RoundProps {activityId:string;kind:GameKind;q:Question;level:number;result:ScoredResult|null;draft:SessionDraft;last:boolean;repair:boolean;onDraft:(d:SessionDraft,typing?:boolean)=>void;onScore:(r:ScoredResult)=>void;onNext:()=>void}
+function Round({activityId,q,kind,level,result,draft,last,repair,onDraft,onScore,onNext}:RoundProps){
  const {progress}=useProgress();
  const done=!!result,status=result?(result.correct?'correct':'revealed'):draft.status;
  const current=draftAnswer(q,draft);
- const [watch,setWatch]=useState(false);
  const ladder=useMemo(()=>clueLadder(q),[q]),[rung,setRung]=useState(draft.hint?1:0);
  const lastWrong=draft.wrong.at(-1);
  const heading=useRef<HTMLHeadingElement>(null),input=useRef<HTMLInputElement>(null),next=useRef<HTMLButtonElement>(null);
@@ -139,12 +138,14 @@ function Round({q,kind,level,result,draft,last,repair,onDraft,onScore,onNext}:Ro
    <div aria-live="polite">
     {!done&&status==='wrong'&&lastWrong&&<div className="q-reply"><strong>Not yet</strong><p>{replyTo(q,lastWrong,draft.tries)}</p></div>}
     {done&&<><div className={`q-result${status==='correct'?'':' shown'}`}><Emblem happy={status==='correct'}/>{status==='correct'&&<Celebration/>}<strong>{status==='correct'?result.firstTry?'Right first time':'You got there':'Here is how it works'}</strong><p className="answer-line">{status==='correct'?'':'The answer is '}{shownAnswer(q,status==='correct'?result.answer:q.answer)} {q.unit}</p></div>
+     <DemoCard question={q} missed={status!=='correct'} where="practice" after={{label:last?(repair?'Finish':'See how I did'):'Next question',act:onNext}}/>
      {working?<ol className="q-steps">{q.workedSteps!.map((step,i)=><li key={i}><div><p>{step.text}</p>{step.equation&&<span className="step-maths">{step.equation}</span>}</div></li>)}</ol>:q.explanation&&<p className="q-steps">{q.explanation}</p>}</>}
    </div>
    {!done&&rung>0&&<ol className="clue-list" aria-label="Clues">{ladder.slice(0,rung).map((c,i)=><li key={i}><b>Clue {i+1}</b><span>{c}</span></li>)}</ol>}
-   {!done&&<div className="q-help"><button data-hint="true" disabled={rung>=ladder.length} onClick={openClue}><Icon name="bulb" size={20}/>{rung===0?'Give me a clue':rung<ladder.length?'Another clue':'No more clues'}</button><button onClick={reveal}>Show me how</button></div>}
-   {done&&<><button ref={next} className="btn-main" onClick={onNext}>{last?(repair?'Finish':'See how I did'):'Next question'}</button><button className="text-link q-watch" aria-expanded={watch} onClick={()=>setWatch(!watch)}>{watch?'Close the moving picture':'Watch it worked out'}</button></>}
-  </section></div>{watch&&done&&<SolutionStudio question={q}/>}</>;
+   {!done&&<div className="q-help"><button data-hint="true" disabled={rung>=ladder.length} onClick={openClue}><Icon name="bulb" size={20}/>{rung===0?'Give me a clue':rung<ladder.length?'Another clue':'No more clues'}</button><button onClick={reveal}>Show me the answer</button></div>}
+   {!done&&<DemoLike question={q} activityId={activityId} where="practice" strong={draft.tries>0}/>}
+   {done&&<><button ref={next} className="btn-main" onClick={onNext}>{last?(repair?'Finish':'See how I did'):'Next question'}</button></>}
+  </section></div></>;
 }
 /** A targeted explanation of the original mistake, before a fresh question on the same idea. */
 export function RepairExplain({activity,item,onTry}:{activity:Activity;item:RepairItem;onTry:()=>void}){
@@ -174,5 +175,5 @@ function RepairDone({activity,session,onFresh}:{activity:Activity;session:Primar
 
 export function AnswerReview({questions,results}:{questions:Question[];results:ScoredResult[]}){
  const [at,setAt]=useState(0),q=questions[at],result=results[at];
- return <details className="activity-answer-review"><summary>Review my answers and worked steps</summary><div><label>Choose a question<select value={at} onChange={e=>setAt(Number(e.target.value))}>{questions.map((_,i)=><option key={i} value={i}>Question {i+1} · {results[i].firstTry?'Solved first time':results[i].correct?'Solved with help':'Steps shown'}</option>)}</select></label><QuestionContext question={q}/><h2>{q.prompt}</h2>{q.display&&<p className="math-display">{q.display}</p>}<StructuredResponseGivens spec={q.structuredResponse} choices={q.choices}/>{q.gridDrawing&&<GridDrawing spec={q.gridDrawing} value={result.answer} disabled onChange={()=>{}}/>}{q.angleConstruction&&<Batch8AngleConstruction spec={q.angleConstruction} value={result.answer} disabled onChange={()=>{}}/>}<p>Your answer: <strong>{result.answer?shownAnswer(q,result.answer):'Not answered'}</strong> {result.answer?q.unit:''}</p><p>{q.grouping||q.numberSentence||q.structuredResponse?'One correct answer: ':'Correct answer: '}<strong>{shownAnswer(q,q.answer)}</strong> {q.unit}</p><SolutionStudio key={q.key} question={q}/></div></details>;
+ return <details className="activity-answer-review"><summary>Review my answers and worked steps</summary><div><label>Choose a question<select value={at} onChange={e=>setAt(Number(e.target.value))}>{questions.map((_,i)=><option key={i} value={i}>Question {i+1} · {results[i].firstTry?'Solved first time':results[i].correct?'Solved with help':'Steps shown'}</option>)}</select></label><QuestionContext question={q}/><h2>{q.prompt}</h2>{q.display&&<p className="math-display">{q.display}</p>}<StructuredResponseGivens spec={q.structuredResponse} choices={q.choices}/>{q.gridDrawing&&<GridDrawing spec={q.gridDrawing} value={result.answer} disabled onChange={()=>{}}/>}{q.angleConstruction&&<Batch8AngleConstruction spec={q.angleConstruction} value={result.answer} disabled onChange={()=>{}}/>}<p>Your answer: <strong>{result.answer?shownAnswer(q,result.answer):'Not answered'}</strong> {result.answer?q.unit:''}</p><p>{q.grouping||q.numberSentence||q.structuredResponse?'One correct answer: ':'Correct answer: '}<strong>{shownAnswer(q,q.answer)}</strong> {q.unit}</p><DemoCard key={q.key} question={q} missed={!result.firstTry} where="practice"/></div></details>;
 }

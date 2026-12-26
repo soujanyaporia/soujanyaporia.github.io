@@ -20,7 +20,7 @@ const lesson:FlowLesson={...base,
   {k:'type',say:'85 cm = ? m',pic:big('85 cm'),answer:'0.85',unit:'m',wrong:{'8.5':'85 cm is less than 1 m.','0.085':'100 cm make 1 m.'},then:big('85 cm = 0.85 m','85 ÷ 100'),after:'0.85 m.',hint:'÷ 100.'},
   {k:'type',say:'4 kg 75 g = ? kg',pic:big('4 kg 75 g'),answer:'4.075',unit:'kg',wrong:{'4.75':'75 g is 0.075 kg.','4075':'That is in grams.'},then:big('4 kg 75 g = 4.075 kg','75 ÷ 1000 = 0.075'),after:'75 g is 0.075 kg.',hint:'Thousandths of a kg.'},
   {k:'choose',say:'Which is the longest?',pic:big('1.08 km, 1.8 km, 1,080 m'),options:[{t:'1.8 km',ok:true},{t:'1.08 km',why:'That is 1,080 m. 1.8 km is 1,800 m.'},{t:'1,080 m',why:'Change them all into metres.'}],after:'1.8 km is 1,800 m.',hint:'Use one unit.'},
-  {k:'type',story:'A tank has 2.4 litres of water. Ravi pours out 600 ml.',say:'How many litres are left?',pic:big('2.4 ℓ − 600 ml'),answer:'1.8',unit:'ℓ',wrong:{'1.2':'600 ml is 0.6 litre.','1800':'That is in ml.','3':'He pours out, so take away.'},then:big('2.4 − 0.6 = 1.8 ℓ','600 ml = 0.6 ℓ'),after:'Same unit first, then subtract.',hint:'600 ml = 0.6 ℓ.'},
+  {k:'type',story:'A jug has 2.4 litres of water. Ravi pours out 600 ml.',say:'How many litres are left?',pic:big('2.4 ℓ − 600 ml'),answer:'1.8',unit:'ℓ',wrong:{'1.2':'600 ml is 0.6 litre.','1800':'That is in ml.','3':'He pours out, so take away.'},then:big('2.4 − 0.6 = 1.8 ℓ','600 ml = 0.6 ℓ'),after:'Same unit first, then subtract.',hint:'600 ml = 0.6 ℓ.'},
  ],
 };
 export default lesson;

@@ -10,7 +10,7 @@ import type {Open} from './world';
 /** Somebody with wheels: first waiting at the kerb, then racing by the same rules as the child, round everything that is in the way. */
 export class Rival{
  private move=new Motion();private pilot:Pilot|null=null;private way:P2[]=[];private tip:T.Sprite;private pace=20;state:'wait'|'ready'|'race'|'home'='wait';x:number;z:number;dir:number;speed=0;private stuck=0;gone=false;
- constructor(private w:Open,readonly rider:Rider,private ride:Ride,at:{x:number;z:number;dir:number}){this.x=at.x;this.z=at.z;this.dir=at.dir;ride.group.scale.setScalar(.95);if(ride.heads[0])ride.heads[0].visible=false;w.scene.add(ride.group);
+ constructor(private w:Open,readonly rider:Rider,private ride:Ride,at:{x:number;z:number;dir:number}){this.x=at.x;this.z=at.z;this.dir=at.dir;ride.group.scale.setScalar(1);if(ride.heads[0])ride.heads[0].visible=false;w.scene.add(ride.group);
   this.tip=new T.Sprite(new T.SpriteMaterial({map:paint(160,192,c=>{c.fillStyle='#fff';c.beginPath();c.arc(80,76,70,0,7);c.fill();c.beginPath();c.moveTo(52,130);c.lineTo(108,130);c.lineTo(80,186);c.fill();for(let i=0;i<4;i++)for(let j=0;j<3;j++){c.fillStyle=(i+j)%2?'#14233a':'#e9edf2';c.fillRect(48+i*17,44+j*15,17,15);}c.fillStyle='#14233a';c.fillRect(42,40,6,74);}),transparent:true,depthWrite:false}));this.tip.scale.set(1.25,1.5,1);w.scene.add(this.tip);if(w.life)w.life.posts=[[this.x,this.z,1.7]];this.step(0,0);}
  /** Lines up beside the child, facing the way of the race. */
  line(x:number,z:number,dir:number){this.x=x;this.z=z;this.dir=dir;this.speed=0;this.state='ready';this.tip.visible=false;if(this.w.life)this.w.life.posts=[];}

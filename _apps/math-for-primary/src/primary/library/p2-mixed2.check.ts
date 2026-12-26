@@ -51,10 +51,10 @@ const checks:Record<string,Check>={
  },
  'p2-mixed2-minutes-past-to':q=>{
   if(q.picture&&(q.picture as {type:string}).type==='clock'){const mm=(q.picture as unknown as {minutes:number}).minutes%60;return JSON.stringify([String(mm),String(60-mm)]);}
-  if(/^\(a\)/.test(q.prompt)){const mm=Number(ctx(q).match(/:(\d\d)/)![1]);return JSON.stringify([String(mm),String(60-mm)]);}
+  if(/^\(a\)/.test(q.prompt)){const mm=Number(ctx(q).match(/[.:](\d\d)/)![1]);return JSON.stringify([String(mm),String(60-mm)]);}
   const m=ctx(q).match(/at (\d+) minutes (past|to) (\d+) o'clock in the (morning|afternoon)/)!,mins=Number(m[1]),h=Number(m[3]);
   const total=(h*60)+(m[2]==='past'?mins:-mins),hh=Math.floor(total/60),mm=total%60;
-  return `${hh}:${String(mm).padStart(2,'0')} ${m[4]==='morning'?'a.m.':'p.m.'}`;
+  return `${hh}.${String(mm).padStart(2,'0')} ${m[4]==='morning'?'a.m.':'p.m.'}`;
  },
  'p2-mixed2-complete-graph':q=>{
   const c=ctx(q),k=key(q),total=Number(c.match(/by all 5 teams is (\d+)/)![1]);

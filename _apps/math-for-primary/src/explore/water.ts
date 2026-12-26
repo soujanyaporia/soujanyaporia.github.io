@@ -59,7 +59,7 @@ float sLand,sDeep,sFoam;vec3 wN;float sFar;`).replace('#include <color_fragment>
  private wet=false;
  /** Draws the mirrored world. `hide` is what need not be in it. */
  reflect(gl:T.WebGLRenderer,scene:T.Scene,eye:T.PerspectiveCamera,w:number,h:number,hide:()=>()=>void){if(this.low)return;if(this.tick++%8===0)this.wet=this.inView(eye);if(!this.wet||eye.position.y<LEVEL+.4){this.u.seen.value=0;return;}if(this.tick%2&&this.u.seen.value)return;
-  const W=Math.max(64,Math.round(w*.42)),H=Math.max(64,Math.round(h*.42));if(!this.pic){this.pic=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType});this.u.mirror.value=this.pic.texture;}else if(this.pic.width!==W||this.pic.height!==H)this.pic.setSize(W,H);
+  const W=Math.max(64,Math.round(w*.42)),H=Math.max(64,Math.round(h*.42));if(!this.pic){/* The same kind of picture as the world itself (film.ts): the graphics chip then needs nothing new for it. */this.pic=new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:4,depthTexture:new T.DepthTexture(W,H,T.UnsignedIntType)});this.u.mirror.value=this.pic.texture;}else if(this.pic.width!==W||this.pic.height!==H)this.pic.setSize(W,H);
   const c=this.cam,f=new T.Vector3(0,0,-1).transformDirection(eye.matrixWorld),p=eye.position;c.position.set(p.x,2*LEVEL-p.y,p.z);c.up.set(0,-1,0).applyQuaternion(eye.quaternion);c.up.set(0,1,0).transformDirection(eye.matrixWorld);c.up.y*=-1;c.lookAt(p.x+f.x,2*LEVEL-p.y-f.y,p.z+f.z);c.near=eye.near;c.far=eye.far;c.updateMatrixWorld();c.projectionMatrix.copy(eye.projectionMatrix);
   this.u.view.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
   // Nothing from below the water may get into the mirror: the picture begins at the surface.

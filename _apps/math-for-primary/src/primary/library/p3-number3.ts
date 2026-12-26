@@ -337,15 +337,16 @@ const PATTERNS:Pattern[]=[
 
  {id:'p3-age-multiple',family:'read:p3-041',from:[110186,49857],title:'Age from a multiple, then at another time',objective:'Use the multiple to find the older age at the stated time, then move that age forward or back.',skillIds:[MUL,AS],
   make:m=>{
-   const v=m.variant(3),n=name(m),rel=m.r.pick(['father','mother']),k=m.r.int(3,6);
+   const v=m.variant(3),n=name(m),rel=m.r.pick(['father','mother']);
+   // A parent is 20 to 45 years older than the child.
    if(v===1){
-    const y=m.r.int(2,8),c=m.r.int(6,12-y>6?12-y:7),then=k*c;
+    const [k,y,c]=m.until(()=>[m.r.int(3,6),m.r.int(2,8),m.r.int(4,10)],([k,y,c])=>(k-1)*c>=20&&(k-1)*c<=45&&c+y<=14),then=k*c;
     return m.ask({ask:`How old is ${n}'s ${rel} now?`,answer:then+y,unit:'years',context:[`${y} years ago, ${n} was ${c} years old.`,`At that time, ${n}'s ${rel} was ${k} times as old as ${n}.`],
      clue:`Find the older age ${y} years ago first. Then move it on to now.`,start:`${y} years ago, the ${rel} was ${k} × ${c}.`,
      steps:[[`Find the ${rel}'s age ${y} years ago.`,`${k} × ${c} = ${then}`],[`Add ${y} years to move to now.`,`${then} + ${y} = ${then+y}`]],
      slips:[s(then,`the age ${y} years ago was given`,`That was ${y} years ago. How old is the ${rel} now?`),s(k*(c+y),`the multiple was used for the ages now`,`The ${rel} was ${k} times as old ${y} years ago, not now. Find that age first.`)]});
    }
-   const c=m.r.int(5,12),y=m.r.int(3,12),now=k*c;
+   const [k,c]=m.until(()=>[m.r.int(3,6),m.r.int(5,12)],([k,c])=>(k-1)*c>=20&&(k-1)*c<=45),y=m.r.int(3,12),now=k*c;
    if(v===0)return m.ask({ask:`How old will ${n}'s ${rel} be in ${y} years' time?`,answer:now+y,unit:'years',context:[`${n} is ${c} years old now.`,`${n}'s ${rel} is ${k} times as old as ${n}.`],
     clue:`Find the older age now first. Then add the years.`,start:`The ${rel}'s age now is ${k} × ${c}.`,
     steps:[[`Find the ${rel}'s age now.`,`${k} × ${c} = ${now}`],[`Add ${y} years.`,`${now} + ${y} = ${now+y}`]],

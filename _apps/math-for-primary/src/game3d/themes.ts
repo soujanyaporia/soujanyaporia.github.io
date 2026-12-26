@@ -1,6 +1,6 @@
 /** The worlds a child can drive through. Each is built in ./real/lands. */
 export const THEMES=[
- {id:'singapore',name:'Singapore',line:'Drive round Marina Bay with two otters'},
+ {id:'singapore',name:'Singapore',line:'Drive round Marina Bay with a pelican'},
  {id:'dino',name:'Dino Island',line:'Drive in, if you dare'},
  {id:'alps',name:'Grindelwald',line:'Red trains, cable cars and a snowy peak'},
  {id:'paris',name:'Paris',line:'The Eiffel Tower, cafés and river boats'},

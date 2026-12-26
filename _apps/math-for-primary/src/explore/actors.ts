@@ -6,6 +6,7 @@ import {monsterById} from './monsters';
 import {Motion} from './motion';
 import {Bag,feather,pelican,pictures} from './pelican';
 import {nearestStreet,WALK,type P2} from './plan';
+import {skyLantern} from './skylamp';
 import {surface} from './surfaces';
 import type {Ghost} from './race';
 import {heightAt,type Open} from './world';
@@ -47,7 +48,7 @@ export class Actors{
  /** Puts last time's rider where they were after so many seconds. */
  follow(secs:number,dt:number,t:number){const g=this.ghost;if(!g)return;const f=secs/.3,i=Math.floor(f),a=g.path[Math.min(i,g.path.length-1)],b=g.path[Math.min(i+1,g.path.length-1)],k=f-i,x=a[0]+(b[0]-a[0])*k,z=a[1]+(b[1]-a[1])*k,turn=Math.atan2(Math.sin(b[2]-a[2]),Math.cos(b[2]-a[2])),dir=a[2]+turn*k;g.move.step(g.ride,dt,dir,Math.hypot(b[0]-a[0],b[1]-a[1])/.3,i<g.path.length-1,t);g.o.position.set(x,.15,z);g.o.rotation.set(0,dir,g.move.lean,'YXZ');}
  // ---- Weekend.
- lanterns(at:P2|null){if(!at){if(this.sky){this.w.scene.remove(this.sky);this.sky.dispose();this.sky=null;}return;}this.skyAt=at;if(this.sky)return;const g=new T.SphereGeometry(.42,16,12);g.scale(1,1.15,1);this.sky=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:'#ff8a3a',emissive:'#ff7a1e',emissiveIntensity:1.5,map:paint(128,128,c=>{c.fillStyle='#ffd9a0';c.fillRect(0,0,128,128);c.strokeStyle='#b3401c';c.lineWidth=3;for(let i=0;i<8;i++){c.beginPath();c.moveTo(i*16,0);c.lineTo(i*16,128);c.stroke();}c.fillStyle='#7a2414';c.fillRect(0,0,128,12);c.fillRect(0,116,128,12);}),roughness:.6}),this.w.low?50:120);this.sky.frustumCulled=false;const c=new T.Color();for(let i=0;i<this.sky.instanceMatrix.count;i++)this.sky.setColorAt(i,c.set(['#ff6a3a','#ffb02e','#ff4d5e','#ffd85a'][i%4]));this.w.scene.add(this.sky);}
+ lanterns(at:P2|null){if(!at){if(this.sky){this.w.scene.remove(this.sky);this.sky.dispose();this.sky=null;}return;}this.skyAt=at;if(this.sky)return;const {geo,mat}=skyLantern(this.w.low);this.sky=new T.InstancedMesh(geo,mat,this.w.low?50:120);this.sky.frustumCulled=false;const c=new T.Color();for(let i=0;i<this.sky.instanceMatrix.count;i++)this.sky.setColorAt(i,c.set(['#ffffff','#ffe9c8','#ffc9b8','#fff3d0','#ffd9e0'][i%5]));this.w.scene.add(this.sky);}
  private show3:{kind:string;o:T.Object3D;tick:(t:number)=>void}|null=null;
  /** Fireworks, kites or balloons over a place. */
  sky2(kind:'fireworks'|'kites'|'balloons'|null,at:P2=[0,0]){if((this.show3?.kind??null)===kind)return;if(this.show3){this.w.scene.remove(this.show3.o);this.show3=null;}if(!kind)return;const g=new T.Group(),{w}=this;g.position.set(at[0],0,at[1]);w.scene.add(g);
@@ -67,7 +68,7 @@ export class Actors{
   if(this.home){const h=this.home,a=homePlot();for(const f of h.walk){f.rest-=dt;if(f.rest<-4)f.rest=2+rnd()*5;const go=f.rest<0;if(go){f.at+=.55*dt/f.r;f.go+=.55*dt/f.stride;}f.o.position.set(Math.sin(f.at)*f.r,.07+(f.act?0:Math.abs(Math.sin(t*3+f.r))*.03),Math.cos(f.at)*f.r+1.5);f.o.rotation.y=f.at+Math.PI/2;f.act?.(go?f.go:null);}if(!w.foot||Math.hypot(w.x-a.at[0],w.z-a.at[1])>ROOM)for(let i=w.basket?3:0;i<Math.min(12,this.n);i++){const q=t*.12+i*.9,R=2.4+i%5*1.3,lx=Math.sin(q)*R,lz=Math.cos(q*1.1)*R+2,c=Math.cos(a.turn),s=Math.sin(a.turn);put(a.at[0]+lx*c+lz*s,heightAt(...a.at)+.09+Math.abs(Math.sin(t*9+i))*.02,a.at[1]-lx*s+lz*c,q+a.turn+1.57,0,1,Math.sin(t*9+i)*.08);}}
   this.chicks.count=k;this.chicks.instanceMatrix.needsUpdate=true;
   for(const [i,r] of this.rings.entries())if(r.visible){r.scale.setScalar(1+Math.sin(t*4+i)*.03);}
-  if(this.sky){const [x0,z0]=this.skyAt;for(let i=0;i<this.sky.instanceMatrix.count;i++){const a=i*2.4,R=9+(i*7.3)%95,h=(i*5.7+t*(.35+i%5*.06))%34;this.sky.setMatrixAt(i,this.m.compose(this.p.set(x0+Math.sin(a)*R+Math.sin(t*.3+i)*1.6,4+h,z0+Math.cos(a)*R+Math.cos(t*.27+i)*1.6),this.q.setFromEuler(this.e.set(Math.sin(t+i)*.08,a,0)),this.one.setScalar(h>31?(34-h)/3:1)));}this.sky.instanceMatrix.needsUpdate=true;}
+  if(this.sky){const [x0,z0]=this.skyAt;for(let i=0;i<this.sky.instanceMatrix.count;i++){const a=i*2.4,R=9+(i*7.3)%95,h=(i*13.7+t*(.7+i%5*.12))%130;this.sky.setMatrixAt(i,this.m.compose(this.p.set(x0+Math.sin(a)*R+Math.sin(t*.3+i)*1.6+h*.16,1.4+h,z0+Math.cos(a)*R+Math.cos(t*.27+i)*1.6),this.q.setFromEuler(this.e.set(Math.sin(t+i)*.08,a,0)),this.one.setScalar(Math.min(1,.25+h*.6,(130-h)/22))));}this.sky.instanceMatrix.needsUpdate=true;}
   if(this.road){if(!this.parade.some(p=>Math.hypot(w.x-p.o.position.x,w.z-p.o.position.z)<p.r+3.2))this.walked+=dt*1.5;for(const p of this.parade){const s=this.walked-p.gap,[x,z,dir]=this.along(s);p.o.position.set(x,.15,z);p.o.rotation.y=dir;p.act(s/p.stride);}}
   if(this.prize){this.prize.rotation.y=t*.9;this.prize.position.y=1.1+Math.sin(t*2)*.09;}this.one.setScalar(1);}
  private walked=0;

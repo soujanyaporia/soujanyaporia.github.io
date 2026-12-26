@@ -8,10 +8,11 @@ import { REP_LABEL, type Lesson, type RevealStep, type Tool, type WorldId } from
 import { ToolView } from '../teach/tools/Tools';
 import { ACTIVITIES, activitiesFor } from '../primary/catalog';
 import { CURRICULUM, CURRICULUM_SKILLS, type Track } from '../school/curriculum';
-import { PUBLIC_BASE, SITE_URL, gradePath, guidePath } from './paths';
+import { PAPERS_PATH, PUBLIC_BASE, SITE_URL, gradePath, guidePath, paperMakerPath, papersPath, syllabusPath } from './paths';
 import { topicPath, topicSlugs } from './topics';
 import { Story } from '../home/Story';
 import { lessonSearchTopic } from './metadata';
+import { Faq, Mistakes, PapersOverview, Samples, YearTable, faqSchema, paperPageContent, shortName, syllabusPageContent, yearText } from './practice';
 
 const NAME = 'Singapore Primary Maths';
 const paths: { level: number; track: Track; intro: string }[] = [
@@ -79,11 +80,12 @@ function LessonArticle({ lesson }: { lesson: Lesson }) {
     {worked.map((s, i) => <section className="resource-panel" key={`worked${i}`}><h2>Worked example{i ? ` ${i + 1}` : ''}{s.title.toLowerCase() !== 'worked example' ? `: ${s.title}` : ''}</h2><p>{s.problem}</p><Model tool={s.tool}/><Steps steps={s.steps}/></section>)}
     <section className="resource-panel"><h2>Common mistakes to discuss</h2><ul>{lesson.misconceptions.map((m, i) => <li key={i}><strong>{m.name}.</strong> {m.fix}</li>)}</ul><h2>Check your understanding</h2>{list(lesson.canDo)}<p>Explain your reasoning to an adult, then try a fresh question in the interactive lesson. A result from one attempt is not proof of lasting mastery.</p><a className="resource-button" href={`${PUBLIC_BASE}#/teach/${lesson.id}`}>Try this lesson →</a></section>
     {related.length > 0 && <section><h2>Related {gradeName(lesson.level, lesson.track)} lessons</h2><LessonLinks lessons={related}/></section>}
+    {(lesson.track === 'both' ? ['standard' as Track] : [lesson.track as Track]).map(track => <p key={track}>More for this year: <a href={gradePath(lesson.level, track)}>P{lesson.level}{track === 'foundation' ? ' Foundation' : ''} maths practice</a>, <a href={papersPath(lesson.level, track)}>P{lesson.level}{track === 'foundation' ? ' Foundation' : ''} maths practice papers</a> and the <a href={syllabusPath(lesson.level, track)}>P{lesson.level}{track === 'foundation' ? ' Foundation' : ''} maths syllabus</a>.</p>)}
     <ContentNote/>
   </>;
 }
 export interface PublicPage { path: string; title: string; description: string; html: string; schema: Record<string, unknown>[] }
-function page(path: string, title: string, description: string, body: ReactNode, crumbs: { name: string; path: string }[], resource?: Lesson): PublicPage {
+function page(path: string, title: string, description: string, body: ReactNode, crumbs: { name: string; path: string }[], resource?: Lesson, more: Record<string, unknown>[] = []): PublicPage {
   const url = absolute(path);
   const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absolute(c.path) })) };
   const schema: Record<string, unknown>[] = [breadcrumb, {
@@ -91,34 +93,52 @@ function page(path: string, title: string, description: string, body: ReactNode,
     name: title, description, url, inLanguage: 'en-SG', isAccessibleForFree: true,
     isPartOf: { '@type': 'WebSite', name: NAME, url: SITE_URL },
     ...(resource ? { learningResourceType: 'Lesson', educationalLevel: gradeName(resource.level, resource.track), teaches: resource.objectives, about: TOPIC_NAMES[resource.world] } : {}),
-  }];
-  const html = renderToStaticMarkup(<><a className="resource-skip" href="#content">Skip to content</a><header className="resource-header"><a href={PUBLIC_BASE}>{NAME}</a><nav aria-label="Main navigation"><a href={`${PUBLIC_BASE}lessons/`}>Lesson guides</a><a href={`${PUBLIC_BASE}#/`}>Interactive learning →</a></nav></header><main id="content" className="resource-main"><nav aria-label="Breadcrumb"><ol className="resource-breadcrumbs">{crumbs.map((c, i) => <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>{body}</main><footer className="resource-footer"><a href={PUBLIC_BASE}>Singapore Primary Maths</a><a href={`${PUBLIC_BASE}#/about`}>About, privacy &amp; AI</a></footer></>);
-  return { path, title, description, html, schema };
+  }, ...more];
+  const html = renderToStaticMarkup(<><a className="resource-skip" href="#content">Skip to content</a><header className="resource-header"><a href={PUBLIC_BASE}>{NAME}</a><nav aria-label="Main navigation"><a href={`${PUBLIC_BASE}lessons/`}>Lessons</a><a href={PAPERS_PATH}>Practice papers</a><a href={`${PUBLIC_BASE}#/`}>Start learning →</a></nav></header><main id="content" className="resource-main"><nav aria-label="Breadcrumb"><ol className="resource-breadcrumbs">{crumbs.map((c, i) => <li key={c.path}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}</ol></nav>{body}</main><footer className="resource-footer"><a href={PUBLIC_BASE}>Singapore Primary Maths</a><a href={`${PUBLIC_BASE}lessons/`}>All lessons</a><a href={PAPERS_PATH}>Maths practice papers</a><a href={`${PUBLIC_BASE}#/about`}>About, privacy &amp; AI</a></footer></>);
+  // Pictures that count along in the app are plain pictures on a page that has no script.
+  return { path, title, description, html: html.replace(/<button type="button"/g, '<span').replace(/<\/button>/g, '</span>').replace(/ aria-pressed="false"/g, ''), schema };
 }
 export function publicPages(): PublicPage[] {
   const home = { name: 'Maths home', path: PUBLIC_BASE };
   const directory = { name: 'Lesson guides', path: `${PUBLIC_BASE}lessons/` };
-  const pages = [page(directory.path, 'Free Singapore Primary Maths Lessons | P1–P6', `Browse ${LESSONS.length} free Singapore Primary 1–6 maths lessons with visual explanations, worked examples and interactive practice, including Foundation maths.`, <><h1>Singapore primary maths lessons</h1><p>Choose a year or topic, read a worked example and explore the idea through interactive practice. All {LESSONS.length} lesson guides can be read without an account. Guest progress in the app stays on your device.</p><h2>Choose your primary level</h2><GradeLinks/><h2>Choose a maths topic</h2><TopicLinks/><h2>How to use a lesson</h2><ol><li>Read the objective and revisit any earlier ideas linked under “Before you start”.</li><li>Follow the explanation and worked example. Explain what the model represents.</li><li>Open the interactive lesson to move the models, practise, ask for a clue and check your understanding.</li></ol><ContentNote/></>, [home, directory])];
+  const pages = [page(directory.path, 'Free Singapore Primary Maths Lessons | P1–P6', `Browse ${LESSONS.length} free Singapore Primary 1–6 maths lessons with visual explanations, worked examples and interactive practice, including Foundation maths.`, <><h1>Singapore primary maths lessons</h1><p>Choose a year or topic, read a worked example and explore the idea through interactive practice. All {LESSONS.length} lesson guides can be read without an account. Guest progress in the app stays on your device.</p><h2>Choose your primary level</h2><GradeLinks/><h2>Choose a maths topic</h2><TopicLinks/><h2>Practice, papers and syllabus for each year</h2><YearTable/><h2>How to use a lesson</h2><ol><li>Read the objective and revisit any earlier ideas linked under “Before you start”.</li><li>Follow the explanation and worked example. Explain what the model represents.</li><li>Open the interactive lesson to move the models, practise, ask for a clue and check your understanding.</li></ol><ContentNote/></>, [home, directory])];
+  pages.push(page(PAPERS_PATH, 'Free Primary Maths Practice Papers with Answers | P1–P6 Singapore', 'Free Singapore primary maths practice papers for P1, P2, P3, P4, P5 and P6, with answers and full working. Read or print them, or make a new paper with one tap.', <><PapersOverview/><ContentNote/></>, [home, { name: 'Practice papers', path: PAPERS_PATH }]));
   for (const p of paths) {
     const lessons = lessonsFor(p.level, p.track), name = gradeName(p.level, p.track), path = gradePath(p.level, p.track);
     const worlds = [...new Set(lessons.map(l => l.world))];
-    pages.push(page(path, `${name} Maths: Free Lessons & Practice | Singapore`, `${name} maths for Singapore: ${lessons.length} free lessons with visual models, worked examples and interactive practice. No sign-in needed.`, <><p className="resource-eyebrow">Singapore · {p.track === 'foundation' ? 'Foundation Mathematics' : 'Standard Mathematics'}</p><h1>{name} maths lessons</h1><p>{p.intro}</p><p>{lessons.length} lessons and {activitiesFor(p.level, p.track).length} interactive activities. No sign-in is needed to read or practise.</p>{p.level >= 5 && <p>Looking for the other path? <a href={gradePath(p.level, p.track === 'standard' ? 'foundation' : 'standard')}>{gradeName(p.level, p.track === 'standard' ? 'foundation' : 'standard')} maths</a>.</p>}<nav aria-label="Topics in this year"><ul className="resource-topic-links">{worlds.map(world => <li key={world}><a href={`#${topicSlugs[world]}`}>{TOPIC_NAMES[world]}</a></li>)}</ul></nav>{worlds.map(world => <section key={world} id={topicSlugs[world]} className="resource-panel"><h2>{name} {TOPIC_NAMES[world].toLowerCase()}</h2><LessonLinks lessons={lessons.filter(l => l.world === world)}/><p><a href={topicPath(world)}>Explore {TOPIC_NAMES[world].toLowerCase()} across primary years →</a></p></section>)}<ContentNote/></>, [home, directory, { name: `${name} maths`, path }]));
+    const short = shortName(p), text = yearText(p), kinds = activitiesFor(p.level, p.track).length;
+    pages.push(page(path, p.track === 'foundation' ? `${short} Maths Practice (Free) | Primary ${p.level}, Singapore` : `${short} Maths Practice & Lessons, Free | Primary ${p.level} Singapore`, `Free ${short} maths practice with answers for Singapore Primary ${p.level}: ${text.focus}. ${lessons.length} lessons, ${kinds} kinds of question and printable papers.`, <><p className="resource-eyebrow">Singapore · {p.track === 'foundation' ? 'Foundation Mathematics' : 'Standard Mathematics'}</p><h1>{short} maths practice and lessons ({name})</h1>
+      <p>Free {name} maths for Singapore children: {lessons.length} lessons with moving pictures, {kinds} kinds of practice question with worked answers, and full practice papers. There are no adverts, and no sign-in is needed.</p>
+      <p className="resource-actions"><a className="resource-button" href={`${PUBLIC_BASE}#/teach/${lessons[0].id}`}>Start the first {short} lesson →</a><a href={papersPath(p.level, p.track)}>{short} maths practice papers</a><a href={syllabusPath(p.level, p.track)}>{short} maths syllabus</a></p>
+      {text.practice.map(t => <p key={t}>{t}</p>)}
+      {p.level >= 5 && <p>Looking for the other path? <a href={gradePath(p.level, p.track === 'standard' ? 'foundation' : 'standard')}>{gradeName(p.level, p.track === 'standard' ? 'foundation' : 'standard')} maths</a>.</p>}
+      <Samples year={p}/>
+      <h2>All {short} maths topics and lessons</h2><p>{p.intro}</p><nav aria-label="Topics in this year"><ul className="resource-topic-links">{worlds.map(world => <li key={world}><a href={`#${topicSlugs[world]}`}>{TOPIC_NAMES[world]}</a></li>)}</ul></nav>{worlds.map(world => <section key={world} id={topicSlugs[world]} className="resource-panel"><h3>{name} {TOPIC_NAMES[world].toLowerCase()}</h3><LessonLinks lessons={lessons.filter(l => l.world === world)}/><p><a href={topicPath(world)}>{TOPIC_NAMES[world]} in every primary year →</a></p></section>)}
+      <Mistakes year={p}/>
+      <section className="resource-panel"><h2>A simple week of {short} maths practice</h2><p>{text.week}</p><p>The <a href={`${PUBLIC_BASE}#/daily`}>daily practice</a> in the app picks a short set for you, and <a href={paperMakerPath(p.level, p.track)}>the paper maker</a> prints a new {short} paper whenever you want one.</p></section>
+      <section className="resource-panel"><h2>{short} maths practice papers</h2><p>{text.papers}</p><p><a className="resource-button" href={papersPath(p.level, p.track)}>See a {short} paper with answers →</a></p></section>
+      <Faq title={`Questions parents ask about ${short} maths`} items={text.faq}/>
+      <section><h2>Other years</h2><YearTable/></section><ContentNote/></>, [home, directory, { name: `${name} maths`, path }], undefined, [faqSchema(text.faq)]));
+    const paper = paperPageContent(p), papersHome = { name: 'Practice papers', path: PAPERS_PATH };
+    pages.push(page(papersPath(p.level, p.track), p.track === 'foundation' ? `${short} Maths Practice Papers with Answers | Free` : `${short} Maths Practice Papers with Answers | Free, Primary ${p.level}`, `Free ${name} maths practice paper to read or print: ${paper.total} questions with answers and full working. Make as many new ${short} maths papers as you like, no sign-up.`, <>{paper.body}<ContentNote/></>, [home, papersHome, { name: `${name} papers`, path: papersPath(p.level, p.track) }], undefined, [faqSchema(paper.faq)]));
+    const syllabus = syllabusPageContent(p);
+    pages.push(page(syllabusPath(p.level, p.track), `${short} Maths Syllabus: All ${p.track === 'foundation' ? 'Topics' : `Primary ${p.level} Topics`} | Singapore`, `The ${name} maths syllabus in plain words: ${syllabus.topics.slice(0, 5).map(t => t.toLowerCase()).join(', ')} and more. See every ${short} topic, with a free lesson for each.`, <>{syllabus.body}<ContentNote/></>, [home, { name: `${name} maths`, path }, { name: `${short} syllabus`, path: syllabusPath(p.level, p.track) }], undefined, [faqSchema(syllabus.faq)]));
   }
   for (const world of Object.keys(topicSlugs) as WorldId[]) {
     const path = topicPath(world), name = TOPIC_NAMES[world];
     pages.push(page(path, `${name} Lessons for Singapore Primary Maths`, `Free ${name.toLowerCase()} lessons for Singapore primary pupils. Read visual explanations and worked examples, then practise with interactive models.`, <><h1>{name} for Singapore primary maths</h1><p>{topicIntroductions[world]}</p><p>Choose your primary level and path. Each guide links to the interactive lesson and its prerequisite ideas.</p>{paths.map(p => {
       const lessons = lessonsFor(p.level, p.track).filter(l => l.world === world);
-      return lessons.length > 0 && <section className="resource-panel" key={`${p.level}${p.track}`}><h2>{gradeName(p.level, p.track)} {name.toLowerCase()}</h2><LessonLinks lessons={lessons}/><a href={gradePath(p.level, p.track)}>All {gradeName(p.level, p.track)} maths lessons →</a></section>;
+      return lessons.length > 0 && <section className="resource-panel" key={`${p.level}${p.track}`}><h2>{gradeName(p.level, p.track)} {name.toLowerCase()}</h2><LessonLinks lessons={lessons}/><a href={gradePath(p.level, p.track)}>{shortName(p)} maths practice and lessons →</a></section>;
     })}<ContentNote/></>, [home, directory, { name, path }]));
   }
   for (const l of LESSONS) {
     const path = guidePath(l.id), name = gradeName(l.level, l.track), topic = lessonSearchTopic(l);
-    pages.push(page(path, `${topic} | Singapore ${name} Maths`, `Singapore ${name} maths: ${topic}. Free lesson with visual models, worked examples and practice.`, <LessonArticle lesson={l}/>, [home, directory, { name: `${name} maths`, path: gradePath(l.level, l.track) }, { name: l.title, path }], l));
+    pages.push(page(path, `${topic} | Singapore ${name} Maths`, `${name} maths (P${l.level}), Singapore: ${topic}. A free lesson with moving pictures, a worked example and practice questions.`, <LessonArticle lesson={l}/>, [home, directory, { name: `${name} maths`, path: gradePath(l.level, l.track) }, { name: l.title, path }], l));
   }
   return pages;
 }
 export const homeDirectoryHtml = () => renderToStaticMarkup(<HomeDirectory/>);
 export const homeSchema = {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, alternateName: 'Singapore Primary Maths',
-  url: SITE_URL, inLanguage: 'en-SG', description: `Free Singapore Primary 1–6 maths with ${LESSONS.length} visual lessons and ${ACTIVITIES.length} activities.`,
+  '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, alternateName: ['Singapore Primary Math', 'P1–P6 Maths Practice'],
+  url: SITE_URL, inLanguage: 'en-SG', description: `Free Singapore Primary 1–6 maths practice, lessons and practice papers with ${LESSONS.length} visual lessons and ${ACTIVITIES.length} activities.`,
 };

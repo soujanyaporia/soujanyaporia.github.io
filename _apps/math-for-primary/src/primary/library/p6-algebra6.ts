@@ -31,7 +31,7 @@ const PATTERNS:Pattern[]=[
    const d=m.until(()=>{const [p,q]=m.r.pick([[36,12],[60,30],[40,20],[30,10],[45,15],[24,12],[60,20],[48,16],[30,15]]),d1=m.r.int(3,12),d2=m.r.int(2,d1-1);return {p,q,d1,d2,L1:p*d2-q*d1,L2:p*d1-q*d2};},x=>x.L1>0&&x.L2>0&&x.L1!==x.L2);
    const {p,q,d1,d2,L1,L2}=d,x=p*d1,y=p*d2,S=(L1+L2)/(p-q),T=(L2-L1)/(p+q),$=money?'$':'',tail=money?'':` ${item}`;
    const context=money?[`${A} and ${B} each have some money.`,`If ${A} spends $${p} a day and ${B} spends $${q} a day, ${B} will have $${L1} left when ${A} has no money left.`,`If ${A} spends $${q} a day and ${B} spends $${p} a day, ${A} will have $${L2} left when ${B} has no money left.`]
-    :[`${A} and ${B} each have a box of ${item} to sell.`,`If ${A} sells ${p} a day and ${B} sells ${q} a day, ${B} will have ${L1} left when ${A} has none left.`,`If ${A} sells ${q} a day and ${B} sells ${p} a day, ${A} will have ${L2} left when ${B} has none left.`];
+    :[`${A} and ${B} each have some ${item} to sell.`,`If ${A} sells ${p} a day and ${B} sells ${q} a day, ${B} will have ${L1} left when ${A} has none left.`,`If ${A} sells ${q} a day and ${B} sells ${p} a day, ${A} will have ${L2} left when ${B} has none left.`];
    const what=money?'money':item;
    const steps:[string,string][]=[
     [`In plan 1, ${A} uses up everything in some number of days, D₁. So ${A} had ${p} × D₁ at first, and ${B} had ${q} × D₁ + ${L1}.`,`${A}: ${p} × D₁     ${B}: ${q} × D₁ + ${L1}`],
@@ -41,7 +41,7 @@ const PATTERNS:Pattern[]=[
     ['Now take the second equation from the first, which gives the difference in days.',`(${p} + ${q}) × (D₁ − D₂) = ${L2} − ${L1}`],
     ['Find the difference in days.',`D₁ − D₂ = ${L2-L1} ÷ ${p+q} = ${T}`],
     ['The bigger number of days is the one with the difference added.',`D₁ = (${S} + ${T}) ÷ 2 = ${d1}, D₂ = ${S} − ${d1} = ${d2}`]];
-   if(v===1)return m.pair({ask:`(a) How much ${money?'money':'stock'} did ${A} have at first? (b) How much ${money?'money':'stock'} did ${B} have at first?`,context,clue:'Write each person’s start as the daily amount times the days it lasts, plus anything left over.',start:`In plan 1 the days until ${A} has none left are D₁. Write ${A}’s start and ${B}’s start using D₁.`,
+   if(v===1)return m.pair({ask:`(a) How ${money?'much money':`many ${item}`} did ${A} have at first? (b) How ${money?'much money':`many ${item}`} did ${B} have at first?`,context,clue:'Write each person’s start as the daily amount times the days it lasts, plus anything left over.',start:`In plan 1 the days until ${A} has none left are D₁. Write ${A}’s start and ${B}’s start using D₁.`,
     steps:[...steps,[`${A} started with ${p} × D₁.`,`${p} × ${d1} = ${$}${x}${tail}`],[`${B} started with ${p} × D₂.`,`${p} × ${d2} = ${$}${y}${tail}`]]},[x,y],[`(a) ${A}${money?' ($)':''}`,`(b) ${B}${money?' ($)':''}`]);
    const ans=v===0?x:x+y;
    return m.ask({ask:v===0?`How much ${money?'money':'stock'} did ${A} have at first?`.replace('How much stock',`How many ${item}`):`How ${money?'much money':`many ${item}`} did ${A} and ${B} have altogether at first?`,context,answer:ans,unit:money?'dollars':item,
@@ -180,7 +180,8 @@ const PATTERNS:Pattern[]=[
  {id:'p6-claim-from-factor',family:'read:p6-050',from:[44474,44498],title:'True, false or not possible to tell from a known factor',objective:'Use what a given factor forces on a number, and decide whether a statement is true, false or cannot be told.',skillIds:['P4.S.FACT.01','P4.S.FACT.02'],
   make:m=>{
    const r=m.r,cls=m.variant(3),F=r.pick([12,15,18,20,24,30,36,40,45,35]),divs=facs(F).filter(d=>d>1&&d<F),nonDiv=Array.from({length:28},(_,i)=>i+2).filter(x=>F%x!==0);
-   const T:string[]=[...divs.map(d=>`The number is a multiple of ${d}.`),`The number is a multiple of ${F}.`,...(F%2===0?['The number is an even number.']:[]),`The number is at least ${F}.`];
+   // “A multiple of F” would only repeat the clue, so it is not offered.
+   const T:string[]=[...divs.map(d=>`The number is a multiple of ${d}.`),...(F%2===0?['The number is an even number.']:[]),`The number is at least ${F}.`];
    const Fa:string[]=[...(F%2===0?['The number is an odd number.']:[]),`The number is less than ${F}.`,'The number is a prime number.'];
    const N:string[]=[...(F%2?['The number is an odd number.','The number is an even number.']:[]),`The number is greater than ${F}.`,...[r.pick(nonDiv),r.pick(nonDiv)].map(x=>`The number is a multiple of ${x}.`)];
    const stmt=r.pick([T,Fa,N][cls]),ans=TFN[cls],ex=[1,2,3,4].map(k=>F*k).join(', ');

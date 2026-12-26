@@ -141,7 +141,7 @@ const PATTERNS:Pattern[]=[
    const [verb,base,noun]=m.r.pick([['skipped','skip','times'],['did','do','sit-ups'],['read','read','pages'],['drew','draw','pictures']]);
    const day=(i:number)=>a+d*i,total=Array.from({length:n},(_,i)=>day(i)).reduce((x,y)=>x+y,0);
    return m.ask({ask:`How many ${noun} did ${name} ${base} altogether in ${n} days?`,answer:total,unit:noun,
-    context:[`${name} ${verb} ${day(0)} ${noun} on the ${ORD[0]} day, ${day(1)} on the ${ORD[1]} day and ${day(2)} on the ${ORD[2]} day.`,`Each day ${name} did the same number more ${noun} than the day before.`],
+    context:[`${name} ${verb} ${day(0)} ${noun} on the ${ORD[0]} day, ${day(1)} on the ${ORD[1]} day and ${day(2)} on the ${ORD[2]} day.`,`The number goes up by the same amount every day.`],
     clue:'Find how many more is done each day. Write the amount for every day, then add.',start:`From the first day to the second day, the amount goes up by ${d}.`,
     steps:[['Find how much more each day.',`${day(1)} − ${day(0)} = ${d}`],['Write the amount for each day.',Array.from({length:n},(_,i)=>day(i)).join(', ')],['Add the amounts for all the days.',`${Array.from({length:n},(_,i)=>day(i)).join(' + ')} = ${total}`]],
     slips:[sl(n*a,'the first day was used for every day','The amount goes up each day. Write the amount for every day.'),sl(total-day(n-1),'the last day was left out',`Add the amounts for all ${n} days.`)]});

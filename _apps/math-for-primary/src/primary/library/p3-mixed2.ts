@@ -38,7 +38,7 @@ const PATTERNS:Pattern[]=[
      steps:[[`Find the money in one set.`,`${x} + ${y} = ${x+y}`],[`Find how many sets there are.`,`${k*(x+y)} ÷ ${x+y} = ${k}`],[`Each set has $${x} of pocket money.`,`${k} × ${x} = ${k*x}`]],
      slips:[s(k*y,`the money from ${par} was given`,`That is what ${par} gave. Find the pocket money.`),s(k,'the number of sets was given',`That is the number of sets. Each set has $${x} of pocket money.`)]});
    }
-   const n=name(m),[verb,items]=m.r.pick([['wash','cars'],['pack','boxes'],['plant','trees'],['paint','fence panels'],['bake','trays of cookies']]);
+   const n=name(m),[verb,items]=m.r.pick([['fold','shirts'],['pack','boxes'],['wrap','presents'],['cover','books'],['label','jars'],['decorate','cupcakes']]);
    const [per,sets,x,total]=m.until(()=>{const per=m.r.pick([2,3,4,5,6]),sets=m.r.int(3,9),x=m.r.pick([5,10,15,20,25]);return [per,sets,x,x*sets];},([,,,t])=>t>60&&t<300&&t%60!==0);
    const jobs=per*sets,h=Math.floor(total/60),mm=total%60;
    return m.pair({ask:`How long will ${n} take to ${verb} ${jobs} ${items}? Give your answer in hours and minutes.`,context:[`${n} takes ${x} minutes to ${verb} ${per} ${items}.`,`${n} works at the same rate all the time.`],
@@ -161,7 +161,7 @@ const PATTERNS:Pattern[]=[
    const z=m.r.int(2,6);
    if(v===2)return m.ask({ask:`How old will ${A}'s ${sib} be in ${z} years' time?`,answer:b+z,unit:'years',context:[first,second],clue:`Find ${A}'s age now, then the ${sib}'s age now. Then move forward ${z} years.`,start:`${A}'s age is ${a} ${past?`${y} years ago`:`in ${y} years`}. What is it now?`,steps:[shift,half,[`Add ${z} years.`,`${b} + ${z} = ${b+z}`]],slips:[s(b,`the ${sib}'s age now was given`,`That is the age now. Add ${z} years.`)]});
    const w=m.r.int(2,Math.min(5,b-1));
-   return m.ask({ask:`How old was ${A}'s ${sib} ${w} years ago?`,answer:b-w,unit:'years',context:[first,second],clue:`Find ${A}'s age now, then the ${sib}'s age now. Then go back ${w} years.`,start:`${A}'s age is ${a} ${past?`${y} years ago`:`in ${y} years`}. What is it now?`,steps:[shift,half,[`Take away ${w} years.`,`${b} − ${w} = ${b-w}`]],slips:[s(b,`the ${sib}'s age now was given`,`That is the age now. Go back ${w} years.`)]});
+   return m.ask({ask:`How old was ${A}'s ${sib} ${w} years ago?`,answer:b-w,unit:b-w===1?'year':'years',context:[first,second],clue:`Find ${A}'s age now, then the ${sib}'s age now. Then go back ${w} years.`,start:`${A}'s age is ${a} ${past?`${y} years ago`:`in ${y} years`}. What is it now?`,steps:[shift,half,[`Take away ${w} years.`,`${b} − ${w} = ${b-w}`]],slips:[s(b,`the ${sib}'s age now was given`,`That is the age now. Go back ${w} years.`)]});
   }},
 
  {id:'p3-whole-tasks-in-time',family:'read:p3-070',from:[63641,71364],title:'How many whole tasks fit in a time span',objective:'Find the time from start to finish in minutes, divide by the time one task needs and keep only the whole number.',skillIds:[TIME,DIV],

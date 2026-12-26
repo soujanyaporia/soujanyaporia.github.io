@@ -71,7 +71,7 @@ const PATTERNS:Pattern[]=[
   make:m=>{
    const v=m.variant(3),frac=m.r.chance(.5),[U,Y]=[m.r.pick(ELDERS),m.r.pick(NAMES)];
    const d=m.until(()=>{const p=m.r.int(3,8),q=m.r.int(2,p-1),L=lcm(p-1,q-1),s=m.r.int(1,6),g=L*s,y0=g/(p-1),t=g/(q-1)-y0;return {p,q,L,s,g,y0,t,z:m.r.int(2,10)};},
-    x=>x.y0>=3&&x.y0<=16&&x.y0+x.g<=70&&x.t>=2&&x.t<=15&&x.t+x.y0<=30&&(v!==2||x.z!==x.t));
+    x=>x.y0>=3&&x.y0<=16&&x.y0+x.g<=70&&x.g>=20&&x.g<=45&&x.t>=2&&x.t<=15&&x.t+x.y0<=30&&(v!==2||x.z!==x.t));
    const {p,q,L,s,g,y0,t,z}=d,older=y0+g,pn=L/(p-1),pl=L/(q-1);
    const ctx=frac?[`${Y}’s age now is 1/${p} of ${U}’s age.`,`In ${t} years’ time, ${Y}’s age will be 1/${q} of ${U}’s age.`]:[`${U} is ${p} times as old as ${Y} now.`,`In ${t} years’ time, ${U} will be ${q} times as old as ${Y}.`];
    const answer=v===0?y0:v===1?older:older+z;
@@ -141,7 +141,9 @@ const PATTERNS:Pattern[]=[
  {id:'p5-n4-equal-after-different-changes',family:'read:p5-012',from:[110457,75866],title:'Equal amounts after a different change to each part',objective:'Work backwards from the equal final amounts, undoing a different change for each part, to find what each part had at first.',skillIds:['P4.S.MD.03','P3.S.AS.01'],
   make:m=>{
    const v=m.variant(2),it=m.r.pick(['counters','marbles','coins','stamps']),n=v?3:4,kinds=m.r.shuffle(['add','take','half','double','triple']).slice(0,n);
-   const d=m.until(()=>({E:m.r.int(3,12)*6,a:m.r.int(4,30),s:m.r.int(4,40)}),x=>x.a<x.E);
+   // The total in the end must differ from the total at first, or part (b) could be copied from the question.
+   const first=(x:{E:number,a:number,s:number})=>kinds.map(k=>k==='add'?x.E-x.a:k==='take'?x.E+x.s:k==='half'?2*x.E:k==='double'?x.E/2:x.E/3).reduce((p,c)=>p+c,0);
+   const d=m.until(()=>({E:m.r.int(3,12)*6,a:m.r.int(4,30),s:m.r.int(4,40)}),x=>x.a<x.E&&first(x)!==n*x.E);
    const {E,a,s}=d,L=['A','B','C','D'].slice(0,n);
    const starts=kinds.map(k=>k==='add'?E-a:k==='take'?E+s:k==='half'?2*E:k==='double'?E/2:E/3),T=starts.reduce((p,c)=>p+c,0);
    const sentence=(k:string,l:string)=>k==='add'?`${a} ${it} were put into Bag ${l}.`:k==='take'?`${s} ${it} were taken out of Bag ${l}.`:k==='half'?`Half of the ${it} in Bag ${l} were given away.`:k==='double'?`The number of ${it} in Bag ${l} was doubled.`:`The number of ${it} in Bag ${l} was tripled.`;
@@ -404,7 +406,9 @@ const PATTERNS:Pattern[]=[
     {t:`The number is more than ${mn-1}.`,p:n=>n>mn-1,why:''},{t:`The number is more than ${mn+1}.`,p:n=>n>mn+1,why:''},{t:'The number is less than 100.',p:n=>n<100,why:''},{t:`The number is less than ${mn}.`,p:n=>n<mn,why:''},
     ...cand.slice(0,3).map(c=>({t:`The number is ${c}.`,p:(n:number)=>n===c,why:''}))];
    const truth=(c:C)=>c.fixed?c.fixed:cand.every(c.p)?'True':cand.some(c.p)?'Not possible to tell':'False';
-   const ok=claims.filter(c=>truth(c)===want);
+   // A claim that only repeats a given factor (factors 3 and 9 → “3 is a factor”) is never asked.
+   const repeats=(c:C)=>sc.f.some(f=>c.t===`${f} is a factor of the number.`||c.t===`The number is a multiple of ${f}.`);
+   const ok=claims.filter(c=>truth(c)===want&&!repeats(c));
    if(!ok.length)throw Error('no claim');
    const claim=m.r.pick(ok);
    const shown=cand.filter(n=>n<=Math.max(150,cand[2]+1)).slice(0,6),yes=shown.filter(claim.p),no=shown.filter(n=>!claim.p(n));

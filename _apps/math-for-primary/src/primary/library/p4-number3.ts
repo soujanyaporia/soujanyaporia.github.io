@@ -57,7 +57,7 @@ const PATTERNS:Pattern[]=[
   make:m=>{
    const v=m.variant(3),N=m.r.pick(NAMES),rel=m.r.pick(['mother','father']);
    if(v===0){
-    const [a,k,j,t]=m.until(()=>{const aa=m.r.int(6,14),kk=m.r.int(3,5),jj=m.r.int(2,kk-1),g=(kk-1)*aa;return [aa,kk,jj,g/(jj-1)-aa];},([aa,kk,,tt])=>Number.isInteger(tt)&&tt>0&&tt<=25&&kk*aa+tt<=70);
+    const [a,k,j,t]=m.until(()=>{const aa=m.r.int(6,14),kk=m.r.int(3,5),jj=m.r.int(2,kk-1),g=(kk-1)*aa;return [aa,kk,jj,g/(jj-1)-aa];},([aa,kk,,tt])=>Number.isInteger(tt)&&tt>0&&tt<=25&&kk*aa+tt<=70&&(kk-1)*aa>=20&&(kk-1)*aa<=45);
     const gap=(k-1)*a,unit=a+t;
     return m.ask({ask:`In how many years' time will ${N}'s ${rel} be ${j} times as old as ${N}?`,answer:t,unit:'years',
      context:[`${N} is ${a} years old now.`,`${N}'s ${rel} is ${k} times as old as ${N}.`],
@@ -66,14 +66,14 @@ const PATTERNS:Pattern[]=[
      slips:[slip(unit,`${N}'s age then was given`,`That is ${N}'s age then. Take away ${N}'s age now.`),slip(gap,'the gap was given','The gap is the same all the time. It is not the number of years.')]});
    }
    if(v===1){
-    const [k,u,a]=m.until(()=>[m.r.int(3,6),m.r.int(9,16),m.r.int(4,12)],([kk,uu,aa])=>aa<uu&&kk*uu<=62),g=(k-1)*u,ans=k*u;
+    const [k,u,a]=m.until(()=>[m.r.int(3,6),m.r.int(9,16),m.r.int(4,12)],([kk,uu,aa])=>aa<uu&&kk*uu<=62&&(kk-1)*uu>=20&&(kk-1)*uu<=45),g=(k-1)*u,ans=k*u;
     return m.ask({ask:`How old will ${N}'s ${rel} be when ${N}'s ${rel} is ${k} times as old as ${N}?`,answer:ans,unit:'years',
      context:[`${N} is ${a} years old now.`,`${N}'s ${rel} is ${g} years older than ${N}.`],
      clue:'The gap between two ages never changes. At the time asked, the gap is the extra units.',start:`When the ${rel} is ${k} times as old, ${N} is 1 unit and the ${rel} is ${k} units.`,
      steps:[[`The gap is ${k-1} unit${k>2?'s':''}.`,`${k-1} unit${k>2?'s':''} = ${g}`],[`Find 1 unit. It is ${N}'s age then.`,`${g} ÷ ${k-1} = ${u}`],[`Find the ${rel}'s age then.`,`${k} × ${u} = ${ans}`]],
      slips:[slip(u,`${N}'s age then was given`,`That is ${N}'s age. The question asks about the ${rel}.`),slip(g+a*k,`${N}'s age now was used as the unit`,'The gap does not change, but the ages do. Use the gap to find the unit.')]});
    }
-   const [s,y,k]=m.until(()=>[m.r.int(6,13),m.r.int(2,6),m.r.int(3,5)],([ss,,kk])=>kk*ss<=60&&(kk-1)*ss>=20),F=k*s+y;
+   const [s,y,k]=m.until(()=>[m.r.int(6,13),m.r.int(2,6),m.r.int(3,5)],([ss,,kk])=>kk*ss<=60&&(kk-1)*ss>=20&&(kk-1)*ss<=45),F=k*s+y;
    return m.ask({ask:`How old is ${N} now?`,answer:s,unit:'years',
     context:[`${N}'s ${rel} is ${k} times as old as ${N} now.`,`In ${y} years' time, ${N}'s ${rel} will be ${F} years old.`],
     clue:`Find the ${rel}'s age now. It is ${k} units, and ${N} is 1 unit.`,start:`The ${rel} will be ${F} in ${y} years. How old is the ${rel} now?`,
@@ -367,13 +367,14 @@ const PATTERNS:Pattern[]=[
   make:m=>{
    const want=['True','False','Not possible to tell'][m.variant(3)];
    const N=m.r.pick(NAMES);
-   type Clue={text:string;set:number[];list:string};
-   const mul=(f:number):Clue=>({text:`A number has ${f} as a factor.`,set:[...Array(120)].map((_,i)=>f*(i+1)),list:`${f}, ${2*f}, ${3*f}, ${4*f}, ...`});
+   type Clue={text:string;set:number[];list:string;f?:number};
+   const mul=(f:number):Clue=>({f,text:`A number has ${f} as a factor.`,set:[...Array(120)].map((_,i)=>f*(i+1)),list:`${f}, ${2*f}, ${3*f}, ${4*f}, ...`});
    const digits=(text:string,pred:(t:number,o:number)=>boolean):Clue=>{const set=[...Array(90)].map((_,i)=>i+10).filter(n=>pred(Math.floor(n/10),n%10));return {text:`${N} is thinking of a 2-digit number. ${text}`,set,list:set.join(', ')};};
    const clues:Clue[]=[mul(m.r.pick([10,6,8,12,15,20])),mul(m.r.pick([4,5,9,14])),digits('The ones digit is twice the tens digit.',(t,o)=>o===2*t),digits('The tens digit is 3 more than the ones digit.',(t,o)=>t===o+3),digits('The sum of the two digits is 9.',(t,o)=>t+o===9)];
    type St={text:string;test:(n:number)=>boolean};
    const sts:St[]=[...[2,3,4,5,6,8,9,10,12].map(k=>({text:`the number is a multiple of ${k}`,test:(n:number)=>n%k===0})),{text:'the number is an odd number',test:n=>n%2===1},{text:'the number is an even number',test:n=>n%2===0},...[20,30,50].map(g=>({text:`the number is greater than ${g}`,test:(n:number)=>n>g})),...[4,6,8,9,12].map(k=>({text:`${k} is a factor of the number`,test:(n:number)=>n%k===0}))];
-   const verdict=(c:Clue,st:St)=>{const t=c.set.filter(st.test).length;return t===c.set.length?'True':t===0?'False':'Not possible to tell';};
+   // A statement that only repeats the clue (has 9 as a factor → 9 is a factor) is never asked.
+   const verdict=(c:Clue,st:St)=>{if(c.f&&(st.text===`${c.f} is a factor of the number`||st.text===`the number is a multiple of ${c.f}`))return 'same';const t=c.set.filter(st.test).length;return t===c.set.length?'True':t===0?'False':'Not possible to tell';};
    const ok=clues.filter(c=>sts.some(s=>verdict(c,s)===want));
    const clue2=m.r.pick(ok),st=m.r.pick(sts.filter(s=>verdict(clue2,s)===want)),ans=want;
    const fac=/factor/.test(clue2.text),shown=clue2.set.slice(0,6).join(', ');

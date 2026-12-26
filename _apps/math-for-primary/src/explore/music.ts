@@ -23,15 +23,21 @@ export const songNow=():Song|null=>{const p=PLAYLISTS.find(q=>q.id===list);retur
 export function choose(id:string){if(!known(id)||id===list)return;list=id;at=0;from=0;try{kv?.setItem(KEY,id);}catch{/* Only a preference. */}tell();}
 /** The next song. After the last one comes the first one again. */
 export function nextSong(){const p=PLAYLISTS.find(q=>q.id===list);if(!p)return;at=(at+1)%p.songs.length;from=0;tell();}
-/** How loud: soft under the world, softer while a question or a card is open, and hardly there while somebody speaks. */
-export const volume=(quiet:boolean,speaking:boolean)=>speaking?.05:quiet?.14:.32;
-class Player{
+/** How loud: soft under the world, softer while a question or a card is open, and hardly there while somebody speaks. Measured with
+ * .generated/soundcheck.js: the world sits near -24 LUFS while driving and -30 standing, the horn near -22; at .18 the music sits near -33,
+ * clearly below the car and its sounds but still heard. */
+export const volume=(quiet:boolean,speaking:boolean)=>speaking?.025:quiet?.07:.18;
+/** Loudness of each recording (LUFS, K-weighted), so that every song plays as loud as the others. */
+export const LOUD:Record<string,number>={'a-place-i-call-home':-17.6,'bach-1':-17.6,'bach-18':-17.8,'bach-19':-17.7,'bach-7':-20,'bach-aria':-18.9,'beary-fishy':-19.2,'childhood-friends':-17.5,'chill-lofi':-18.5,'field-of-dreams':-17.6,'gone-fishin':-19.3,grasslands:-18,innocence:-17.5,'minstrel-dance':-18,'next-to-you':-18.9,'peaceful-days':-18.6,'prairie-nights':-17.9,'sand-castles':-18,snowfall:-17.4,'summer-memories':-17.9,'town-theme':-17.3,'tropical-island':-19.4};
+export const trim=(file:string)=>10**((-18-(LOUD[file]??-18))/20);
+export class Player{
  private el=new Audio();private g:GainNode;private file='';private fails=0;
  constructor(private c:AudioContext){this.g=c.createGain();this.g.gain.value=0;c.createMediaElementSource(this.el).connect(this.g).connect(c.destination);this.el.preload='auto';this.el.onended=()=>{this.fails=0;nextSong();};this.el.onplaying=()=>{this.fails=0;};this.el.onerror=()=>{if(this.file&&++this.fails<4)nextSong();};}
- step(on:boolean,quiet:boolean){const s=on?songNow():null,t=this.c.currentTime;if(!s){this.g.gain.setTargetAtTime(0,t,.12);if(!this.el.paused&&this.g.gain.value<.01)this.el.pause();return;}
-  if(s.file!==this.file){this.file=s.file;this.el.src=`${import.meta.env.BASE_URL}sounds/music/${s.file}.m4a`;if(from)this.el.currentTime=from;}
-  if(this.el.paused&&!this.el.ended&&this.fails<4)void this.el.play().catch(()=>{/* The page has not been touched yet. */});from=this.el.currentTime;this.g.gain.setTargetAtTime(volume(quiet,narrating()),t,quiet?.25:.6);}
- stop(){from=this.el.currentTime;this.file='';this.el.onended=this.el.onerror=null;this.el.pause();this.el.removeAttribute('src');this.g.disconnect();}
+ step(on:boolean,quiet:boolean){const s=on?songNow():null,t=this.c.currentTime,g=this.g.gain;if(!s){g.setTargetAtTime(0,t,.12);if(!this.el.paused&&g.value<.004)this.el.pause();return;}
+  if(s.file!==this.file){/* The song that plays fades for a moment first: cut off in the middle of a note, it would click. */if(this.file&&!this.el.paused&&g.value>.004){g.setTargetAtTime(0,t,.05);return;}this.file=s.file;this.el.src=`${import.meta.env.BASE_URL}sounds/music/${s.file}.m4a`;if(from)this.el.currentTime=from;}
+  if(this.el.paused&&!this.el.ended&&this.fails<4)void this.el.play().catch(()=>{/* The page has not been touched yet. */});from=this.el.currentTime;g.setTargetAtTime(volume(quiet,narrating())*trim(s.file),t,quiet?.25:.6);}
+ /** The world closes or the sound is switched off: a short fade, then silence. */
+ stop(){from=this.el.currentTime;this.file='';const {el,g}=this,t=this.c.currentTime;el.onended=el.onerror=null;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.05);setTimeout(()=>{el.pause();el.removeAttribute('src');g.disconnect();},300);}
 }
 /** Plays while the open world is there. */
 export function useMusic(on:boolean,quiet:boolean){useEffect(()=>{let p:Player|null=null;const step=()=>{const want=on&&!document.hidden;if(!p){if(!want||list===OFF)return;const c=audioContext();if(!c)return;p=new Player(c);}p.step(want,quietNow.q);},t=window.setInterval(step,200);ears.add(step);document.addEventListener('visibilitychange',step);return()=>{clearInterval(t);ears.delete(step);document.removeEventListener('visibilitychange',step);p?.stop();};},[on]);useEffect(()=>{quietNow.q=quiet;},[quiet]);}
